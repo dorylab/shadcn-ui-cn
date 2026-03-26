@@ -1,12 +1,12 @@
 ---
-title: January 2026 - RTL Support
-description: The shadcn CLI now supports RTL (right-to-left) layouts by automatically converting physical CSS classes to logical equivalents.
+title: 2026 年 1 月 - RTL 支持
+description: shadcn CLI 现在通过自动把物理 CSS 类转换为逻辑等价类来支持 RTL（从右到左）布局。
 date: 2026-01-28
 ---
 
-shadcn/ui now has first-class support for right-to-left (RTL) layouts. Your components automatically adapt for languages like Arabic, Hebrew, and Persian.
+shadcn/ui 现在对从右到左（RTL）布局提供一等公民级支持。你的组件会自动适配阿拉伯语、希伯来语和波斯语等语言。
 
-**This works with the [shadcn/ui components](/docs/components) as well as any component distributed on the shadcn registry.**
+**这不仅适用于 [shadcn/ui 组件](/docs/components)，也适用于通过 shadcn registry 分发的任何组件。**
 
 <ComponentPreview
   styleName="base-nova"
@@ -15,28 +15,28 @@ shadcn/ui now has first-class support for right-to-left (RTL) layouts. Your comp
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### Our approach to RTL
+### 我们对 RTL 的处理方式
 
-Traditionally, component libraries that support RTL ship with logical classes baked in. This means everyone has to work with classes like `ms-4` and `start-2`, even if they're only building for LTR layouts.
+传统上，支持 RTL 的组件库会直接把逻辑类内置进去。这意味着每个人都得使用 `ms-4` 和 `start-2` 这样的类，即使他们只是在为 LTR 布局开发。
 
-We took a different approach. The shadcn CLI transforms classes at install time, so you only see logical classes when you actually need them. If you're not building for RTL, you work with familiar classes like `ml-4` and `left-2`. When you enable RTL, the CLI handles the conversion for you.
+我们采用了不同的方法。shadcn CLI 会在安装时转换类，因此只有在真正需要时你才会看到逻辑类。如果你不是在构建 RTL 项目，你仍然可以使用 `ml-4` 和 `left-2` 这样的熟悉类。启用 RTL 后，CLI 会帮你完成转换。
 
-**You don't have to learn RTL until you need it.**
+**你不需要在真正需要之前就学习 RTL。**
 
-### How it works
+### 它是如何工作的
 
-When you add components with `rtl: true` set in your `components.json`, the CLI automatically converts physical CSS classes like `ml-4` and `text-left` to their logical equivalents like `ms-4` and `text-start`.
+当你在 `components.json` 中把组件设置为 `rtl: true` 时，CLI 会自动把 `ml-4` 和 `text-left` 这样的物理 CSS 类转换成 `ms-4` 和 `text-start` 这样的逻辑等价类。
 
-- Physical positioning classes like `left-*` and `right-*` become `start-*` and `end-*`.
-- Margin and padding classes like `ml-*` and `pr-*` become `ms-*` and `pe-*`.
-- Text alignment classes like `text-left` become `text-start`.
-- Directional props are updated to use logical values.
-- Supported icons are automatically flipped using `rtl:rotate-180`.
-- Animations like `slide-in-from-left` become `slide-in-from-start`.
+- `left-*` 和 `right-*` 这类物理定位类会变成 `start-*` 和 `end-*`。
+- `ml-*` 和 `pr-*` 这类外边距与内边距类会变成 `ms-*` 和 `pe-*`。
+- `text-left` 这类文本对齐类会变成 `text-start`。
+- 方向性属性会更新为逻辑值。
+- 支持的图标会通过 `rtl:rotate-180` 自动翻转。
+- `slide-in-from-left` 这类动画会变成 `slide-in-from-start`。
 
-### RTL examples for every component
+### 每个组件的 RTL 示例
 
-We've added RTL examples for every component. You'll find live previews and code on each [component page](/docs/components).
+我们已经为每个组件添加了 RTL 示例。你可以在每个 [组件页面](/docs/components) 上找到实时预览和代码。
 
 <ComponentPreview
   styleName="base-nova"
@@ -45,9 +45,9 @@ We've added RTL examples for every component. You'll find live previews and code
   previewClassName="h-auto"
 />
 
-### CLI updates
+### CLI 更新
 
-**New projects**: Use the `--rtl` flag with `init` or `create` to enable RTL from the start.
+**新项目**：在 `init` 或 `create` 命令中使用 `--rtl` 参数，即可从一开始启用 RTL。
 
 ```bash
 npx shadcn@latest init --rtl
@@ -57,26 +57,26 @@ npx shadcn@latest init --rtl
 npx shadcn@latest create --rtl
 ```
 
-**Existing projects**: Migrate your components with the `migrate rtl` command.
+**现有项目**：使用 `migrate rtl` 命令迁移你的组件。
 
 ```bash
 npx shadcn@latest migrate rtl
 ```
 
-This transforms all components in your `ui` directory to use logical classes. You can also pass a specific path or glob pattern.
+这会把 `ui` 目录中的所有组件转换为使用逻辑类。你也可以传入具体路径或 glob 模式。
 
-## Try it out
+## 试试看
 
-Click the link below to open a Next.js project with RTL support in v0.
+点击下面的链接，在 v0 中打开一个支持 RTL 的 Next.js 项目。
 
 [![Open in v0](https://v0.app/chat-static/button.svg)](https://v0.app/chat/api/open?url=https://github.com/shadcn-ui/next-template-rtl)
 
-### Links
+### 链接
 
-- [RTL Documentation](/docs/rtl)
-- [Font Recommendations](/docs/rtl#font-recommendations)
-- [Animations](/docs/rtl#animations)
-- [Migrating Existing Components](/docs/rtl#migrating-existing-components)
-- [Next.js Setup](/docs/rtl/next)
-- [Vite Setup](/docs/rtl/vite)
-- [TanStack Start Setup](/docs/rtl/start)
+- [RTL 文档](/docs/rtl)
+- [字体建议](/docs/rtl#font-recommendations)
+- [动画](/docs/rtl#animations)
+- [迁移现有组件](/docs/rtl#migrating-existing-components)
+- [Next.js 配置](/docs/rtl/next)
+- [Vite 配置](/docs/rtl/vite)
+- [TanStack Start 配置](/docs/rtl/start)

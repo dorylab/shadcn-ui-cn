@@ -1,10 +1,10 @@
 ---
-title: January 2026 - Inline Start and End Styles
-description: We've updated the styles for Base UI components to support inline-start and inline-end side values.
+title: 2026 年 1 月 - Inline Start 和 End 样式
+description: 我们更新了 Base UI 组件的样式，以支持 inline-start 和 inline-end 侧边值。
 date: 2026-01-23
 ---
 
-We've updated the styles for Base UI components to support `inline-start` and `inline-end` side values. The following components now support these values:
+我们已经更新了 Base UI 组件的样式，以支持 `inline-start` 和 `inline-end` 侧边值。以下组件现在都支持这些值：
 
 - Tooltip
 - Popover
@@ -15,9 +15,9 @@ We've updated the styles for Base UI components to support `inline-start` and `i
 - Menubar
 - Select
 
-### What Changed
+### 有什么变化
 
-We added new Tailwind classes to handle the logical side values:
+我们添加了新的 Tailwind 类来处理这些逻辑侧边值：
 
 ```diff
 <PopoverPrimitive.Popup
@@ -33,20 +33,20 @@ We added new Tailwind classes to handle the logical side values:
 />
 ```
 
-### Usage
+### 用法
 
 ```tsx
 <Popover>
   <PopoverTrigger>Open</PopoverTrigger>
   <PopoverContent side="inline-start">
-    {/* Opens on the left in LTR, right in RTL */}
+    {/* 在 LTR 中从左侧打开，在 RTL 中从右侧打开 */}
   </PopoverContent>
 </Popover>
 ```
 
-### LLM Prompt
+### LLM 提示词
 
-Ask your LLM to update your components by running the following prompt:
+可以让你的 LLM 通过下面的提示词来更新组件：
 
 ```txt showLineNumbers
 Add inline-start and inline-end support to my shadcn/ui components. Add the following Tailwind classes to each component:
@@ -65,5 +65,5 @@ data-[align-trigger=true]:animate-none` and add `data-align-trigger={alignItemWi
 | context-menu.tsx | ContextMenuContent | `data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2` |
 | menubar.tsx | MenubarContent | `data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2` |
 
-Add these classes next to the existing `data-[side=top]`, `data-[side=bottom]`, `data-[side=left]`, `data-[side=right]` classes.
+将这些类添加到现有的 `data-[side=top]`、`data-[side=bottom]`、`data-[side=left]`、`data-[side=right]` 类旁边。
 ```

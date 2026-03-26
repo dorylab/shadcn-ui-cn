@@ -1,27 +1,27 @@
 ---
 title: Next.js
-description: Create a new Next.js project with RTL support.
+description: 创建一个支持 RTL 的 Next.js 项目。
 ---
 
 <Callout className="mb-6 border-emerald-600 bg-emerald-100 dark:border-emerald-400 dark:bg-emerald-900">
 
-**Starting a new project?** Use [shadcn/create](/create?template=next&base=base&rtl=true) for a fully configured Next.js app with custom themes, Base UI or Radix, and icon libraries.
+**正在开始新项目？** 使用 [shadcn/create](/create?template=next&base=base&rtl=true) 可以快速生成一个完整配置好的 Next.js 应用，并包含自定义主题、Base UI 或 Radix，以及图标库。
 
 </Callout>
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-Create a new project using the `--rtl` flag and the `next` template.
+使用 `--rtl` 标志和 `next` 模板创建一个新项目。
 
-**You can skip this step if you have already created a project using [shadcn/create](/create?template=next&base=base&rtl=true).**
+**如果你已经使用 [shadcn/create](/create?template=next&base=base&rtl=true) 创建过项目，则可以跳过这一步。**
 
 ```bash
 npx shadcn@latest create --template next --rtl
 ```
 
-This will create a `components.json` file with the `rtl: true` flag.
+这会创建一个带有 `rtl: true` 标志的 `components.json` 文件。
 
 ```json title="components.json" showLineNumbers {4}
 {
@@ -31,11 +31,11 @@ This will create a `components.json` file with the `rtl: true` flag.
 }
 ```
 
-### Add DirectionProvider
+### 添加 DirectionProvider
 
-Wrap your application with the `DirectionProvider` component with the `direction="rtl"` prop.
+使用 `direction="rtl"` 属性将 `DirectionProvider` 组件包裹在你的应用外层。
 
-Then add the `dir="rtl"` and `lang="ar"` attributes to the `html` tag. Update `lang="ar"` to your target language.
+然后在 `html` 标签上添加 `dir="rtl"` 和 `lang="ar"` 属性。把 `lang="ar"` 改成你的目标语言。
 
 ```tsx title="app/layout.tsx" showLineNumbers {1,9-13}
 import { DirectionProvider } from "@/components/ui/direction"
@@ -55,9 +55,9 @@ export default function RootLayout({
 }
 ```
 
-### Add Font
+### 添加字体
 
-For the best RTL experience, we recommend using fonts that have proper support for your target language. [Noto](https://fonts.google.com/noto) is a great font family for this and it pairs well with Inter and Geist.
+为了获得最佳的 RTL 体验，我们建议使用对目标语言支持良好的字体。[Noto](https://fonts.google.com/noto) 是一个很好的字体家族，而且它和 Inter、Geist 搭配得很好。
 
 ```tsx title="app/layout.tsx" showLineNumbers {1,5-8,16}
 import { Noto_Sans_Arabic } from "next/font/google"
@@ -84,11 +84,11 @@ export default function RootLayout({
 }
 ```
 
-For other languages, eg. Hebrew, you can use the `Noto_Sans_Hebrew` font.
+对于其他语言，例如希伯来语，你可以使用 `Noto_Sans_Hebrew` 字体。
 
-### Add Components
+### 添加组件
 
-You are now ready to add components to your project. The CLI will take care of handling RTL support for you.
+现在你已经可以向项目中添加组件了。CLI 会自动处理 RTL 支持。
 
 ```bash
 npx shadcn@latest add item

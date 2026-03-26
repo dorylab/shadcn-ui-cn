@@ -1,45 +1,45 @@
 ---
-title: December 2023 - New Components
-description: Carousel, Drawer, Pagination, Resizable, Sonner, and CLI updates.
+title: 2023 年 12 月 - 新组件
+description: Carousel、Drawer、Pagination、Resizable、Sonner 以及 CLI 更新。
 date: 2023-12-22
 ---
 
-We've added new components to shadcn/ui and made a lot of improvements to the CLI.
+我们为 shadcn/ui 添加了新组件，并对 CLI 做了大量改进。
 
-Here's a quick overview of what's new:
+下面是新增内容的快速概览：
 
-- [**Carousel**](#carousel) - A carousel component with motion, swipe gestures and keyboard support.
-- [**Drawer**](#drawer) - A drawer component that looks amazing on mobile.
-- [**Pagination**](#pagination) - A pagination component with page navigation, previous and next buttons.
-- [**Resizable**](#resizable) - A resizable component for building resizable panel groups and layouts.
-- [**Sonner**](#sonner) - The last toast component you'll ever need.
-- [**CLI updates**](#cli-updates) - Support for custom **Tailwind prefix** and `tailwind.config.ts`.
+- [**Carousel**](#carousel) - 一个支持动效、滑动手势和键盘操作的轮播组件。
+- [**Drawer**](#drawer) - 一个在移动端表现很出色的抽屉组件。
+- [**Pagination**](#pagination) - 一个带页码导航、上一页和下一页按钮的分页组件。
+- [**Resizable**](#resizable) - 一个用于构建可调整面板组和布局的可调整大小组件。
+- [**Sonner**](#sonner) - 你可能用得上的最后一个 toast 组件。
+- [**CLI 更新**](#cli-updates) - 支持自定义 **Tailwind 前缀** 和 `tailwind.config.ts`。
 
 ### Carousel
 
-We've added a fully featured carousel component with motion, swipe gestures and keyboard support. Built on top of [Embla Carousel](https://www.embla-carousel.com).
+我们新增了一个功能完整的轮播组件，支持动效、滑动手势和键盘操作。它基于 [Embla Carousel](https://www.embla-carousel.com) 构建。
 
-It has support for infinite looping, autoplay, vertical orientation, and more.
+它支持无限循环、自动播放、垂直方向等功能。
 
 <ComponentPreview name="carousel-demo" />
 
 ### Drawer
 
-Oh the drawer component. Built on top of [Vaul](https://github.com/emilkowalski/vaul) by [emilkowalski](https://twitter.com/emilkowalski).
+抽屉组件也是如此。它基于 [emilkowalski](https://twitter.com/emilkowalski) 的 [Vaul](https://github.com/emilkowalski/vaul) 构建。
 
-Try opening the following drawer on mobile. It looks amazing!
+试着在移动端打开下面这个抽屉。效果很惊艳！
 
 <ComponentPreview name="drawer-demo" />
 
 ### Pagination
 
-We've added a pagination component with page navigation, previous and next buttons. Simple, flexible and works with your framework's `<Link />` component.
+我们新增了一个分页组件，带有页码导航、上一页和下一页按钮。它简单、灵活，并且可以与你框架的 `<Link />` 组件配合使用。
 
 <ComponentPreview name="pagination-demo" />
 
 ### Resizable
 
-Build resizable panel groups and layouts with this `<Resizable />` component.
+使用这个 `<Resizable />` 组件可以构建可调整大小的面板组和布局。
 
 <ComponentPreview name="resizable-demo-with-handle" />
 
@@ -47,15 +47,15 @@ Build resizable panel groups and layouts with this `<Resizable />` component.
 
 ### Sonner
 
-Another one by [emilkowalski](https://twitter.com/emilkowalski). The last toast component you'll ever need. Sonner is now available in shadcn/ui.
+这也是 [emilkowalski](https://twitter.com/emilkowalski) 的作品。它是你可能需要的最后一个 toast 组件。Sonner 现在已经可用于 shadcn/ui。
 
 <ComponentPreview name="sonner-demo" />
 
 ### CLI updates
 
-This has been one of the most requested features. You can now configure a custom Tailwind prefix and the cli will automatically prefix your utility classes when adding components.
+这是最受期待的功能之一。现在你可以配置自定义 Tailwind 前缀，CLI 在添加组件时会自动为工具类加上前缀。
 
-This means you can now easily add shadcn/ui components to existing projects like Docusaurus, Nextra...etc. A drop-in for your existing design system with no conflict.
+这意味着你现在可以轻松把 shadcn/ui 组件添加到像 Docusaurus、Nextra 之类的现有项目中。它可以无冲突地直接接入你现有的设计系统。
 
 ```tsx /tw-/
 <AlertDialog className="tw-grid tw-gap-4 tw-border tw-bg-background tw-shadow-lg" />
@@ -63,6 +63,6 @@ This means you can now easily add shadcn/ui components to existing projects like
 
 It works with `cn`, `cva` and CSS variables.
 
-The cli can now also detect `tailwind.config.ts` and add the TypeScript version of the config for you.
+CLI 现在也能识别 `tailwind.config.ts`，并为你添加 TypeScript 版本的配置。
 
-That's it. Happy Holidays.
+就这些。节日快乐。

@@ -1,25 +1,25 @@
 ---
-title: June 2023 - New CLI, Styles and more
-description: Complete CLI rewrite with new styles, theming options, and more.
+title: 2023 年 6 月 - 新 CLI、样式等更新
+description: 完整重写的 CLI，带来新样式、主题选项等功能。
 date: 2023-06-22
 ---
 
-I have a lot of updates to share with you today:
+今天我有很多更新要和你分享：
 
-- [**New CLI**](#new-cli) - Rewrote the CLI from scratch. You can now add components, dependencies and configure import paths.
-- [**Theming**](#theming-with-css-variables-or-tailwind-colors) - Choose between using CSS variables or Tailwind CSS utility classes for theming.
-- [**Base color**](#base-color) - Configure the base color for your project. This will be used to generate the default color palette for your components.
-- [**React Server Components**](#react-server-components) - Opt out of using React Server Components. The CLI will automatically append or remove the `use client` directive.
-- [**Styles**](#styles) - Introducing a new concept called _Style_. A style comes with its own set of components, animations, icons and more.
-- [**Exit animations**](#exit-animations) - Added exit animations to all components.
-- [**Other updates**](#other-updates) - New `icon` button size, updated `sheet` component and more.
-- [**Updating your project**](#updating-your-project) - How to update your project to get the latest changes.
+- [**新 CLI**](#new-cli) - 从零重写 CLI。现在可以添加组件、依赖并配置导入路径。
+- [**主题**](#theming-with-css-variables-or-tailwind-colors) - 在使用 CSS 变量或 Tailwind CSS 工具类之间选择主题方案。
+- [**基础色**](#base-color) - 为项目配置基础色。它会用于生成组件的默认调色板。
+- [**React Server Components**](#react-server-components) - 可选择不使用 React Server Components。CLI 会自动添加或移除 `use client` 指令。
+- [**样式**](#styles) - 引入一个名为 _Style_ 的新概念。样式会自带一套组件、动画、图标等内容。
+- [**退出动画**](#exit-animations) - 为所有组件添加了退出动画。
+- [**其他更新**](#other-updates) - 新的 `icon` 按钮尺寸、更新后的 `sheet` 组件等。
+- [**更新你的项目**](#updating-your-project) - 如何更新项目以获取最新变更。
 
 ---
 
-### New CLI
+### 新 CLI
 
-I've been working on a new CLI for the past few weeks. It's a complete rewrite. It comes with a lot of new features and improvements.
+过去几周我一直在开发一个新的 CLI。它是一次彻底重写，带来了很多新功能和改进。
 
 ### `init`
 
@@ -27,7 +27,7 @@ I've been working on a new CLI for the past few weeks. It's a complete rewrite. 
 npx shadcn@latest init
 ```
 
-When you run the `init` command, you will be asked a few questions to configure `components.json`:
+运行 `init` 命令时，系统会询问你一些问题来配置 `components.json`：
 
 ```txt showLineNumbers
 Which style would you like to use? › Default
@@ -40,9 +40,9 @@ Configure the import alias for utils: › @/lib/utils
 Are you using React Server Components? › no / yes
 ```
 
-This file contains all the information about your components: where to install them, the import paths, how they are styled...etc.
+这个文件包含了组件的所有信息：安装位置、导入路径、样式方式等等。
 
-You can use this file to change the import path of a component, set a baseColor or change the styling method.
+你可以用这个文件来修改组件的导入路径、设置基础色，或者更改样式方法。
 
 ```json title="components.json" showLineNumbers
 {
@@ -61,7 +61,7 @@ You can use this file to change the import path of a component, set a baseColor 
 }
 ```
 
-This means you can now use the CLI with any directory structure including `src` and `app` directories.
+这意味着你现在可以在任何目录结构中使用 CLI，包括 `src` 和 `app` 目录。
 
 ### `add`
 
@@ -69,19 +69,19 @@ This means you can now use the CLI with any directory structure including `src` 
 npx shadcn@latest add
 ```
 
-The `add` command is now much more capable. You can now add UI components but also import more complex components (coming soon).
+`add` 命令现在更强大了。你现在不仅可以添加 UI 组件，还可以导入更复杂的组件（即将推出）。
 
-The CLI will automatically resolve all components and dependencies, format them based on your custom config and add them to your project.
+CLI 会自动解析所有组件和依赖，依据你的自定义配置进行格式化，并把它们添加到项目中。
 
-### `diff` (experimental)
+### `diff`（实验性）
 
 ```bash
 npx shadcn diff
 ```
 
-We're also introducing a new `diff` command to help you keep track of upstream updates.
+我们还引入了新的 `diff` 命令，帮助你跟踪上游更新。
 
-You can use this command to see what has changed in the upstream repository and update your project accordingly.
+你可以使用这个命令查看上游仓库发生了什么变化，并据此更新你的项目。
 
 Run the `diff` command to get a list of components that have updates available:
 
@@ -90,7 +90,7 @@ npx shadcn diff
 ```
 
 ```txt
-The following components have updates available:
+以下组件有可用更新：
 - button
   - /path/to/my-app/components/ui/button.tsx
 - toast
@@ -98,7 +98,7 @@ The following components have updates available:
   - /path/to/my-app/components/ui/toaster.tsx
 ```
 
-Then run `diff [component]` to see the changes:
+然后运行 `diff [component]` 查看具体变更：
 
 ```bash
 npx shadcn diff alert
@@ -113,11 +113,11 @@ const alertVariants = cva(
 
 ---
 
-### Theming with CSS Variables or Tailwind Colors
+### 使用 CSS 变量或 Tailwind 颜色进行主题化
 
-You can choose between using CSS variables or Tailwind CSS utility classes for theming.
+你可以在使用 CSS 变量或 Tailwind CSS 工具类之间选择主题方案。
 
-When you add new components, the CLI will automatically use the correct theming methods based on your `components.json` configuration.
+当你添加新组件时，CLI 会根据你的 `components.json` 配置自动使用正确的主题方式。
 
 #### Utility classes
 
@@ -125,7 +125,7 @@ When you add new components, the CLI will automatically use the correct theming 
 <div className="bg-zinc-950 dark:bg-white" />
 ```
 
-To use utility classes for theming set `tailwind.cssVariables` to `false` in your `components.json` file.
+如果要使用工具类进行主题化，请在 `components.json` 文件中把 `tailwind.cssVariables` 设为 `false`。
 
 ```json {6} title="components.json" showLineNumbers
 {
@@ -144,7 +144,7 @@ To use utility classes for theming set `tailwind.cssVariables` to `false` in you
 <div className="bg-background text-foreground" />
 ```
 
-To use CSS variables classes for theming set `tailwind.cssVariables` to `true` in your `components.json` file.
+如果要使用 CSS 变量进行主题化，请在 `components.json` 文件中把 `tailwind.cssVariables` 设为 `true`。
 
 ```json {6} title="components.json" showLineNumbers
 {
@@ -159,9 +159,9 @@ To use CSS variables classes for theming set `tailwind.cssVariables` to `true` i
 
 ---
 
-### Base color
+### 基础色
 
-You can now configure the base color for your project. This will be used to generate the default color palette for your components.
+你现在可以为项目配置基础色。它会用于生成组件的默认调色板。
 
 ```json {5} title="components.json" showLineNumbers
 {
@@ -174,15 +174,15 @@ You can now configure the base color for your project. This will be used to gene
 }
 ```
 
-Choose between `gray`, `neutral`, `slate`, `stone` or `zinc`.
+可在 `gray`、`neutral`、`slate`、`stone` 或 `zinc` 之间选择。
 
-If you have `cssVariables` set to `true`, we will set the base colors as CSS variables in your `globals.css` file. If you have `cssVariables` set to `false`, we will inline the Tailwind CSS utility classes in your components.
+如果你把 `cssVariables` 设为 `true`，我们会在你的 `globals.css` 文件中把基础颜色设置为 CSS 变量。如果你把 `cssVariables` 设为 `false`，我们就会把 Tailwind CSS 工具类直接内联到组件中。
 
 ---
 
 ### React Server Components
 
-If you're using a framework that does not support React Server Components, you can now opt out by setting `rsc` to `false`. We will automatically append or remove the `use client` directive when adding components.
+如果你使用的框架不支持 React Server Components，现在可以通过把 `rsc` 设为 `false` 来退出。添加组件时，我们会自动添加或移除 `use client` 指令。
 
 ```json title="components.json" showLineNumbers
 {
@@ -192,13 +192,13 @@ If you're using a framework that does not support React Server Components, you c
 
 ---
 
-### Styles
+### 样式
 
-We are introducing a new concept called _Style_.
+我们正在引入一个名为 _Style_ 的新概念。
 
-_You can think of style as the visual foundation: shapes, icons, animations & typography._ A style comes with its own set of components, animations, icons and more.
+_你可以把 style 理解为视觉基础：形状、图标、动画和排版。_ 一种 style 会自带自己的组件、动画、图标等内容。
 
-We are shipping two styles: `default` and `new-york` (with more coming soon).
+我们提供两种样式：`default` 和 `new-york`（后续还会有更多）。
 
 <Image
   src="/images/style.jpg"
@@ -208,11 +208,11 @@ We are shipping two styles: `default` and `new-york` (with more coming soon).
   className="mt-6 overflow-hidden rounded-lg border"
 />
 
-The `default` style is the one you are used to. It's the one we've been using since the beginning of this project. It uses `lucide-react` for icons and `tailwindcss-animate` for animations.
+`default` 样式就是你熟悉的那个样式。从项目开始我们一直在使用它。它使用 `lucide-react` 作为图标，并使用 `tailwindcss-animate` 作为动画。
 
-The `new-york` style is a new style. It ships with smaller buttons, cards with shadows and a new set of icons from [Radix Icons](https://icons.radix-ui.com).
+`new-york` 是一种新样式。它包含更小的按钮、带阴影的卡片，以及来自 [Radix Icons](https://icons.radix-ui.com) 的一套新图标。
 
-When you run the `init` command, you will be asked which style you would like to use. This is saved in your `components.json` file.
+运行 `init` 命令时，系统会询问你想使用哪种样式。这个选择会保存到你的 `components.json` 文件中。
 
 ```json title="components.json" showLineNumbers
 {
@@ -220,9 +220,9 @@ When you run the `init` command, you will be asked which style you would like to
 }
 ```
 
-### Theming
+### 主题化
 
-Start with a style as the base then theme using CSS variables or Tailwind CSS utility classes to completely change the look of your components.
+先以某种样式作为基础，然后通过 CSS 变量或 Tailwind CSS 工具类进行主题化，就可以完全改变组件的外观。
 
 <Image
   src="/images/style-with-theming.jpg"
@@ -234,48 +234,47 @@ Start with a style as the base then theme using CSS variables or Tailwind CSS ut
 
 ---
 
-### Exit animations
+### 退出动画
 
-I added exit animations to all components. Click on the combobox below to see the subtle exit animation.
+我为所有组件都添加了退出动画。点击下面的 combobox 可以看到细微的退出动画。
 
 <ComponentPreview name="combobox-demo" className="[&_.preview]:items-start" />
 
-The animations can be customized using utility classes.
+这些动画可以通过工具类自定义。
 
 ---
 
-### Other updates
+### 其他更新
 
 ### Button
 
-- Added a new button size `icon`:
+- 新增了一个 `icon` 按钮尺寸：
 
 <ComponentPreview name="button-icon" />
 
 ### Sheet
 
-- Renamed `position` to `side` to match the other elements.
+- 将 `position` 重命名为 `side`，以与其他元素保持一致。
 
 <ComponentPreview name="sheet-side" />
 
-- Removed the `size` props. Use `className="w-[200px] md:w-[450px]"` for responsive sizing.
+- 移除了 `size` 属性。请使用 `className="w-[200px] md:w-[450px]"` 来实现响应式尺寸。
 
 ---
 
-### Updating your project
+### 更新你的项目
 
-Since we follow a copy and paste approach, you will need to manually update your project to get the latest changes.
+由于我们采用复制粘贴的方式，你需要手动更新项目才能获得最新变更。
 
 <Callout className="mt-4">
-  Note: we are working on a [`diff`](#diff-experimental) command to help you
-  keep track of upstream updates.
+  注意：我们正在开发一个 [`diff`](#diff-experimental) 命令，帮助你跟踪上游更新。
 </Callout>
 
 <Steps>
 
-### Add `components.json`
+### 添加 `components.json`
 
-Creating a `components.json` file at the root:
+在根目录创建一个 `components.json` 文件：
 
 ```json title="components.json" showLineNumbers
 {
@@ -294,11 +293,11 @@ Creating a `components.json` file at the root:
 }
 ```
 
-Update the values for `tailwind.css` and `aliases` to match your project structure.
+请更新 `tailwind.css` 和 `aliases` 的值，以匹配你的项目结构。
 
 ### Button
 
-Add the `icon` size to the `buttonVariants`:
+在 `buttonVariants` 中添加 `icon` 尺寸：
 
 ```tsx {7} title="components/ui/button.tsx" showLineNumbers
 const buttonVariants = cva({
@@ -315,7 +314,7 @@ const buttonVariants = cva({
 
 ### Sheet
 
-1. Replace the content of `sheet.tsx` with the following:
+1. 将 `sheet.tsx` 的内容替换为以下内容：
 
 ```tsx title="components/ui/sheet.tsx" showLineNumbers
 "use client"
@@ -473,6 +472,6 @@ export {
 
 </Steps>
 
-### Thank you
+### 感谢
 
-I'd like to thank everyone who has been using this project, providing feedback and contributing to it. I really appreciate it. Thank you.
+我要感谢一直在使用这个项目、提供反馈并参与贡献的每一个人。我非常感激。谢谢你们。

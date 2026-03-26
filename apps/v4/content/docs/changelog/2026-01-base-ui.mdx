@@ -1,10 +1,10 @@
 ---
-title: January 2026 - Base UI Documentation
-description: Full documentation for Base UI components.
+title: 2026 年 1 月 - Base UI 文档
+description: Base UI 组件的完整文档。
 date: 2026-01-20
 ---
 
-We've shipped full documentation for Base UI components.
+我们已经发布了 Base UI 组件的完整文档。
 
 <div className="mt-6 flex w-full items-center justify-center rounded-lg border bg-muted/50 py-32">
   <svg width="17" height="24" viewBox="0 0 17 24" className="size-12">
@@ -19,27 +19,27 @@ We've shipped full documentation for Base UI components.
   </svg>
 </div>
 
-When we launched `npx shadcn create` in December, we introduced the ability to choose between Radix and Base UI as your component library. Today, we're following up with complete documentation for all Base UI components.
+当我们在 12 月发布 `npx shadcn create` 时，就已经引入了在 Radix 和 Base UI 之间选择组件库的能力。今天，我们进一步推出了所有 Base UI 组件的完整文档。
 
-### What's New
+### 新内容
 
-- **Full Base UI docs** - Every component now has dedicated documentation for Base UI, covering usage, props, and examples.
-- **Rebuilt examples** - All component examples have been rebuilt for both Radix and Base UI. Switch between them to see the implementation differences.
-- **Side-by-side comparison** - The docs make it easy to compare how components work across both libraries.
+- **完整的 Base UI 文档** - 每个组件现在都有专门的 Base UI 文档，涵盖用法、属性和示例。
+- **重建示例** - 所有组件示例都已为 Radix 和 Base UI 重新构建。你可以在两者之间切换，查看实现差异。
+- **并排对比** - 文档让你很容易比较组件在两套库中的工作方式。
 
-### Same Abstraction, Different Primitives
+### 相同抽象，不同原语
 
-The goal remains the same: give you a consistent API regardless of which primitive library you choose. The components look and behave the same way. Only the underlying implementation changes.
+目标依然一样：无论你选择哪种原语库，都能获得一致的 API。组件的外观和行为保持一致，变化的只是底层实现。
 
 ```tsx
-// Works the same whether you're using Radix or Base UI.
+// 无论你使用 Radix 还是 Base UI，效果都一样。
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 ```
 
-If you're starting a new project, run `npx shadcn create` and pick your preferred library. The CLI handles the rest.
+如果你要开始一个新项目，运行 `npx shadcn create` 并选择你偏好的库。其余部分由 CLI 处理。
 
 <Button asChild size="sm">
   <Link href="/create" className="mt-6 no-underline!">
-    Try shadcn/create
+    试试 shadcn/create
   </Link>
 </Button>

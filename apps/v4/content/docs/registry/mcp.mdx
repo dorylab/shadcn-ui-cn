@@ -1,25 +1,25 @@
 ---
 title: MCP Server
-description: MCP support for registry developers
+description: 为注册库开发者提供 MCP 支持。
 ---
 
-The [shadcn MCP server](/docs/mcp) works out of the box with any shadcn-compatible registry. You do not need to do anything special to enable MCP support for your registry.
-
----
-
-## Prerequisites
-
-The MCP server works by requesting your registry index. Make sure you have a registry item file at the root of your registry named `registry`.
-
-For example, if your registry is hosted at `https://acme.com/r/[name].json`, you should have a file at `https://acme.com/r/registry.json` or `https://acme.com/r/registry` if you're using a JSON file extension.
-
-This file must be a valid JSON file that conforms to the [registry schema](/docs/registry/registry-json).
+shadcn MCP server 可直接与任何兼容 shadcn 的注册库协作。你不需要做任何额外操作来为你的注册库启用 MCP 支持。
 
 ---
 
-## Configuring MCP
+## 前置条件
 
-Ask your registry consumers to configure your registry in their `components.json` file and install the shadcn MCP server:
+MCP server 会通过请求你的注册库索引来工作。请确保你的注册库根目录下有一个名为 `registry` 的注册库条目文件。
+
+例如，如果你的注册库托管在 `https://acme.com/r/[name].json`，那么你应该有一个文件位于 `https://acme.com/r/registry.json`；如果你使用 JSON 文件扩展名，也可以是 `https://acme.com/r/registry`。
+
+这个文件必须是一个有效的 JSON 文件，并符合 [registry schema](/docs/registry/registry-json)。
+
+---
+
+## 配置 MCP
+
+让你的注册库使用者在他们的 `components.json` 文件中配置你的注册库，并安装 shadcn MCP server：
 
 <Tabs defaultValue="claude">
   <TabsList>
@@ -30,7 +30,7 @@ Ask your registry consumers to configure your registry in their `components.json
     <TabsTrigger value="opencode">OpenCode</TabsTrigger>
   </TabsList>
   <TabsContent value="claude" className="mt-4">
-    **Configure your registry** in your `components.json` file:
+    **在你的 `components.json` 文件中配置注册库**：
 
     ```json title="components.json" showLineNumbers
     {
@@ -40,22 +40,22 @@ Ask your registry consumers to configure your registry in their `components.json
     }
     ```
 
-    **Run the following command** in your project:
+    **在你的项目中运行以下命令**：
 
     ```bash
     npx shadcn@latest mcp init --client claude
     ```
 
-    **Restart Claude Code** and try the following prompts:
-       - Show me the components in the acme registry
-       - Create a landing page using items from the acme registry
+    **重启 Claude Code**，然后尝试以下提示：
+       - 显示 acme 注册库中的组件
+       - 使用 acme 注册库中的条目创建一个落地页
 
-    **Note:** You can use `/mcp` command in Claude Code to debug the MCP server.
+    **注意：** 你可以在 Claude Code 中使用 `/mcp` 命令来调试 MCP server。
 
   </TabsContent>
 
   <TabsContent value="cursor" className="mt-4">
-    **Configure your registry** in your `components.json` file:
+    **在你的 `components.json` 文件中配置注册库**：
 
     ```json title="components.json" showLineNumbers
     {
@@ -64,19 +64,19 @@ Ask your registry consumers to configure your registry in their `components.json
       }
     }
     ```
-    **Run the following command** in your project:
+    **在你的项目中运行以下命令**：
        ```bash
        npx shadcn@latest mcp init --client cursor
        ```
 
-    Open **Cursor Settings** and **Enable the MCP server** for shadcn. Then try the following prompts:
-       - Show me the components in the acme registry
-       - Create a landing page using items from the acme registry
+    打开 **Cursor Settings**，并为 shadcn **启用 MCP server**。然后尝试以下提示：
+       - 显示 acme 注册库中的组件
+       - 使用 acme 注册库中的条目创建一个落地页
 
   </TabsContent>
 
   <TabsContent value="vscode" className="mt-4">
-    **Configure your registry** in your `components.json` file:
+    **在你的 `components.json` 文件中配置注册库**：
 
     ```json title="components.json" showLineNumbers
     {
@@ -85,19 +85,19 @@ Ask your registry consumers to configure your registry in their `components.json
       }
     }
     ```
-    **Run the following command** in your project:
+    **在你的项目中运行以下命令**：
        ```bash
        npx shadcn@latest mcp init --client vscode
        ```
 
-    Open `.vscode/mcp.json` and click **Start** next to the shadcn server. Then try the following prompts with GitHub Copilot:
-       - Show me the components in the acme registry
-       - Create a landing page using items from the acme registry
+    打开 `.vscode/mcp.json`，然后点击 shadcn server 旁边的 **Start**。接着使用 GitHub Copilot 尝试以下提示：
+       - 显示 acme 注册库中的组件
+       - 使用 acme 注册库中的条目创建一个落地页
 
   </TabsContent>
 
   <TabsContent value="codex" className="mt-4">
-    **Configure your registry** in your `components.json` file:
+    **在你的 `components.json` 文件中配置注册库**：
 
     ```json title="components.json" showLineNumbers
     {
@@ -107,21 +107,21 @@ Ask your registry consumers to configure your registry in their `components.json
     }
     ```
 
-    **Add the following configuration** to `~/.codex/config.toml`:
+    **将以下配置**添加到 `~/.codex/config.toml`：
        ```toml
        [mcp_servers.shadcn]
        command = "npx"
        args = ["shadcn@latest", "mcp"]
        ```
 
-    **Restart Codex** and try the following prompts:
-       - Show me the components in the acme registry
-       - Create a landing page using items from the acme registry
+    **重启 Codex**，然后尝试以下提示：
+       - 显示 acme 注册库中的组件
+       - 使用 acme 注册库中的条目创建一个落地页
 
   </TabsContent>
 
   <TabsContent value="opencode" className="mt-4">
-    **Configure your registry** in your `components.json` file:
+    **在你的 `components.json` 文件中配置注册库**：
 
     ```json title="components.json" showLineNumbers
     {
@@ -131,27 +131,27 @@ Ask your registry consumers to configure your registry in their `components.json
     }
     ```
 
-    **Run the following command** in your project:
+    **在你的项目中运行以下命令**：
        ```bash
        npx shadcn@latest mcp init --client opencode
        ```
 
-    **Restart OpenCode** and try the following prompts:
-       - Show me the components in the acme registry
-       - Create a landing page using items from the acme registry
+    **重启 OpenCode**，然后尝试以下提示：
+       - 显示 acme 注册库中的组件
+       - 使用 acme 注册库中的条目创建一个落地页
 
   </TabsContent>
 </Tabs>
 
-You can read more about the MCP server in the [MCP documentation](/docs/mcp).
+你可以在 [MCP documentation](/docs/mcp) 中阅读更多关于 MCP server 的内容。
 
 ---
 
-## Best Practices
+## 最佳实践
 
-Here are some best practices for MCP-compatible registries:
+以下是针对 MCP 兼容注册库的一些最佳实践：
 
-1. **Clear Descriptions**: Add concise, informative descriptions that help AI assistants understand what a registry item is for and how to use it.
-2. **Proper Dependencies**: List all `dependencies` accurately so MCP can install them automatically.
-3. **Registry Dependencies**: Use `registryDependencies` to indicate relationships between items.
-4. **Consistent Naming**: Use kebab-case for component names and maintain consistency across your registry.
+1. **清晰的描述**：添加简洁、信息明确的描述，帮助 AI 助手理解一个注册库条目是做什么的，以及如何使用它。
+2. **正确的依赖**：准确列出所有 `dependencies`，这样 MCP 就能自动安装它们。
+3. **注册库依赖**：使用 `registryDependencies` 来表示条目之间的关系。
+4. **一致的命名**：组件名称使用 kebab-case，并在整个注册库中保持一致。

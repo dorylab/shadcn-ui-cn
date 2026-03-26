@@ -1,30 +1,30 @@
 ---
 title: Add a Registry
-description: Open Source Registry Index
+description: 开源注册库索引。
 ---
 
-The open source registry index is a list of all the open source registries that are available to use out of the box.
+开源注册库索引列出了所有开箱即用、可供使用的开源注册库。
 
-When you run `shadcn add` or `shadcn search`, the CLI will automatically check the registry index for the registry you are looking for and add it to your `components.json` file.
+当你运行 `shadcn add` 或 `shadcn search` 时，CLI 会自动在注册库索引中查找你需要的注册库，并将其添加到你的 `components.json` 文件中。
 
-You can see the full list at [https://ui.shadcn.com/r/registries.json](https://ui.shadcn.com/r/registries.json).
+你可以在 [https://ui.shadcn.com/r/registries.json](https://ui.shadcn.com/r/registries.json) 查看完整列表。
 
-## Adding a Registry
+## 添加注册库
 
-1. Add your registry to [`apps/v4/registry/directory.json`](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/directory.json)
-2. Run `pnpm registry:build` to update `registries.json` file.
-3. Create a pull request to https://github.com/shadcn-ui/ui
+1. 将你的注册库添加到 [`apps/v4/registry/directory.json`](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/directory.json)
+2. 运行 `pnpm registry:build` 来更新 `registries.json` 文件。
+3. 向 https://github.com/shadcn-ui/ui 提交一个 pull request
 
-Once you have submitted your request, it will be validated and reviewed by the team.
+当你提交请求后，团队会对其进行校验和审核。
 
-### Requirements
+### 要求
 
-1. The registry must be open source and publicly accessible.
-2. The registry must be a valid JSON file that conforms to the [registry schema specification](/docs/registry/registry-json).
-3. The registry is expected to be a flat registry with no nested items i.e `/registry.json` and `/component-name.json` files are expected to be in the root of the registry.
-4. The `files` array, if present, must NOT include a `content` property.
+1. 注册库必须是开源且可公开访问的。
+2. 注册库必须是一个有效的 JSON 文件，并符合 [registry schema 规范](/docs/registry/registry-json)。
+3. 注册库应当是扁平结构，不包含嵌套条目，也就是说，`/registry.json` 和 `/component-name.json` 文件应该位于注册库根目录。
+4. 如果存在 `files` 数组，则其中不得包含 `content` 属性。
 
-Here's an example of a valid registry:
+下面是一个有效注册库的示例：
 
 ```json title="registry.json" showLineNumbers
 {

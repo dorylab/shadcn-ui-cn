@@ -1,15 +1,15 @@
 ---
 title: 在 v0 中打开
-description: 将你的注册表与 Open in v0 集成。
+description: 将你的注册库与 Open in v0 集成。
 ---
 
-如果你的注册表通过 URL 托管并且可以公开访问，你可以通过 `https://v0.dev/chat/api/open?url=[URL]` 端点在 v0 中打开一个注册表 item。
+如果你的注册库通过 URL 托管并且可以公开访问，你可以通过 `https://v0.dev/chat/api/open?url=[URL]` 端点在 v0 中打开一个注册库 item。
 
 例如：[https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json](https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json)
 
 <Callout className="mt-6">
   **重要：** `Open in v0` 不支持 `cssVars`、`css`、`envVars`、
-  命名空间注册表或高级认证方式。
+  命名空间注册库或高级认证方式。
 </Callout>
 
 ## 按钮
@@ -33,7 +33,7 @@ export function OpenInV0Button({ url }: { url: string }) {
         target="_blank"
         rel="noreferrer"
       >
-        Open in{" "}
+        在 v0 中打开{" "}
         <svg
           viewBox="0 0 40 20"
           fill="none"
@@ -61,46 +61,19 @@ export function OpenInV0Button({ url }: { url: string }) {
 
 ## 认证
 
-Open in v0 只支持查询参数认证。它不支持命名空间注册表，也不支持诸如 Bearer token 或 headers 中的 API key 这类高级认证方式。
+Open in v0 只支持查询参数认证。它不支持命名空间注册库，也不支持诸如 Bearer token 或 headers 中的 API key 这类高级认证方式。
 
 ### 使用查询参数认证
 
-如果你想为在 Open in v0 中使用的注册表添加认证，请使用 `token` 查询参数：
+如果你想为在 Open in v0 中使用的注册库添加认证，请使用 `token` 查询参数：
 
 ```
 https://registry.company.com/r/hello-world.json?token=your_secure_token_here
 ```
 
-在你的注册表服务器中实现时：
+在你的注册库服务器中实现时：
 
 1. 检查 `token` 查询参数
 2. 根据你的认证系统校验 token
 3. 如果 token 无效或缺失，返回 `401 Unauthorized`
 4. shadcn CLI 和 Open in v0 都会处理这个 401 响应，并向用户显示合适的消息
-
-### 实现示例
-
-```typescript
-// Next.js API 路由示例
-export async function GET(request: NextRequest) {
-  const token = request.nextUrl.searchParams.get("token")
-
-  if (!isValidToken(token)) {
-    return NextResponse.json(
-      {
-        error: "Unauthorized",
-        message: "Invalid or missing token",
-      },
-      { status: 401 }
-    )
-  }
-
-  // Return the registry item
-  return NextResponse.json(registryItem)
-}
-```
-
-<Callout className="mt-6">
-  **安全提示：** 请确保对 token 加密并设置过期时间。不要在文档或示例中暴露
-  生产环境 token。
-</Callout>
