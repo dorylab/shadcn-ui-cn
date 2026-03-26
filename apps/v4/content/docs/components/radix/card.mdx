@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Displays a card with header, content, and footer.
+description: 显示一个包含标题、内容和页脚的卡片。
 base: radix
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="h-[30rem]"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add card
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="card"
@@ -39,7 +39,7 @@ npx shadcn@latest add card
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add card
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -77,11 +77,11 @@ import {
 </Card>
 ```
 
-## Examples
+## 示例
 
-### Size
+### 尺寸
 
-Use the `size="sm"` prop to set the size of the card to small. The small size variant uses smaller spacing.
+使用 `size="sm"` 属性把卡片设为小尺寸。小尺寸变体会使用更紧凑的间距。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -89,9 +89,9 @@ Use the `size="sm"` prop to set the size of the card to small. The small size va
   previewClassName="h-96"
 />
 
-### Image
+### 图片
 
-Add an image before the card header to create a card with an image.
+在卡片标题前添加一张图片，就可以创建带图片的卡片。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -101,7 +101,7 @@ Add an image before the card header to create a card with an image.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -110,11 +110,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-[30rem]"
 />
 
-## API Reference
+## API 参考
 
 ### Card
 
-The `Card` component is the root container for card content.
+`Card` 组件是卡片内容的根容器。
 
 | Prop        | Type                | Default     |
 | ----------- | ------------------- | ----------- |
@@ -123,7 +123,7 @@ The `Card` component is the root container for card content.
 
 ### CardHeader
 
-The `CardHeader` component is used for a title, description, and optional action.
+`CardHeader` 组件用于放置标题、描述和可选操作。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -131,7 +131,7 @@ The `CardHeader` component is used for a title, description, and optional action
 
 ### CardTitle
 
-The `CardTitle` component is used for the card title.
+`CardTitle` 组件用于显示卡片标题。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -139,7 +139,7 @@ The `CardTitle` component is used for the card title.
 
 ### CardDescription
 
-The `CardDescription` component is used for helper text under the title.
+`CardDescription` 组件用于显示标题下方的辅助文本。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -147,7 +147,7 @@ The `CardDescription` component is used for helper text under the title.
 
 ### CardAction
 
-The `CardAction` component places content in the top-right of the header (for example, a button or a badge).
+`CardAction` 组件会把内容放到标题区域右上角（例如按钮或徽标）。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -155,7 +155,7 @@ The `CardAction` component places content in the top-right of the header (for ex
 
 ### CardContent
 
-The `CardContent` component is used for the main card body.
+`CardContent` 组件用于卡片的主体内容。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -163,7 +163,7 @@ The `CardContent` component is used for the main card body.
 
 ### CardFooter
 
-The `CardFooter` component is used for actions and secondary content at the bottom of the card.
+`CardFooter` 组件用于放置卡片底部的操作和次要内容。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |

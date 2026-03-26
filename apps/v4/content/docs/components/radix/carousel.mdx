@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: A carousel with motion and swipe built using Embla.
+description: 一个基于 Embla 构建、支持动效和滑动的轮播组件。
 base: radix
 component: true
 links:
@@ -14,17 +14,17 @@ links:
   previewClassName="h-80 sm:h-[32rem]"
 />
 
-## About
+## 关于
 
-The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/) library.
+Carousel 组件基于 [Embla Carousel](https://www.embla-carousel.com/) 库构建。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 
 <TabsContent value="cli">
@@ -39,13 +39,13 @@ npx shadcn@latest add carousel
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install embla-carousel-react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="carousel"
@@ -53,7 +53,7 @@ npm install embla-carousel-react
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -61,7 +61,7 @@ npm install embla-carousel-react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -85,11 +85,11 @@ import {
 </Carousel>
 ```
 
-## Examples
+## 示例
 
-### Sizes
+### 尺寸
 
-To set the size of the items, you can use the `basis` utility class on the `<CarouselItem />`.
+要设置项目尺寸，可以在 `<CarouselItem />` 上使用 `basis` 工具类。
 
 <ComponentPreview styleName="radix-nova" name="carousel-size" />
 
@@ -115,9 +115,9 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 </Carousel>
 ```
 
-### Spacing
+### 间距
 
-To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<CarouselItem />` and a negative `-ml-[VALUE]` on the `<CarouselContent />`.
+要设置项目之间的间距，可以在 `<CarouselItem />` 上使用 `pl-[VALUE]` 工具类，并在 `<CarouselContent />` 上使用负值 `-ml-[VALUE]`。
 
 <ComponentPreview styleName="radix-nova" name="carousel-spacing" />
 
@@ -141,9 +141,9 @@ To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<Car
 </Carousel>
 ```
 
-### Orientation
+### 方向
 
-Use the `orientation` prop to set the orientation of the carousel.
+使用 `orientation` 属性可以设置轮播方向。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -161,9 +161,9 @@ Use the `orientation` prop to set the orientation of the carousel.
 </Carousel>
 ```
 
-## Options
+## 选项
 
-You can pass options to the carousel using the `opts` prop. See the [Embla Carousel docs](https://www.embla-carousel.com/api/options/) for more information.
+你可以使用 `opts` 属性向轮播传入选项。更多信息请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/options/)。
 
 ```tsx showLineNumbers {2-5}
 <Carousel
@@ -182,7 +182,7 @@ You can pass options to the carousel using the `opts` prop. See the [Embla Carou
 
 ## API
 
-Use a state and the `setApi` props to get an instance of the carousel API.
+使用状态和 `setApi` 属性可以获取 carousel API 实例。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -223,9 +223,9 @@ export function Example() {
 }
 ```
 
-## Events
+## 事件
 
-You can listen to events using the api instance from `setApi`.
+你可以使用 `setApi` 返回的 api 实例监听事件。
 
 ```tsx showLineNumbers {1,4-14,16}
 import { type CarouselApi } from "@/components/ui/carousel"
@@ -255,11 +255,11 @@ export function Example() {
 }
 ```
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/events/) for more information on using events.
+更多关于事件的用法，请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/events/)。
 
-## Plugins
+## 插件
 
-You can use the `plugins` prop to add plugins to the carousel.
+你可以使用 `plugins` 属性为轮播添加插件。
 
 ```ts showLineNumbers {1,6-10}
 import Autoplay from "embla-carousel-autoplay"
@@ -287,7 +287,7 @@ export function Example() {
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -296,7 +296,7 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-80 sm:h-[32rem]"
 />
 
-When localizing the carousel for RTL languages, you need to set the `direction` option in the `opts` prop to match the text direction. This ensures the carousel scrolls in the correct direction.
+在为 RTL 语言本地化轮播时，你需要在 `opts` 属性中设置 `direction` 选项，使其与文本方向一致。这样可以确保轮播按正确方向滚动。
 
 ```tsx showLineNumbers {2-5}
 <Carousel
@@ -315,8 +315,8 @@ When localizing the carousel for RTL languages, you need to set the `direction` 
 </Carousel>
 ```
 
-The `direction` option accepts `"ltr"` or `"rtl"` and should match the `dir` prop value. You may also want to rotate the navigation buttons using the `rtl:rotate-180` class to ensure they point in the correct direction.
+`direction` 选项接受 `"ltr"` 或 `"rtl"`，并应与 `dir` 属性值一致。你也可以使用 `rtl:rotate-180` 类旋转导航按钮，以确保它们指向正确方向。
 
-## API Reference
+## API 参考
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/) for more information on props and plugins.
+有关属性和插件的更多信息，请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/)。

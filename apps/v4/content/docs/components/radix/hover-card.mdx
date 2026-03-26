@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: For sighted users to preview content available behind a link.
+description: 让可见用户在链接后方预览内容。
 base: radix
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   previewClassName="h-80"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -34,13 +34,13 @@ npx shadcn@latest add hover-card
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="hover-card"
@@ -48,7 +48,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -75,10 +75,9 @@ import {
 </HoverCard>
 ```
 
-## Trigger Delays
+## 触发延迟
 
-Use `openDelay` and `closeDelay` on the `HoverCard` to control when the card opens and
-closes.
+在触发器上使用 `delay` 和 `closeDelay` 来控制卡片何时打开和关闭。
 
 ```tsx showLineNumbers
 <HoverCard openDelay={100} closeDelay={200}>
@@ -87,9 +86,9 @@ closes.
 </HoverCard>
 ```
 
-## Positioning
+## 定位
 
-Use the `side` and `align` props on `HoverCardContent` to control placement.
+使用 `HoverCardContent` 上的 `side` 和 `align` 属性来控制位置。
 
 ```tsx showLineNumbers
 <HoverCard>
@@ -100,9 +99,9 @@ Use the `side` and `align` props on `HoverCardContent` to control placement.
 </HoverCard>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
 <ComponentPreview
   styleName="radix-nova"
@@ -110,7 +109,7 @@ Use the `side` and `align` props on `HoverCardContent` to control placement.
   previewClassName="h-80"
 />
 
-### Sides
+### 侧边
 
 <ComponentPreview
   styleName="radix-nova"
@@ -120,7 +119,7 @@ Use the `side` and `align` props on `HoverCardContent` to control placement.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -129,6 +128,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-80"
 />
 
-## API Reference
+## API 参考
 
-See the [Radix UI](https://www.radix-ui.com/docs/primitives/components/hover-card#api-reference) documentation for more information.
+更多信息请参见 [Radix UI](https://www.radix-ui.com/docs/primitives/components/hover-card#api-reference) 文档。

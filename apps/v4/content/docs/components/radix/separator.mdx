@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: Visually or semantically separates content.
+description: 在视觉或语义上分隔内容。
 base: radix
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="separator-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add separator
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="separator"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Separator } from "@/components/ui/separator"
@@ -62,32 +62,32 @@ import { Separator } from "@/components/ui/separator"
 <Separator />
 ```
 
-## Examples
+## 示例
 
-### Vertical
+### 垂直
 
-Use `orientation="vertical"` for a vertical separator.
+使用 `orientation="vertical"` 创建垂直分隔线。
 
 <ComponentPreview styleName="radix-nova" name="separator-vertical" />
 
-### Menu
+### 菜单
 
-Vertical separators between menu items with descriptions.
+在带描述的菜单项之间使用垂直分隔线。
 
 <ComponentPreview styleName="radix-nova" name="separator-menu" />
 
-### List
+### 列表
 
-Horizontal separators between list items.
+在列表项之间使用水平分隔线。
 
 <ComponentPreview styleName="radix-nova" name="separator-list" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="separator-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Radix UI Separator](https://www.radix-ui.com/docs/primitives/components/separator#api-reference) documentation.
+更多信息请参见 [Radix UI Separator](https://www.radix-ui.com/docs/primitives/components/separator#api-reference) 文档。

@@ -1,19 +1,19 @@
 ---
 title: Kbd
-description: Used to display textual user input from keyboard.
+description: 用于显示键盘输入的文本样式。
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="kbd-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,7 +27,7 @@ npx shadcn@latest add kbd
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="kbd"
@@ -35,7 +35,7 @@ npx shadcn@latest add kbd
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add kbd
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Kbd } from "@/components/ui/kbd"
@@ -53,43 +53,43 @@ import { Kbd } from "@/components/ui/kbd"
 <Kbd>Ctrl</Kbd>
 ```
 
-## Examples
+## 示例
 
-### Group
+### 组合
 
-Use the `KbdGroup` component to group keyboard keys together.
+使用 `KbdGroup` 组件将多个按键组合在一起。
 
 <ComponentPreview styleName="radix-nova" name="kbd-group" />
 
-### Button
+### 按钮
 
-Use the `Kbd` component inside a `Button` component to display a keyboard key inside a button.
+在 `Button` 组件内部使用 `Kbd` 组件，可以在按钮中显示键盘按键。
 
 <ComponentPreview styleName="radix-nova" name="kbd-button" />
 
-### Tooltip
+### 提示
 
-You can use the `Kbd` component inside a `Tooltip` component to display a tooltip with a keyboard key.
+你可以在 `Tooltip` 组件内使用 `Kbd` 组件，在提示中显示按键。
 
 <ComponentPreview styleName="radix-nova" name="kbd-tooltip" />
 
-### Input Group
+### 输入组
 
-You can use the `Kbd` component inside a `InputGroupAddon` component to display a keyboard key inside an input group.
+你可以在 `InputGroupAddon` 组件内使用 `Kbd` 组件，在输入组中显示按键。
 
 <ComponentPreview styleName="radix-nova" name="kbd-input-group" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="kbd-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
 ### Kbd
 
-Use the `Kbd` component to display a keyboard key.
+使用 `Kbd` 组件显示一个键盘按键。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -101,7 +101,7 @@ Use the `Kbd` component to display a keyboard key.
 
 ### KbdGroup
 
-Use the `KbdGroup` component to group `Kbd` components together.
+使用 `KbdGroup` 组件将多个 `Kbd` 组件组合在一起。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |

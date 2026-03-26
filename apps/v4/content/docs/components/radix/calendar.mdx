@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: A calendar component that allows users to select a date or a range of dates.
+description: 一个允许用户选择单个日期或日期范围的日历组件。
 base: radix
 component: true
 links:
@@ -13,13 +13,13 @@ links:
   previewClassName="h-96"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,17 +33,17 @@ npx shadcn@latest add calendar
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install react-day-picker date-fns
 ```
 
-<Step>Add the `Button` component to your project.</Step>
+<Step>将 `Button` 组件添加到你的项目中。</Step>
 
-The `Calendar` component uses the `Button` component. Make sure you have it installed in your project.
+`Calendar` 组件会使用 `Button` 组件。请确保你的项目中已经安装了它。
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="calendar"
@@ -51,7 +51,7 @@ The `Calendar` component uses the `Button` component. Make sure you have it inst
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -59,7 +59,7 @@ The `Calendar` component uses the `Button` component. Make sure you have it inst
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Calendar } from "@/components/ui/calendar"
@@ -78,19 +78,19 @@ return (
 )
 ```
 
-See the [React DayPicker](https://react-day-picker.js.org) documentation for more information.
+更多信息请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## About
+## 关于
 
-The `Calendar` component is built on top of [React DayPicker](https://react-day-picker.js.org).
+`Calendar` 组件基于 [React DayPicker](https://react-day-picker.js.org) 构建。
 
-## Date Picker
+## 日期选择器
 
-You can use the `<Calendar>` component to build a date picker. See the [Date Picker](/docs/components/radix/date-picker) page for more information.
+你可以使用 `<Calendar>` 组件来构建日期选择器。更多信息请参见 [Date Picker](/docs/components/radix/date-picker) 页面。
 
-## Persian / Hijri / Jalali Calendar
+## 波斯 / 伊斯兰 / Jalali 日历
 
-To use the Persian calendar, edit `components/ui/calendar.tsx` and replace `react-day-picker` with `react-day-picker/persian`.
+要使用波斯日历，请编辑 `components/ui/calendar.tsx`，并将 `react-day-picker` 替换为 `react-day-picker/persian`。
 
 ```diff
 - import { DayPicker } from "react-day-picker"
@@ -101,13 +101,13 @@ To use the Persian calendar, edit `components/ui/calendar.tsx` and replace `reac
   styleName="radix-nova"
   name="calendar-hijri"
   title="Persian / Hijri / Jalali Calendar"
-  description="A Persian calendar."
+  description="一个波斯日历。"
   previewClassName="h-[400px]"
 />
 
-## Selected Date (With TimeZone)
+## 带时区的选定日期
 
-The Calendar component accepts a `timeZone` prop to ensure dates are displayed and selected in the user's local timezone.
+Calendar 组件接受一个 `timeZone` 属性，以确保日期以用户的本地时区显示和选择。
 
 ```tsx showLineNumbers
 export function CalendarWithTimezone() {
@@ -129,15 +129,15 @@ export function CalendarWithTimezone() {
 }
 ```
 
-**Note:** If you notice a selected date offset (for example, selecting the 20th highlights the 19th), make sure the `timeZone` prop is set to the user's local timezone.
+**注意：** 如果你发现选定日期有偏移（例如，选择 20 号却高亮了 19 号），请确保将 `timeZone` 属性设置为用户的本地时区。
 
-**Why client-side?** The timezone is detected using `Intl.DateTimeFormat().resolvedOptions().timeZone` inside a `useEffect` to ensure compatibility with server-side rendering. Detecting the timezone during render would cause hydration mismatches, as the server and client may be in different timezones.
+**为什么在客户端处理？** 时区通过 `useEffect` 内的 `Intl.DateTimeFormat().resolvedOptions().timeZone` 检测，以确保与服务端渲染兼容。在渲染期间检测时区会导致 hydration 不匹配，因为服务器和客户端可能处于不同的时区。
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A basic calendar component. We used `className="rounded-lg border"` to style the calendar.
+一个基础日历组件。我们使用 `className="rounded-lg border"` 来设置日历样式。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -145,9 +145,9 @@ A basic calendar component. We used `className="rounded-lg border"` to style the
   previewClassName="h-96"
 />
 
-### Range Calendar
+### 范围选择日历
 
-Use the `mode="range"` prop to enable range selection.
+使用 `mode="range"` 属性启用范围选择。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -155,9 +155,9 @@ Use the `mode="range"` prop to enable range selection.
   previewClassName="h-[36rem] md:h-96"
 />
 
-### Month and Year Selector
+### 月份和年份选择器
 
-Use `captionLayout="dropdown"` to show month and year dropdowns.
+使用 `captionLayout="dropdown"` 显示月份和年份下拉框。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -165,7 +165,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-96"
 />
 
-### Presets
+### 预设
 
 <ComponentPreview
   styleName="radix-nova"
@@ -173,7 +173,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-[650px]"
 />
 
-### Date and Time Picker
+### 日期和时间选择器
 
 <ComponentPreview
   styleName="radix-nova"
@@ -181,7 +181,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-[600px]"
 />
 
-### Booked dates
+### 已预订日期
 
 <ComponentPreview
   styleName="radix-nova"
@@ -189,17 +189,17 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-96"
 />
 
-### Custom Cell Size
+### 自定义单元格大小
 
 <ComponentPreview
   styleName="radix-nova"
   name="calendar-custom-days"
   title="Custom Cell Size"
-  description="A calendar with custom cell size that's responsive."
+  description="一个支持响应式自定义单元格大小的日历。"
   className="**:[.preview]:h-[560px]"
 />
 
-You can customize the size of calendar cells using the `--cell-size` CSS variable. You can also make it responsive by using breakpoint-specific values:
+你可以使用 `--cell-size` CSS 变量来自定义日历单元格大小。也可以使用特定断点值让它响应式变化：
 
 ```tsx showLineNumbers
 <Calendar
@@ -210,7 +210,7 @@ You can customize the size of calendar cells using the `--cell-size` CSS variabl
 />
 ```
 
-Or use fixed values:
+或者使用固定值：
 
 ```tsx showLineNumbers
 <Calendar
@@ -221,9 +221,9 @@ Or use fixed values:
 />
 ```
 
-### Week Numbers
+### 周数
 
-Use `showWeekNumber` to show week numbers.
+使用 `showWeekNumber` 来显示周数。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -233,9 +233,9 @@ Use `showWeekNumber` to show week numbers.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
-See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
+另请参见 [Hijri 指南](#波斯--伊斯兰--jalali-日历)，了解如何启用波斯 / 伊斯兰 / Jalali 日历。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -244,7 +244,7 @@ See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Pe
   previewClassName="h-96"
 />
 
-When using RTL, import the locale from `react-day-picker/locale` and pass both the `locale` and `dir` props to the Calendar component:
+在使用 RTL 时，请从 `react-day-picker/locale` 导入 locale，并将 `locale` 和 `dir` 两个属性传给 `Calendar` 组件：
 
 ```tsx showLineNumbers
 import { arSA } from "react-day-picker/locale"
@@ -258,19 +258,19 @@ import { arSA } from "react-day-picker/locale"
 />
 ```
 
-## API Reference
+## API 参考
 
-See the [React DayPicker](https://react-day-picker.js.org) documentation for more information on the `Calendar` component.
+更多关于 `Calendar` 组件的信息，请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## Changelog
+## 更新日志
 
 ### RTL Support
 
-If you're upgrading from a previous version of the `Calendar` component, you'll need to apply the following updates to add locale support:
+如果你正在从旧版本的 `Calendar` 组件升级，则需要应用以下更新来添加语言环境支持：
 
 <Steps>
 
-<Step>Import the `Locale` type.</Step>
+<Step>导入 `Locale` 类型。</Step>
 
 Add `Locale` to your imports from `react-day-picker`:
 
@@ -350,9 +350,9 @@ Use `locale?.code` in the date formatting:
     />
 ```
 
-<Step>Pass locale to DayButton component.</Step>
+<Step>将 `locale` 传递给 DayButton 组件。</Step>
 
-Update the `DayButton` component usage to pass the `locale` prop:
+更新 `DayButton` 组件的用法以传递 `locale` 属性：
 
 ```diff
       components={{
@@ -395,7 +395,7 @@ Replace directional classes with logical properties for better RTL support:
 
 </Steps>
 
-After applying these changes, you can use the `locale` prop to provide locale-specific formatting:
+应用这些更改后，你可以使用 `locale` 属性提供特定语言环境的格式化：
 
 ```tsx
 import { enUS } from "react-day-picker/locale"

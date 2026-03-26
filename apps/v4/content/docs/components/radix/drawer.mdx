@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A drawer component for React.
+description: 一个适用于 React 的抽屉组件。
 base: radix
 component: true
 links:
@@ -9,17 +9,17 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="drawer-demo" />
 
-## About
+## 关于
 
-Drawer is built on top of [Vaul](https://github.com/emilkowalski/vaul) by [emilkowalski](https://twitter.com/emilkowalski).
+Drawer 基于 [Vaul](https://github.com/emilkowalski/vaul) 构建，作者是 [emilkowalski](https://twitter.com/emilkowalski)。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,13 +33,13 @@ npx shadcn@latest add drawer
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install vaul
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="drawer"
@@ -47,7 +47,7 @@ npm install vaul
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -55,7 +55,7 @@ npm install vaul
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -88,32 +88,32 @@ import {
 </Drawer>
 ```
 
-## Examples
+## 示例
 
-### Scrollable Content
+### 可滚动内容
 
-Keep actions visible while the content scrolls.
+在内容滚动时保持操作按钮可见。
 
 <ComponentPreview styleName="radix-nova" name="drawer-scrollable-content" />
 
-### Sides
+### 方向
 
-Use the `direction` prop to set the side of the drawer. Available options are `top`, `right`, `bottom`, and `left`.
+使用 `direction` 属性设置抽屉所在的边。可选值有 `top`、`right`、`bottom` 和 `left`。
 
 <ComponentPreview styleName="radix-nova" name="drawer-sides" />
 
-### Responsive Dialog
+### 响应式对话框
 
-You can combine the `Dialog` and `Drawer` components to create a responsive dialog. This renders a `Dialog` component on desktop and a `Drawer` on mobile.
+你可以将 `Dialog` 和 `Drawer` 组件结合起来创建响应式对话框。它会在桌面端渲染 `Dialog`，在移动端渲染 `Drawer`。
 
 <ComponentPreview styleName="radix-nova" name="drawer-dialog" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="drawer-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Vaul documentation](https://vaul.emilkowal.ski/getting-started) for the full API reference.
+完整 API 参考请参见 [Vaul 文档](https://vaul.emilkowal.ski/getting-started)。

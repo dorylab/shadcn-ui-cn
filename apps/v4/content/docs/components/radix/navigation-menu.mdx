@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: A collection of links for navigating websites.
+description: 用于网站导航的一组链接。
 base: radix
 component: true
 links:
@@ -15,13 +15,13 @@ links:
   className="overflow-visible"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -35,20 +35,21 @@ npx shadcn@latest add navigation-menu
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="navigation-menu"
   title="components/ui/navigation-menu.tsx"
+  styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,7 +57,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -82,9 +83,9 @@ import {
 </NavigationMenu>
 ```
 
-## Link Component
+## 链接组件
 
-Use the `asChild` prop to compose a custom link component such as Next.js `Link`.
+使用 `render` 属性可以组合自定义链接组件，例如 Next.js 的 `Link`。
 
 ```tsx showLineNumbers
 import Link from "next/link"
@@ -108,7 +109,7 @@ export function NavigationMenuDemo() {
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -118,6 +119,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   className="overflow-visible"
 />
 
-## API Reference
+## API 参考
 
-See the [Radix UI Navigation Menu](https://www.radix-ui.com/docs/primitives/components/navigation-menu#api-reference) documentation for more information.
+更多信息请参见 [Radix UI Navigation Menu](https://www.radix-ui.com/docs/primitives/components/navigation-menu#api-reference) 文档。
