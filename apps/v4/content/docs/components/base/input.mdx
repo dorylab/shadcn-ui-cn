@@ -1,6 +1,6 @@
 ---
 title: Input
-description: A text input component for forms and user data entry with built-in styling and accessibility features.
+description: 一个用于表单和用户数据输入的文本输入组件，内置样式和可访问性特性。
 base: base
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="*:max-w-xs"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add input
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="input"
@@ -39,7 +39,7 @@ npx shadcn@latest add input
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add input
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Input } from "@/components/ui/input"
@@ -57,9 +57,9 @@ import { Input } from "@/components/ui/input"
 <Input />
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
 <ComponentPreview
   styleName="base-nova"
@@ -67,10 +67,9 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### Field
+### 字段
 
-Use `Field`, `FieldLabel`, and `FieldDescription` to create an input with a
-label and description.
+使用 `Field`、`FieldLabel` 和 `FieldDescription` 创建带标签和描述的输入框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -78,9 +77,9 @@ label and description.
   previewClassName="*:max-w-xs"
 />
 
-### Field Group
+### 字段组
 
-Use `FieldGroup` to show multiple `Field` blocks and to build forms.
+使用 `FieldGroup` 来展示多个 `Field` 块并构建表单。
 
 <ComponentPreview
   styleName="base-nova"
@@ -88,9 +87,9 @@ Use `FieldGroup` to show multiple `Field` blocks and to build forms.
   previewClassName="*:max-w-xs"
 />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to disable the input. To style the disabled state, add the `data-disabled` attribute to the `Field` component.
+使用 `disabled` 属性禁用输入框。要为禁用状态添加样式，请给 `Field` 组件添加 `data-disabled` 属性。
 
 <ComponentPreview
   styleName="base-nova"
@@ -98,9 +97,9 @@ Use the `disabled` prop to disable the input. To style the disabled state, add t
   previewClassName="*:max-w-xs"
 />
 
-### Invalid
+### 无效
 
-Use the `aria-invalid` prop to mark the input as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.
+使用 `aria-invalid` 属性标记输入框无效。要为无效状态添加样式，请给 `Field` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   styleName="base-nova"
@@ -108,9 +107,9 @@ Use the `aria-invalid` prop to mark the input as invalid. To style the invalid s
   previewClassName="*:max-w-xs"
 />
 
-### File
+### 文件
 
-Use the `type="file"` prop to create a file input.
+使用 `type="file"` 属性创建文件输入框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -118,10 +117,10 @@ Use the `type="file"` prop to create a file input.
   previewClassName="*:max-w-xs"
 />
 
-### Inline
+### 行内
 
-Use `Field` with `orientation="horizontal"` to create an inline input.
-Pair with `Button` to create a search input with a button.
+使用带有 `orientation="horizontal"` 的 `Field` 来创建行内输入框。
+配合 `Button` 可以创建带按钮的搜索输入框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -129,9 +128,9 @@ Pair with `Button` to create a search input with a button.
   previewClassName="*:max-w-xs"
 />
 
-### Grid
+### 网格
 
-Use a grid layout to place multiple inputs side by side.
+使用网格布局将多个输入框并排放置。
 
 <ComponentPreview
   styleName="base-nova"
@@ -139,9 +138,9 @@ Use a grid layout to place multiple inputs side by side.
   previewClassName="p-6"
 />
 
-### Required
+### 必填
 
-Use the `required` attribute to indicate required inputs.
+使用 `required` 属性标记必填输入框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -149,9 +148,9 @@ Use the `required` attribute to indicate required inputs.
   previewClassName="*:max-w-xs"
 />
 
-### Badge
+### 徽标
 
-Use `Badge` in the label to highlight a recommended field.
+在标签中使用 `Badge` 来突出显示推荐字段。
 
 <ComponentPreview
   styleName="base-nova"
@@ -159,9 +158,9 @@ Use `Badge` in the label to highlight a recommended field.
   previewClassName="*:max-w-xs"
 />
 
-### Input Group
+### 输入组
 
-To add icons, text, or buttons inside an input, use the `InputGroup` component. See the [Input Group](/docs/components/input-group) component for more examples.
+要在输入框内添加图标、文本或按钮，请使用 `InputGroup` 组件。更多示例请参见 [Input Group](/docs/components/input-group) 组件。
 
 <ComponentPreview
   styleName="base-nova"
@@ -169,9 +168,9 @@ To add icons, text, or buttons inside an input, use the `InputGroup` component. 
   previewClassName="*:max-w-xs"
 />
 
-### Button Group
+### 按钮组
 
-To add buttons to an input, use the `ButtonGroup` component. See the [Button Group](/docs/components/button-group) component for more examples.
+要给输入框添加按钮，请使用 `ButtonGroup` 组件。更多示例请参见 [Button Group](/docs/components/button-group) 组件。
 
 <ComponentPreview
   styleName="base-nova"
@@ -179,9 +178,9 @@ To add buttons to an input, use the `ButtonGroup` component. See the [Button Gro
   previewClassName="*:max-w-xs"
 />
 
-### Form
+### 表单
 
-A full form example with multiple inputs, a select, and a button.
+一个完整的表单示例，包含多个输入框、一个选择器和一个按钮。
 
 <ComponentPreview
   styleName="base-nova"
@@ -191,7 +190,7 @@ A full form example with multiple inputs, a select, and a button.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl).
 
 <ComponentPreview
   styleName="base-nova"

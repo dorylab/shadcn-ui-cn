@@ -1,27 +1,27 @@
 ---
 title: Manual Installation
-description: Add dependencies to your project manually.
+description: 手动向你的项目添加依赖。
 ---
 
 <Steps>
 
-### Add Tailwind CSS
+### 添加 Tailwind CSS
 
-Components are styled using Tailwind CSS. You need to install Tailwind CSS in your project.
+组件使用 Tailwind CSS 进行样式设计。你需要先在项目中安装 Tailwind CSS。
 
-[Follow the Tailwind CSS installation instructions to get started.](https://tailwindcss.com/docs/installation)
+[按照 Tailwind CSS 安装说明开始。](https://tailwindcss.com/docs/installation)
 
-### Add dependencies
+### 添加依赖
 
-Add the following dependencies to your project:
+向你的项目添加以下依赖：
 
 ```bash
 npm install shadcn class-variance-authority clsx tailwind-merge lucide-react tw-animate-css
 ```
 
-### Configure path aliases
+### 配置路径别名
 
-Configure the path aliases in your `tsconfig.json` file.
+在 `tsconfig.json` 文件中配置路径别名。
 
 ```json {3-6} title="tsconfig.json" showLineNumbers
 {
@@ -34,11 +34,11 @@ Configure the path aliases in your `tsconfig.json` file.
 }
 ```
 
-The `@` alias is a preference. You can use other aliases if you want.
+`@` 别名只是一个偏好。你也可以使用其他别名。
 
-### Configure styles
+### 配置样式
 
-Add the following to your styles/globals.css file. You can learn more about using CSS variables for theming in the [theming section](/docs/theming).
+将以下内容添加到你的 styles/globals.css 文件中。你可以在 [theming 章节](/docs/theming) 中了解更多关于使用 CSS 变量进行主题设置的内容。
 
 <CodeCollapsibleWrapper>
 
@@ -172,7 +172,7 @@ Add the following to your styles/globals.css file. You can learn more about usin
 
 </CodeCollapsibleWrapper>
 
-### Add a cn helper
+### 添加 cn helper
 
 ```ts showLineNumbers title="lib/utils.ts"
 import { clsx, type ClassValue } from "clsx"
@@ -183,9 +183,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-### Create a `components.json` file
+### 创建 `components.json` 文件
 
-Create a `components.json` file in the root of your project.
+在项目根目录创建一个 `components.json` 文件。
 
 ```json title="components.json" showLineNumbers
 {
@@ -211,8 +211,8 @@ Create a `components.json` file in the root of your project.
 }
 ```
 
-### That's it
+### 就这样
 
-You can now start adding components to your project.
+现在你可以开始向项目中添加组件了。
 
 </Steps>

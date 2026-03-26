@@ -1,19 +1,19 @@
 ---
-title: Examples
-description: "Examples of registry items: styles, components, css vars, etc."
+title: 示例
+description: "注册表 item 的示例：样式、组件、css vars 等。"
 ---
 
 ## registry:style
 
-### Custom style that extends shadcn/ui
+### 扩展 shadcn/ui 的自定义样式
 
-The following registry item is a custom style that extends shadcn/ui. On `npx shadcn init`, it will:
+下面这个注册表 item 是一个扩展 shadcn/ui 的自定义样式。在执行 `npx shadcn init` 时，它会：
 
-- Install `@tabler/icons-react` as a dependency.
-- Add the `login-01` block and `calendar` component to the project.
-- Add the `editor` from a remote registry.
-- Set the `font-sans` variable to `Inter, sans-serif`.
-- Install a `brand` color in light and dark mode.
+- 安装 `@tabler/icons-react` 作为依赖。
+- 将 `login-01` block 和 `calendar` 组件添加到项目中。
+- 从远程注册表添加 `editor`。
+- 将 `font-sans` 变量设置为 `Inter, sans-serif`。
+- 在浅色和深色模式下安装 `brand` 颜色。
 
 ```json title="example-style.json" showLineNumbers
 {
@@ -40,18 +40,18 @@ The following registry item is a custom style that extends shadcn/ui. On `npx sh
 }
 ```
 
-### Custom style from scratch
+### 从零开始的自定义样式
 
-The following registry item is a custom style that doesn't extend shadcn/ui. See the `extends: none` field.
+下面这个注册表 item 是一个不扩展 shadcn/ui 的自定义样式。请看 `extends: none` 字段。
 
-It can be used to create a new style from scratch, i.e. custom components, css vars, dependencies, etc.
+它可以用于从零创建一个新样式，也就是自定义组件、css vars、依赖等。
 
-On `npx shadcn add`, the following will:
+在执行 `npx shadcn add` 时，它会：
 
-- Install `tailwind-merge` and `clsx` as dependencies.
-- Add the `utils` registry item from the shadcn/ui registry.
-- Add the `button`, `input`, `label`, and `select` components from a remote registry.
-- Install new css vars: `main`, `bg`, `border`, `text`, `ring`.
+- 安装 `tailwind-merge` 和 `clsx` 作为依赖。
+- 从 shadcn/ui 注册表添加 `utils` registry item。
+- 从远程注册表添加 `button`、`input`、`label` 和 `select` 组件。
+- 安装新的 css vars：`main`、`bg`、`border`、`text`、`ring`。
 
 ```json title="example-style.json" showLineNumbers
 {
@@ -91,7 +91,7 @@ On `npx shadcn add`, the following will:
 
 ## registry:theme
 
-### Custom theme
+### 自定义主题
 
 ```json title="example-theme.json" showLineNumbers
 {
@@ -123,9 +123,9 @@ On `npx shadcn add`, the following will:
 }
 ```
 
-### Custom colors
+### 自定义颜色
 
-The following style will init using shadcn/ui defaults and then add a custom `brand` color.
+下面这个样式会先使用 shadcn/ui 的默认值初始化，然后再添加一个自定义的 `brand` 颜色。
 
 ```json title="example-style.json" showLineNumbers
 {
@@ -145,9 +145,9 @@ The following style will init using shadcn/ui defaults and then add a custom `br
 
 ## registry:block
 
-### Custom block
+### 自定义 block
 
-This block installs the `login-01` block from the shadcn/ui registry.
+这个 block 会安装来自 shadcn/ui 注册表的 `login-01` block。
 
 ```json title="login-01.json" showLineNumbers
 {
@@ -172,14 +172,14 @@ This block installs the `login-01` block from the shadcn/ui registry.
 }
 ```
 
-### Install a block and override primitives
+### 安装 block 并覆盖原语
 
-You can install a block from the shadcn/ui registry and override the primitives using your custom ones.
+你可以从 shadcn/ui 注册表安装一个 block，并用你自己的自定义原语覆盖它。
 
-On `npx shadcn add`, the following will:
+在执行 `npx shadcn add` 时，它会：
 
-- Add the `login-01` block from the shadcn/ui registry.
-- Override the `button`, `input`, and `label` primitives with the ones from the remote registry.
+- 添加来自 shadcn/ui 注册表的 `login-01` block。
+- 用远程注册表中的 `button`、`input` 和 `label` 原语覆盖它们。
 
 ```json title="example-style.json" showLineNumbers
 {
@@ -197,9 +197,9 @@ On `npx shadcn add`, the following will:
 
 ## registry:ui
 
-### UI component
+### UI 组件
 
-A `registry:ui` item is a reusable UI component. It can have dependencies, registry dependencies, and CSS variables.
+`registry:ui` item 是一个可复用的 UI 组件。它可以包含依赖、注册表依赖和 CSS 变量。
 
 ```json title="button.json" showLineNumbers
 {
@@ -217,7 +217,7 @@ A `registry:ui` item is a reusable UI component. It can have dependencies, regis
 }
 ```
 
-### UI component with CSS variables
+### 带 CSS 变量的 UI 组件
 
 ```json title="sidebar.json" showLineNumbers
 {
@@ -250,9 +250,9 @@ A `registry:ui` item is a reusable UI component. It can have dependencies, regis
 
 ## registry:lib
 
-### Utility library
+### 工具库
 
-A `registry:lib` item is a utility library. Use it to share helper functions, constants, or other non-component code.
+`registry:lib` item 是一个工具库。你可以用它来共享辅助函数、常量或其他非组件代码。
 
 ```json title="utils.json" showLineNumbers
 {
@@ -272,9 +272,9 @@ A `registry:lib` item is a utility library. Use it to share helper functions, co
 
 ## registry:hook
 
-### Custom hook
+### 自定义 hook
 
-A `registry:hook` item is a custom React hook.
+`registry:hook` item 是一个自定义 React hook。
 
 ```json title="use-mobile.json" showLineNumbers
 {
@@ -291,7 +291,7 @@ A `registry:hook` item is a custom React hook.
 }
 ```
 
-### Hook with dependencies
+### 带依赖的 hook
 
 ```json title="use-debounce.json" showLineNumbers
 {
@@ -311,9 +311,9 @@ A `registry:hook` item is a custom React hook.
 
 ## registry:font
 
-### Custom font
+### 自定义字体
 
-A `registry:font` item installs a Google Font. The `font` field is required and configures the font family, provider, import name, and CSS variable.
+`registry:font` item 会安装一个 Google 字体。`font` 字段是必需的，用来配置字体族、提供方、导入名和 CSS 变量。
 
 ```json title="font-inter.json" showLineNumbers
 {
@@ -331,7 +331,7 @@ A `registry:font` item installs a Google Font. The `font` field is required and 
 }
 ```
 
-### Monospace font
+### 等宽字体
 
 ```json title="font-jetbrains-mono.json" showLineNumbers
 {
@@ -350,7 +350,7 @@ A `registry:font` item installs a Google Font. The `font` field is required and 
 }
 ```
 
-### Serif font
+### 衬线字体
 
 ```json title="font-lora.json" showLineNumbers
 {
@@ -368,9 +368,9 @@ A `registry:font` item installs a Google Font. The `font` field is required and 
 }
 ```
 
-### Font with custom selector
+### 带自定义选择器的字体
 
-Use the `selector` field to apply a font to specific CSS selectors instead of globally on `html`. This is useful for heading fonts or other targeted font applications.
+使用 `selector` 字段可以把字体应用到特定 CSS 选择器，而不是全局应用到 `html`。这对于标题字体或其他定向字体应用很有用。
 
 ```json title="font-playfair-display.json" showLineNumbers
 {
@@ -389,15 +389,15 @@ Use the `selector` field to apply a font to specific CSS selectors instead of gl
 }
 ```
 
-When `selector` is set, the font utility class (e.g. `font-heading`) is applied via CSS `@apply` on the specified selector within `@layer base`, instead of being added to the `<html>` element. The CSS variable is still injected on `<html>` so it's available globally.
+当设置了 `selector` 时，字体工具类（例如 `font-heading`）会通过 CSS `@apply` 应用到 `@layer base` 中指定的选择器，而不是添加到 `<html>` 元素上。CSS 变量仍然会注入到 `<html>` 上，因此全局都可用。
 
 ## registry:base
 
-### Custom base
+### 自定义 base
 
-A `registry:base` item is a complete design system base. It defines the full set of dependencies, CSS variables, and configuration for a project. The `config` field is unique to `registry:base` items.
+`registry:base` item 是一个完整的设计系统基础。它定义了项目所需的全部依赖、CSS 变量和配置。`config` 字段是 `registry:base` item 独有的。
 
-The `config` field accepts the following properties (all optional):
+`config` 字段接受以下属性（全部可选）：
 
 | Property             | Type                                                                         | Description                                                     |
 | -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -464,9 +464,9 @@ The `config` field accepts the following properties (all optional):
 }
 ```
 
-### Base from scratch
+### 从零创建 base
 
-Use `extends: none` to create a base that doesn't extend shadcn/ui defaults.
+使用 `extends: none` 可以创建一个不继承 shadcn/ui 默认值的 base。
 
 ```json title="custom-base.json" showLineNumbers
 {
@@ -496,11 +496,11 @@ Use `extends: none` to create a base that doesn't extend shadcn/ui defaults.
 }
 ```
 
-## Common Fields
+## 常用字段
 
-### Author
+### 作者
 
-Use the `author` field to add attribution to your registry items.
+使用 `author` 字段为你的注册表 item 添加署名。
 
 ```json title="example-item.json" showLineNumbers {5}
 {
@@ -518,9 +518,9 @@ Use the `author` field to add attribution to your registry items.
 }
 ```
 
-### Dev dependencies
+### 开发依赖
 
-Use the `devDependencies` field to install packages as dev dependencies.
+使用 `devDependencies` 字段把包安装为开发依赖。
 
 ```json title="example-item.json" showLineNumbers {5}
 {
@@ -538,9 +538,9 @@ Use the `devDependencies` field to install packages as dev dependencies.
 }
 ```
 
-### Metadata
+### 元数据
 
-Use the `meta` field to attach arbitrary metadata to your registry items. This can be used to store custom data that your tools or scripts can use.
+使用 `meta` 字段为你的注册表 item 附加任意元数据。它可以用来存储工具或脚本可使用的自定义数据。
 
 ```json title="example-item.json" showLineNumbers {5-8}
 {
@@ -561,11 +561,11 @@ Use the `meta` field to attach arbitrary metadata to your registry items. This c
 }
 ```
 
-## CSS Variables
+## CSS 变量
 
-### Custom Theme Variables
+### 自定义主题变量
 
-Add custom theme variables to the `theme` object.
+把自定义主题变量添加到 `theme` 对象中。
 
 ```json title="example-theme.json" showLineNumbers
 {
@@ -581,7 +581,7 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-### Override Tailwind CSS variables
+### 覆盖 Tailwind CSS 变量
 
 ```json title="example-theme.json" showLineNumbers
 {
@@ -601,9 +601,9 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-## Add custom CSS
+## 添加自定义 CSS
 
-### Base styles
+### 基础样式
 
 ```json title="example-base.json" showLineNumbers
 {
@@ -623,7 +623,7 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-### Components
+### 组件
 
 ```json title="example-card.json" showLineNumbers
 {
@@ -643,9 +643,9 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-## Add custom utilities
+## 添加自定义工具类
 
-### Simple utility
+### 简单工具类
 
 ```json title="example-component.json" showLineNumbers
 {
@@ -660,7 +660,7 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-### Complex utility
+### 复杂工具类
 
 ```json title="example-utility.json" showLineNumbers
 {
@@ -679,7 +679,7 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-### Functional utilities
+### 函数式工具类
 
 ```json title="example-functional.json" showLineNumbers
 {
@@ -694,9 +694,9 @@ Add custom theme variables to the `theme` object.
 }
 ```
 
-## Add CSS imports
+## 添加 CSS 导入
 
-Use `@import` to add CSS imports to your registry item. The imports will be placed at the top of the CSS file.
+使用 `@import` 可以给你的注册表 item 添加 CSS 导入。导入语句会放在 CSS 文件顶部。
 
 ### Basic import
 

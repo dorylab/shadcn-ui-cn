@@ -1,48 +1,48 @@
 ---
 title: React Router
-description: Install and configure shadcn/ui for React Router.
+description: 为 React Router 安装和配置 shadcn/ui。
 ---
 
-Choose the setup that matches your starting point.
+选择适合你起点的方案。
 
 <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
   <LinkedCard
     href="#scaffold-with-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">使用 shadcn/create</div>
     <div className="leading-relaxed text-muted-foreground">
-      Build your preset and generate a React Router project.
+      构建预设并生成 React Router 项目。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#scaffold-with-cli"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use the CLI</div>
+    <div className="font-medium">使用 CLI</div>
     <div className="leading-relaxed text-muted-foreground">
-      Scaffold a new React Router project directly from the terminal.
+      直接在终端中为新的 React Router 项目创建脚手架。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#existing-react-router-project"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Existing Project</div>
+    <div className="font-medium">现有项目</div>
     <div className="leading-relaxed text-muted-foreground">
-      Configure shadcn/ui manually in an existing React Router project.
+      在现有的 React Router 项目中手动配置 shadcn/ui。
     </div>
   </LinkedCard>
 </div>
 
 <div id="scaffold-with-create" className="scroll-mt-24" />
-## Use shadcn/create
+## 使用 shadcn/create
 
 <Steps>
 
-### Build Your Preset
+### 构建你的预设
 
-Open [shadcn/create](/create?template=react-router) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+打开 [shadcn/create](/create?template=react-router) 并以可视化方式构建你的预设。选择样式、颜色、字体、图标等。
 
 <Button asChild size="sm">
   <Link
@@ -51,37 +51,37 @@ Open [shadcn/create](/create?template=react-router) and build your preset visual
     rel="noopener noreferrer"
     className="mt-6 no-underline!"
   >
-    Open shadcn/create
+    打开 shadcn/create
   </Link>
 </Button>
 
-### Create Project
+### 创建项目
 
-Click `Create Project`, choose your package manager, and copy the generated command.
+点击 `Create Project`，选择你的包管理器，然后复制生成的命令。
 
-The generated command will look similar to this:
+生成的命令看起来大致如下：
 
 ```bash
 npx shadcn@latest init --preset [CODE] --template react-router
 ```
 
-The exact command will include your selected options such as `--base`, `--monorepo`, or `--rtl`.
+最终命令会包含你选择的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
 
-### Add Components
+### 添加组件
 
-Add the `Card` component to your project:
+向你的项目添加 `Card` 组件：
 
 ```bash
 npx shadcn@latest add card
 ```
 
-If you created a monorepo, run the command from `apps/web` or specify the workspace from the repo root:
+如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
 
 ```bash
 npx shadcn@latest add card -c apps/web
 ```
 
-The command above will add the `Card` component to your project. You can then import it like this:
+上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```tsx showLineNumbers title="app/routes/home.tsx"
 import {
@@ -96,57 +96,57 @@ export default function Home() {
   return (
     <Card className="max-w-sm">
       <CardHeader>
-        <CardTitle>Project Overview</CardTitle>
+        <CardTitle>项目概览</CardTitle>
         <CardDescription>
-          Track progress and recent activity for your React Router app.
+          跟踪你的 React Router 应用的进展和最近活动。
         </CardDescription>
       </CardHeader>
       <CardContent>
-        Your design system is ready. Start building your next component.
+        你的设计系统已经就绪。开始构建下一个组件吧。
       </CardContent>
     </Card>
   )
 }
 ```
 
-If you created a monorepo, update `apps/web/app/routes/home.tsx` and import from `@workspace/ui/components/card` instead.
+如果你创建了 monorepo，请改为更新 `apps/web/app/routes/home.tsx`，并从 `@workspace/ui/components/card` 导入。
 
 </Steps>
 
 <div id="scaffold-with-cli" className="scroll-mt-24" />
-## Use the CLI
+## 使用 CLI
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-Run the `init` command to scaffold a new React Router project. Follow the prompts to configure your project: base, preset, monorepo, and more.
+运行 `init` 命令以为新的 React Router 项目创建脚手架。按照提示配置项目：base、preset、monorepo 等。
 
 ```bash
 npx shadcn@latest init -t react-router
 ```
 
-**For a monorepo project, use `--monorepo` flag:**
+**对于 monorepo 项目，请使用 `--monorepo` 标志：**
 
 ```bash
 npx shadcn@latest init -t react-router --monorepo
 ```
 
-### Add Components
+### 添加组件
 
-Add the `Card` component to your project:
+向你的项目添加 `Card` 组件：
 
 ```bash
 npx shadcn@latest add card
 ```
 
-If you created a monorepo, run the command from `apps/web` or specify the workspace from the repo root:
+如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
 
 ```bash
 npx shadcn@latest add card -c apps/web
 ```
 
-The command above will add the `Card` component to your project. You can then import it like this:
+上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```tsx showLineNumbers title="app/routes/home.tsx"
 import {
@@ -161,55 +161,55 @@ export default function Home() {
   return (
     <Card className="max-w-sm">
       <CardHeader>
-        <CardTitle>Project Overview</CardTitle>
+        <CardTitle>项目概览</CardTitle>
         <CardDescription>
-          Track progress and recent activity for your React Router app.
+          跟踪你的 React Router 应用的进展和最近活动。
         </CardDescription>
       </CardHeader>
       <CardContent>
-        Your design system is ready. Start building your next component.
+        你的设计系统已经就绪。开始构建下一个组件吧。
       </CardContent>
     </Card>
   )
 }
 ```
 
-If you created a monorepo, update `apps/web/app/routes/home.tsx` and import from `@workspace/ui/components/card` instead.
+如果你创建了 monorepo，请改为更新 `apps/web/app/routes/home.tsx`，并从 `@workspace/ui/components/card` 导入。
 
 </Steps>
 
 <div id="existing-react-router-project" className="scroll-mt-24" />
-## Existing Project
+## 现有项目
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-If you need a new React Router project, create one first. Otherwise, skip this step.
+如果你需要一个新的 React Router 项目，请先创建一个。否则，跳过此步骤。
 
 ```bash
 npm create react-router@latest
 ```
 
-`create-react-router` already configures Tailwind CSS and the default `~/*` import alias for you. If you're adding shadcn/ui to an older or custom React Router app, make sure both are configured before continuing.
+`create-react-router` 已经为你配置好了 Tailwind CSS 和默认的 `~/*` 导入别名。如果你要在旧版或自定义的 React Router 应用中添加 shadcn/ui，请先确保两者都已配置好。
 
-### Run the CLI
+### 运行 CLI
 
-Run the `shadcn` init command to set up shadcn/ui in your project.
+运行 `shadcn` init 命令，为你的项目设置 shadcn/ui。
 
 ```bash
 npx shadcn@latest init
 ```
 
-### Add Components
+### 添加组件
 
-You can now start adding components to your project.
+现在你可以开始向项目中添加组件了。
 
 ```bash
 npx shadcn@latest add button
 ```
 
-The command above will add the `Button` component to your project. You can then import it like this:
+上面的命令会把 `Button` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```tsx showLineNumbers title="app/routes/home.tsx"
 import { Button } from "~/components/ui/button"
@@ -217,7 +217,7 @@ import { Button } from "~/components/ui/button"
 export default function Home() {
   return (
     <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Click me</Button>
+      <Button>点击我</Button>
     </div>
   )
 }

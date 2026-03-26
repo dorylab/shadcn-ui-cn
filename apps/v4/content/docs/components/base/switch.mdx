@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: A control that allows the user to toggle between checked and not checked.
+description: 允许用户在选中和未选中之间切换的控件。
 base: base
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="switch-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add switch
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="switch"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Switch } from "@/components/ui/switch"
@@ -62,42 +62,42 @@ import { Switch } from "@/components/ui/switch"
 <Switch />
 ```
 
-## Examples
+## 示例
 
-### Description
+### 描述
 
 <ComponentPreview styleName="base-nova" name="switch-description" />
 
-### Choice Card
+### 选择卡片
 
-Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.
+卡片式选择，其中 `FieldLabel` 包裹整个 `Field`，形成可点击的卡片模式。
 
 <ComponentPreview styleName="base-nova" name="switch-choice-card" />
 
-### Disabled
+### 禁用
 
-Add the `disabled` prop to the `Switch` component to disable the switch. Add the `data-disabled` prop to the `Field` component for styling.
+给 `Switch` 组件添加 `disabled` 属性即可禁用开关。给 `Field` 组件添加 `data-disabled` 属性用于样式控制。
 
 <ComponentPreview styleName="base-nova" name="switch-disabled" />
 
-### Invalid
+### 无效
 
-Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.
+给 `Switch` 组件添加 `aria-invalid` 属性来表示无效状态。给 `Field` 组件添加 `data-invalid` 属性用于样式控制。
 
 <ComponentPreview styleName="base-nova" name="switch-invalid" />
 
-### Size
+### 尺寸
 
-Use the `size` prop to change the size of the switch.
+使用 `size` 属性来改变开关大小。
 
 <ComponentPreview styleName="base-nova" name="switch-sizes" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="switch-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Switch](https://base-ui.com/react/components/switch#api-reference) documentation.
+更多信息请参见 [Base UI Switch](https://base-ui.com/react/components/switch#api-reference) 文档。

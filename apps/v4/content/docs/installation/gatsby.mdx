@@ -1,26 +1,25 @@
 ---
 title: Gatsby
-description: Install and configure shadcn/ui for Gatsby.
+description: 为 Gatsby 安装和配置 shadcn/ui。
 ---
 
 <Callout className="mb-6 border-blue-600 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 [&_code]:bg-blue-100 dark:[&_code]:bg-blue-900">
-  **Note:** This guide is for Gatsby with Tailwind CSS v3. For new projects, we
-  recommend using one of the other frameworks that support Tailwind CSS v4.
+  **注意：** 本指南适用于使用 Tailwind CSS v3 的 Gatsby。对于新项目，我们建议你使用其他支持 Tailwind CSS v4 的框架之一。
 </Callout>
 
 <Steps>
 
-### Create project
+### 创建项目
 
-Start by creating a new Gatsby project using `create-gatsby`:
+先使用 `create-gatsby` 创建一个新的 Gatsby 项目：
 
 ```bash
 npm init gatsby
 ```
 
-### Configure your Gatsby project to use TypeScript and Tailwind CSS
+### 配置你的 Gatsby 项目以使用 TypeScript 和 Tailwind CSS
 
-You will be asked a few questions to configure your project:
+系统会询问你几个问题来配置项目：
 
 ```txt showLineNumbers
 ✔ What would you like to call your site?
@@ -38,9 +37,9 @@ You will be asked a few questions to configure your project:
 ✔ Shall we do this? (Y/n) · Yes
 ```
 
-### Edit tsconfig.json file
+### 编辑 tsconfig.json 文件
 
-Add the following code to the `tsconfig.json` file to resolve paths:
+在 `tsconfig.json` 文件中添加以下代码以解析路径：
 
 ```ts {4-9} showLineNumbers
 {
@@ -57,9 +56,9 @@ Add the following code to the `tsconfig.json` file to resolve paths:
 }
 ```
 
-### Create gatsby-node.ts file
+### 创建 gatsby-node.ts 文件
 
-Create a `gatsby-node.ts` file at the root of your project if it doesn’t already exist, and add the code below to the `gatsby-node` file so your app can resolve paths:
+如果项目根目录下还没有 `gatsby-node.ts` 文件，请创建一个，并把下面的代码添加进去，这样应用就能解析路径：
 
 ```ts
 import * as path from "path"
@@ -76,23 +75,23 @@ export const onCreateWebpackConfig = ({ actions }) => {
 }
 ```
 
-### Run the CLI
+### 运行 CLI
 
-Run the `shadcn` init command to set up your project:
+运行 `shadcn` init 命令，为你的项目设置 shadcn/ui：
 
 ```bash
 npx shadcn@latest init
 ```
 
-### That's it
+### 就是这样
 
-You can now start adding components to your project.
+现在你可以开始向项目中添加组件了。
 
 ```bash
 npx shadcn@latest add button
 ```
 
-The command above will add the `Button` component to your project. You can then import it like this:
+上面的命令会把 `Button` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```tsx {1,6} showLineNumbers
 import { Button } from "@/components/ui/button"
@@ -100,7 +99,7 @@ import { Button } from "@/components/ui/button"
 export default function Home() {
   return (
     <div>
-      <Button>Click me</Button>
+      <Button>点击我</Button>
     </div>
   )
 }

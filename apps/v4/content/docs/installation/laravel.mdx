@@ -1,25 +1,25 @@
 ---
 title: Laravel
-description: Install and configure shadcn/ui for Laravel.
+description: 为 Laravel 安装和配置 shadcn/ui。
 ---
 
-The shadcn CLI does not scaffold a new Laravel app. Start by creating a Laravel app with the React starter kit, then choose how you want to configure shadcn/ui.
+shadcn CLI 不会为你创建新的 Laravel 应用。请先用 React starter kit 创建 Laravel 应用，然后选择你想要的 shadcn/ui 配置方式。
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-Create a new Laravel app using the Laravel installer:
+使用 Laravel 安装器创建一个新的 Laravel 应用：
 
 ```bash
 laravel new my-app
 ```
 
-If you already have a Laravel app with React and Inertia configured, skip this step.
+如果你已经有一个配置了 React 和 Inertia 的 Laravel 应用，可以跳过这一步。
 
-Choose the **React** starter kit when prompted. For more information, see the official [Laravel frontend documentation](https://laravel.com/docs/12.x/frontend).
+提示时请选择 **React** starter kit。更多信息请参阅官方 [Laravel 前端文档](https://laravel.com/docs/12.x/frontend)。
 
-Then move into your project directory:
+然后进入你的项目目录：
 
 ```bash
 cd my-app
@@ -32,30 +32,30 @@ cd my-app
     href="#configure-with-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">使用 shadcn/create</div>
     <div className="leading-relaxed text-muted-foreground">
-      Build your preset visually and generate a Laravel init command.
+      可视化构建预设并生成 Laravel 初始化命令。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#configure-with-cli"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use the CLI</div>
+    <div className="font-medium">使用 CLI</div>
     <div className="leading-relaxed text-muted-foreground">
-      Configure shadcn/ui in your Laravel app directly from the terminal.
+      直接在终端中为你的 Laravel 应用配置 shadcn/ui。
     </div>
   </LinkedCard>
 </div>
 
 <div id="configure-with-create" className="scroll-mt-24" />
-## Use shadcn/create
+## 使用 shadcn/create
 
 <Steps>
 
-### Build Your Preset
+### 构建你的预设
 
-Open [shadcn/create](/create?template=laravel) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+打开 [shadcn/create](/create?template=laravel) 并以可视化方式构建你的预设。选择样式、颜色、字体、图标等。
 
 <Button asChild size="sm">
   <Link
@@ -64,33 +64,33 @@ Open [shadcn/create](/create?template=laravel) and build your preset visually. C
     rel="noopener noreferrer"
     className="mt-6 no-underline!"
   >
-    Open shadcn/create
+    打开 shadcn/create
   </Link>
 </Button>
 
-### Run the Command
+### 运行命令
 
-Click `Create Project`, choose your package manager, and copy the generated command.
+点击 `Create Project`，选择你的包管理器，然后复制生成的命令。
 
-The generated command will look similar to this:
+生成的命令看起来大致如下：
 
 ```bash
 npx shadcn@latest init --preset [CODE] --template laravel
 ```
 
-Run the command from the root of your Laravel app.
+请在你的 Laravel 应用根目录运行这条命令。
 
-When asked to overwrite `components.json` and components, choose `Yes`.
+当系统询问是否覆盖 `components.json` 和 components 时，选择 `Yes`。
 
-### Add Components
+### 添加组件
 
-Add the `Switch` component to your project:
+向你的项目添加 `Switch` 组件：
 
 ```bash
 npx shadcn@latest add switch
 ```
 
-The command above will add the `Switch` component to `resources/js/components/ui/switch.tsx`. You can then import it like this:
+上面的命令会把 `Switch` 组件添加到 `resources/js/components/ui/switch.tsx`。之后你可以像这样导入它：
 
 ```tsx title="resources/js/pages/index.tsx" showLineNumbers {1,6}
 import { Switch } from "@/components/ui/switch"
@@ -109,29 +109,29 @@ export default MyPage
 </Steps>
 
 <div id="configure-with-cli" className="scroll-mt-24" />
-## Use the CLI
+## 使用 CLI
 
 <Steps>
 
-### Run the CLI
+### 运行 CLI
 
-Run the `shadcn` init command from the root of your Laravel app:
+从你的 Laravel 应用根目录运行 `shadcn` init 命令：
 
 ```bash
 npx shadcn@latest init
 ```
 
-When asked to overwrite `components.json` and components, choose `Yes`.
+当系统询问是否覆盖 `components.json` 和 components 时，选择 `Yes`。
 
-### Add Components
+### 添加组件
 
-Add the `Switch` component to your project:
+向你的项目添加 `Switch` 组件：
 
 ```bash
 npx shadcn@latest add switch
 ```
 
-The command above will add the `Switch` component to `resources/js/components/ui/switch.tsx`. You can then import it like this:
+上面的命令会把 `Switch` 组件添加到 `resources/js/components/ui/switch.tsx`。之后你可以像这样导入它：
 
 ```tsx title="resources/js/pages/index.tsx" showLineNumbers {1,6}
 import { Switch } from "@/components/ui/switch"

@@ -1,19 +1,19 @@
 ---
 title: Badge
-description: Displays a badge or a component that looks like a badge.
+description: 显示一个徽标，或一个看起来像徽标的组件。
 base: base
 component: true
 ---
 
 <ComponentPreview styleName="base-nova" name="badge-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,7 +27,7 @@ npx shadcn@latest add badge
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="badge"
@@ -35,7 +35,7 @@ npx shadcn@latest add badge
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add badge
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Badge } from "@/components/ui/badge"
@@ -53,49 +53,49 @@ import { Badge } from "@/components/ui/badge"
 <Badge variant="default | outline | secondary | destructive">Badge</Badge>
 ```
 
-## Examples
+## 示例
 
-### Variants
+### 变体
 
-Use the `variant` prop to change the variant of the badge.
+使用 `variant` 属性来改变徽标变体。
 
 <ComponentPreview styleName="base-nova" name="badge-variants" />
 
-### With Icon
+### 带图标
 
-You can render an icon inside the badge. Use `data-icon="inline-start"` to render the icon on the left and `data-icon="inline-end"` to render the icon on the right.
+你可以在徽标内部渲染图标。使用 `data-icon="inline-start"` 将图标显示在左侧，使用 `data-icon="inline-end"` 将图标显示在右侧。
 
 <ComponentPreview styleName="base-nova" name="badge-icon" />
 
-### With Spinner
+### 带加载指示器
 
-You can render a spinner inside the badge. Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` prop to the spinner.
+你可以在徽标内部渲染 spinner。记得给 spinner 添加 `data-icon="inline-start"` 或 `data-icon="inline-end"` 属性。
 
 <ComponentPreview styleName="base-nova" name="badge-spinner" />
 
-### Link
+### 链接
 
-Use the `render` prop to render a link as a badge.
+使用 `render` 属性将链接渲染成徽标。
 
 <ComponentPreview styleName="base-nova" name="badge-link" />
 
-### Custom Colors
+### 自定义颜色
 
-You can customize the colors of a badge by adding custom classes such as `bg-green-50 dark:bg-green-800` to the `Badge` component.
+你可以通过给 `Badge` 组件添加自定义类，例如 `bg-green-50 dark:bg-green-800`，来定制徽标颜色。
 
 <ComponentPreview styleName="base-nova" name="badge-colors" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="badge-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
 ### Badge
 
-The `Badge` component displays a badge or a component that looks like a badge.
+`Badge` 组件用于显示徽标，或看起来像徽标的组件。
 
 | Prop        | Type                                                                          | Default     |
 | ----------- | ----------------------------------------------------------------------------- | ----------- |

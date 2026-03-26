@@ -1,6 +1,6 @@
 ---
 title: Label
-description: Renders an accessible label associated with controls.
+description: 渲染一个与控件关联的、可访问的标签。
 base: base
 component: true
 links:
@@ -11,17 +11,16 @@ links:
 <ComponentPreview styleName="base-nova" name="label-demo" />
 
 <Callout>
-  For form fields, use the [Field](/docs/components/base/field) component which
-  includes built-in label, description, and error handling.
+  对于表单字段，请使用 [Field](/docs/components/base/field) 组件，它内置了标签、描述和错误处理。
 </Callout>
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -35,13 +34,13 @@ npx shadcn@latest add label
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="label"
@@ -49,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -57,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -67,10 +66,9 @@ import { Label } from "@/components/ui/label"
 <Label htmlFor="email">Your email address</Label>
 ```
 
-## Label in Field
+## Field 中的 Label
 
-For form fields, use the [Field](/docs/components/base/field) component which
-includes built-in `FieldLabel`, `FieldDescription`, and `FieldError` components.
+对于表单字段，请使用 [Field](/docs/components/base/field) 组件，它内置了 `FieldLabel`、`FieldDescription` 和 `FieldError` 组件。
 
 ```tsx
 <Field>
@@ -87,10 +85,10 @@ includes built-in `FieldLabel`, `FieldDescription`, and `FieldError` components.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="label-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Label](https://base-ui.com/react/components/label#api-reference) documentation for more information.
+更多信息请参见 [Base UI Label](https://base-ui.com/react/components/label#api-reference) 文档。

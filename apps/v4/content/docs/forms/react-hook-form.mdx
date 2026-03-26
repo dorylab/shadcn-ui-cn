@@ -1,43 +1,40 @@
 ---
 title: React Hook Form
-description: Build forms in React using React Hook Form and Zod.
+description: 使用 React Hook Form 和 Zod 在 React 中构建表单。
 links:
   doc: https://react-hook-form.com
 ---
 
 import { InfoIcon } from "lucide-react"
 
-In this guide, we will take a look at building forms with React Hook Form. We'll cover building forms with the `<Field />` component, adding schema validation using Zod, error handling, accessibility, and more.
+本指南将介绍如何使用 React Hook Form 构建表单。我们会讲到如何使用 `<Field />` 组件构建表单、如何使用 Zod 添加 schema 校验、错误处理、可访问性等内容。
 
-## Demo
+## 演示
 
-We are going to build the following form. It has a simple text input and a textarea. On submit, we'll validate the form data and display any errors.
+我们将构建下面这个表单。它包含一个简单的文本输入框和一个文本域。提交时，我们会校验表单数据并显示任何错误。
 
 <Callout icon={<InfoIcon />}>
-  **Note:** For the purpose of this demo, we have intentionally disabled browser
-  validation to show how schema validation and form errors work in React Hook
-  Form. It is recommended to add basic browser validation in your production
-  code.
+  **注意：** 为了演示效果，我们故意禁用了浏览器校验，以展示在 React Hook Form 中 schema 校验和表单错误是如何工作的。建议你在生产代码中添加基础的浏览器校验。
 </Callout>
 
 <ComponentPreview
   name="form-rhf-demo"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
-## Approach
+## 思路
 
-This form leverages React Hook Form for performant, flexible form handling. We'll build our form using the `<Field />` component, which gives you **complete flexibility over the markup and styling**.
+这个表单利用 React Hook Form 提供高性能且灵活的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它让你对 **标记和样式拥有完全的灵活性**。
 
-- Uses React Hook Form's `useForm` hook for form state management.
-- `<Controller />` component for controlled inputs.
-- `<Field />` components for building accessible forms.
-- Client-side validation using Zod with `zodResolver`.
+- 使用 React Hook Form 的 `useForm` hook 来管理表单状态。
+- 使用 `<Controller />` 组件处理受控输入。
+- 使用 `<Field />` 组件构建可访问的表单。
+- 使用 Zod 和 `zodResolver` 进行客户端校验。
 
-## Anatomy
+## 结构
 
-Here's a basic example of a form using the `<Controller />` component from React Hook Form and the `<Field />` component.
+下面是一个使用 React Hook Form 的 `<Controller />` 组件和 `<Field />` 组件的基础表单示例。
 
 ```tsx showLineNumbers {5-18}
 <Controller
@@ -62,16 +59,14 @@ Here's a basic example of a form using the `<Controller />` component from React
 />
 ```
 
-## Form
+## 表单
 
-### Create a form schema
+### 创建表单 schema
 
-We'll start by defining the shape of our form using a Zod schema.
+首先，我们使用 Zod schema 来定义表单的结构。
 
 <Callout icon={<InfoIcon />}>
-  **Note:** This example uses `zod v3` for schema validation, but you can
-  replace it with any other Standard Schema validation library supported by
-  React Hook Form.
+  **注意：** 这个示例使用 `zod v3` 做 schema 校验，不过你也可以把它替换成 React Hook Form 支持的其他 Standard Schema 校验库。
 </Callout>
 
 ```tsx showLineNumbers title="form.tsx"
@@ -89,9 +84,9 @@ const formSchema = z.object({
 })
 ```
 
-### Set up the form
+### 配置表单
 
-Next, we'll use the `useForm` hook from React Hook Form to create our form instance. We'll also add the Zod resolver to validate the form data.
+接下来，我们使用 React Hook Form 的 `useForm` hook 创建表单实例。同时加入 Zod resolver 来校验表单数据。
 
 ```tsx showLineNumbers title="form.tsx" {17-23}
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -119,40 +114,40 @@ export function BugReportForm() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    // Do something with the form values.
+    // 对表单值做一些处理。
     console.log(data)
   }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       {/* ... */}
-      {/* Build the form here */}
+      {/* 在这里构建表单 */}
       {/* ... */}
     </form>
   )
 }
 ```
 
-### Build the form
+### 构建表单
 
-We can now build the form using the `<Controller />` component from React Hook Form and the `<Field />` component.
+现在我们可以使用 React Hook Form 的 `<Controller />` 组件和 `<Field />` 组件来构建表单。
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-rhf-demo.tsx"
   title="form.tsx"
 />
 
-### Done
+### 完成
 
-That's it. You now have a fully accessible form with client-side validation.
+就这样。现在你已经有了一个带客户端校验、完全可访问的表单。
 
-When you submit the form, the `onSubmit` function will be called with the validated form data. If the form data is invalid, React Hook Form will display the errors next to each field.
+提交表单时，`onSubmit` 函数会接收到已校验的表单数据。如果表单数据无效，React Hook Form 会在每个字段旁边显示错误。
 
-## Validation
+## 校验
 
-### Client-side Validation
+### 客户端校验
 
-React Hook Form validates your form data using the Zod schema. Define a schema and pass it to the `resolver` option of the `useForm` hook.
+React Hook Form 会使用 Zod schema 校验你的表单数据。定义一个 schema，并把它传给 `useForm` hook 的 `resolver` 选项。
 
 ```tsx showLineNumbers title="example-form.tsx" {5-8,12}
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -229,7 +224,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 
 <ComponentPreview
   name="form-rhf-input"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -256,7 +251,7 @@ For simple text inputs, spread the `field` object onto the input.
 
 <ComponentPreview
   name="form-rhf-textarea"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -274,7 +269,7 @@ For textarea fields, spread the `field` object onto the textarea.
         id="form-rhf-textarea-about"
         aria-invalid={fieldState.invalid}
         placeholder="I'm a software engineer..."
-        className="min-h-[120px]"
+        className="min-h-30"
       />
       <FieldDescription>
         Tell us more about yourself. This will be used to help us personalize
@@ -293,7 +288,7 @@ For textarea fields, spread the `field` object onto the textarea.
 
 <ComponentPreview
   name="form-rhf-select"
-  className="sm:[&_.preview]:h-[500px]"
+  className="sm:[&_.preview]:h-125"
   chromeLessOnMobile
 />
 
@@ -320,7 +315,7 @@ For textarea fields, spread the `field` object onto the textarea.
         <SelectTrigger
           id="form-rhf-select-language"
           aria-invalid={fieldState.invalid}
-          className="min-w-[120px]"
+          className="min-w-30"
         >
           <SelectValue placeholder="Select" />
         </SelectTrigger>
@@ -342,7 +337,7 @@ For textarea fields, spread the `field` object onto the textarea.
 
 <ComponentPreview
   name="form-rhf-checkbox"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -397,7 +392,7 @@ For textarea fields, spread the `field` object onto the textarea.
 
 <ComponentPreview
   name="form-rhf-radiogroup"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -445,7 +440,7 @@ For textarea fields, spread the `field` object onto the textarea.
 
 <ComponentPreview
   name="form-rhf-switch"
-  className="sm:[&_.preview]:h-[500px]"
+  className="sm:[&_.preview]:h-125"
   chromeLessOnMobile
 />
 
@@ -482,7 +477,7 @@ Here is an example of a more complex form with multiple fields and validation.
 
 <ComponentPreview
   name="form-rhf-complex"
-  className="sm:[&_.preview]:h-[1300px]"
+  className="sm:[&_.preview]:h-325"
   chromeLessOnMobile
 />
 
@@ -502,7 +497,7 @@ React Hook Form provides a `useFieldArray` hook for managing dynamic array field
 
 <ComponentPreview
   name="form-rhf-array"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -574,9 +569,9 @@ Map over the `fields` array and use `<Controller />` for each item. **Make sure 
 ```
 
 ### Adding Items
-
+### 校验模式
 Use the `append` method to add new items to the array.
-
+React Hook Form 支持不同的校验模式。
 ```tsx showLineNumbers title="form.tsx"
 <Button
   type="button"
@@ -585,14 +580,21 @@ Use the `append` method to add new items to the array.
   onClick={() => append({ address: "" })}
   disabled={fields.length >= 5}
 >
+| 模式          | 描述                                                     |
+| ------------- | -------------------------------------------------------- |
+| `"onChange"`  | 每次变化时触发校验。                                     |
+| `"onBlur"`    | 失焦时触发校验。                                         |
+| `"onSubmit"`  | 提交时触发校验（默认）。                                 |
+| `"onTouched"` | 第一次失焦后触发，之后每次变化都触发。                   |
+| `"all"`       | 失焦和变化时都触发校验。                                 |
   Add Email Address
 </Button>
 ```
 
-### Removing Items
+使用 `<FieldError />` 在字段旁边显示错误。为了样式和可访问性：
 
-Use the `remove` method to remove items from the array. Add the remove button conditionally.
-
+- 给 `<Field />` 组件添加 `data-invalid` 属性。
+- 给表单控件添加 `aria-invalid` 属性，例如 `<Input />`、`<SelectTrigger />`、`<Checkbox />` 等。
 ```tsx showLineNumbers title="form.tsx"
 {
   fields.length > 1 && (
@@ -600,16 +602,16 @@ Use the `remove` method to remove items from the array. Add the remove button co
       <InputGroupButton
         type="button"
         variant="ghost"
-        size="icon-xs"
-        onClick={() => remove(index)}
+- 对于输入框字段，把 `field` 对象展开到 `<Input />` 组件上。
+- 要显示错误，请给 `<Input />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
         aria-label={`Remove email ${index + 1}`}
-      >
+对于简单文本输入框，把 `field` 对象展开到输入框上。
         <XIcon />
       </InputGroupButton>
     </InputGroupAddon>
   )
-}
-```
+- 对于文本域字段，把 `field` 对象展开到 `<Textarea />` 组件上。
+- 要显示错误，请给 `<Textarea />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 ### Array Validation
 
