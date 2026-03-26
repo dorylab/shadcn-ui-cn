@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Command menu for search and quick actions.
+description: 用于搜索和快速操作的命令菜单。
 base: base
 component: true
 links:
@@ -11,20 +11,20 @@ links:
   styleName="base-nova"
   name="command-demo"
   align="start"
-  previewClassName="h-[24.5rem]"
+  previewClassName="h-96"
 />
 
-## About
+## 关于
 
-The `<Command />` component uses the [`cmdk`](https://github.com/dip/cmdk) component by [Dip](https://www.dip.org/).
+`<Command />` 组件基于 [Dip](https://www.dip.org/) 的 [`cmdk`](https://github.com/dip/cmdk) 组件。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -38,13 +38,13 @@ npx shadcn@latest add command
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install cmdk
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="command"
@@ -52,7 +52,7 @@ npm install cmdk
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -60,7 +60,7 @@ npm install cmdk
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -78,60 +78,60 @@ import {
 
 ```tsx showLineNumbers
 <Command className="max-w-sm rounded-lg border">
-  <CommandInput placeholder="Type a command or search..." />
+  <CommandInput placeholder="输入命令或搜索..." />
   <CommandList>
-    <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Suggestions">
-      <CommandItem>Calendar</CommandItem>
-      <CommandItem>Search Emoji</CommandItem>
-      <CommandItem>Calculator</CommandItem>
+    <CommandEmpty>未找到结果。</CommandEmpty>
+    <CommandGroup heading="建议">
+      <CommandItem>日历</CommandItem>
+      <CommandItem>搜索表情</CommandItem>
+      <CommandItem>计算器</CommandItem>
     </CommandGroup>
     <CommandSeparator />
-    <CommandGroup heading="Settings">
-      <CommandItem>Profile</CommandItem>
-      <CommandItem>Billing</CommandItem>
-      <CommandItem>Settings</CommandItem>
+    <CommandGroup heading="设置">
+      <CommandItem>个人资料</CommandItem>
+      <CommandItem>账单</CommandItem>
+      <CommandItem>设置</CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A simple command menu in a dialog.
+一个位于对话框中的简单命令菜单。
 
 <ComponentPreview styleName="base-nova" name="command-basic" />
 
-### Shortcuts
+### 快捷键
 
 <ComponentPreview styleName="base-nova" name="command-shortcuts" />
 
-### Groups
+### 分组
 
-A command menu with groups, icons and separators.
+一个包含分组、图标和分隔线的命令菜单。
 
 <ComponentPreview styleName="base-nova" name="command-groups" />
 
-### Scrollable
+### 可滚动
 
-Scrollable command menu with multiple items.
+一个包含多个项目、可滚动的命令菜单。
 
 <ComponentPreview styleName="base-nova" name="command-scrollable" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
   name="command-rtl"
   direction="rtl"
   align="start"
-  previewClassName="h-[24.5rem]"
+  previewClassName="h-96"
 />
 
-## API Reference
+## API 参考
 
-See the [cmdk](https://github.com/dip/cmdk) documentation for more information.
+更多信息请参见 [cmdk](https://github.com/dip/cmdk) 文档。

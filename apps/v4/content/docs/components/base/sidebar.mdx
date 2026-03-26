@@ -239,7 +239,7 @@ export function AppSidebar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton>
-              Select Workspace
+              选择工作区
               <ChevronDown className="ml-auto" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
@@ -257,7 +257,7 @@ export function AppSidebar() {
 
 ## SidebarFooter
 
-Use the `SidebarFooter` component to add a sticky footer to the sidebar.
+使用 `SidebarFooter` 组件为侧边栏添加一个固定页脚。
 
 ```tsx showLineNumbers
 <Sidebar>
@@ -275,7 +275,7 @@ Use the `SidebarFooter` component to add a sticky footer to the sidebar.
 
 ## SidebarContent
 
-The `SidebarContent` component is used to wrap the content of the sidebar. This is where you add your `SidebarGroup` components. It is scrollable.
+`SidebarContent` 组件用于包裹侧边栏内容。你应在这里添加 `SidebarGroup` 组件。它是可滚动的。
 
 ```tsx showLineNumbers
 <Sidebar>
@@ -288,15 +288,15 @@ The `SidebarContent` component is used to wrap the content of the sidebar. This 
 
 ## SidebarGroup
 
-Use the `SidebarGroup` component to create a section within the sidebar.
+使用 `SidebarGroup` 组件在侧边栏中创建一个分区。
 
 A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optional `SidebarGroupAction`.
 
 ```tsx showLineNumbers
 <SidebarGroup>
-  <SidebarGroupLabel>Application</SidebarGroupLabel>
+  <SidebarGroupLabel>应用</SidebarGroupLabel>
   <SidebarGroupAction>
-    <Plus /> <span className="sr-only">Add Project</span>
+    <Plus /> <span className="sr-only">添加项目</span>
   </SidebarGroupAction>
   <SidebarGroupContent></SidebarGroupContent>
 </SidebarGroup>
@@ -309,7 +309,7 @@ To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
   <SidebarGroup>
     <SidebarGroupLabel asChild>
       <CollapsibleTrigger>
-        Help
+        帮助
         <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
       </CollapsibleTrigger>
     </SidebarGroupLabel>
@@ -322,20 +322,20 @@ To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
 
 ## SidebarMenu
 
-The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
+`SidebarMenu` 组件用于在 `SidebarGroup` 内构建菜单。
 
 <Image
   src="/images/sidebar-menu.png"
   width="716"
   height="420"
-  alt="Sidebar Menu"
+  alt="侧边栏菜单"
   className="mt-6 w-full overflow-hidden rounded-lg border dark:hidden"
 />
 <Image
   src="/images/sidebar-menu-dark.png"
   width="716"
   height="420"
-  alt="Sidebar Menu"
+  alt="侧边栏菜单"
   className="mt-6 hidden w-full overflow-hidden rounded-lg border dark:block"
 />
 
@@ -356,11 +356,11 @@ The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
 
 ## SidebarMenuButton
 
-The `SidebarMenuButton` component is used to render a menu button within a `SidebarMenuItem`.
+`SidebarMenuButton` 组件用于在 `SidebarMenuItem` 内渲染菜单按钮。
 
-By default, the `SidebarMenuButton` renders a button but you can use the `asChild` prop to render a different component such as a `Link` or an `a` tag.
+默认情况下，`SidebarMenuButton` 会渲染一个按钮，但你可以使用 `asChild` 属性来渲染其他组件，例如 `Link` 或 `a` 标签。
 
-Use the `isActive` prop to mark a menu item as active.
+使用 `isActive` 属性将菜单项标记为激活状态。
 
 ```tsx showLineNumbers
 <SidebarMenuButton asChild isActive>
@@ -370,25 +370,25 @@ Use the `isActive` prop to mark a menu item as active.
 
 ## SidebarMenuAction
 
-The `SidebarMenuAction` component is used to render a menu action within a `SidebarMenuItem`.
+`SidebarMenuAction` 组件用于在 `SidebarMenuItem` 内渲染菜单操作。
 
 ```tsx showLineNumbers
 <SidebarMenuItem>
-  <SidebarMenuButton asChild>
-    <a href="#">
-      <Home />
-      <span>Home</span>
-    </a>
-  </SidebarMenuButton>
+      <SidebarMenuButton asChild>
+        <a href="#">
+          <Home />
+          <span>主页</span>
+        </a>
+      </SidebarMenuButton>
   <SidebarMenuAction>
-    <Plus /> <span className="sr-only">Add Project</span>
+    <Plus /> <span className="sr-only">添加项目</span>
   </SidebarMenuAction>
 </SidebarMenuItem>
 ```
 
 ## SidebarMenuSub
 
-The `SidebarMenuSub` component is used to render a submenu within a `SidebarMenu`.
+`SidebarMenuSub` 组件用于在 `SidebarMenu` 内渲染子菜单。
 
 ```tsx showLineNumbers
 <SidebarMenuItem>
@@ -403,7 +403,7 @@ The `SidebarMenuSub` component is used to render a submenu within a `SidebarMenu
 
 ## SidebarMenuBadge
 
-The `SidebarMenuBadge` component is used to render a badge within a `SidebarMenuItem`.
+`SidebarMenuBadge` 组件用于在 `SidebarMenuItem` 内渲染徽标。
 
 ```tsx showLineNumbers
 <SidebarMenuItem>
@@ -414,7 +414,7 @@ The `SidebarMenuBadge` component is used to render a badge within a `SidebarMenu
 
 ## SidebarMenuSkeleton
 
-The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarMenu`.
+`SidebarMenuSkeleton` 组件用于为 `SidebarMenu` 渲染骨架屏。
 
 ```tsx showLineNumbers
 <SidebarMenu>
@@ -428,7 +428,7 @@ The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarM
 
 ## SidebarTrigger
 
-Use the `SidebarTrigger` component to render a button that toggles the sidebar.
+使用 `SidebarTrigger` 组件渲染一个用于切换侧边栏的按钮。
 
 ```tsx showLineNumbers
 import { useSidebar } from "@/components/ui/sidebar"
@@ -436,13 +436,13 @@ import { useSidebar } from "@/components/ui/sidebar"
 export function CustomTrigger() {
   const { toggleSidebar } = useSidebar()
 
-  return <button onClick={toggleSidebar}>Toggle Sidebar</button>
+  return <button onClick={toggleSidebar}>切换侧边栏</button>
 }
 ```
 
 ## SidebarRail
 
-The `SidebarRail` component is used to render a rail within a `Sidebar`. This rail can be used to toggle the sidebar.
+`SidebarRail` 组件用于在 `Sidebar` 内渲染一个轨道。这个轨道可用于切换侧边栏。
 
 ```tsx showLineNumbers
 <Sidebar>
@@ -455,9 +455,9 @@ The `SidebarRail` component is used to render a rail within a `Sidebar`. This ra
 </Sidebar>
 ```
 
-## Controlled Sidebar
+## 受控侧边栏
 
-Use the `open` and `onOpenChange` props to control the sidebar.
+使用 `open` 和 `onOpenChange` 属性来控制侧边栏。
 
 ```tsx showLineNumbers
 export function AppSidebar() {
@@ -471,9 +471,9 @@ export function AppSidebar() {
 }
 ```
 
-## Theming
+## 主题
 
-We use the following CSS variables to theme the sidebar.
+我们使用以下 CSS 变量为侧边栏设置主题。
 
 ```css
 @layer base {
@@ -501,9 +501,9 @@ We use the following CSS variables to theme the sidebar.
 }
 ```
 
-## Styling
+## 样式
 
-Here are some tips for styling the sidebar based on different states.
+以下是根据不同状态为侧边栏设置样式的一些建议。
 
 ```tsx
 <Sidebar collapsible="icon">
@@ -522,22 +522,22 @@ Here are some tips for styling the sidebar based on different states.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 {/* prettier-ignore */}
 <Button asChild size="sm" className="mt-6">
-  <a href="/view/base-nova/sidebar-rtl" target="_blank">View RTL Sidebar <ExternalLinkIcon /></a>
+  <a href="/view/base-nova/sidebar-rtl" target="_blank">查看 RTL 侧边栏 <ExternalLinkIcon /></a>
 </Button>
 
-## Changelog
+## 更新日志
 
-### RTL Support
+### RTL 支持
 
-If you're upgrading from a previous version of the `Sidebar` component, you'll need to apply the following updates to add RTL support:
+如果你正在从旧版本的 `Sidebar` 组件升级，则需要应用以下更新来添加 RTL 支持：
 
 <Steps>
 
-<Step>Add `dir` prop to Sidebar component.</Step>
+<Step>为 Sidebar 组件添加 `dir` 属性。</Step>
 
 Add `dir` to the destructured props and pass it to `SheetContent` for mobile:
 
@@ -568,7 +568,7 @@ Then pass it to `SheetContent` in the mobile view:
       data-mobile="true"
 ```
 
-<Step>Add `data-side` attribute to sidebar container.</Step>
+<Step>为侧边栏容器添加 `data-side` 属性。</Step>
 
 Add `data-side={side}` to the sidebar container element:
 
@@ -579,7 +579,7 @@ Add `data-side={side}` to the sidebar container element:
     className={cn(
 ```
 
-<Step>Update sidebar container positioning classes.</Step>
+<Step>更新侧边栏容器的定位类。</Step>
 
 Replace JavaScript ternary conditional classes with CSS data attribute selectors:
 
@@ -592,7 +592,7 @@ Replace JavaScript ternary conditional classes with CSS data attribute selectors
 +   "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex data-[side=left]:left-0 data-[side=right]:right-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
 ```
 
-<Step>Update SidebarRail positioning classes.</Step>
+<Step>更新 SidebarRail 的定位类。</Step>
 
 Update the `SidebarRail` component to use physical positioning for the rail:
 
@@ -602,7 +602,7 @@ Update the `SidebarRail` component to use physical positioning for the rail:
 +   "hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 ltr:-translate-x-1/2 rtl:-translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-0.5 sm:flex",
 ```
 
-<Step>Add RTL flip to SidebarTrigger icon.</Step>
+<Step>为 SidebarTrigger 图标添加 RTL 翻转。</Step>
 
 Add `className="rtl:rotate-180"` to the icon in `SidebarTrigger` to flip it in RTL mode:
 
@@ -610,7 +610,7 @@ Add `className="rtl:rotate-180"` to the icon in `SidebarTrigger` to flip it in R
   <Button ...>
 -   <PanelLeftIcon />
 +   <PanelLeftIcon className="rtl:rotate-180" />
-    <span className="sr-only">Toggle Sidebar</span>
+    <span className="sr-only">切换侧边栏</span>
   </Button>
 ```
 
@@ -619,9 +619,9 @@ Add `className="rtl:rotate-180"` to the icon in `SidebarTrigger` to flip it in R
 After applying these changes, you can use the `dir` prop to set the direction:
 
 ```tsx
-<Sidebar dir="rtl" side="right">
+  <Sidebar dir="rtl" side="right">
   {/* ... */}
 </Sidebar>
 ```
 
-The sidebar will correctly position itself and handle interactions in both LTR and RTL layouts.
+侧边栏将能够在 LTR 和 RTL 布局中正确定位并处理交互。

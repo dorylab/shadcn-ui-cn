@@ -1,34 +1,32 @@
 ---
 title: Chart
-description: Beautiful charts. Built using Recharts. Copy and paste into your apps.
+description: 漂亮的图表。基于 Recharts 构建，可直接复制到你的应用中。
 base: base
 component: true
 ---
 
 <Callout className="mt-4">
 
-**Updated:** The `chart` component now uses Recharts v3. If you're upgrading existing chart code, see [Updating to Recharts v3](#updating-to-recharts-v3).
+**更新：** `chart` 组件现已使用 Recharts v3。如果你正在升级现有图表代码，请参见 [升级到 Recharts v3](#updating-to-recharts-v3)。
 
 </Callout>
 
 <ComponentPreview
   styleName="base-nova"
   name="chart-demo"
-  className="theme-blue [&_.preview]:h-auto [&_.preview]:p-0 [&_.preview]:lg:min-h-[404px] [&_.preview>div]:w-full [&_.preview>div]:border-none [&_.preview>div]:shadow-none"
+  className="theme-blue [&_.preview]:h-auto [&_.preview]:p-0 [&_.preview]:lg:min-h-101 [&_.preview>div]:w-full [&_.preview>div]:border-none [&_.preview>div]:shadow-none"
   hideCode
 />
 
-Introducing **Charts**. A collection of chart components that you can copy and paste into your apps.
+推出 **Charts**。这是一组可以直接复制到应用中的图表组件。
+Charts 的设计目标是开箱即用也很好看。它们能与其他组件良好协作，并且可以完全自定义以适配你的项目。
+[浏览 Charts 库](/charts)。
 
-Charts are designed to look great out of the box. They work well with the other components and are fully customizable to fit your project.
+## 组件
 
-[Browse the Charts Library](/charts).
+我们在底层使用 [Recharts](https://recharts.org/)。
 
-## Component
-
-We use [Recharts](https://recharts.org/) under the hood.
-
-We designed the `chart` component with composition in mind. **You build your charts using Recharts components and only bring in custom components, such as `ChartTooltip`, when and where you need it**.
+我们在设计 `chart` 组件时遵循组合思路。**你使用 Recharts 组件来构建图表，只在需要时引入自定义组件，例如 `ChartTooltip`**。
 
 ```tsx showLineNumbers /ChartContainer/ /ChartTooltipContent/
 import { Bar, BarChart } from "recharts"
@@ -47,26 +45,25 @@ export function MyChart() {
 }
 ```
 
-We do not wrap Recharts. This means you're not locked into an abstraction. When a new Recharts version is released, you can follow the official upgrade path to upgrade your charts.
+我们不会对 Recharts 再做一层包装。这意味着你不会被某种抽象锁死。当新的 Recharts 版本发布时，你可以按照官方升级路径来升级图表。
+**组件属于你自己**。
 
-**The components are yours**.
+## 更新到 Recharts v3
 
-## Updating to Recharts v3
+如果你要将旧版图表代码升级到 Recharts v3：
 
-If you're updating older chart code to Recharts v3:
+- 当你从 CSS 变量中引用图表 token 时，使用 `var(--chart-1)`，而不是 `hsl(var(--chart-1))`。
+- `ChartTooltip.defaultIndex` 只用于 tooltip 的初始状态。请把持久的激活状态保留在你自己的图表状态中。
+- 当父级 `<BarChart>` 已经定义了布局时，移除 `<Bar>` 上的 `layout`。
+- 在 `ChartContainer` 上保留高度、`min-h-*` 或 `aspect-*`，这样 `ResponsiveContainer` 才能在首次渲染时进行测量。
 
-- Use `var(--chart-1)` instead of `hsl(var(--chart-1))` when you reference chart tokens from your CSS variables.
-- Use `ChartTooltip.defaultIndex` for initial tooltip state only. Keep persistent active shapes in your own chart state.
-- Remove `layout` from `<Bar>` when the parent `<BarChart>` already defines it.
-- Keep a height, `min-h-*`, or `aspect-*` on `ChartContainer` so `ResponsiveContainer` can measure on first render.
-
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -80,13 +77,13 @@ npx shadcn@latest add chart
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install recharts
 ```
 
-<Step>Copy and paste the following code into `components/ui/chart.tsx`.</Step>
+<Step>将以下代码复制并粘贴到 `components/ui/chart.tsx`。</Step>
 
 <ComponentSource
   name="chart"
@@ -94,7 +91,7 @@ npm install recharts
   styleName="base-nova"
 />
 
-<Step>Add the following colors to your CSS file</Step>
+<Step>将以下颜色添加到你的 CSS 文件中。</Step>
 
 ```css title="app/globals.css" showLineNumbers
 @layer base {
@@ -122,59 +119,59 @@ npm install recharts
 
 </CodeTabs>
 
-## Your First Chart
+## 你的第一个图表
 
-Let's build your first chart. We'll build a bar chart, add a grid, axis, tooltip and legend.
+让我们来构建你的第一个图表。我们会创建一个柱状图，并添加网格、坐标轴、tooltip 和图例。
 
 <Steps>
 
-<Step>Start by defining your data</Step>
+<Step>先定义你的数据</Step>
 
-The following data represents the number of desktop and mobile users for each month.
+下面的数据表示每个月桌面端和移动端用户的数量。
 
 <Callout className="mt-4">
 
-**Note:** Your data can be in any shape. You are not limited to the shape of the data below. Use the `dataKey` prop to map your data to the chart.
+**注意：** 你的数据可以是任意结构。你不必局限于下面示例的数据形状。使用 `dataKey` 属性可以将数据映射到图表。
 
 </Callout>
 
 ```tsx title="components/example-chart.tsx" showLineNumbers
 const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
+  { month: "一月", desktop: 186, mobile: 80 },
+  { month: "二月", desktop: 305, mobile: 200 },
+  { month: "三月", desktop: 237, mobile: 120 },
+  { month: "四月", desktop: 73, mobile: 190 },
+  { month: "五月", desktop: 209, mobile: 130 },
+  { month: "六月", desktop: 214, mobile: 140 },
 ]
 ```
 
-<Step>Define your chart config</Step>
+<Step>定义你的图表配置</Step>
 
-The chart config holds configuration for the chart. This is where you place human-readable strings, such as labels, icons and color tokens for theming.
+图表配置用于保存图表的配置。你可以在这里放置人类可读字符串，例如标签、图标和用于主题化的颜色 token。
 
 ```tsx title="components/example-chart.tsx" showLineNumbers
 import { type ChartConfig } from "@/components/ui/chart"
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "桌面端",
     color: "#2563eb",
   },
   mobile: {
-    label: "Mobile",
+    label: "移动端",
     color: "#60a5fa",
   },
 } satisfies ChartConfig
 ```
 
-<Step>Build your chart</Step>
+<Step>构建你的图表</Step>
 
-You can now build your chart using Recharts components.
+现在你可以使用 Recharts 组件来构建图表了。
 
 <Callout className="mt-4 bg-amber-50 border-amber-200 dark:bg-amber-950/50 dark:border-amber-950">
 
-**Important:** Remember to set a `min-h-[VALUE]` on the `ChartContainer` component. This is required for the chart to be responsive.
+**重要：** 记得在 `ChartContainer` 组件上设置 `min-h-[VALUE]`。这是图表具备响应式所必需的。
 
 </Callout>
 
@@ -186,22 +183,22 @@ You can now build your chart using Recharts components.
 
 </Steps>
 
-### Add a Grid
+### 添加网格
 
-Let's add a grid to the chart.
+让我们给图表添加网格。
 
 <Steps className="mb-0 pt-2">
 
-<Step>Import the `CartesianGrid` component.</Step>
+<Step>导入 `CartesianGrid` 组件。</Step>
 
 ```tsx /CartesianGrid/
 import { Bar, BarChart, CartesianGrid } from "recharts"
 ```
 
-<Step>Add the `CartesianGrid` component to your chart.</Step>
+<Step>将 `CartesianGrid` 组件添加到你的图表中。</Step>
 
 ```tsx showLineNumbers {3}
-<ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+<ChartContainer config={chartConfig} className="min-h-50 w-full">
   <BarChart accessibilityLayer data={chartData}>
     <CartesianGrid vertical={false} />
     <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
@@ -218,22 +215,23 @@ import { Bar, BarChart, CartesianGrid } from "recharts"
 
 </Steps>
 
-### Add an Axis
 
-To add an x-axis to the chart, we'll use the `XAxis` component.
+### 添加坐标轴
+
+要给图表添加 x 轴，我们会使用 `XAxis` 组件。
 
 <Steps className="mb-0 pt-2">
 
-<Step>Import the `XAxis` component.</Step>
+<Step>导入 `XAxis` 组件。</Step>
 
 ```tsx /XAxis/
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 ```
 
-<Step>Add the `XAxis` component to your chart.</Step>
+<Step>将 `XAxis` 组件添加到你的图表中。</Step>
 
 ```tsx showLineNumbers {4-10}
-<ChartContainer config={chartConfig} className="h-[200px] w-full">
+<ChartContainer config={chartConfig} className="h-50 w-full">
   <BarChart accessibilityLayer data={chartData}>
     <CartesianGrid vertical={false} />
     <XAxis
@@ -257,15 +255,15 @@ import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 </Steps>
 
-### Add Tooltip
+### 添加 Tooltip
 
-So far we've only used components from Recharts. They look great out of the box thanks to some customization in the `chart` component.
+到目前为止，我们只使用了 Recharts 的组件。得益于 `chart` 组件中的一些自定义，它们开箱即用就很好看。
 
-To add a tooltip, we'll use the custom `ChartTooltip` and `ChartTooltipContent` components from `chart`.
+要添加 tooltip，我们会使用 `chart` 中的自定义 `ChartTooltip` 和 `ChartTooltipContent` 组件。
 
 <Steps className="mb-0 pt-2">
 
-<Step>Import the `ChartTooltip` and `ChartTooltipContent` components.</Step>
+<Step>导入 `ChartTooltip` 和 `ChartTooltipContent` 组件。</Step>
 
 ```tsx
 import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
@@ -274,7 +272,7 @@ import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 <Step>Add the components to your chart.</Step>
 
 ```tsx showLineNumbers {11}
-<ChartContainer config={chartConfig} className="h-[200px] w-full">
+<ChartContainer config={chartConfig} className="h-50 w-full">
   <BarChart accessibilityLayer data={chartData}>
     <CartesianGrid vertical={false} />
     <XAxis
@@ -297,17 +295,17 @@ import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
   previewClassName="h-80"
 />
 
-Hover to see the tooltips. Easy, right? Two components, and we've got a beautiful tooltip.
+悬停即可查看 tooltip。很简单吧？只用两个组件，我们就有了漂亮的 tooltip。
 
 </Steps>
 
-### Add Legend
+### 添加图例
 
-We'll do the same for the legend. We'll use the `ChartLegend` and `ChartLegendContent` components from `chart`.
+图例也同样处理。我们会使用 `chart` 中的 `ChartLegend` 和 `ChartLegendContent` 组件。
 
 <Steps className="mb-0 pt-2">
 
-<Step>Import the `ChartLegend` and `ChartLegendContent` components.</Step>
+<Step>导入 `ChartLegend` 和 `ChartLegendContent` 组件。</Step>
 
 ```tsx
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
@@ -316,7 +314,7 @@ import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 <Step>Add the components to your chart.</Step>
 
 ```tsx showLineNumbers {12}
-<ChartContainer config={chartConfig} className="h-[200px] w-full">
+<ChartContainer config={chartConfig} className="h-50 w-full">
   <BarChart accessibilityLayer data={chartData}>
     <CartesianGrid vertical={false} />
     <XAxis
@@ -342,19 +340,19 @@ import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 
 </Steps>
 
-Done. You've built your first chart! What's next?
+完成了。你已经构建出第一个图表了！接下来呢？
 
-- [Themes and Colors](/docs/components/chart#theming)
+- [主题和颜色](/docs/components/chart#theming)
 - [Tooltip](/docs/components/chart#tooltip)
-- [Legend](/docs/components/chart#legend)
+- [图例](/docs/components/chart#legend)
 
-## Chart Config
+## 图表配置
 
-The chart config is where you define the labels, icons and colors for a chart.
+图表配置用于定义图表的标签、图标和颜色。
 
-It is intentionally decoupled from chart data.
+它被刻意设计为与图表数据解耦。
 
-This allows you to share config and color tokens between charts. It can also work independently for cases where your data or color tokens live remotely or in a different format.
+这样你就可以在多个图表之间共享配置和颜色 token。即使你的数据或颜色 token 存放在远端，或者格式不同，它也能独立工作。
 
 ```tsx showLineNumbers /ChartConfig/
 import { Monitor } from "lucide-react"
@@ -365,9 +363,9 @@ const chartConfig = {
   desktop: {
     label: "Desktop",
     icon: Monitor,
-    // A color like 'hsl(220, 98%, 61%)' or 'var(--color-name)'
+    // 颜色可以是 'hsl(220, 98%, 61%)' 或 'var(--color-name)'
     color: "#2563eb",
-    // OR a theme object with 'light' and 'dark' keys
+    // 或者使用带有 'light' 和 'dark' 键的主题对象
     theme: {
       light: "#2563eb",
       dark: "#dc2626",
@@ -376,15 +374,15 @@ const chartConfig = {
 } satisfies ChartConfig
 ```
 
-## Theming
+## 主题化
 
-Charts have built-in support for theming. You can use css variables (recommended) or color values in any color format, such as hex, hsl or oklch.
+Charts 原生支持主题化。你可以使用 CSS 变量（推荐），也可以使用任意颜色格式的值，例如 hex、hsl 或 oklch。
 
-### CSS Variables
+### CSS 变量
 
 <Steps className="mb-0 pt-2">
 
-<Step>Define your colors in your css file</Step>
+<Step>在你的 CSS 文件中定义颜色</Step>
 
 ```css title="app/globals.css" showLineNumbers
 @layer base {
@@ -400,7 +398,7 @@ Charts have built-in support for theming. You can use css variables (recommended
 }
 ```
 
-<Step>Add the color to your `chartConfig`</Step>
+<Step>把颜色添加到你的 `chartConfig` 中</Step>
 
 ```tsx title="components/example-chart.tsx" showLineNumbers
 const chartConfig = {
@@ -417,9 +415,9 @@ const chartConfig = {
 
 </Steps>
 
-### hex, hsl or oklch
+### hex、hsl 或 oklch
 
-You can also define your colors directly in the chart config. Use the color format you prefer.
+你也可以直接在图表配置中定义颜色。使用你偏好的颜色格式即可。
 
 ```tsx title="components/example-chart.tsx" showLineNumbers
 const chartConfig = {
@@ -442,17 +440,17 @@ const chartConfig = {
 } satisfies ChartConfig
 ```
 
-### Using Colors
+### 使用颜色
 
-To use the theme colors in your chart, reference the colors using the format `var(--color-KEY)`.
+要在图表中使用主题颜色，请使用 `var(--color-KEY)` 格式引用颜色。
 
-#### Components
+#### 组件
 
 ```tsx
 <Bar dataKey="desktop" fill="var(--color-desktop)" />
 ```
 
-#### Chart Data
+#### 图表数据
 
 ```tsx title="components/example-chart.tsx" showLineNumbers
 const chartData = [
@@ -467,17 +465,17 @@ const chartData = [
 <LabelList className="fill-(--color-desktop)" />
 ```
 
-## Tooltip
+## 提示
 
-A chart tooltip contains a label, name, indicator and value. You can use a combination of these to customize your tooltip.
+图表提示包含标签、名称、指示器和值。你可以组合这些内容来自定义提示。
 
 <ComponentPreview styleName="base-nova" name="chart-tooltip" hideCode />
 
-You can turn on/off any of these using the `hideLabel`, `hideIndicator` props and customize the indicator style using the `indicator` prop.
+你可以通过 `hideLabel`、`hideIndicator` 属性控制这些内容的显示与隐藏，并通过 `indicator` 属性自定义指示器样式。
 
-Use `labelKey` and `nameKey` to use a custom key for the tooltip label and name.
+使用 `labelKey` 和 `nameKey` 可以为提示的标签和名称指定自定义键。
 
-Chart comes with the `<ChartTooltip>` and `<ChartTooltipContent>` components. You can use these two components to add custom tooltips to your chart.
+chart 提供了 `<ChartTooltip>` 和 `<ChartTooltipContent>` 组件。你可以用这两个组件为图表添加自定义提示。
 
 ```tsx title="components/example-chart.tsx"
 import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
@@ -487,25 +485,25 @@ import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 <ChartTooltip content={<ChartTooltipContent />} />
 ```
 
-### Props
+### 属性
 
-Use the following props to customize the tooltip.
+使用以下属性来自定义 tooltip。
 
 | Prop            | Type                     | Description                                  |
 | :-------------- | :----------------------- | :------------------------------------------- |
-| `labelKey`      | string                   | The config or data key to use for the label. |
-| `nameKey`       | string                   | The config or data key to use for the name.  |
-| `indicator`     | `dot` `line` or `dashed` | The indicator style for the tooltip.         |
-| `hideLabel`     | boolean                  | Whether to hide the label.                   |
-| `hideIndicator` | boolean                  | Whether to hide the indicator.               |
+| `labelKey`      | string                   | 用于标签的配置键或数据键。                   |
+| `nameKey`       | string                   | 用于名称的配置键或数据键。                   |
+| `indicator`     | `dot` `line` or `dashed` | tooltip 的指示器样式。                       |
+| `hideLabel`     | boolean                  | 是否隐藏标签。                               |
+| `hideIndicator` | boolean                  | 是否隐藏指示器。                             |
 
 ### Colors
 
-Colors are automatically referenced from the chart config.
+颜色会自动从图表配置中引用。
 
 ### Custom
 
-To use a custom key for tooltip label and names, use the `labelKey` and `nameKey` props.
+要为 tooltip 的标签和名称使用自定义键，请使用 `labelKey` 和 `nameKey` 属性。
 
 ```tsx showLineNumbers /browser/
 const chartData = [
@@ -515,7 +513,7 @@ const chartData = [
 
 const chartConfig = {
   visitors: {
-    label: "Total Visitors",
+    label: "总访问量",
   },
   chrome: {
     label: "Chrome",
@@ -534,11 +532,11 @@ const chartConfig = {
 />
 ```
 
-This will use `Total Visitors` for label and `Chrome` and `Safari` for the tooltip names.
+这样会将 `总访问量` 用作标签，并将 `Chrome` 和 `Safari` 用作 tooltip 名称。
 
-## Legend
+## 图例
 
-You can use the custom `<ChartLegend>` and `<ChartLegendContent>` components to add a legend to your chart.
+你可以使用自定义的 `<ChartLegend>` 和 `<ChartLegendContent>` 组件为图表添加图例。
 
 ```tsx title="components/example-chart.tsx"
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
@@ -550,11 +548,11 @@ import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 
 ### Colors
 
-Colors are automatically referenced from the chart config.
+颜色会自动从图表配置中引用。
 
 ### Custom
 
-To use a custom key for legend names, use the `nameKey` prop.
+要为图例名称使用自定义键，请使用 `nameKey` 属性。
 
 ```tsx showLineNumbers /browser/
 const chartData = [
@@ -578,13 +576,13 @@ const chartConfig = {
 <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
 ```
 
-This will use `Chrome` and `Safari` for the legend names.
+这样会将 `Chrome` 和 `Safari` 用作图例名称。
 
-## Accessibility
+## 无障碍
 
-You can turn on the `accessibilityLayer` prop to add an accessible layer to your chart.
+你可以开启 `accessibilityLayer` 属性，为图表添加无障碍层。
 
-This prop adds keyboard access and screen reader support to your charts.
+该属性会为图表添加键盘访问和屏幕阅读器支持。
 
 ```tsx title="components/example-chart.tsx"
 <LineChart accessibilityLayer />
@@ -592,7 +590,7 @@ This prop adds keyboard access and screen reader support to your charts.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"

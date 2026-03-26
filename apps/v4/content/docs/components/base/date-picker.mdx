@@ -13,7 +13,7 @@ Date Picker 由 `<Popover />` 和 `<Calendar />` 组件组合构成。
 
 请参见 [Popover](/docs/components/base/popover#installation) 和 [Calendar](/docs/components/base/calendar#installation) 组件的安装说明。
 
-## Usage
+## 使用
 
 ```tsx showLineNumbers title="components/example-date-picker.tsx"
 "use client"
@@ -46,7 +46,7 @@ export function DatePickerDemo() {
         }
       >
         <CalendarIcon />
-        {date ? format(date, "PPP") : <span>Pick a date</span>}
+        {date ? format(date, "PPP") : <span>选择日期</span>}
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar mode="single" selected={date} onSelect={setDate} />
