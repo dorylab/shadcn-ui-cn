@@ -17,12 +17,8 @@ export function FieldChoiceCard() {
     <div className="w-full max-w-md">
       <FieldGroup>
         <FieldSet>
-          <FieldLabel htmlFor="compute-environment-p8w">
-            Compute Environment
-          </FieldLabel>
-          <FieldDescription>
-            Select the compute environment for your cluster.
-          </FieldDescription>
+          <FieldLabel htmlFor="compute-environment-p8w">计算环境</FieldLabel>
+          <FieldDescription>为您的集群选择计算环境。</FieldDescription>
           <RadioGroup defaultValue="kubernetes">
             <FieldLabel htmlFor="kubernetes-r2h">
               <Field orientation="horizontal">
@@ -34,7 +30,7 @@ export function FieldChoiceCard() {
                 <FieldContent>
                   <FieldTitle>Kubernetes</FieldTitle>
                   <FieldDescription>
-                    Run GPU workloads on a K8s configured cluster.
+                    在已配置 K8s 的集群上运行 GPU 工作负载。
                   </FieldDescription>
                 </FieldContent>
               </Field>
@@ -44,12 +40,12 @@ export function FieldChoiceCard() {
                 <RadioGroupItem
                   value="vm"
                   id="vm-z4k"
-                  aria-label="Virtual Machine"
+                  aria-label="虚拟机"
                 />
                 <FieldContent>
-                  <FieldTitle>Virtual Machine</FieldTitle>
+                  <FieldTitle>虚拟机</FieldTitle>
                   <FieldDescription>
-                    Access a VM configured cluster to run workloads.
+                    访问已配置 VM 的集群以运行工作负载。
                   </FieldDescription>
                 </FieldContent>
               </Field>
