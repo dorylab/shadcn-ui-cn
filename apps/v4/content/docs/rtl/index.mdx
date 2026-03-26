@@ -1,9 +1,9 @@
 ---
 title: "RTL"
-description: "Right-to-left support for shadcn/ui components."
+description: "shadcn/ui 组件的从右到左支持。"
 ---
 
-shadcn/ui components have first-class support for right-to-left (RTL) layouts. Text alignment, positioning, and directional styles automatically adapt for languages like Arabic, Hebrew, and Persian.
+shadcn/ui 组件对从右到左（RTL）布局提供一等公民级支持。文本对齐、定位和方向性样式会自动适配阿拉伯语、希伯来语和波斯语等语言。
 
 <ComponentPreview
   styleName="base-nova"
@@ -11,15 +11,15 @@ shadcn/ui components have first-class support for right-to-left (RTL) layouts. T
   direction="rtl"
   previewClassName="h-auto"
   hideCode
-  caption="A card component in RTL mode."
+  caption="RTL 模式下的卡片组件。"
   className="mb-8"
 />
 
-When you install components, the CLI automatically transforms physical positioning classes to logical equivalents, so your components work seamlessly in both LTR and RTL contexts.
+当你安装组件时，CLI 会自动把物理定位类转换为逻辑等价类，因此你的组件可以在 LTR 和 RTL 两种上下文中无缝工作。
 
-## Get Started
+## 开始使用
 
-Select your framework to get started with RTL support.
+选择你的框架，开始使用 RTL 支持。
 
 <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6">
   <LinkedCard href="/docs/rtl/next">
@@ -61,42 +61,42 @@ Select your framework to get started with RTL support.
   </LinkedCard>
 </div>
 
-## How it works
+## 工作原理
 
-When you add components with `rtl: true` set in your `components.json`, the shadcn CLI automatically transforms classes and props to be RTL compatible:
+当你在 `components.json` 中为组件设置 `rtl: true` 时，shadcn CLI 会自动转换类名和属性，使其兼容 RTL：
 
-- Physical positioning classes like `left-*` and `right-*` are converted to logical equivalents like `start-*` and `end-*`.
-- Directional props are updated to use logical values.
-- Text alignment and spacing classes are adjusted accordingly.
-- Supported icons are automatically flipped using `rtl:rotate-180`.
+- `left-*` 和 `right-*` 这类物理定位类会转换为 `start-*` 和 `end-*` 这类逻辑等价类。
+- 方向性属性会更新为逻辑值。
+- 文本对齐和间距类会相应调整。
+- 支持的图标会使用 `rtl:rotate-180` 自动翻转。
 
-## Try it out
+## 试试看
 
-Click the link below to open a Next.js project with RTL support in v0.
+点击下面的链接，在 v0 中打开一个支持 RTL 的 Next.js 项目。
 
 [![Open in v0](https://v0.app/chat-static/button.svg)](https://v0.app/chat/api/open?url=https://github.com/shadcn-ui/next-template-rtl)
 
-## Supported Styles
+## 支持的样式
 
-Automatic RTL transformation via the CLI is only available for projects created using `shadcn create` with the new styles (`base-nova`, `radix-nova`, etc.).
+通过 CLI 进行的自动 RTL 转换，仅适用于使用 `shadcn create` 并采用新样式（`base-nova`、`radix-nova` 等）创建的项目。
 
-For other styles, see the [Migration Guide](#migrating-existing-components).
+其他样式请参考 [迁移指南](#migrating-existing-components)。
 
-## Font Recommendations
+## 字体建议
 
-For the best RTL experience, we recommend using fonts that have proper support for your target language. [Noto](https://fonts.google.com/noto) is a great font family for this and it pairs well with Inter and Geist.
+为了获得最佳的 RTL 体验，我们建议使用对目标语言有良好支持的字体。[Noto](https://fonts.google.com/noto) 是很好的字体家族，并且与 Inter 和 Geist 搭配得很好。
 
-See your framework's RTL guide under [Get Started](#get-started) for details on installing and configuring RTL fonts.
+有关 RTL 字体的安装和配置细节，请查看 [开始使用](#get-started) 下你所用框架的 RTL 指南。
 
-## Animations
+## 动画
 
-The CLI also handles animation classes, automatically transforming physical directional animations to their logical equivalents. For example, `slide-in-from-right` becomes `slide-in-from-end`.
+CLI 还会处理动画类，自动把物理方向动画转换为逻辑等价形式。例如，`slide-in-from-right` 会变成 `slide-in-from-end`。
 
-This ensures animations like dropdowns, popovers, and tooltips animate in the correct direction based on the document's text direction.
+这样可以确保下拉菜单、浮层和工具提示等动画，会根据文档文本方向朝正确的方向播放。
 
-**A note on tw-animate-css:**
+**关于 tw-animate-css 的说明：**
 
-There is a [known issue](https://github.com/Wombosvideo/tw-animate-css/issues/67) with the `tw-animate-css` library where the logical slide utilities are not working as expected. For now, make sure you pass in the `dir` prop to portal elements.
+`tw-animate-css` 库存在一个[已知问题](https://github.com/Wombosvideo/tw-animate-css/issues/67)，逻辑滑入工具类目前没有按预期工作。暂时请务必把 `dir` 属性传给 portal 元素。
 
 ```tsx showLineNumbers /dir="rtl"/
 <Popover>
@@ -116,7 +116,7 @@ There is a [known issue](https://github.com/Wombosvideo/tw-animate-css/issues/67
 </Tooltip>
 ```
 
-## Migrating existing components
+## 迁移现有组件
 
 If you have existing components installed before enabling RTL, you can migrate them using the CLI as follows:
 

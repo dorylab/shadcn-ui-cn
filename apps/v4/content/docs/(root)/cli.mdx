@@ -1,13 +1,13 @@
 ---
 title: shadcn
-description: Use the shadcn CLI to add components to your project.
+description: 使用 shadcn CLI 向项目添加组件。
 ---
 
 ## init
 
-Use the `init` command to initialize configuration and dependencies for a new project.
+使用 `init` 命令为新项目初始化配置和依赖。
 
-The `init` command installs dependencies, adds the `cn` util and configures CSS variables for the project.
+`init` 命令会安装依赖、添加 `cn` 工具函数，并为项目配置 CSS 变量。
 
 ```bash
 npx shadcn@latest init
@@ -44,7 +44,7 @@ Options:
   -h, --help                 display help for command
 ```
 
-The `create` command is an alias for `init`:
+`create` 命令是 `init` 的别名：
 
 ```bash
 npx shadcn@latest create
@@ -54,7 +54,7 @@ npx shadcn@latest create
 
 ## add
 
-Use the `add` command to add components and dependencies to your project.
+使用 `add` 命令向项目添加组件和依赖。
 
 ```bash
 npx shadcn@latest add [component]
@@ -87,19 +87,19 @@ Options:
 
 ## view
 
-Use the `view` command to view items from the registry before installing them.
+使用 `view` 命令在安装前查看 registry 中的项目。
 
 ```bash
 npx shadcn@latest view [item]
 ```
 
-You can view multiple items at once:
+你可以一次查看多个项目：
 
 ```bash
 npx shadcn@latest view button card dialog
 ```
 
-Or view items from namespaced registries:
+也可以查看来自命名空间 registry 的项目：
 
 ```bash
 npx shadcn@latest view @acme/auth @v0/dashboard
@@ -124,25 +124,25 @@ Options:
 
 ## search
 
-Use the `search` command to search for items from registries.
+使用 `search` 命令在 registry 中搜索项目。
 
 ```bash
 npx shadcn@latest search [registry]
 ```
 
-You can search with a query:
+你可以按查询词搜索：
 
 ```bash
 npx shadcn@latest search @shadcn -q "button"
 ```
 
-Or search multiple registries at once:
+也可以一次搜索多个 registry：
 
 ```bash
 npx shadcn@latest search @shadcn @v0 @acme
 ```
 
-The `list` command is an alias for `search`:
+`list` 命令是 `search` 的别名：
 
 ```bash
 npx shadcn@latest list @acme
@@ -171,13 +171,13 @@ Options:
 
 ## build
 
-Use the `build` command to generate the registry JSON files.
+使用 `build` 命令生成 registry JSON 文件。
 
 ```bash
 npx shadcn@latest build
 ```
 
-This command reads the `registry.json` file and generates the registry JSON files in the `public/r` directory.
+该命令会读取 `registry.json` 文件，并在 `public/r` 目录中生成 registry JSON 文件。
 
 **Options**
 
@@ -195,7 +195,7 @@ Options:
   -h, --help           display help for command
 ```
 
-To customize the output directory, use the `--output` option.
+如需自定义输出目录，请使用 `--output` 选项。
 
 ```bash
 npx shadcn@latest build --output ./public/registry
@@ -205,7 +205,7 @@ npx shadcn@latest build --output ./public/registry
 
 ## docs
 
-Use the `docs` command to fetch documentation and API references for components.
+使用 `docs` 命令获取组件的文档和 API 参考。
 
 ```bash
 npx shadcn@latest docs [component]
@@ -232,7 +232,7 @@ Options:
 
 ## info
 
-Use the `info` command to get information about your project.
+使用 `info` 命令获取项目信息。
 
 ```bash
 npx shadcn@latest info
@@ -255,7 +255,7 @@ Options:
 
 ## migrate
 
-Use the `migrate` command to run migrations on your project.
+使用 `migrate` 命令对项目运行迁移。
 
 ```bash
 npx shadcn@latest migrate [migration]
@@ -291,72 +291,72 @@ Options:
 
 ### migrate rtl
 
-The `rtl` migration transforms your components to support RTL (right-to-left) languages.
+`rtl` 迁移会将你的组件转换为支持 RTL（从右到左）语言。
 
 ```bash
 npx shadcn@latest migrate rtl
 ```
 
-This will:
+这会：
 
 1. Update `components.json` to set `rtl: true`
 2. Transform physical CSS properties to logical equivalents (e.g., `ml-4` → `ms-4`, `text-left` → `text-start`)
 3. Add `rtl:` variants where needed (e.g., `space-x-4` → `space-x-4 rtl:space-x-reverse`)
 
-**Migrate specific files**
+**迁移特定文件**
 
-You can migrate specific files or use glob patterns:
+你可以迁移特定文件，也可以使用 glob 模式：
 
 ```bash
-# Migrate a specific file
+# 迁移单个文件
 npx shadcn@latest migrate rtl src/components/ui/button.tsx
 
-# Migrate files matching a glob pattern
+# 迁移匹配 glob 模式的文件
 npx shadcn@latest migrate rtl "src/components/ui/**"
 ```
 
-If no path is provided, the migration will transform all files in your `ui` directory (from `components.json`).
+如果未提供路径，迁移会转换你 `ui` 目录中的所有文件（来自 `components.json`）。
 
 ---
 
 ### migrate radix
 
-The `radix` migration updates your imports from individual `@radix-ui/react-*` packages to the unified `radix-ui` package.
+`radix` 迁移会将你从单独的 `@radix-ui/react-*` 包导入，更新为统一的 `radix-ui` 包导入。
 
 ```bash
 npx shadcn@latest migrate radix
 ```
 
-This will:
+这会：
 
 1. Transform imports from `@radix-ui/react-*` to `radix-ui`
 2. Add the `radix-ui` package to your `package.json`
 
-**Before**
+**迁移前**
 
 ```tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import * as SelectPrimitive from "@radix-ui/react-select"
 ```
 
-**After**
+**迁移后**
 
 ```tsx
 import { Dialog as DialogPrimitive, Select as SelectPrimitive } from "radix-ui"
 ```
 
-**Migrate specific files**
+**迁移特定文件**
 
-You can migrate specific files or use glob patterns:
+你可以迁移特定文件，也可以使用 glob 模式：
 
 ```bash
-# Migrate a specific file.
+# 迁移单个文件。
 npx shadcn@latest migrate radix src/components/ui/dialog.tsx
 
-# Migrate files matching a glob pattern.
+# 迁移匹配 glob 模式的文件。
 npx shadcn@latest migrate radix "src/components/ui/**"
 ```
 
-If no path is provided, the migration will transform all files in your `ui` directory (from `components.json`).
+如果未提供路径，迁移会转换你 `ui` 目录中的所有文件（来自 `components.json`）。
 
-Once complete, you can remove any unused `@radix-ui/react-*` packages from your `package.json`.
+完成后，你可以从 `package.json` 中移除任何未使用的 `@radix-ui/react-*` 包。

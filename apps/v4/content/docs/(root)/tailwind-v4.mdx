@@ -1,28 +1,28 @@
 ---
 title: Tailwind v4
-description: How to use shadcn/ui with Tailwind v4 and React 19.
+description: 如何在 Tailwind v4 和 React 19 中使用 shadcn/ui。
 ---
 
-It’s here! Tailwind v4 and React 19. Ready for you to try out. You can start using it today.
+它来了！Tailwind v4 和 React 19。现在就可以开始试用。你今天就能用上它。
 
-## What's New
+## 有什么新变化
 
-- The CLI can now initialize projects with Tailwind v4.
-- Full support for the new `@theme` directive and `@theme inline` option.
-- All components are updated for Tailwind v4 and React 19.
-- We’ve removed the forwardRefs and adjusted the types.
-- Every primitive now has a `data-slot` attribute for styling.
-- We've fixed and cleaned up the style of the components.
-- We're deprecating the `toast` component in favor of `sonner`.
-- Buttons now use the default cursor.
-- We're deprecating the `default` style. New projects will use `new-york`.
-- HSL colors are now converted to OKLCH.
+- CLI 现在可以用 Tailwind v4 初始化项目。
+- 完整支持新的 `@theme` 指令和 `@theme inline` 选项。
+- 所有组件都已更新以适配 Tailwind v4 和 React 19。
+- 我们移除了 `forwardRef` 并调整了类型。
+- 每个 primitive 现在都有一个用于样式化的 `data-slot` 属性。
+- 我们修复并整理了组件样式。
+- 我们正在弃用 `toast` 组件，改用 `sonner`。
+- 按钮现在使用默认光标。
+- 我们正在弃用 `default` 样式。新项目将使用 `new-york`。
+- HSL 颜色现在会转换为 OKLCH。
 
-**Note: this is non-breaking. Your existing apps with Tailwind v3 and React 18 will still work. When you add new components, they'll still be in v3 and React 18 until you upgrade. Only new projects start with Tailwind v4 and React 19.**
+**注意：这是非破坏性更新。你现有的 Tailwind v3 和 React 18 应用仍然可以正常工作。即使你添加新组件，在升级之前它们也仍然会保持在 v3 和 React 18。只有新项目才会默认使用 Tailwind v4 和 React 19。**
 
-## Try It Out
+## 试试看
 
-You can start using Tailwind v4 + React 19 today. See the framework specific guides below for how to get started.
+你今天就可以开始使用 Tailwind v4 + React 19。请查看下面各框架的专用指南，了解如何开始。
 
 <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
   <LinkedCard href="/docs/installation/next">
@@ -129,29 +129,27 @@ You can start using Tailwind v4 + React 19 today. See the framework specific gui
   </LinkedCard>
 </div>
 
-## Upgrade Your Project
+## 升级你的项目
 
 <Callout className="mt-6 mb-6 border-blue-600 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 [&_code]:bg-blue-100 dark:[&_code]:bg-blue-900">
-  **Important:** Before upgrading, please read the [Tailwind v4 Compatibility
-  Docs](https://tailwindcss.com/docs/compatibility) and make sure your project
-  is ready for the upgrade. Tailwind v4 uses bleeding-edge browser features and
-  is designed for modern browsers.
+  **重要：** 在升级之前，请阅读 [Tailwind v4 Compatibility
+  Docs](https://tailwindcss.com/docs/compatibility)，并确认你的项目已经准备好升级。Tailwind v4 使用前沿的浏览器特性，专为现代浏览器设计。
 </Callout>
 
-One of the major advantages of using `shadcn/ui` is that the code you end up with is exactly what you'd write yourself. There are no hidden abstractions.
+使用 `shadcn/ui` 的一个主要优势是，最终得到的代码和你自己手写的一模一样，没有隐藏的抽象层。
 
-This means when a dependency has a new release, you can just follow the official upgrade paths.
+这意味着当某个依赖发布新版本时，你只需要按官方升级路径操作即可。
 
-Here's how to upgrade your existing projects (full docs are on the way):
+下面是升级现有项目的方法（完整文档即将补上）：
 
-### 1. Follow the Tailwind v4 Upgrade Guide
+### 1. 按照 Tailwind v4 升级指南操作
 
-- Upgrade to Tailwind v4 by following the official upgrade guide: https://tailwindcss.com/docs/upgrade-guide
-- Use the `@tailwindcss/upgrade@next` codemod to remove deprecated utility classes and update tailwind config.
+- 按照官方升级指南升级到 Tailwind v4：https://tailwindcss.com/docs/upgrade-guide
+- 使用 `@tailwindcss/upgrade@next` codemod 删除已弃用的工具类并更新 tailwind 配置。
 
-### 2. Update your CSS variables
+### 2. 更新你的 CSS 变量
 
-The codemod will migrate your CSS variables as references under the `@theme` directive.
+codemod 会把你的 CSS 变量作为引用迁移到 `@theme` 指令下。
 
 ```css showLineNumbers
 @layer base {
@@ -167,14 +165,14 @@ The codemod will migrate your CSS variables as references under the `@theme` dir
 }
 ```
 
-This works. But to make it easier to work with colors and other variables, we'll need to move the `hsl` wrappers and use `@theme inline`.
+这样可以工作。但为了让颜色和其他变量更易于使用，我们需要移除 `hsl` 包装并改用 `@theme inline`。
 
-Here's how you do it:
+具体做法如下：
 
-1. Move `:root` and `.dark` out of the `@layer` base.
-2. Wrap the color values in `hsl()`
-3. Add the `inline` option to `@theme` i.e `@theme inline`
-4. Remove the `hsl()` wrappers from `@theme`
+1. 将 `:root` 和 `.dark` 移出 `@layer` base。
+2. 用 `hsl()` 包裹颜色值。
+3. 给 `@theme` 添加 `inline` 选项，也就是 `@theme inline`。
+4. 从 `@theme` 中移除 `hsl()` 包装。
 
 ```css showLineNumbers
 :root {
@@ -193,11 +191,11 @@ Here's how you do it:
 }
 ```
 
-This change makes it much simpler to access your theme variables in both utility classes and outside of CSS, e.g. using color values in JavaScript.
+这样一来，无论是在工具类中还是在 CSS 之外访问主题变量都更简单，例如在 JavaScript 中使用颜色值。
 
-### 3. Update colors for charts
+### 3. 更新图表颜色
 
-Now that the theme colors come with `hsl()`, you can remove the wrapper in your `chartConfig`:
+既然主题颜色现在已经带有 `hsl()`，你就可以在 `chartConfig` 中移除外层包装：
 
 ```diff
 const chartConfig = {
@@ -214,35 +212,35 @@ const chartConfig = {
 } satisfies ChartConfig
 ```
 
-### 4. Use new `size-*` utility
+### 4. 使用新的 `size-*` 工具类
 
-The new `size-*` utility (added in Tailwind v3.4), is now fully supported by `tailwind-merge`. You can replace `w-* h-*` with the new `size-*` utility:
+新的 `size-*` 工具类（Tailwind v3.4 中新增）现在已经被 `tailwind-merge` 完整支持。你可以用新的 `size-*` 工具类替换 `w-* h-*`：
 
 ```diff
 - w-4 h-4
 + size-4
 ```
 
-### 5. Update your dependencies
+### 5. 更新依赖
 
 ```bash
 pnpm up "@radix-ui/*" cmdk lucide-react recharts tailwind-merge clsx --latest
 ```
 
-### 6. Remove forwardRef
+### 6. 移除 forwardRef
 
-You can use the `remove-forward-ref` codemod to migrate your `forwardRef` to props or manually update the primitives.
+你可以使用 `remove-forward-ref` codemod 将你的 `forwardRef` 迁移为 props，或者手动更新这些 primitives。
 
-For the codemod, see https://github.com/reactjs/react-codemod#remove-forward-ref.
+有关该 codemod，请参见 https://github.com/reactjs/react-codemod#remove-forward-ref。
 
-If you want to do it manually, here's how to do it step by step:
+如果你想手动处理，可以按以下步骤进行：
 
-1. Replace `React.forwardRef<...>` with `React.ComponentProps<...>`
-2. Remove `ref={ref}` from the component.
-3. Add a `data-slot` attribute. This will come in handy for styling with Tailwind.
-4. You can optionally convert to a named function and remove the `displayName`.
+1. 用 `React.ComponentProps<...>` 替换 `React.forwardRef<...>`。
+2. 从组件中移除 `ref={ref}`。
+3. 添加 `data-slot` 属性。这在使用 Tailwind 进行样式化时会很有用。
+4. 你也可以选择转换为具名函数并移除 `displayName`。
 
-#### Before
+#### 迁移前
 
 ```tsx showLineNumbers
 const AccordionItem = React.forwardRef<
@@ -258,7 +256,7 @@ const AccordionItem = React.forwardRef<
 AccordionItem.displayName = "AccordionItem"
 ```
 
-#### After
+#### 迁移后
 
 ```tsx showLineNumbers
 function AccordionItem({
@@ -275,59 +273,59 @@ function AccordionItem({
 }
 ```
 
-## Changelog
+## 更新日志
 
-### March 19, 2025 - Deprecate `tailwindcss-animate`
+### 2025 年 3 月 19 日 - 弃用 `tailwindcss-animate`
 
-We've deprecated `tailwindcss-animate` in favor of `tw-animate-css`.
+我们已弃用 `tailwindcss-animate`，改用 `tw-animate-css`。
 
-New projects will have `tw-animate-css` installed by default.
+新项目会默认安装 `tw-animate-css`。
 
-For existing projects, follow the steps below to migrate.
+对于现有项目，请按照以下步骤迁移。
 
-1. Remove `tailwindcss-animate` from your dependencies.
-2. Remove the `@plugin 'tailwindcss-animate'` from your globals.css file.
-3. Install `tw-animate-css` as a dev dependency.
-4. Add the `@import "tw-animate-css"` to your globals.css file.
+1. 从依赖中移除 `tailwindcss-animate`。
+2. 从你的 globals.css 文件中移除 `@plugin 'tailwindcss-animate'`。
+3. 将 `tw-animate-css` 作为开发依赖安装。
+4. 在你的 globals.css 文件中添加 `@import "tw-animate-css"`。
 
 ```diff showLineNumbers
 - @plugin 'tailwindcss-animate';
 + @import "tw-animate-css";
 ```
 
-### March 12, 2025 - New Dark Mode Colors
+### 2025 年 3 月 12 日 - 新的深色模式颜色
 
-We've revisited the dark mode colors and updated them to be more accessible.
+我们重新审视了深色模式颜色，并将它们更新得更易访问。
 
-If you're running an existing Tailwind v4 project (**not an upgraded one**[^1]), you can update your components to use the new dark mode colors by re-adding your components using the CLI[^2].
+如果你正在运行一个现有的 Tailwind v4 项目（**不是升级得到的项目**[^1]），你可以通过使用 CLI 重新添加组件[^2]，让组件改用新的深色模式颜色。
 
 <Steps>
 
-<Step>Commit any changes</Step>
+<Step>提交任何更改</Step>
 
-**The CLI will overwrite your existing components.** We recommend committing any changes you've made to your components before running the CLI.
+**CLI 会覆盖你现有的组件。** 我们建议在运行 CLI 之前先提交你对组件所做的任何更改。
 
 ```bash
 git add .
 git commit -m "..."
 ```
 
-<Step>Update components</Step>
+<Step>更新组件</Step>
 
 ```bash
 npx shadcn@latest add --all --overwrite
 ```
 
-<Step>Update colors</Step>
+<Step>更新颜色</Step>
 
-Update the dark mode colors in your `globals.css` file to new OKLCH colors. See the [Base Colors](/docs/theming#base-colors) reference for a list of colors.
+将 `globals.css` 文件中的深色模式颜色更新为新的 OKLCH 颜色。有关颜色列表，请参阅 [Base Colors](/docs/theming#base-colors) 参考。
 
-<Step>Review changes</Step>
+<Step>检查更改</Step>
 
-Review and re-apply any changes you made to your components.
+检查并重新应用你对组件所做的任何更改。
 
 </Steps>
 
-[^1]: Upgraded projects are not affected by this change. You can continue using the old dark mode colors.
+[^1]: 已升级的项目不受此更改影响。你可以继续使用旧的深色模式颜色。
 
-[^2]: Updating your components will overwrite your existing components.
+[^2]: 更新组件会覆盖你现有的组件。

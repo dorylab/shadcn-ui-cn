@@ -1,23 +1,23 @@
 ---
 title: Theming
-description: Using CSS variables and theme tokens.
+description: 使用 CSS 变量和主题 token。
 ---
 
 <Callout>
 
-Want to build your theme visually? Use [shadcn/create](/create) to preview colors, radius, fonts, and icons, then generate a preset for your project.
+想要可视化构建主题吗？使用 [shadcn/create](/create) 可以预览颜色、圆角、字体和图标，然后为你的项目生成预设。
 
 </Callout>
 
-We use and recommend CSS variables for theming.
+我们使用并推荐用 CSS 变量来做主题。
 
-This gives you semantic theme tokens like `background`, `foreground`, and `primary` that components use by default. Override those tokens in your CSS to change the look of your app without rewriting component classes.
+这样你就能获得语义化的主题 token，比如 `background`、`foreground` 和 `primary`，组件默认就会使用它们。你只需在 CSS 中覆盖这些 token，就能改变应用外观，而无需重写组件类名。
 
 ```tsx /bg-background/ /text-foreground/
 <div className="bg-background text-foreground" />
 ```
 
-To use CSS variables for theming, set `tailwind.cssVariables` to `true` in your `components.json` file. This is the default.
+要使用 CSS 变量进行主题配置，请在 `components.json` 文件中把 `tailwind.cssVariables` 设为 `true`。这也是默认值。
 
 ```json {8} title="components.json" showLineNumbers
 {
@@ -32,57 +32,57 @@ To use CSS variables for theming, set `tailwind.cssVariables` to `true` in your 
 }
 ```
 
-Tailwind maps these tokens into utilities like `bg-background`, `text-foreground`, `border-border`, and `ring-ring`.
+Tailwind 会把这些 token 映射到诸如 `bg-background`、`text-foreground`、`border-border` 和 `ring-ring` 之类的工具类。
 
-Dark mode works by overriding the same tokens inside a `.dark` selector. See the [dark mode docs](/docs/dark-mode/next) for adding a theme provider and toggling the `.dark` class.
+深色模式通过在 `.dark` 选择器内覆盖相同的 token 来工作。有关添加主题提供器和切换 `.dark` 类，请查看 [深色模式文档](/docs/dark-mode/next)。
 
-## Token Convention
+## Token 约定
 
-We use semantic background and foreground pairs. The base token controls the surface color and the `-foreground` token controls the text and icon color that sits on that surface.
+我们使用语义化的 background 和 foreground 配对。基础 token 控制表面颜色，而 `-foreground` token 控制该表面上的文本和图标颜色。
 
 <Callout className="mt-4">
 
-The background suffix is omitted for the surface token. For example, `primary` pairs with `primary-foreground`.
+表面 token 会省略 background 后缀。例如，`primary` 会与 `primary-foreground` 配对。
 
 </Callout>
 
-Given the following CSS variables:
+给定以下 CSS 变量：
 
 ```css
 --primary: oklch(0.205 0 0);
 --primary-foreground: oklch(0.985 0 0);
 ```
 
-The `background` color of the following component will be `var(--primary)` and the `foreground` color will be `var(--primary-foreground)`.
+下面这个组件的 `background` 颜色会是 `var(--primary)`，`foreground` 颜色会是 `var(--primary-foreground)`。
 
 ```tsx
 <div className="bg-primary text-primary-foreground">Hello</div>
 ```
 
-## Theme Tokens
+## 主题 Token
 
-These tokens live in your CSS file under `:root` and `.dark`.
+这些 token 位于 CSS 文件中的 `:root` 和 `.dark` 下。
 
-| Token                                            | What it controls                                       | Used by                                                                      |
+| Token                                            | 控制内容                                               | 用于                                                                         |
 | ------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `background` / `foreground`                      | The default app background and text color.             | The page shell, page sections, and default text.                             |
-| `card` / `card-foreground`                       | Elevated surfaces and the content inside them.         | `Card`, dashboard panels, settings panels.                                   |
-| `popover` / `popover-foreground`                 | Floating surfaces and the content inside them.         | `Popover`, `DropdownMenu`, `ContextMenu`, and other overlays.                |
-| `primary` / `primary-foreground`                 | High-emphasis actions and brand surfaces.              | Default `Button`, selected states, badges, and active accents.               |
-| `secondary` / `secondary-foreground`             | Lower-emphasis filled actions and supporting surfaces. | Secondary buttons, secondary badges, and supporting UI.                      |
-| `muted` / `muted-foreground`                     | Subtle surfaces and lower-emphasis content.            | Descriptions, placeholders, empty states, helper text, and subdued surfaces. |
-| `accent` / `accent-foreground`                   | Interactive hover, focus, and active surfaces.         | Ghost buttons, menu highlight states, hovered rows, and selected items.      |
-| `destructive`                                    | Destructive actions and error emphasis.                | Destructive buttons, invalid states, and destructive menu items.             |
-| `border`                                         | Default borders and separators.                        | Cards, menus, tables, separators, and layout dividers.                       |
-| `input`                                          | Form control borders and input surface treatment.      | `Input`, `Textarea`, `Select`, and outline-style controls.                   |
-| `ring`                                           | Focus rings and outlines.                              | Buttons, inputs, checkboxes, menus, and other focusable controls.            |
-| `chart-1` ... `chart-5`                          | The default chart palette.                             | Charts and chart-driven dashboard blocks.                                    |
-| `sidebar` / `sidebar-foreground`                 | The base sidebar surface and default sidebar text.     | The `Sidebar` container and its default content.                             |
-| `sidebar-primary` / `sidebar-primary-foreground` | High-emphasis actions inside the sidebar.              | Active items, icon tiles, badges, and sidebar CTAs.                          |
-| `sidebar-accent` / `sidebar-accent-foreground`   | Hover and selected states inside the sidebar.          | Sidebar menu hover states, open items, and interactive rows.                 |
-| `sidebar-border`                                 | Sidebar-specific borders and separators.               | Sidebar headers, groups, and internal dividers.                              |
-| `sidebar-ring`                                   | Sidebar-specific focus rings.                          | Focused controls inside the sidebar.                                         |
-| `radius`                                         | The base corner radius scale.                          | Cards, inputs, buttons, popovers, and the derived `radius-*` tokens.         |
+| `background` / `foreground`                      | 应用默认背景色和文本颜色。                             | 页面壳层、页面区块和默认文本。                                               |
+| `card` / `card-foreground`                       | 提升层级的表面及其内部内容。                           | `Card`、仪表盘面板、设置面板。                                               |
+| `popover` / `popover-foreground`                 | 浮层表面及其内部内容。                                 | `Popover`、`DropdownMenu`、`ContextMenu` 以及其他覆盖层。                   |
+| `primary` / `primary-foreground`                 | 高强调度操作和品牌表面。                               | 默认 `Button`、选中状态、徽章和激活高亮。                                    |
+| `secondary` / `secondary-foreground`             | 低强调度的填充操作和辅助表面。                         | 次级按钮、次级徽章和辅助 UI。                                               |
+| `muted` / `muted-foreground`                     | 柔和表面和低强调度内容。                               | 描述、占位符、空状态、辅助文本以及低对比度表面。                             |
+| `accent` / `accent-foreground`                   | 交互性的悬停、聚焦和激活表面。                         | Ghost 按钮、菜单高亮状态、悬停行和选中项。                                   |
+| `destructive`                                    | 破坏性操作和错误强调。                                 | 破坏性按钮、无效状态和破坏性菜单项。                                         |
+| `border`                                         | 默认边框和分隔线。                                     | 卡片、菜单、表格、分隔线和布局分割。                                         |
+| `input`                                          | 表单控件边框和输入表面样式。                           | `Input`、`Textarea`、`Select` 以及描边风格控件。                             |
+| `ring`                                           | 焦点环和轮廓。                                         | 按钮、输入框、复选框、菜单和其他可聚焦控件。                                 |
+| `chart-1` ... `chart-5`                          | 默认图表调色板。                                       | 图表和由图表驱动的仪表盘块。                                                 |
+| `sidebar` / `sidebar-foreground`                 | 侧边栏基础表面和默认文字。                             | `Sidebar` 容器及其默认内容。                                                 |
+| `sidebar-primary` / `sidebar-primary-foreground` | 侧边栏中的高强调度操作。                               | 激活项、图标块、徽章和侧边栏 CTA。                                           |
+| `sidebar-accent` / `sidebar-accent-foreground`   | 侧边栏中的悬停和选中状态。                             | 侧边栏菜单悬停状态、展开项和交互行。                                         |
+| `sidebar-border`                                 | 侧边栏专用边框和分隔线。                               | 侧边栏标题、分组和内部分隔线。                                               |
+| `sidebar-ring`                                   | 侧边栏专用焦点环。                                     | 侧边栏内的聚焦控件。                                                         |
+| `radius`                                         | 基础圆角尺度。                                         | 卡片、输入框、按钮、弹出层以及派生的 `radius-*` token。                      |
 
 <Callout className="mt-4">
 
@@ -90,11 +90,11 @@ The chart tokens are covered in more detail in the [Chart theming docs](/docs/co
 
 </Callout>
 
-## Radius Scale
+## 圆角尺度
 
-`--radius` is the base radius token for your theme.
+`--radius` 是你主题中的基础圆角 token。
 
-We derive a small radius scale from it so components can use consistent corner sizes while still sharing a single source of truth.
+我们会基于它派生出一个小型圆角尺度，让组件既能使用一致的圆角大小，又仍然共享同一个单一来源。
 
 ```css title="app/globals.css" showLineNumbers
 @theme inline {
@@ -108,16 +108,16 @@ We derive a small radius scale from it so components can use consistent corner s
 }
 ```
 
-This means:
+这意味着：
 
-- `radius-lg` is the base value.
-- Smaller radii scale down from `--radius`.
-- Larger radii scale up from `--radius`.
-- Changing `--radius` updates the entire radius scale.
+- `radius-lg` 是基础值。
+- 更小的圆角会从 `--radius` 缩小派生。
+- 更大的圆角会从 `--radius` 放大派生。
+- 修改 `--radius` 会更新整个圆角尺度。
 
-## Adding New Tokens
+## 添加新 Token
 
-To add a new token, define it under `:root` and `.dark`, then expose it to Tailwind with `@theme inline`.
+要添加新 token，请在 `:root` 和 `.dark` 下定义它，然后使用 `@theme inline` 将其暴露给 Tailwind。
 
 ```css title="app/globals.css" showLineNumbers
 :root {
@@ -136,21 +136,21 @@ To add a new token, define it under `:root` and `.dark`, then expose it to Tailw
 }
 ```
 
-You can now use `bg-warning` and `text-warning-foreground` in your components.
+现在你就可以在组件中使用 `bg-warning` 和 `text-warning-foreground` 了。
 
 ```tsx /bg-warning/ /text-warning-foreground/
 <div className="bg-warning text-warning-foreground" />
 ```
 
-## Base Colors
+## 基础颜色
 
-`tailwind.baseColor` controls the default token values generated for your project when you run `init` or use a preset.
+`tailwind.baseColor` 控制你在运行 `init` 或使用预设时，为项目生成的默认 token 值。
 
-The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Olive**, **Mist**, and **Taupe**.
+可用的基础颜色有：**Neutral**、**Stone**、**Zinc**、**Mauve**、**Olive**、**Mist** 和 **Taupe**。
 
-## Default Theme CSS
+## 默认主题 CSS
 
-The following is the full default `neutral` theme scaffold. Copy it into your global CSS file and adjust the tokens as needed.
+下面是完整的默认 `neutral` 主题骨架。将它复制到你的全局 CSS 文件中，并按需调整这些 token。
 
 <CodeCollapsibleWrapper>
 
@@ -283,15 +283,15 @@ The following is the full default `neutral` theme scaffold. Copy it into your gl
 
 </CodeCollapsibleWrapper>
 
-## Without CSS Variables
+## 不使用 CSS 变量
 
-If you do not want to use CSS variables, the CLI can generate components with inline Tailwind color utilities instead.
+如果你不想使用 CSS 变量，CLI 也可以改为生成带有内联 Tailwind 颜色工具类的组件。
 
 ```bash
 npx shadcn@latest init --no-css-variables
 ```
 
-This sets `tailwind.cssVariables` to `false` in your `components.json` file.
+这会把你 `components.json` 文件中的 `tailwind.cssVariables` 设为 `false`。
 
 ```tsx /bg-zinc-950/ /text-zinc-50/ /dark:bg-white/ /dark:text-zinc-950/
 <div className="bg-zinc-950 text-zinc-50 dark:bg-white dark:text-zinc-950" />
@@ -299,6 +299,6 @@ This sets `tailwind.cssVariables` to `false` in your `components.json` file.
 
 <Callout className="mt-4">
 
-This is an installation-time choice. To switch an existing project, delete and re-install your components.
+这是一个安装时的选择。若要切换现有项目，请删除并重新安装你的组件。
 
 </Callout>

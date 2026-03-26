@@ -1,77 +1,74 @@
 ---
-title: Introduction
-description: shadcn/ui is a set of beautifully-designed, accessible components and a code distribution platform. Works with your favorite frameworks and AI models. Open Source. Open Code.
+title: 介绍
+description: shadcn/ui 是一套设计精美、无障碍的组件和代码分发平台。可与你喜爱的框架和 AI 模型协作。开源，开放代码。
 ---
 
-**This is not a component library. It is how you build your component library.**
+**这不是一个组件库，而是你构建组件库的方法。**
 
-You know how most traditional component libraries work: you install a package from NPM, import the components, and use them in your app.
+你应该知道，大多数传统组件库的工作方式是：从 NPM 安装一个包，导入组件，然后在应用中使用它们。
 
-This approach works well until you need to customize a component to fit your design system or require one that isn’t included in the library. **Often, you end up wrapping library components, writing workarounds to override styles, or mixing components from different libraries with incompatible APIs.**
+这种方式在你需要定制某个组件以适配设计系统，或者需要一个库里没有的组件之前，都运行得很好。**通常最后你会不得不包一层库组件、写各种变通方案来覆盖样式，或者混用来自不同库、API 互不兼容的组件。**
 
-This is what shadcn/ui aims to solve. It is built around the following principles:
+这正是 shadcn/ui 想要解决的问题。它围绕以下原则构建：
 
-- **Open Code:** The top layer of your component code is open for modification.
-- **Composition:** Every component uses a common, composable interface, making them predictable.
-- **Distribution:** A flat-file schema and command-line tool make it easy to distribute components.
-- **Beautiful Defaults:** Carefully chosen default styles, so you get great design out-of-the-box.
-- **AI-Ready:** Open code for LLMs to read, understand, and improve.
+- **开放代码：** 组件代码的最上层对修改完全开放。
+- **组合：** 每个组件都使用统一、可组合的接口，因此行为可预测。
+- **分发：** 通过扁平文件结构和命令行工具，可以轻松分发组件。
+- **精致默认值：** 精心挑选的默认样式，让你开箱即可获得出色的设计。
+- **适合 AI：** 开放的代码便于 LLM 读取、理解并改进。
 
-## Open Code
+## 开放代码
 
-shadcn/ui hands you the actual component code. You have full control to customize and extend the components to your needs. This means:
+shadcn/ui 直接把真实的组件代码交到你手里。你可以完全控制这些组件，并按需要进行定制和扩展。这意味着：
 
-- **Full Transparency:** You see exactly how each component is built.
-- **Easy Customization:** Modify any part of a component to fit your design and functionality requirements.
-- **AI Integration:** Access to the code makes it straightforward for LLMs to read, understand, and even improve your components.
+- **完全透明：** 你能清楚看到每个组件是如何构建的。
+- **易于定制：** 你可以修改组件的任意部分，以满足设计和功能需求。
+- **AI 集成：** 由于可以直接访问代码，LLM 很容易阅读、理解，甚至改进你的组件。
 
-_In a typical library, if you need to change a button’s behavior, you have to override styles or wrap the component. With shadcn/ui, you simply edit the button code directly._
+_在传统库里，如果你需要改变按钮行为，通常只能覆盖样式或再包一层组件。而在 shadcn/ui 中，你只需要直接编辑按钮代码。_
 
 <Accordion type="single" collapsible>
   <AccordionItem value="faq-1" className="border-none">
     <AccordionTrigger>
-      How do I pull upstream updates in an Open Code approach?
+      在开放代码模式下，如何拉取上游更新？
     </AccordionTrigger>
     <AccordionContent>
       <p>
-        shadcn/ui follows a headless component architecture. This means the core
-        of your app can receive fixes by updating your dependencies, for
-        instance, radix-ui or input-otp.
+        shadcn/ui 采用无头组件架构。这意味着你只要更新依赖，例如 radix-ui
+        或 input-otp，就能把修复带入应用核心。
       </p>
       <p className="mt-4">
-        The topmost layer, i.e., the one closest to your design system, is not
-        coupled with the implementation of the library. It stays open for
-        modification.
+        最上层，也就是最接近设计系统的那一层，并不与库的实现耦合。它始终保持可修改。
       </p>
     </AccordionContent>
   </AccordionItem>
 </Accordion>
 
-## Composition
+## 组合
 
-Every component in shadcn/ui shares a common, composable interface. **If a component does not exist, we bring it in, make it composable, and adjust its style to match and work with the rest of the design system.**
+shadcn/ui 中的每个组件都共享统一、可组合的接口。**如果某个组件不存在，我们会把它引入进来，改造成可组合的形式，并调整样式，让它与整个设计系统保持一致并协同工作。**
 
-_A shared, composable interface means it's predictable for both your team and LLMs. You are not learning different APIs for every new component. Even for third-party ones._
+_统一、可组合的接口意味着，对你的团队和 LLM 来说都更可预测。你不需要为每一个新组件重新学习一套不同的 API，即使是第三方组件也是如此。_
 
-## Distribution
+## 分发
 
-shadcn/ui is also a code distribution system. It defines a schema for components and a CLI to distribute them.
+shadcn/ui 同时也是一个代码分发系统。它为组件定义了 schema，并提供 CLI 来分发这些组件。
 
-- **Schema:** A flat-file structure that defines the components, their dependencies, and properties.
-- **CLI:** A command-line tool to distribute and install components across projects with cross-framework support.
+- **Schema：** 一种扁平文件结构，用于定义组件、它们的依赖以及属性。
+- **CLI：** 一个命令行工具，可在跨框架支持下把组件分发并安装到各个项目中。
 
-_You can use the schema to distribute your components to other projects or have AI generate completely new components based on existing schema._
+_你可以使用这个 schema 把组件分发到其他项目，也可以让 AI 基于现有 schema 生成全新的组件。_
 
-## Beautiful Defaults
+## 精致默认值
 
-shadcn/ui comes with a large collection of components that have carefully chosen default styles. They are designed to look good on their own and to work well together as a consistent system:
+shadcn/ui 提供了大量组件，并且为它们精心选择了默认样式。它们既能单独看起来很好，也能作为一个统一系统协同工作：
 
-- **Good Out-of-the-Box:** Your UI has a clean and minimal look without extra work.
-- **Unified Design:** Components naturally fit with one another. Each component is built to match the others, keeping your UI consistent.
-- **Easily Customizable:** If you want to change something, it's simple to override and extend the defaults.
+- **开箱即好：** 你的 UI 无需额外工作就能呈现简洁、克制的外观。
+- **统一设计：** 组件之间天然契合。每个组件都围绕彼此而构建，让你的 UI 始终保持一致。
+- **易于定制：** 如果你想改动某些内容，覆盖和扩展默认值都很简单。
 
-## AI-Ready
+## 适合 AI
 
-The design of shadcn/ui makes it easy for AI tools to work with your code. Its open code and consistent API allow AI models to read, understand, and even generate new components.
+shadcn/ui 的设计让 AI 工具可以轻松处理你的代码。开放的代码和一致的 API 使 AI 模型能够读取、理解，甚至生成新的组件。
 
-_An AI model can learn how your components work and suggest improvements or even create new components that integrate with your existing design._
+_AI 模型可以学习你的组件如何工作，并提出改进建议，甚至创建能够与你现有设计集成的新组件。_
