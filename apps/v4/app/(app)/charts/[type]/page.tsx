@@ -31,6 +31,16 @@ const chartTypes = [
 ] as const
 type ChartType = (typeof chartTypes)[number]
 
+const chartTypeLabels: Record<ChartType, string> = {
+  area: "面积图",
+  bar: "柱状图",
+  line: "折线图",
+  pie: "饼图",
+  radar: "雷达图",
+  radial: "径向图",
+  tooltip: "提示框",
+}
+
 export async function generateStaticParams() {
   return chartTypes.map((type) => ({
     type,
@@ -70,9 +80,7 @@ export default async function ChartPage({ params }: ChartPageProps) {
 
   return (
     <div className="grid flex-1 gap-12 lg:gap-24">
-      <h2 className="sr-only">
-        {type.charAt(0).toUpperCase() + type.slice(1)} Charts
-      </h2>
+      <h2 className="sr-only">{chartTypeLabels[chartType]}示例</h2>
       <div className="grid flex-1 scroll-mt-20 items-stretch gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:gap-10">
         {Array.from({ length: 12 }).map((_, index) => {
           const chart = prefetchedCharts[index]

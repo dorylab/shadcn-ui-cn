@@ -8,31 +8,31 @@ import { ScrollArea, ScrollBar } from "@/registry/new-york-v4/ui/scroll-area"
 
 const links = [
   {
-    name: "Area Charts",
+    name: "面积图",
     href: "/charts/area#charts",
   },
   {
-    name: "Bar Charts",
+    name: "柱状图",
     href: "/charts/bar#charts",
   },
   {
-    name: "Line Charts",
+    name: "折线图",
     href: "/charts/line#charts",
   },
   {
-    name: "Pie Charts",
+    name: "饼图",
     href: "/charts/pie#charts",
   },
   {
-    name: "Radar Charts",
+    name: "雷达图",
     href: "/charts/radar#charts",
   },
   {
-    name: "Radial Charts",
+    name: "径向图",
     href: "/charts/radial#charts",
   },
   {
-    name: "Tooltips",
+    name: "提示框",
     href: "/charts/tooltip#charts",
   },
 ]

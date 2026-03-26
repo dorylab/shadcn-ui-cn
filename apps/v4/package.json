@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter=shadcn build && pnpm icons:dev & next dev --turbopack --port 4000",
     "build": "pnpm --filter=shadcn build && next build",
+    "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "start": "next start --port 4000",
     "preview": "pnpm --filter=shadcn build && next build && next start --port 4000",
     "lint": "eslint .",
@@ -98,6 +99,7 @@
     "baseline-browser-mapping": "^2.10.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
+    "next-sitemap": "^4.2.3",
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
