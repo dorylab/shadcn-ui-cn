@@ -100,14 +100,14 @@ return (
 <ComponentPreview
   styleName="base-nova"
   name="calendar-hijri"
-  title="Persian / Hijri / Jalali Calendar"
-  description="A Persian calendar."
+  title="波斯 / 伊斯兰 / Jalali 日历"
+  description="一个波斯日历。"
   previewClassName="h-[400px]"
 />
 
-## Selected Date (With TimeZone)
+## 带时区的选定日期
 
-The Calendar component accepts a `timeZone` prop to ensure dates are displayed and selected in the user's local timezone.
+Calendar 组件接受一个 `timeZone` 属性，以确保日期以用户的本地时区显示和选择。
 
 ```tsx showLineNumbers
 export function CalendarWithTimezone() {
@@ -129,11 +129,11 @@ export function CalendarWithTimezone() {
 }
 ```
 
-**Note:** If you notice a selected date offset (for example, selecting the 20th highlights the 19th), make sure the `timeZone` prop is set to the user's local timezone.
+**注意：** 如果你发现选定日期有偏移（例如，选择 20 号却高亮了 19 号），请确保将 `timeZone` 属性设置为用户的本地时区。
 
-**Why client-side?** The timezone is detected using `Intl.DateTimeFormat().resolvedOptions().timeZone` inside a `useEffect` to ensure compatibility with server-side rendering. Detecting the timezone during render would cause hydration mismatches, as the server and client may be in different timezones.
+**为什么在客户端处理？** 时区通过 `useEffect` 内的 `Intl.DateTimeFormat().resolvedOptions().timeZone` 检测，以确保与服务端渲染兼容。在渲染期间检测时区会导致 hydration 不匹配，因为服务器和客户端可能处于不同的时区。
 
-## Examples
+## 示例
 
 ### 基础
 
@@ -194,8 +194,8 @@ export function CalendarWithTimezone() {
 <ComponentPreview
   styleName="base-nova"
   name="calendar-custom-days"
-  title="Custom Cell Size"
-  description="A calendar with custom cell size that's responsive."
+  title="自定义单元格大小"
+  description="一个支持响应式自定义单元格大小的日历。"
   className="**:[.preview]:h-140"
 />
 
@@ -258,19 +258,19 @@ import { arSA } from "react-day-picker/locale"
 />
 ```
 
-## API Reference
+## API 参考
 
-See the [React DayPicker](https://react-day-picker.js.org) documentation for more information on the `Calendar` component.
+更多关于 `Calendar` 组件的信息，请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## Changelog
+## 更新日志
 
 ### RTL Support
 
-If you're upgrading from a previous version of the `Calendar` component, you'll need to apply the following updates to add locale support:
+如果你正在从旧版本的 `Calendar` 组件升级，则需要应用以下更新来添加语言环境支持：
 
 <Steps>
 
-<Step>Import the `Locale` type.</Step>
+<Step>导入 `Locale` 类型。</Step>
 
 Add `Locale` to your imports from `react-day-picker`:
 
@@ -350,9 +350,9 @@ Use `locale?.code` in the date formatting:
     />
 ```
 
-<Step>Pass locale to DayButton component.</Step>
+<Step>将 `locale` 传递给 DayButton 组件。</Step>
 
-Update the `DayButton` component usage to pass the `locale` prop:
+更新 `DayButton` 组件的用法以传递 `locale` 属性：
 
 ```diff
       components={{
@@ -395,7 +395,7 @@ Replace directional classes with logical properties for better RTL support:
 
 </Steps>
 
-After applying these changes, you can use the `locale` prop to provide locale-specific formatting:
+应用这些更改后，你可以使用 `locale` 属性提供特定语言环境的格式化：
 
 ```tsx
 import { enUS } from "react-day-picker/locale"

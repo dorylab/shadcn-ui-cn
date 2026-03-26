@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: Powerful table and datagrids built using TanStack Table.
+description: 使用 TanStack Table 构建的强大表格和数据网格。
 base: base
 component: true
 links:
@@ -15,52 +15,52 @@ links:
   hideCode
 />
 
-## Introduction
+## 简介
 
-Every data table or datagrid I've created has been unique. They all behave differently, have specific sorting and filtering requirements, and work with different data sources.
+我创建过的每个数据表或数据网格都各不相同。它们的行为都不一样，有各自的排序和筛选需求，并且会连接不同的数据源。
 
-It doesn't make sense to combine all of these variations into a single component. If we do that, we'll lose the flexibility that [headless UI](https://tanstack.com/table/v8/docs/introduction#what-is-headless-ui) provides.
+把这些变化全部塞进一个组件里没有意义。这样做会失去 [headless UI](https://tanstack.com/table/v8/docs/introduction#what-is-headless-ui) 提供的灵活性。
 
-So instead of a data-table component, I thought it would be more helpful to provide a guide on how to build your own.
+因此，与其提供一个 data-table 组件，我认为提供一份如何自己构建的指南会更有帮助。
 
-We'll start with the basic `<Table />` component and build a complex data table from scratch.
+我们会从基础的 `<Table />` 组件开始，从零构建一个复杂的数据表。
 
 <Callout className="mt-4">
 
-**Tip:** If you find yourself using the same table in multiple places in your app, you can always extract it into a reusable component.
+**提示：** 如果你发现自己在应用的多个地方使用同一张表，你随时可以把它提取成一个可复用组件。
 
 </Callout>
 
-## Table of Contents
+## 目录
 
-This guide will show you how to use [TanStack Table](https://tanstack.com/table) and the `<Table />` component to build your own custom data table. We'll cover the following topics:
+本指南会展示如何使用 [TanStack Table](https://tanstack.com/table) 和 `<Table />` 组件来构建你自己的自定义数据表。我们会涵盖以下主题：
 
-- [Basic Table](#basic-table)
-- [Row Actions](#row-actions)
-- [Pagination](#pagination)
-- [Sorting](#sorting)
-- [Filtering](#filtering)
-- [Visibility](#visibility)
-- [Row Selection](#row-selection)
-- [Reusable Components](#reusable-components)
+- [基础表格](#基础表格)
+- [行操作](#行操作)
+- [分页](#分页)
+- [排序](#排序)
+- [筛选](#筛选)
+- [可见性](#可见性)
+- [行选择](#行选择)
+- [可复用组件](#可复用组件)
 
-## Installation
+## 安装
 
-1. Add the `<Table />` component to your project:
+1. 将 `<Table />` 组件添加到你的项目中：
 
 ```bash
 npx shadcn@latest add table
 ```
 
-2. Add `tanstack/react-table` dependency:
+2. 添加 `tanstack/react-table` 依赖：
 
 ```bash
 npm install @tanstack/react-table
 ```
 
-## Prerequisites
+## 前置准备
 
-We are going to build a table to show recent payments. Here's what our data looks like:
+我们将构建一个用于展示最近付款的表格。数据看起来如下：
 
 ```tsx showLineNumbers
 type Payment = {
@@ -87,9 +87,9 @@ export const payments: Payment[] = [
 ]
 ```
 
-## Project Structure
+## 项目结构
 
-Start by creating the following file structure:
+先创建如下文件结构：
 
 ```txt
 app
@@ -99,29 +99,29 @@ app
     └── page.tsx
 ```
 
-I'm using a Next.js example here but this works for any other React framework.
+这里我使用的是 Next.js 示例，但它也适用于其他任何 React 框架。
 
-- `columns.tsx` (client component) will contain our column definitions.
-- `data-table.tsx` (client component) will contain our `<DataTable />` component.
-- `page.tsx` (server component) is where we'll fetch data and render our table.
+- `columns.tsx`（客户端组件）将包含我们的列定义。
+- `data-table.tsx`（客户端组件）将包含我们的 `<DataTable />` 组件。
+- `page.tsx`（服务端组件）将负责拉取数据并渲染表格。
 
-## Basic Table
+## 基础表格
 
-Let's start by building a basic table.
+我们先来构建一个基础表格。
 
 <Steps className="mb-0 pt-2">
 
-### Column Definitions
+### 列定义
 
-First, we'll define our columns.
+首先，我们来定义列。
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {3,14-27}
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
+// 这个类型用于定义数据的形状。
+// 如果你愿意，也可以在这里使用 Zod schema。
 export type Payment = {
   id: string
   amount: number
@@ -132,30 +132,28 @@ export type Payment = {
 export const columns: ColumnDef<Payment>[] = [
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
   },
   {
     accessorKey: "email",
-    header: "Email",
+    header: "邮箱",
   },
   {
     accessorKey: "amount",
-    header: "Amount",
+    header: "金额",
   },
 ]
 ```
 
 <Callout className="mt-4">
 
-**Note:** Columns are where you define the core of what your table
-will look like. They define the data that will be displayed, how it will be
-formatted, sorted and filtered.
+**注意：** 列定义是你决定表格核心样貌的地方。它们定义了会展示哪些数据，以及这些数据如何被格式化、排序和筛选。
 
 </Callout>
 
-### `<DataTable />` component
+### `<DataTable />` 组件
 
-Next, we'll create a `<DataTable />` component to render our table.
+接下来，我们将创建一个 `<DataTable />` 组件来渲染表格。
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx"
 "use client"
@@ -229,7 +227,7 @@ export function DataTable<TData, TValue>({
           ) : (
             <TableRow>
               <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
+                没有结果。
               </TableCell>
             </TableRow>
           )}
@@ -242,15 +240,15 @@ export function DataTable<TData, TValue>({
 
 <Callout>
 
-**Tip**: If you find yourself using `<DataTable />` in multiple places, this is the component you could make reusable by extracting it to `components/ui/data-table.tsx`.
+**提示**：如果你发现自己在多个地方使用 `<DataTable />`，可以把它提取到 `components/ui/data-table.tsx`，将其做成可复用组件。
 
 `<DataTable columns={columns} data={data} />`
 
 </Callout>
 
-### Render the table
+### 渲染表格
 
-Finally, we'll render our table in our page component.
+最后，我们会在页面组件中渲染表格。
 
 ```tsx showLineNumbers title="app/payments/page.tsx" {22}
 import { columns, Payment } from "./columns"
@@ -282,21 +280,21 @@ export default async function DemoPage() {
 
 </Steps>
 
-## Cell Formatting
+## 单元格格式化
 
-Let's format the amount cell to display the dollar amount. We'll also align the cell to the right.
+我们来格式化金额单元格，显示美元金额。同时还会将单元格右对齐。
 
 <Steps className="mb-0 pt-2">
 
-### Update columns definition
+### 更新列定义
 
-Update the `header` and `cell` definitions for amount as follows:
+将金额列的 `header` 和 `cell` 定义更新如下：
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {4-15}
 export const columns: ColumnDef<Payment>[] = [
   {
     accessorKey: "amount",
-    header: () => <div className="text-right">Amount</div>,
+    header: () => <div className="text-right">金额</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
       const formatted = new Intl.NumberFormat("en-US", {
@@ -310,19 +308,19 @@ export const columns: ColumnDef<Payment>[] = [
 ]
 ```
 
-You can use the same approach to format other cells and headers.
+你也可以用同样的方法格式化其他单元格和表头。
 
 </Steps>
 
-## Row Actions
+## 行操作
 
-Let's add row actions to our table. We'll use a `<DropdownMenu />` component for this.
+我们来为表格添加行操作。这里会使用 `<DropdownMenu />` 组件。
 
 <Steps className="mb-0 pt-2">
 
-### Update columns definition
+### 更新列定义
 
-Update our columns definition to add a new `actions` column. The `actions` cell returns a `<DropdownMenu />` component.
+更新列定义，添加一个新的 `actions` 列。`actions` 单元格会返回一个 `<DropdownMenu />` 组件。
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {4,6-14,18-45}
 "use client"
@@ -351,20 +349,20 @@ export const columns: ColumnDef<Payment>[] = [
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">打开菜单</span>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>操作</DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => navigator.clipboard.writeText(payment.id)}
             >
-              Copy payment ID
+              复制付款 ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
+            <DropdownMenuItem>查看客户</DropdownMenuItem>
+            <DropdownMenuItem>查看付款详情</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )
@@ -374,17 +372,17 @@ export const columns: ColumnDef<Payment>[] = [
 ]
 ```
 
-You can access the row data using `row.original` in the `cell` function. Use this to handle actions for your row eg. use the `id` to make a DELETE call to your API.
+你可以在 `cell` 函数中通过 `row.original` 访问行数据。可借此处理该行的操作，例如使用 `id` 向 API 发起 DELETE 请求。
 
 </Steps>
 
-## Pagination
+## 分页
 
-Next, we'll add pagination to our table.
+接下来，我们来为表格添加分页。
 
 <Steps className="mb-0 pt-2">
 
-### Update `<DataTable>`
+### 更新 `<DataTable>`
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {5,17}
 import {
@@ -410,11 +408,11 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-This will automatically paginate your rows into pages of 10. See the [pagination docs](https://tanstack.com/table/v8/docs/api/features/pagination) for more information on customizing page size and implementing manual pagination.
+这会自动将行分页为每页 10 条。有关自定义页大小和实现手动分页的更多信息，请参见 [分页文档](https://tanstack.com/table/v8/docs/api/features/pagination)。
 
-### Add pagination controls
+### 添加分页控制
 
-We can add pagination controls to our table using the `<Button />` component and the `table.previousPage()`, `table.nextPage()` API methods.
+我们可以使用 `<Button />` 组件以及 `table.previousPage()`、`table.nextPage()` API 方法为表格添加分页控制。
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {1,15,21-39}
 import { Button } from "@/components/ui/button"
@@ -444,7 +442,7 @@ export function DataTable<TData, TValue>({
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
         >
-          Previous
+          上一页
         </Button>
         <Button
           variant="outline"
@@ -452,7 +450,7 @@ export function DataTable<TData, TValue>({
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
         >
-          Next
+          下一页
         </Button>
       </div>
     </div>
@@ -460,17 +458,17 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-See [Reusable Components](#reusable-components) section for a more advanced pagination component.
+如需更高级的分页组件，请参见 [可复用组件](#reusable-components) 部分。
 
 </Steps>
 
-## Sorting
+## 排序
 
-Let's make the email column sortable.
+我们来让邮箱列支持排序。
 
 <Steps className="mb-0 pt-2">
 
-### Update `<DataTable>`
+### 更新 `<DataTable>`
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {3,6,10,18,25-29}
 "use client"
@@ -514,9 +512,9 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-### Make header cell sortable
+### 让表头单元格可排序
 
-We can now update the `email` header cell to add sorting controls.
+现在我们可以更新 `email` 表头单元格，加入排序控制。
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {4,9-19}
 "use client"
@@ -533,7 +531,7 @@ export const columns: ColumnDef<Payment>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          邮箱
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )
@@ -542,17 +540,17 @@ export const columns: ColumnDef<Payment>[] = [
 ]
 ```
 
-This will automatically sort the table (asc and desc) when the user toggles on the header cell.
+当用户切换表头单元格时，表格会自动进行升序和降序排序。
 
 </Steps>
 
-## Filtering
+## 筛选
 
-Let's add a search input to filter emails in our table.
+我们来添加一个搜索输入框，用于筛选表格中的邮箱。
 
 <Steps className="mb-0 pt-2">
 
-### Update `<DataTable>`
+### 更新 `<DataTable>`
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {6,10,17,24-26,35-36,39,45-54}
 "use client"
@@ -601,7 +599,7 @@ export function DataTable<TData, TValue>({
     <div>
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter emails..."
+          placeholder="筛选邮箱..."
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("email")?.setFilterValue(event.target.value)
@@ -617,17 +615,17 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-Filtering is now enabled for the `email` column. You can add filters to other columns as well. See the [filtering docs](https://tanstack.com/table/v8/docs/guide/filters) for more information on customizing filters.
+现在已经为 `email` 列启用了筛选。你也可以为其他列添加筛选。有关自定义筛选的更多信息，请参见 [筛选文档](https://tanstack.com/table/v8/docs/guide/filters)。
 
 </Steps>
 
-## Visibility
+## 可见性
 
-Adding column visibility is fairly simple using `@tanstack/react-table` visibility API.
+使用 `@tanstack/react-table` 的可见性 API 添加列可见性相当简单。
 
 <Steps className="mb-0 pt-2">
 
-### Update `<DataTable>`
+### 更新 `<DataTable>`
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {8,18-23,33-34,45,49,64-91}
 "use client"
@@ -696,7 +694,7 @@ export function DataTable<TData, TValue>({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
-              Columns
+              列
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -730,17 +728,17 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-This adds a dropdown menu that you can use to toggle column visibility.
+这会添加一个下拉菜单，你可以用它切换列的可见性。
 
 </Steps>
 
-## Row Selection
+## 行选择
 
-Next, we're going to add row selection to our table.
+接下来，我们来为表格添加行选择。
 
 <Steps className="mb-0 pt-2">
 
-### Update column definitions
+### 更新列定义
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {6,9-27}
 "use client"
@@ -760,14 +758,14 @@ export const columns: ColumnDef<Payment>[] = [
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="全选"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label="选择行"
       />
     ),
     enableSorting: false,
@@ -776,7 +774,7 @@ export const columns: ColumnDef<Payment>[] = [
 ]
 ```
 
-### Update `<DataTable>`
+### 更新 `<DataTable>`
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx" {11,23,28}
 export function DataTable<TData, TValue>({
@@ -820,11 +818,11 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-This adds a checkbox to each row and a checkbox in the header to select all rows.
+这会为每一行添加一个复选框，并在表头添加一个复选框用于全选。
 
-### Show selected rows
+### 显示已选行
 
-You can show the number of selected rows using the `table.getFilteredSelectedRowModel()` API.
+你可以使用 `table.getFilteredSelectedRowModel()` API 显示已选行数量。
 
 ```tsx
 <div className="flex-1 text-sm text-muted-foreground">
@@ -835,13 +833,13 @@ You can show the number of selected rows using the `table.getFilteredSelectedRow
 
 </Steps>
 
-## Reusable Components
+## 可复用组件
 
-Here are some components you can use to build your data tables. This is from the [Tasks](/examples/tasks) demo.
+下面是一些可用于构建数据表的组件。这些组件来自 [Tasks](/examples/tasks) 演示。
 
-### Column header
+### 列标题
 
-Make any column header sortable and hideable.
+让任意列标题都支持排序和隐藏。
 
 <ComponentSource
   src="/app/(app)/examples/tasks/components/data-table-column-header.tsx"
@@ -853,15 +851,15 @@ export const columns = [
   {
     accessorKey: "email",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Email" />
+      <DataTableColumnHeader column={column} title="邮箱" />
     ),
   },
 ]
 ```
 
-### Pagination
+### 分页
 
-Add pagination controls to your table including page size and selection count.
+为表格添加分页控制，包括页大小和选择数量。
 
 <ComponentSource
   src="/app/(app)/examples/tasks/components/data-table-pagination.tsx"
@@ -872,9 +870,9 @@ Add pagination controls to your table including page size and selection count.
 <DataTablePagination table={table} />
 ```
 
-### Column toggle
+### 列切换
 
-A component to toggle column visibility.
+用于切换列可见性的组件。
 
 <ComponentSource
   src="/app/(app)/examples/tasks/components/data-table-view-options.tsx"
@@ -887,7 +885,7 @@ A component to toggle column visibility.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"

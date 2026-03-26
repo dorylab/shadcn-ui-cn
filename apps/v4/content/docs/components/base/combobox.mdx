@@ -11,7 +11,7 @@ links:
 <ComponentPreview
   styleName="base-nova"
   name="combobox-demo"
-  description="A combobox with a list of frameworks."
+  description="一个包含框架列表的 Combobox。"
 />
 
 ## 安装
@@ -55,7 +55,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 使用
 
 ```tsx showLineNumbers
 import {
@@ -74,9 +74,9 @@ const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
 export function ExampleCombobox() {
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxInput placeholder="选择一个框架" />
       <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>未找到项目。</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>
@@ -123,9 +123,9 @@ export function ExampleComboboxCustomItems() {
       items={frameworks}
       itemToStringValue={(framework) => framework.label}
     >
-      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxInput placeholder="选择一个框架" />
       <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>未找到项目。</ComboboxEmpty>
         <ComboboxList>
           {(framework) => (
             <ComboboxItem key={framework.value} value={framework}>
@@ -177,10 +177,10 @@ export function ExampleComboboxMultiple() {
             <ComboboxChip key={item}>{item}</ComboboxChip>
           ))}
         </ComboboxValue>
-        <ComboboxChipsInput placeholder="Add framework" />
+        <ComboboxChipsInput placeholder="添加框架" />
       </ComboboxChips>
       <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>未找到项目。</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>
@@ -198,7 +198,7 @@ export function ExampleComboboxMultiple() {
 
 ### 基础
 
-一个包含框架列表的简单 combobox。
+一个包含框架列表的简单 Combobox。
 
 <ComponentPreview styleName="base-nova" name="combobox-basic" />
 
@@ -258,7 +258,7 @@ export function ExampleComboboxMultiple() {
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -267,6 +267,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   align="start"
 />
 
-## API Reference
+## API 参考
 
-See the [Base UI](https://base-ui.com/react/components/combobox#api-reference) documentation for more information.
+更多信息请参见 [Base UI](https://base-ui.com/react/components/combobox#api-reference) 文档。

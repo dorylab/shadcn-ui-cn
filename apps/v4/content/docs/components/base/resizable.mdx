@@ -1,6 +1,6 @@
 ---
 title: Resizable
-description: Accessible resizable panel groups and layouts with keyboard support.
+description: 支持键盘操作的无障碍可调整大小面板组和布局。
 base: base
 component: true
 links:
@@ -14,17 +14,17 @@ links:
   previewClassName="h-80"
 />
 
-## About
+## 关于
 
-The `Resizable` component is built on top of [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) by [bvaughn](https://github.com/bvaughn).
+`Resizable` 组件基于 [bvaughn](https://github.com/bvaughn) 的 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) 构建。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -38,13 +38,13 @@ npx shadcn@latest add resizable
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install react-resizable-panels
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="resizable"
@@ -52,7 +52,7 @@ npm install react-resizable-panels
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -60,7 +60,7 @@ npm install react-resizable-panels
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -72,43 +72,43 @@ import {
 
 ```tsx showLineNumbers
 <ResizablePanelGroup orientation="horizontal">
-  <ResizablePanel>One</ResizablePanel>
+  <ResizablePanel>一</ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel>Two</ResizablePanel>
+  <ResizablePanel>二</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
-## Examples
+## 示例
 
-### Vertical
+### 垂直
 
-Use `orientation="vertical"` for vertical resizing.
+使用 `orientation="vertical"` 可实现垂直调整大小。
 
 <ComponentPreview styleName="base-nova" name="resizable-vertical" />
 
-### Handle
+### 把手
 
-Use the `withHandle` prop on `ResizableHandle` to show a visible handle.
+在 `ResizableHandle` 上使用 `withHandle` 属性可以显示可见把手。
 
 <ComponentPreview styleName="base-nova" name="resizable-handle" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="resizable-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) documentation.
+请参见 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) 文档。
 
-## Changelog
+## 变更日志
 
 ### 2025-02-02 `react-resizable-panels` v4
 
-Updated to `react-resizable-panels` v4. See the [v4.0.0 release notes](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0) for full details.
+已更新到 `react-resizable-panels` v4。完整信息请参见 [v4.0.0 发布说明](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0)。
 
-If you're using `react-resizable-panels` primitives directly, note the following changes:
+如果你直接使用 `react-resizable-panels` 原语，请注意以下变更：
 
 | v3                           | v4                      |
 | ---------------------------- | ----------------------- |
@@ -122,6 +122,6 @@ If you're using `react-resizable-panels` primitives directly, note the following
 | `data-panel-group-direction` | `aria-orientation`      |
 
 <Callout>
-  The shadcn/ui wrapper components (`ResizablePanelGroup`, `ResizablePanel`,
-  `ResizableHandle`) remain unchanged.
+  shadcn/ui 的包装组件（`ResizablePanelGroup`、`ResizablePanel`、
+  `ResizableHandle`）保持不变。
 </Callout>
