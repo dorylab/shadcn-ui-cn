@@ -1,0 +1,12 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /sink
+Disallow: /llm
+Disallow: /api
+
+# Host
+Host: https://www.shadcn.com.cn
+
+# Sitemaps
+Sitemap: https://www.shadcn.com.cn/sitemap.xml
