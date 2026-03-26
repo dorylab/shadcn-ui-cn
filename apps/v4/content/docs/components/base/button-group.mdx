@@ -1,19 +1,19 @@
 ---
 title: Button Group
-description: A container that groups related buttons together with consistent styling.
+description: 将相关按钮以一致样式组合在一起的容器。
 base: base
 component: true
 ---
 
 <ComponentPreview styleName="base-nova" name="button-group-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,13 +27,13 @@ npx shadcn@latest add button-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="button-group"
@@ -41,7 +41,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -49,7 +49,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import {
@@ -66,11 +66,11 @@ import {
 </ButtonGroup>
 ```
 
-## Accessibility
+## 可访问性
 
-- The `ButtonGroup` component has the `role` attribute set to `group`.
-- Use <Kbd>Tab</Kbd> to navigate between the buttons in the group.
-- Use `aria-label` or `aria-labelledby` to label the button group.
+- `ButtonGroup` 组件的 `role` 属性设置为 `group`。
+- 使用 <Kbd>Tab</Kbd> 在组内按钮之间导航。
+- 使用 `aria-label` 或 `aria-labelledby` 为按钮组命名。
 
 ```tsx showLineNumbers
 <ButtonGroup aria-label="Button group">
@@ -79,78 +79,78 @@ import {
 </ButtonGroup>
 ```
 
-## ButtonGroup vs ToggleGroup
+## ButtonGroup 与 ToggleGroup
 
-- Use the `ButtonGroup` component when you want to group buttons that perform an action.
-- Use the `ToggleGroup` component when you want to group buttons that toggle a state.
+- 当你想分组执行操作的按钮时，使用 `ButtonGroup` 组件。
+- 当你想分组切换状态的按钮时，使用 `ToggleGroup` 组件。
 
-## Examples
+## 示例
 
-### Orientation
+### 方向
 
-Set the `orientation` prop to change the button group layout.
+使用 `orientation` 属性改变按钮组布局。
 
 <ComponentPreview styleName="base-nova" name="button-group-orientation" />
 
-### Size
+### 尺寸
 
-Control the size of buttons using the `size` prop on individual buttons.
+通过单个按钮上的 `size` 属性控制按钮尺寸。
 
 <ComponentPreview styleName="base-nova" name="button-group-size" />
 
-### Nested
+### 嵌套
 
-Nest `<ButtonGroup>` components to create button groups with spacing.
+嵌套 `<ButtonGroup>` 组件可以创建带间距的按钮组。
 
 <ComponentPreview styleName="base-nova" name="button-group-nested" />
 
-### Separator
+### 分隔符
 
-The `ButtonGroupSeparator` component visually divides buttons within a group.
+`ButtonGroupSeparator` 组件会在组内视觉上分隔按钮。
 
-Buttons with variant `outline` do not need a separator since they have a border. For other variants, a separator is recommended to improve the visual hierarchy.
+`outline` 变体的按钮因为自带边框，所以不需要分隔符。其他变体建议使用分隔符，以增强视觉层级。
 
 <ComponentPreview styleName="base-nova" name="button-group-separator" />
 
-### Split
+### 分裂按钮
 
-Create a split button group by adding two buttons separated by a `ButtonGroupSeparator`.
+通过在两个按钮之间加入 `ButtonGroupSeparator` 创建分裂按钮组。
 
 <ComponentPreview styleName="base-nova" name="button-group-split" />
 
-### Input
+### 输入框
 
-Wrap an `Input` component with buttons.
+用按钮包裹一个 `Input` 组件。
 
 <ComponentPreview styleName="base-nova" name="button-group-input" />
 
-### Input Group
+### 输入组
 
-Wrap an `InputGroup` component to create complex input layouts.
+包裹一个 `InputGroup` 组件，以创建复杂的输入布局。
 
 <ComponentPreview styleName="base-nova" name="button-group-input-group" />
 
-### Dropdown Menu
+### 下拉菜单
 
-Create a split button group with a `DropdownMenu` component.
+使用 `DropdownMenu` 组件创建一个分裂按钮组。
 
 <ComponentPreview styleName="base-nova" name="button-group-dropdown" />
 
-### Select
+### 选择器
 
-Pair with a `Select` component.
+与 `Select` 组件搭配使用。
 
 <ComponentPreview styleName="base-nova" name="button-group-select" />
 
-### Popover
+### 弹出层
 
-Use with a `Popover` component.
+与 `Popover` 组件一起使用。
 
 <ComponentPreview styleName="base-nova" name="button-group-popover" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -158,11 +158,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   direction="rtl"
 />
 
-## API Reference
+## API 参考
 
 ### ButtonGroup
 
-The `ButtonGroup` component is a container that groups related buttons together with consistent styling.
+`ButtonGroup` 组件是一个将相关按钮以一致样式组合在一起的容器。
 
 | Prop          | Type                         | Default        |
 | ------------- | ---------------------------- | -------------- |
@@ -175,7 +175,7 @@ The `ButtonGroup` component is a container that groups related buttons together 
 </ButtonGroup>
 ```
 
-Nest multiple button groups to create complex layouts with spacing. See the [nested](#nested) example for more details.
+嵌套多个按钮组可以创建带间距的复杂布局。更多细节请参见 [嵌套](#nested) 示例。
 
 ```tsx
 <ButtonGroup>
@@ -215,7 +215,7 @@ Use this component to display text within a button group.
 </ButtonGroup>
 ```
 
-Use the `asChild` prop to render a custom component as the text, for example a label.
+使用 `asChild` 属性可以把自定义组件渲染为文本，例如标签。
 
 ```tsx showLineNumbers
 import { ButtonGroupText } from "@/components/ui/button-group"

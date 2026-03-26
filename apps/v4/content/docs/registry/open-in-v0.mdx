@@ -1,22 +1,22 @@
 ---
-title: Open in v0
-description: Integrate your registry with Open in v0.
+title: 在 v0 中打开
+description: 将你的注册表与 Open in v0 集成。
 ---
 
-If your registry is hosted and publicly accessible via a URL, you can open a registry item in v0 by using the `https://v0.dev/chat/api/open?url=[URL]` endpoint.
+如果你的注册表通过 URL 托管并且可以公开访问，你可以通过 `https://v0.dev/chat/api/open?url=[URL]` 端点在 v0 中打开一个注册表 item。
 
-eg. [https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json](https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json)
+例如：[https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json](https://v0.dev/chat/api/open?url=https://ui.shadcn.com/r/styles/new-york/login-01.json)
 
 <Callout className="mt-6">
-  **Important:** `Open in v0` does not support `cssVars`, `css`, `envVars`,
-  namespaced registries, or advanced authentication methods.
+  **重要：** `Open in v0` 不支持 `cssVars`、`css`、`envVars`、
+  命名空间注册表或高级认证方式。
 </Callout>
 
-## Button
+## 按钮
 
-See [Build your Open in v0 button](https://v0.dev/chat/button) for more information on how to build your own `Open in v0` button.
+查看 [构建你自己的 Open in v0 按钮](https://v0.dev/chat/button) 以了解如何构建你自己的 `Open in v0` 按钮。
 
-Here's a simple example of how to add a `Open in v0` button to your site.
+下面是一个把 `Open in v0` 按钮添加到你网站中的简单示例。
 
 ```tsx showLineNumbers
 import { Button } from "@/components/ui/button"
@@ -59,29 +59,29 @@ export function OpenInV0Button({ url }: { url: string }) {
 <OpenInV0Button url="https://example.com/r/hello-world.json" />
 ```
 
-## Authentication
+## 认证
 
-Open in v0 only supports query parameter authentication. It does not support namespaced registries or advanced authentication methods like Bearer tokens or API keys in headers.
+Open in v0 只支持查询参数认证。它不支持命名空间注册表，也不支持诸如 Bearer token 或 headers 中的 API key 这类高级认证方式。
 
-### Using Query Parameter Authentication
+### 使用查询参数认证
 
-To add authentication to your registry for Open in v0, use a `token` query parameter:
+如果你想为在 Open in v0 中使用的注册表添加认证，请使用 `token` 查询参数：
 
 ```
 https://registry.company.com/r/hello-world.json?token=your_secure_token_here
 ```
 
-When implementing this on your registry server:
+在你的注册表服务器中实现时：
 
-1. Check for the `token` query parameter
-2. Validate the token against your authentication system
-3. Return a `401 Unauthorized` response if the token is invalid or missing
-4. Both the shadcn CLI and Open in v0 will handle the 401 response and display an appropriate message to users
+1. 检查 `token` 查询参数
+2. 根据你的认证系统校验 token
+3. 如果 token 无效或缺失，返回 `401 Unauthorized`
+4. shadcn CLI 和 Open in v0 都会处理这个 401 响应，并向用户显示合适的消息
 
-### Example Implementation
+### 实现示例
 
 ```typescript
-// Next.js API route example
+// Next.js API 路由示例
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get("token")
 
@@ -101,6 +101,6 @@ export async function GET(request: NextRequest) {
 ```
 
 <Callout className="mt-6">
-  **Security Note:** Make sure to encrypt and expire tokens. Never expose
-  production tokens in documentation or examples.
+  **安全提示：** 请确保对 token 加密并设置过期时间。不要在文档或示例中暴露
+  生产环境 token。
 </Callout>

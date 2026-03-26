@@ -1,44 +1,41 @@
 ---
 title: TanStack Form
-description: Build forms in React using TanStack Form and Zod.
+description: 使用 TanStack Form 和 Zod 在 React 中构建表单。
 links:
   doc: https://tanstack.com/form
 ---
 
 import { InfoIcon } from "lucide-react"
 
-This guide explores how to build forms using TanStack Form. You'll learn to create forms with the `<Field />` component, implement schema validation with Zod, handle errors, and ensure accessibility.
+本指南将介绍如何使用 TanStack Form 构建表单。你将学习如何使用 `<Field />` 组件创建表单、如何使用 Zod 实现 schema 校验、如何处理错误，以及如何确保可访问性。
 
-## Demo
+## 演示
 
-We'll start by building the following form. It has a simple text input and a textarea. On submit, we'll validate the form data and display any errors.
+我们会从下面这个表单开始。它包含一个简单的文本输入框和一个文本域。提交时，我们会校验表单数据并显示任何错误。
 
 <Callout icon={<InfoIcon />}>
-  **Note:** For the purpose of this demo, we have intentionally disabled browser
-  validation to show how schema validation and form errors work in TanStack
-  Form. It is recommended to add basic browser validation in your production
-  code.
+  **注意：** 为了演示效果，我们故意禁用了浏览器校验，以展示 TanStack Form 中的 schema 校验和表单错误是如何工作的。建议你在生产代码中添加基础的浏览器校验。
 </Callout>
 
 <ComponentPreview
   name="form-tanstack-demo"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
-## Approach
+## 思路
 
-This form leverages TanStack Form for powerful, headless form handling. We'll build our form using the `<Field />` component, which gives you **complete flexibility over the markup and styling**.
+这个表单利用 TanStack Form 提供强大且无头的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它让你对 **标记和样式拥有完全的灵活性**。
 
-- Uses TanStack Form's `useForm` hook for form state management.
-- `form.Field` component with render prop pattern for controlled inputs.
-- `<Field />` components for building accessible forms.
-- Client-side validation using Zod.
-- Real-time validation feedback.
+- 使用 TanStack Form 的 `useForm` hook 来管理表单状态。
+- 使用 `form.Field` 组件和 render prop 模式来处理受控输入。
+- 使用 `<Field />` 组件构建可访问的表单。
+- 使用 Zod 进行客户端校验。
+- 提供实时校验反馈。
 
-## Anatomy
+## 结构
 
-Here's a basic example of a form using TanStack Form with the `<Field />` component.
+下面是一个使用 TanStack Form 和 `<Field />` 组件的基础表单示例。
 
 ```tsx showLineNumbers {15-31}
 <form
@@ -79,16 +76,14 @@ Here's a basic example of a form using TanStack Form with the `<Field />` compon
 </form>
 ```
 
-## Form
+## 表单
 
-### Create a schema
+### 创建 schema
 
-We'll start by defining the shape of our form using a Zod schema.
+首先，我们使用 Zod schema 定义表单的结构。
 
 <Callout icon={<InfoIcon />}>
-  **Note:** This example uses `zod v3` for schema validation. TanStack Form
-  integrates seamlessly with Zod and other Standard Schema validation libraries
-  through its validators API.
+  **注意：** 这个示例使用 `zod v3` 做 schema 校验。TanStack Form 通过其 validators API 可以无缝集成 Zod 和其他 Standard Schema 校验库。
 </Callout>
 
 ```tsx showLineNumbers title="form.tsx"
@@ -106,9 +101,9 @@ const formSchema = z.object({
 })
 ```
 
-### Set up the form
+### 配置表单
 
-Use the `useForm` hook from TanStack Form to create your form instance with Zod validation.
+使用 TanStack Form 的 `useForm` hook 创建表单实例，并启用 Zod 校验。
 
 ```tsx showLineNumbers title="form.tsx" {10-21}
 import { useForm } from "@tanstack/react-form"
@@ -129,7 +124,7 @@ export function BugReportForm() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast.success("Form submitted successfully")
+      toast.success("表单提交成功")
     },
   })
 
@@ -146,28 +141,28 @@ export function BugReportForm() {
 }
 ```
 
-We are using `onSubmit` to validate the form data here. TanStack Form supports other validation modes, which you can read about in the [documentation](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation).
+这里我们使用 `onSubmit` 来校验表单数据。TanStack Form 还支持其他校验模式，你可以在[文档](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation)中了解更多。
 
-### Build the form
+### 构建表单
 
-We can now build the form using the `form.Field` component from TanStack Form and the `<Field />` component.
+现在我们可以使用 TanStack Form 的 `form.Field` 组件和 `<Field />` 组件来构建表单。
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-tanstack-demo.tsx"
   title="form.tsx"
 />
 
-### Done
+### 完成
 
-That's it. You now have a fully accessible form with client-side validation.
+就这样。现在你已经有了一个带客户端校验、完全可访问的表单。
 
-When you submit the form, the `onSubmit` function will be called with the validated form data. If the form data is invalid, TanStack Form will display the errors next to each field.
+提交表单时，`onSubmit` 函数会接收到已校验的表单数据。如果表单数据无效，TanStack Form 会在每个字段旁边显示错误。
 
-## Validation
+## 校验
 
-### Client-side Validation
+### 客户端校验
 
-TanStack Form validates your form data using the Zod schema. Validation happens in real-time as the user types.
+TanStack Form 会使用 Zod schema 校验你的表单数据。校验会在用户输入时实时发生。
 
 ```tsx showLineNumbers title="form.tsx" {13-15}
 import { useForm } from "@tanstack/react-form"
@@ -194,15 +189,15 @@ export function BugReportForm() {
 }
 ```
 
-### Validation Modes
+### 校验模式
 
-TanStack Form supports different validation strategies through the `validators` option:
+TanStack Form 通过 `validators` 选项支持不同的校验策略：
 
-| Mode         | Description                          |
+| 模式         | 描述                                 |
 | ------------ | ------------------------------------ |
-| `"onChange"` | Validation triggers on every change. |
-| `"onBlur"`   | Validation triggers on blur.         |
-| `"onSubmit"` | Validation triggers on submit.       |
+| `"onChange"` | 每次变化时触发校验。                 |
+| `"onBlur"`   | 失焦时触发校验。                     |
+| `"onSubmit"` | 提交时触发校验。                     |
 
 ```tsx showLineNumbers title="form.tsx" {6-9}
 const form = useForm({
@@ -218,12 +213,12 @@ const form = useForm({
 })
 ```
 
-## Displaying Errors
+## 显示错误
 
-Display errors next to the field using `<FieldError />`. For styling and accessibility:
+使用 `<FieldError />` 在字段旁边显示错误。为了样式和可访问性：
 
-- Add the `data-invalid` prop to the `<Field />` component.
-- Add the `aria-invalid` prop to the form control such as `<Input />`, `<SelectTrigger />`, `<Checkbox />`, etc.
+- 给 `<Field />` 组件添加 `data-invalid` 属性。
+- 给表单控件添加 `aria-invalid` 属性，例如 `<Input />`、`<SelectTrigger />`、`<Checkbox />` 等。
 
 ```tsx showLineNumbers title="form.tsx" {4,18}
 <form.Field
@@ -250,16 +245,16 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 />
 ```
 
-## Working with Different Field Types
+## 处理不同字段类型
 
-### Input
+### 输入框
 
-- For input fields, use `field.state.value` and `field.handleChange` on the `<Input />` component.
-- To show errors, add the `aria-invalid` prop to the `<Input />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于输入框字段，在 `<Input />` 组件上使用 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<Input />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   name="form-tanstack-input"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -292,14 +287,14 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 />
 ```
 
-### Textarea
+### 文本域
 
-- For textarea fields, use `field.state.value` and `field.handleChange` on the `<Textarea />` component.
-- To show errors, add the `aria-invalid` prop to the `<Textarea />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于文本域字段，在 `<Textarea />` 组件上使用 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<Textarea />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   name="form-tanstack-textarea"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -321,7 +316,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
           onChange={(e) => field.handleChange(e.target.value)}
           aria-invalid={isInvalid}
           placeholder="I'm a software engineer..."
-          className="min-h-[120px]"
+          className="min-h-30"
         />
         <FieldDescription>
           Tell us more about yourself. This will be used to help us personalize
@@ -334,14 +329,14 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 />
 ```
 
-### Select
+### 选择器
 
-- For select components, use `field.state.value` and `field.handleChange` on the `<Select />` component.
-- To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于选择器组件，在 `<Select />` 组件上使用 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<SelectTrigger />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   name="form-tanstack-select"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -369,7 +364,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
           <SelectTrigger
             id="form-tanstack-select-language"
             aria-invalid={isInvalid}
-            className="min-w-[120px]"
+            className="min-w-30"
           >
             <SelectValue placeholder="Select" />
           </SelectTrigger>
@@ -393,7 +388,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 
 <ComponentPreview
   name="form-tanstack-checkbox"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 
@@ -508,7 +503,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 
 <ComponentPreview
   name="form-tanstack-switch"
-  className="sm:[&_.preview]:h-[500px]"
+  className="sm:[&_.preview]:h-125"
   chromeLessOnMobile
 />
 
@@ -547,7 +542,7 @@ Here is an example of a more complex form with multiple fields and validation.
 
 <ComponentPreview
   name="form-tanstack-complex"
-  className="sm:[&_.preview]:h-[1100px]"
+  className="sm:[&_.preview]:h-275"
   chromeLessOnMobile
 />
 
@@ -567,7 +562,7 @@ TanStack Form provides powerful array field management with `mode="array"`. This
 
 <ComponentPreview
   name="form-tanstack-array"
-  className="sm:[&_.preview]:h-[700px]"
+  className="sm:[&_.preview]:h-175"
   chromeLessOnMobile
 />
 

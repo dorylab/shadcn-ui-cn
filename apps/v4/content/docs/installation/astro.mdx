@@ -1,48 +1,48 @@
 ---
 title: Astro
-description: Install and configure shadcn/ui for Astro.
+description: 为 Astro 安装和配置 shadcn/ui。
 ---
 
-Choose the setup that matches your starting point.
+选择适合你起点的方案。
 
 <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
   <LinkedCard
     href="#scaffold-with-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">使用 shadcn/create</div>
     <div className="leading-relaxed text-muted-foreground">
-      Build your preset and generate an Astro project command.
+      构建预设并生成 Astro 项目命令。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#scaffold-with-cli"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use the CLI</div>
+    <div className="font-medium">使用 CLI</div>
     <div className="leading-relaxed text-muted-foreground">
-      Scaffold a new Astro project directly from the terminal.
+      直接在终端中为新的 Astro 项目创建脚手架。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#existing-astro-project"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Existing Project</div>
+    <div className="font-medium">现有项目</div>
     <div className="leading-relaxed text-muted-foreground">
-      Configure shadcn/ui manually in an existing Astro project.
+      在现有的 Astro 项目中手动配置 shadcn/ui。
     </div>
   </LinkedCard>
 </div>
 
 <div id="scaffold-with-create" className="scroll-mt-24" />
-## Use shadcn/create
+## 使用 shadcn/create
 
 <Steps>
 
-### Build Your Preset
+### 构建你的预设
 
-Open [shadcn/create](/create?template=astro) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+打开 [shadcn/create](/create?template=astro) 并以可视化方式构建你的预设。选择样式、颜色、字体、图标等。
 
 <Button asChild size="sm">
   <Link
@@ -51,37 +51,37 @@ Open [shadcn/create](/create?template=astro) and build your preset visually. Cho
     rel="noopener noreferrer"
     className="mt-6 no-underline!"
   >
-    Open shadcn/create
+    打开 shadcn/create
   </Link>
 </Button>
 
-### Create Project
+### 创建项目
 
-Click `Create Project`, choose your package manager, and copy the generated command.
+点击 `Create Project`，选择你的包管理器，然后复制生成的命令。
 
-The generated command will look similar to this:
+生成的命令看起来大致如下：
 
 ```bash
 npx shadcn@latest init --preset [CODE] --template astro
 ```
 
-The exact command will include your selected options such as `--base`, `--monorepo`, or `--rtl`.
+最终命令会包含你选择的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
 
-### Add Components
+### 添加组件
 
-Add the `Card` component to your project:
+向你的项目添加 `Card` 组件：
 
 ```bash
 npx shadcn@latest add card
 ```
 
-If you created a monorepo, run the command from `apps/web` or specify the workspace from the repo root:
+如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
 
 ```bash
 npx shadcn@latest add card -c apps/web
 ```
 
-The command above will add the `Card` component to your project. You can then import it like this:
+上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```astro title="src/pages/index.astro" showLineNumbers
 ---
@@ -98,56 +98,56 @@ import {
 <Layout>
   <Card className="max-w-sm">
     <CardHeader>
-      <CardTitle>Project Overview</CardTitle>
+      <CardTitle>项目概览</CardTitle>
       <CardDescription>
-        Track progress and recent activity for your Astro app.
+        跟踪你的 Astro 应用的进展和最近活动。
       </CardDescription>
     </CardHeader>
     <CardContent>
-      Your design system is ready. Start building your next component.
+      你的设计系统已经就绪。开始构建下一个组件吧。
     </CardContent>
   </Card>
 </Layout>
 ```
 
-If you created a monorepo, update `apps/web/src/pages/index.astro` and import from `@workspace/ui/components/card` instead. The monorepo layout at `apps/web/src/layouts/main.astro` already imports `@workspace/ui/globals.css` for you.
+如果你创建了 monorepo，请改为更新 `apps/web/src/pages/index.astro`，并从 `@workspace/ui/components/card` 导入。monorepo 布局中的 `apps/web/src/layouts/main.astro` 已经为你导入了 `@workspace/ui/globals.css`。
 
 </Steps>
 
 <div id="scaffold-with-cli" className="scroll-mt-24" />
-## Use the CLI
+## 使用 CLI
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-Run the `init` command to scaffold a new Astro project. Follow the prompts to configure your project: base, preset, monorepo, and more.
+运行 `init` 命令以为新的 Astro 项目创建脚手架。按照提示配置项目：base、preset、monorepo 等。
 
 ```bash
 npx shadcn@latest init -t astro
 ```
 
-**For a monorepo project, use `--monorepo` flag:**
+**对于 monorepo 项目，请使用 `--monorepo` 标志：**
 
 ```bash
 npx shadcn@latest init -t astro --monorepo
 ```
 
-### Add Components
+### 添加组件
 
-Add the `Card` component to your project:
+向你的项目添加 `Card` 组件：
 
 ```bash
 npx shadcn@latest add card
 ```
 
-If you created a monorepo, run the command from `apps/web` or specify the workspace from the repo root:
+如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
 
 ```bash
 npx shadcn@latest add card -c apps/web
 ```
 
-The command above will add the `Card` component to your project. You can then import it like this:
+上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```astro title="src/pages/index.astro" showLineNumbers
 ---
@@ -164,44 +164,44 @@ import {
 <Layout>
   <Card className="max-w-sm">
     <CardHeader>
-      <CardTitle>Project Overview</CardTitle>
+      <CardTitle>项目概览</CardTitle>
       <CardDescription>
-        Track progress and recent activity for your Astro app.
+        跟踪你的 Astro 应用的进展和最近活动。
       </CardDescription>
     </CardHeader>
     <CardContent>
-      Your design system is ready. Start building your next component.
+      你的设计系统已经就绪。开始构建下一个组件吧。
     </CardContent>
   </Card>
 </Layout>
 ```
 
-If you created a monorepo, update `apps/web/src/pages/index.astro` and import from `@workspace/ui/components/card` instead. The monorepo layout at `apps/web/src/layouts/main.astro` already imports `@workspace/ui/globals.css` for you.
+如果你创建了 monorepo，请改为更新 `apps/web/src/pages/index.astro`，并从 `@workspace/ui/components/card` 导入。monorepo 布局中的 `apps/web/src/layouts/main.astro` 已经为你导入了 `@workspace/ui/globals.css`。
 
 </Steps>
 
 <div id="existing-astro-project" className="scroll-mt-24" />
-## Existing Project
+## 现有项目
 
 <Steps>
 
-### Create Project
+### 创建项目
 
-If you need a new Astro project, create one first. Otherwise, skip this step.
+如果你需要一个新的 Astro 项目，请先创建一个。否则，跳过此步骤。
 
 ```bash
 npm create astro@latest astro-app -- --template with-tailwindcss --install --add react --git
 ```
 
-This command sets up Tailwind CSS and the React integration for you. If you're adding shadcn/ui to an older or custom Astro app, make sure both are configured before continuing.
+这条命令会为你配置 Tailwind CSS 和 React 集成。如果你要在旧版或自定义的 Astro 应用中添加 shadcn/ui，请先确保两者都已配置好。
 
-The Tailwind starter loads your global stylesheet through `src/layouts/main.astro`. Keep that layout in place, or make sure your page imports `@/styles/global.css`.
+Tailwind starter 会通过 `src/layouts/main.astro` 加载全局样式表。请保留这个布局，或者确保你的页面导入了 `@/styles/global.css`。
 
-### Edit tsconfig.json file
+### 编辑 tsconfig.json 文件
 
-If your project already has the `@/*` alias configured, skip this step.
+如果你的项目已经配置了 `@/*` 别名，可以跳过此步骤。
 
-Add the following code to the `tsconfig.json` file to resolve paths:
+在 `tsconfig.json` 文件中添加以下代码以解析路径：
 
 ```ts title="tsconfig.json" {4-9} showLineNumbers
 {
@@ -218,23 +218,23 @@ Add the following code to the `tsconfig.json` file to resolve paths:
 }
 ```
 
-### Run the CLI
+### 运行 CLI
 
-Run the `shadcn` init command to set up your project:
+运行 `shadcn` init 命令，为你的项目设置 shadcn/ui：
 
 ```bash
 npx shadcn@latest init
 ```
 
-### Add Components
+### 添加组件
 
-You can now start adding components to your project.
+现在你可以开始向项目中添加组件了。
 
 ```bash
 npx shadcn@latest add button
 ```
 
-The command above will add the `Button` component to your project. You can then import it like this:
+上面的命令会把 `Button` 组件添加到你的项目中。之后你可以像这样导入它：
 
 ```astro title="src/pages/index.astro" showLineNumbers
 ---

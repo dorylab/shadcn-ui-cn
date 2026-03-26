@@ -1,9 +1,9 @@
 ---
 title: registry-item.json
-description: Specification for registry items.
+description: 注册表 item 的规范。
 ---
 
-The `registry-item.json` schema is used to define your custom registry items.
+`registry-item.json` schema 用于定义你自己的自定义注册表 item。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -44,16 +44,16 @@ The `registry-item.json` schema is used to define your custom registry items.
 ```
 
 <div className="mt-6 flex items-center gap-2">
-  <Link href="/docs/registry/examples">See more examples</Link>
+  <Link href="/docs/registry/examples">查看更多示例</Link>
 </div>
 
-## Definitions
+## 定义
 
-You can see the JSON Schema for `registry-item.json` [here](https://ui.shadcn.com/schema/registry-item.json).
+你可以在[这里](https://ui.shadcn.com/schema/registry-item.json)查看 `registry-item.json` 的 JSON Schema。
 
 ### $schema
 
-The `$schema` property is used to specify the schema for the `registry-item.json` file.
+`$schema` 属性用于指定 `registry-item.json` 文件所对应的 schema。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -63,7 +63,7 @@ The `$schema` property is used to specify the schema for the `registry-item.json
 
 ### name
 
-The name of the item. This is used to identify the item in the registry. It should be unique for your registry.
+item 的名称。它用于在注册表中标识该 item。对于你的注册表来说，它应该是唯一的。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -73,7 +73,7 @@ The name of the item. This is used to identify the item in the registry. It shou
 
 ### title
 
-A human-readable title for your registry item. Keep it short and descriptive.
+你的注册表 item 的可读标题。保持简短且有描述性。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -83,7 +83,7 @@ A human-readable title for your registry item. Keep it short and descriptive.
 
 ### description
 
-A description of your registry item. This can be longer and more detailed than the `title`.
+你的注册表 item 的描述。它可以比 `title` 更长、更详细。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -93,7 +93,7 @@ A description of your registry item. This can be longer and more detailed than t
 
 ### type
 
-The `type` property is used to specify the type of your registry item. This is used to determine the type and target path of the item when resolved for a project.
+`type` 属性用于指定你的注册表 item 类型。项目解析该 item 时，会根据它来确定 item 的类型和目标路径。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -101,28 +101,28 @@ The `type` property is used to specify the type of your registry item. This is u
 }
 ```
 
-The following types are supported:
+支持以下类型：
 
-| Type                 | Description                                       |
-| -------------------- | ------------------------------------------------- |
-| `registry:base`      | Use for entire design systems.                    |
-| `registry:block`     | Use for complex components with multiple files.   |
-| `registry:component` | Use for simple components.                        |
-| `registry:font`      | Use for fonts.                                    |
-| `registry:lib`       | Use for lib and utils.                            |
-| `registry:hook`      | Use for hooks.                                    |
-| `registry:ui`        | Use for UI components and single-file primitives. |
-| `registry:page`      | Use for page or file-based routes.                |
-| `registry:file`      | Use for miscellaneous files.                      |
-| `registry:style`     | Use for registry styles. eg. `new-york`.          |
-| `registry:theme`     | Use for themes.                                   |
-| `registry:item`      | Use for universal registry items.                 |
+| 类型                 | 描述                                               |
+| -------------------- | -------------------------------------------------- |
+| `registry:base`      | 用于整个设计系统。                                 |
+| `registry:block`     | 用于包含多个文件的复杂组件。                       |
+| `registry:component` | 用于简单组件。                                     |
+| `registry:font`      | 用于字体。                                         |
+| `registry:lib`       | 用于库和工具函数。                                 |
+| `registry:hook`      | 用于 hooks。                                       |
+| `registry:ui`        | 用于 UI 组件和单文件原语。                         |
+| `registry:page`      | 用于页面或基于文件的路由。                         |
+| `registry:file`      | 用于其他杂项文件。                                 |
+| `registry:style`     | 用于注册表样式，例如 `new-york`。                  |
+| `registry:theme`     | 用于主题。                                         |
+| `registry:item`      | 用于通用注册表 item。                              |
 
 ### author
 
-The `author` property is used to specify the author of the registry item.
+`author` 属性用于指定注册表 item 的作者。
 
-It can be unique to the registry item or the same as the author of the registry.
+它可以是 item 独有的，也可以与注册表作者相同。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -132,9 +132,9 @@ It can be unique to the registry item or the same as the author of the registry.
 
 ### dependencies
 
-The `dependencies` property is used to specify the dependencies of your registry item. This is for `npm` packages.
+`dependencies` 属性用于指定注册表 item 的依赖。这是给 `npm` 包用的。
 
-Use `@version` to specify the version of your registry item.
+使用 `@version` 来指定包版本。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -149,9 +149,9 @@ Use `@version` to specify the version of your registry item.
 
 ### devDependencies
 
-The `devDependencies` property is used to specify the dev dependencies of your registry item. These are `npm` packages that are only needed during development.
+`devDependencies` 属性用于指定注册表 item 的开发依赖。这些是只在开发阶段需要的 `npm` 包。
 
-Use `@version` to specify the version of the package.
+使用 `@version` 来指定包版本。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -161,11 +161,11 @@ Use `@version` to specify the version of the package.
 
 ### registryDependencies
 
-Used for registry dependencies. Can be names, namespaced or URLs.
+用于注册表依赖。可以是名称、命名空间名称或 URL。
 
-- For `shadcn/ui` registry items such as `button`, `input`, `select`, etc use the name eg. `['button', 'input', 'select']`.
-- For namespaced registry items such as `@acme` use the name eg. `['@acme/input-form']`.
-- For custom registry items use the URL of the registry item eg. `['https://example.com/r/hello-world.json']`.
+- 对于 `shadcn/ui` 注册表 item，例如 `button`、`input`、`select` 等，直接使用名称，例如 `['button', 'input', 'select']`。
+- 对于命名空间注册表 item，例如 `@acme`，直接使用名称，例如 `['@acme/input-form']`。
+- 对于自定义注册表 item，使用注册表 item 的 URL，例如 `['https://example.com/r/hello-world.json']`。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -177,13 +177,13 @@ Used for registry dependencies. Can be names, namespaced or URLs.
 }
 ```
 
-Note: The CLI will automatically resolve remote registry dependencies.
+注意：CLI 会自动解析远程注册表依赖。
 
 ### files
 
-The `files` property is used to specify the files of your registry item. Each file has a `path`, `type` and `target` (optional) property.
+`files` 属性用于指定注册表 item 的文件。每个文件都有 `path`、`type` 和（可选的）`target` 属性。
 
-**The `target` property is required for `registry:page` and `registry:file` types.**
+**对于 `registry:page` 和 `registry:file` 类型，`target` 属性是必需的。**
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -212,27 +212,27 @@ The `files` property is used to specify the files of your registry item. Each fi
 
 #### path
 
-The `path` property is used to specify the path to the file in your registry. This path is used by the build script to parse, transform and build the registry JSON payload.
+`path` 属性用于指定注册表中文件的路径。构建脚本会使用该路径来解析、转换并构建注册表 JSON payload。
 
 #### type
 
-The `type` property is used to specify the type of the file. See the [type](#type) section for more information.
+`type` 属性用于指定文件类型。更多信息请参见 [type](#type) 小节。
 
 #### target
 
-The `target` property is used to indicate where the file should be placed in a project. This is optional and only required for `registry:page` and `registry:file` types.
+`target` 属性用于指示文件在项目中应该放置的位置。它是可选的，只有 `registry:page` 和 `registry:file` 类型才需要。
 
-By default, the `shadcn` cli will read a project's `components.json` file to determine the target path. For some files, such as routes or config you can specify the target path manually.
+默认情况下，`shadcn` CLI 会读取项目的 `components.json` 文件来决定目标路径。对于某些文件，比如路由或配置文件，你可以手动指定目标路径。
 
-Use `~` to refer to the root of the project e.g `~/foo.config.js`.
+使用 `~` 表示项目根目录，例如 `~/foo.config.js`。
 
 ### tailwind
 
-**DEPRECATED:** Use `cssVars.theme` instead for Tailwind v4 projects.
+**已弃用：** 对于 Tailwind v4 项目，请改用 `cssVars.theme`。
 
-The `tailwind` property is used for tailwind configuration such as `theme`, `plugins` and `content`.
+`tailwind` 属性用于 Tailwind 配置，例如 `theme`、`plugins` 和 `content`。
 
-You can use the `tailwind.config` property to add colors, animations and plugins to your registry item.
+你可以使用 `tailwind.config` 属性为注册表 item 添加颜色、动画和插件。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -261,7 +261,7 @@ You can use the `tailwind.config` property to add colors, animations and plugins
 
 ### cssVars
 
-Use to define CSS variables for your registry item.
+用于为你的注册表 item 定义 CSS 变量。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -282,7 +282,7 @@ Use to define CSS variables for your registry item.
 
 ### css
 
-Use `css` to add new rules to the project's CSS file eg. `@layer base`, `@layer components`, `@utility`, `@keyframes`, `@plugin`, etc.
+使用 `css` 可以向项目的 CSS 文件添加新规则，例如 `@layer base`、`@layer components`、`@utility`、`@keyframes`、`@plugin` 等。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -319,7 +319,7 @@ Use `css` to add new rules to the project's CSS file eg. `@layer base`, `@layer 
 
 ### envVars
 
-Use `envVars` to add environment variables to your registry item.
+使用 `envVars` 为你的注册表 item 添加环境变量。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -331,17 +331,17 @@ Use `envVars` to add environment variables to your registry item.
 }
 ```
 
-Environment variables are added to the `.env.local` or `.env` file. Existing variables are not overwritten.
+环境变量会添加到 `.env.local` 或 `.env` 文件中。已有变量不会被覆盖。
 
 <Callout>
 
-**IMPORTANT:** Use `envVars` to add development or example variables. Do NOT use it to add production variables.
+**重要：** 请使用 `envVars` 添加开发环境或示例变量。不要用它来添加生产环境变量。
 
 </Callout>
 
 ### font
 
-The `font` property is required for `registry:font` items. It configures the font family, provider, import name, CSS variable, and the npm package to install for non-Next.js projects.
+`font` 属性对 `registry:font` item 是必需的。它会配置字体族、提供方、导入名、CSS 变量，以及在非 Next.js 项目中需要安装的 npm 包。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -356,20 +356,20 @@ The `font` property is required for `registry:font` items. It configures the fon
 }
 ```
 
-| Property     | Type       | Required | Description                                                                               |
-| ------------ | ---------- | -------- | ----------------------------------------------------------------------------------------- |
-| `family`     | `string`   | Yes      | The CSS font-family value.                                                                |
-| `provider`   | `string`   | Yes      | The font provider. Currently only `google` is supported.                                  |
-| `import`     | `string`   | Yes      | The import name for the font from `next/font/google`.                                     |
-| `variable`   | `string`   | Yes      | The CSS variable name for the font (e.g., `--font-sans`, `--font-mono`).                  |
-| `weight`     | `string[]` | No       | Array of font weights to include.                                                         |
-| `subsets`    | `string[]` | No       | Array of font subsets to include.                                                         |
-| `selector`   | `string`   | No       | CSS selector to apply the font to. Defaults to `html`.                                    |
-| `dependency` | `string`   | No       | The npm package to install for non-Next.js projects (e.g., `@fontsource-variable/inter`). |
+| 属性         | 类型       | 必需 | 描述                                                                                      |
+| ------------ | ---------- | ---- | ----------------------------------------------------------------------------------------- |
+| `family`     | `string`   | 是   | CSS `font-family` 值。                                                                    |
+| `provider`   | `string`   | 是   | 字体提供方。目前只支持 `google`。                                                         |
+| `import`     | `string`   | 是   | 来自 `next/font/google` 的字体导入名。                                                    |
+| `variable`   | `string`   | 是   | 字体对应的 CSS 变量名（例如 `--font-sans`、`--font-mono`）。                              |
+| `weight`     | `string[]` | 否   | 要包含的字体字重数组。                                                                    |
+| `subsets`    | `string[]` | 否   | 要包含的字体子集数组。                                                                    |
+| `selector`   | `string`   | 否   | 要应用字体的 CSS 选择器。默认是 `html`。                                                  |
+| `dependency` | `string`   | 否   | 非 Next.js 项目需要安装的 npm 包（例如 `@fontsource-variable/inter`）。                  |
 
 ### docs
 
-Use `docs` to show custom documentation or message when installing your registry item via the CLI.
+使用 `docs` 在通过 CLI 安装你的注册表 item 时展示自定义文档或消息。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -379,7 +379,7 @@ Use `docs` to show custom documentation or message when installing your registry
 
 ### categories
 
-Use `categories` to organize your registry item.
+使用 `categories` 来组织你的注册表 item。
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -389,7 +389,7 @@ Use `categories` to organize your registry item.
 
 ### meta
 
-Use `meta` to add additional metadata to your registry item. You can add any key/value pair that you want to be available to the registry item.
+使用 `meta` 为注册表 item 添加额外元数据。你可以添加任何希望对该 item 可用的键值对。
 
 ```json title="registry-item.json" showLineNumbers
 {

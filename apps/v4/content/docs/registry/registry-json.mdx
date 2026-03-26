@@ -1,9 +1,9 @@
 ---
 title: registry.json
-description: Schema for running your own component registry.
+description: 用于运行你自己的组件注册库的 schema。
 ---
 
-The `registry.json` schema is used to define your custom component registry.
+`registry.json` schema 用于定义你的自定义注册库。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -33,13 +33,13 @@ The `registry.json` schema is used to define your custom component registry.
 }
 ```
 
-## Definitions
+## 定义
 
-You can see the JSON Schema for `registry.json` [here](https://ui.shadcn.com/schema/registry.json).
+你可以在 [这里](https://ui.shadcn.com/schema/registry.json) 查看 `registry.json` 的 JSON Schema。
 
 ### $schema
 
-The `$schema` property is used to specify the schema for the `registry.json` file.
+`$schema` 属性用于指定 `registry.json` 文件所使用的 schema。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -49,7 +49,7 @@ The `$schema` property is used to specify the schema for the `registry.json` fil
 
 ### name
 
-The `name` property is used to specify the name of your registry. This is used for data attributes and other metadata.
+`name` 属性用于指定你的注册库名称。它会用于数据属性和其他元数据。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -59,7 +59,7 @@ The `name` property is used to specify the name of your registry. This is used f
 
 ### homepage
 
-The homepage of your registry. This is used for data attributes and other metadata.
+注册库的主页。它会用于数据属性和其他元数据。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -69,7 +69,7 @@ The homepage of your registry. This is used for data attributes and other metada
 
 ### items
 
-The `items` in your registry. Each item must implement the [registry-item schema specification](https://ui.shadcn.com/schema/registry-item.json).
+注册库中的 `items`。每个条目都必须实现 [registry-item schema 规范](https://ui.shadcn.com/schema/registry-item.json)。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -96,4 +96,4 @@ The `items` in your registry. Each item must implement the [registry-item schema
 }
 ```
 
-See the [registry-item schema documentation](/docs/registry/registry-item-json) for more information.
+更多信息请参阅 [registry-item schema 文档](/docs/registry/registry-item-json)。

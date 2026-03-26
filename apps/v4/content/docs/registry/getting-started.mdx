@@ -1,29 +1,29 @@
 ---
 title: Getting Started
-description: Learn how to get setup and run your own component registry.
+description: 学习如何搭建并运行你自己的组件注册库。
 ---
 
-This guide will walk you through the process of setting up your own component registry. It assumes you already have a project with components and would like to turn it into a registry.
+本指南将带你完成搭建自己的组件注册库的过程。它默认你已经有一个包含组件的项目，并希望把它变成一个注册库。
 
-If you're starting a new registry project, you can use the [registry template](https://github.com/shadcn-ui/registry-template) as a starting point. We have already configured it for you.
+如果你要从头开始一个新的注册库项目，可以把 [registry template](https://github.com/shadcn-ui/registry-template) 作为起点。我们已经为你预先配置好了它。
 
-## Requirements
+## 要求
 
-You are free to design and host your custom registry as you see fit. The only requirement is that your registry items must be valid JSON files that conform to the [registry-item schema specification](/docs/registry/registry-item-json).
+你可以自由设计和托管你的自定义注册库。唯一的要求是，注册库条目必须是符合 [registry-item schema 规范](/docs/registry/registry-item-json) 的有效 JSON 文件。
 
-If you'd like to see an example of a registry, we have a [template project](https://github.com/shadcn-ui/registry-template) for you to use as a starting point.
+如果你想查看注册库示例，我们提供了一个可供你使用的 [template project](https://github.com/shadcn-ui/registry-template) 作为起点。
 
 ## registry.json
 
-The `registry.json` is the entry point for the registry. It contains the registry's name, homepage, and defines all the items present in the registry.
+`registry.json` 是注册库的入口文件。它包含注册库的名称、主页，并定义注册库中的所有项目。
 
-Your registry must have this file (or JSON payload) present at the root of the registry endpoint. The registry endpoint is the URL where your registry is hosted.
+你的注册库必须在注册库端点的根目录下提供这个文件（或 JSON 载荷）。注册库端点就是你的注册库托管地址。
 
-The `shadcn` CLI will automatically generate this file for you when you run the `build` command.
+当你运行 `build` 命令时，`shadcn` CLI 会自动为你生成这个文件。
 
-## Add a registry.json file
+## 添加 registry.json 文件
 
-Create a `registry.json` file in the root of your project. Your project can be a Next.js, Vite, Vue, Svelte, PHP or any other framework as long as it supports serving JSON over HTTP.
+在项目根目录创建一个 `registry.json` 文件。你的项目可以是 Next.js、Vite、Vue、Svelte、PHP 或任何其他支持通过 HTTP 提供 JSON 的框架。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -36,13 +36,13 @@ Create a `registry.json` file in the root of your project. Your project can be a
 }
 ```
 
-This `registry.json` file must conform to the [registry schema specification](/docs/registry/registry-json).
+这个 `registry.json` 文件必须符合 [registry schema 规范](/docs/registry/registry-json)。
 
-## Add a registry item
+## 添加注册项
 
-### Create your component
+### 创建你的组件
 
-Add your first component. Here's an example of a simple `<HelloWorld />` component:
+添加你的第一个组件。下面是一个简单 `<HelloWorld />` 组件的示例：
 
 ```tsx title="registry/new-york/hello-world/hello-world.tsx" showLineNumbers
 import { Button } from "@/components/ui/button"
@@ -53,10 +53,7 @@ export function HelloWorld() {
 ```
 
 <Callout className="mt-6">
-  **Note:** This example places the component in the `registry/new-york`
-  directory. You can place it anywhere in your project as long as you set the
-  correct path in the `registry.json` file and you follow the `registry/[NAME]`
-  directory structure.
+  **注意：** 这个示例把组件放在 `registry/new-york` 目录中。只要你在 `registry.json` 文件中设置正确的路径，并遵循 `registry/[NAME]` 的目录结构，就可以把它放在项目中的任意位置。
 </Callout>
 
 ```txt
@@ -66,9 +63,9 @@ registry
         └── hello-world.tsx
 ```
 
-### Add your component to the registry
+### 将组件添加到注册库
 
-To add your component to the registry, you need to add your component definition to `registry.json`.
+要把组件添加到注册库，你需要将组件定义添加到 `registry.json`。
 
 ```json title="registry.json" showLineNumbers {6-17}
 {
@@ -92,23 +89,23 @@ To add your component to the registry, you need to add your component definition
 }
 ```
 
-You define your registry item by adding a `name`, `type`, `title`, `description` and `files`.
+你需要通过添加 `name`、`type`、`title`、`description` 和 `files` 来定义你的注册项。
 
-For every file you add, you must specify the `path` and `type` of the file. The `path` is the relative path to the file from the root of your project. The `type` is the type of the file.
+对于你添加的每个文件，都必须指定该文件的 `path` 和 `type`。`path` 是相对于项目根目录的文件路径，`type` 是该文件的类型。
 
-You can read more about the registry item schema and file types in the [registry item schema docs](/docs/registry/registry-item-json).
+你可以在 [registry item schema 文档](/docs/registry/registry-item-json) 中阅读有关注册项 schema 和文件类型的更多信息。
 
-## Build your registry
+## 构建你的注册库
 
-### Install the shadcn CLI
+### 安装 shadcn CLI
 
 ```bash
 npm install shadcn@latest
 ```
 
-### Add a build script
+### 添加构建脚本
 
-Add a `registry:build` script to your `package.json` file.
+在你的 `package.json` 文件中添加 `registry:build` 脚本。
 
 ```json title="package.json" showLineNumbers
 {
@@ -118,56 +115,52 @@ Add a `registry:build` script to your `package.json` file.
 }
 ```
 
-### Run the build script
+### 运行构建脚本
 
-Run the build script to generate the registry JSON files.
+运行构建脚本以生成注册库 JSON 文件。
 
 ```bash
 npm run registry:build
 ```
 
 <Callout className="mt-6">
-  **Note:** By default, the build script will generate the registry JSON files
-  in `public/r` e.g `public/r/hello-world.json`.
+  **注意：** 默认情况下，构建脚本会把注册库 JSON 文件生成到 `public/r` 中，例如 `public/r/hello-world.json`。
 
-You can change the output directory by passing the `--output` option. See the [shadcn build command](/docs/cli#build) for more information.
-
+  你可以通过传入 `--output` 选项来更改输出目录。更多信息请参见 [shadcn build 命令](/docs/cli#build)。
 </Callout>
 
-## Serve your registry
+## 提供你的注册库
 
-If you're running your registry on Next.js, you can now serve your registry by running the `next` server. The command might differ for other frameworks.
+如果你的注册库运行在 Next.js 上，现在你可以通过运行 `next` 服务来提供它。其他框架的命令可能会不同。
 
 ```bash
 npm run dev
 ```
 
-Your files will now be served at `http://localhost:3000/r/[NAME].json` eg. `http://localhost:3000/r/hello-world.json`.
+你的文件现在会通过 `http://localhost:3000/r/[NAME].json` 提供，例如 `http://localhost:3000/r/hello-world.json`。
 
-## Publish your registry
+## 发布你的注册库
 
-To make your registry available to other developers, you can publish it by deploying your project to a public URL.
+要让其他开发者可以使用你的注册库，你可以把项目部署到一个公开 URL 上进行发布。
 
-## Guidelines
+## 指南
 
-Here are some guidelines to follow when building components for a registry.
+下面是构建注册库组件时应遵循的一些指南。
 
-- Place your registry item in the `registry/[STYLE]/[NAME]` directory. I'm using `new-york` as an example. It can be anything you want as long as it's nested under the `registry` directory.
-- The following properties are required for the block definition: `name`, `description`, `type` and `files`.
-- It is recommended to add a proper name and description to your registry item. This helps LLMs understand the component and its purpose.
-- Make sure to list all registry dependencies in `registryDependencies`. A registry dependency is the name of the component in the registry eg. `input`, `button`, `card`, etc or a URL to a registry item eg. `http://localhost:3000/r/editor.json`.
-- Make sure to list all dependencies in `dependencies`. A dependency is the name of the package in the registry eg. `zod`, `sonner`, etc. To set a version, you can use the `name@version` format eg. `zod@^3.20.0`.
-- **Imports should always use the `@/registry` path.** eg. `import { HelloWorld } from "@/registry/new-york/hello-world/hello-world"`
-- Ideally, place your files within a registry item in `components`, `hooks`, `lib` directories.
+- 将你的注册项放在 `registry/[STYLE]/[NAME]` 目录下。这里以 `new-york` 为例。只要它位于 `registry` 目录下，名称可以是你想要的任何内容。
+- 注册项定义需要以下属性：`name`、`description`、`type` 和 `files`。
+- 建议为你的注册项添加合适的名称和描述。这有助于 LLM 理解组件及其用途。
+- 确保在 `registryDependencies` 中列出所有注册依赖项。注册依赖项可以是注册库中的组件名称，例如 `input`、`button`、`card` 等，也可以是注册项 URL，例如 `http://localhost:3000/r/editor.json`。
+- 确保在 `dependencies` 中列出所有依赖项。依赖项可以是注册库中的包名称，例如 `zod`、`sonner` 等。要设置版本，可以使用 `name@version` 格式，例如 `zod@^3.20.0`。
+- **导入应始终使用 `@/registry` 路径。** 例如：`import { HelloWorld } from "@/registry/new-york/hello-world/hello-world"`
+- 理想情况下，把文件放在注册项中的 `components`、`hooks`、`lib` 目录下。
 
-## Install using the CLI
+## 使用 CLI 安装
 
-To install a registry item using the `shadcn` CLI, use the `add` command followed by the URL of the registry item.
+要使用 `shadcn` CLI 安装注册项，请使用 `add` 命令并跟上注册项的 URL。
 
 ```bash
 npx shadcn@latest add http://localhost:3000/r/hello-world.json
 ```
 
-See the [Namespaced
-Registries](/docs/registry/namespace) docs for more information on
-how to install registry items from a namespaced registry.
+有关如何从命名空间注册库安装注册项的更多信息，请参阅 [Namespaced Registries](/docs/registry/namespace) 文档。
