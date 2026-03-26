@@ -135,9 +135,9 @@ export default function ChangelogPage() {
             )}
           </div>
         </div>
-        <div className="hidden flex-1 flex-col gap-6 px-6 xl:flex">
+        {/* <div className="hidden flex-1 flex-col gap-6 px-6 xl:flex">
           <OpenInV0Cta />
-        </div>
+        </div> */}
       </div>
     </div>
   )
