@@ -18,7 +18,7 @@ import "@/styles/globals.css"
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
-    template: `%s - ${siteConfig.name}`,
+    template: `%s - ${siteConfig.name} shadcn/ui 官网 | shadcn/ui 中文站 | shadcn 官网 | shadcn/ui 中文文档 | shadcn/ui 文档 | shadcn 文档 | shadcn/ui 中文文档 | shadcn/ui 文档`,
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
   description: siteConfig.description,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "shadcn",
-      url: "https://shadcn.com",
+      url: "https://shadcn.com.cn",
     },
   ],
   creator: "shadcn",
