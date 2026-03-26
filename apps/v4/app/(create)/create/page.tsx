@@ -10,13 +10,13 @@ import { WelcomeDialog } from "@/app/(create)/components/welcome-dialog"
 import { getAllItems } from "@/app/(create)/lib/api"
 
 export const metadata: Metadata = {
-  title: "New Project",
+  title: "新建项目",
   description:
-    "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
+    "自定义一切。选择组件库、图标、基础色、主题、字体，并创建属于你自己的 shadcn/ui 版本。",
   openGraph: {
-    title: "New Project",
+    title: "新建项目",
     description:
-      "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
+      "自定义一切。选择组件库、图标、基础色、主题、字体，并创建属于你自己的 shadcn/ui 版本。",
     type: "website",
     url: absoluteUrl("/create"),
     images: [
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "New Project",
+    title: "新建项目",
     description:
-      "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
+      "自定义一切。选择组件库、图标、基础色、主题、字体，并创建属于你自己的 shadcn/ui 版本。",
     images: [siteConfig.ogImage],
     creator: "@shadcn",
   },

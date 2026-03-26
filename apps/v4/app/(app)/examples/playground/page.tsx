@@ -31,8 +31,8 @@ import { models, types } from "./data/models"
 import { presets } from "./data/presets"
 
 export const metadata: Metadata = {
-  title: "Playground",
-  description: "The OpenAI Playground built using the components.",
+  title: "游乐场",
+  description: "使用这些组件构建的 OpenAI 游乐场。",
 }
 
 export default function PlaygroundPage() {
@@ -56,7 +56,7 @@ export default function PlaygroundPage() {
       </div>
       <div className="hidden flex-1 flex-col md:flex">
         <div className="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">
-          <h2 className="pl-0.5 text-lg font-semibold">Playground</h2>
+          <h2 className="pl-0.5 text-lg font-semibold">游乐场</h2>
           <div className="ml-auto flex w-full gap-2 sm:justify-end">
             <PresetSelector presets={presets} />
             <PresetSave />
@@ -76,19 +76,16 @@ export default function PlaygroundPage() {
                   <HoverCard openDelay={200}>
                     <HoverCardTrigger asChild>
                       <span className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                        Mode
+                        模式
                       </span>
                     </HoverCardTrigger>
                     <HoverCardContent className="w-[320px] text-sm" side="left">
-                      Choose the interface that best suits your task. You can
-                      provide: a simple prompt to complete, starting and ending
-                      text to insert a completion within, or some text with
-                      instructions to edit it.
+                      选择最适合你任务的界面。你可以提供：一个用于补全文本的简单提示、用于在其中插入补全内容的起始和结束文本，或者一段带有编辑指令的文本。
                     </HoverCardContent>
                   </HoverCard>
                   <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="complete">
-                      <span className="sr-only">Complete</span>
+                      <span className="sr-only">补全</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -153,7 +150,7 @@ export default function PlaygroundPage() {
                       </svg>
                     </TabsTrigger>
                     <TabsTrigger value="insert">
-                      <span className="sr-only">Insert</span>
+                      <span className="sr-only">插入</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -193,7 +190,7 @@ export default function PlaygroundPage() {
                       </svg>
                     </TabsTrigger>
                     <TabsTrigger value="edit">
-                      <span className="sr-only">Edit</span>
+                      <span className="sr-only">编辑</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"

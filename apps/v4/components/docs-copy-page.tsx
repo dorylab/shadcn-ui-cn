@@ -54,7 +54,7 @@ const menuItems = {
       >
         <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z" />
       </svg>
-      <span className="-translate-x-[2px]">Open in v0</span>
+      <span className="-translate-x-0.5">在 v0 中打开</span>
     </a>
   ),
   chatgpt: (url: string) => (
@@ -69,7 +69,7 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      Open in ChatGPT
+      在 ChatGPT 中打开
     </a>
   ),
   claude: (url: string) => (
@@ -84,7 +84,7 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      Open in Claude
+      在 Claude 中打开
     </a>
   ),
   scira: (url: string) => (
@@ -148,7 +148,7 @@ const menuItems = {
           strokeLinejoin="round"
         />
       </svg>
-      Open in Scira
+      在 Scira 中打开
     </a>
   ),
 }
@@ -168,7 +168,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
 
   return (
     <Popover>
-      <div className="group/buttons relative flex rounded-lg bg-secondary *:[[data-slot=button]]:focus-visible:relative *:[[data-slot=button]]:focus-visible:z-10">
+      <div className="group/buttons relative flex rounded-lg bg-secondary *:data-[slot=button]:focus-visible:relative *:data-[slot=button]:focus-visible:z-10">
         <PopoverAnchor />
         <Button
           variant="secondary"
@@ -177,7 +177,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           onClick={() => copyToClipboard(page)}
         >
           {isCopied ? <IconCheck /> : <IconCopy />}
-          Copy Page
+          复制当前页
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild className="hidden sm:flex">

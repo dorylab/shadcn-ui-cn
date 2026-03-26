@@ -3,7 +3,7 @@ export const siteConfig = {
   url: "https://ui.shadcn.com",
   ogImage: "https://ui.shadcn.com/og.jpg",
   description:
-    "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code.",
+    "一套设计精良的组件，你可以按需定制、扩展并构建自己的产品。从这里开始，把它变成你自己的样子。开源，开放代码。",
   links: {
     twitter: "https://twitter.com/shadcn",
     github: "https://github.com/shadcn-ui/ui",
@@ -11,27 +11,27 @@ export const siteConfig = {
   navItems: [
     {
       href: "/docs/installation",
-      label: "Docs",
+      label: "文档",
     },
     {
       href: "/docs/components",
-      label: "Components",
+      label: "组件",
     },
     {
       href: "/blocks",
-      label: "Blocks",
+      label: "区块",
     },
     {
       href: "/charts/area",
-      label: "Charts",
+      label: "图表",
     },
     {
       href: "/docs/directory",
-      label: "Directory",
+      label: "目录",
     },
     {
       href: "/create",
-      label: "Create",
+      label: "创建",
     },
   ],
 }

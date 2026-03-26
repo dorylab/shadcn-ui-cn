@@ -27,8 +27,8 @@ import { ChartVisitors } from "@/app/(examples)/dashboard-03/components/chart-vi
 import { ProductsTable } from "@/app/(examples)/dashboard-03/components/products-table"
 
 export const metadata: Metadata = {
-  title: "Dashboard",
-  description: "An example dashboard to test the new components.",
+  title: "仪表盘",
+  description: "用于测试新组件的示例仪表盘。",
 }
 
 // Load from database.
@@ -124,22 +124,22 @@ export default function DashboardPage() {
           className="flex items-center justify-between"
         >
           <TabsList className="w-full @3xl/page:w-fit">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
+            <TabsTrigger value="overview">概览</TabsTrigger>
+            <TabsTrigger value="analytics">分析</TabsTrigger>
+            <TabsTrigger value="reports">报告</TabsTrigger>
             <TabsTrigger value="exports" disabled>
-              Exports
+              导出
             </TabsTrigger>
           </TabsList>
           <div className="hidden items-center gap-2 @3xl/page:flex">
             <AnalyticsDatePicker />
             <Button variant="outline">
               <FilterIcon />
-              Filter
+              筛选
             </Button>
             <Button variant="outline">
               <DownloadIcon />
-              Export
+              导出
             </Button>
           </div>
         </div>
@@ -147,8 +147,8 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             <Card>
               <CardHeader>
-                <CardTitle>Total Revenue</CardTitle>
-                <CardDescription>$1,250.00 in the last 30 days</CardDescription>
+                <CardTitle>总收入</CardTitle>
+                <CardDescription>过去 30 天为 $1,250.00</CardDescription>
               </CardHeader>
               <CardFooter>
                 <Badge variant="outline">
@@ -159,8 +159,8 @@ export default function DashboardPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>New Customers</CardTitle>
-                <CardDescription>-12 customers from last month</CardDescription>
+                <CardTitle>新客户</CardTitle>
+                <CardDescription>较上月减少 12 位客户</CardDescription>
               </CardHeader>
               <CardFooter>
                 <Badge variant="outline">
@@ -171,8 +171,8 @@ export default function DashboardPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Active Accounts</CardTitle>
-                <CardDescription>+2,345 users from last month</CardDescription>
+                <CardTitle>活跃账户</CardTitle>
+                <CardDescription>较上月增加 2,345 位用户</CardDescription>
               </CardHeader>
               <CardFooter>
                 <Badge variant="outline">
@@ -183,8 +183,8 @@ export default function DashboardPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Growth Rate</CardTitle>
-                <CardDescription>+12.5% increase per month</CardDescription>
+                <CardTitle>增长率</CardTitle>
+                <CardDescription>每月增长 +12.5%</CardDescription>
               </CardHeader>
               <CardFooter>
                 <Badge variant="outline">

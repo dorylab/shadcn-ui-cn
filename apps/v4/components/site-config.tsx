@@ -24,9 +24,9 @@ export function SiteConfig({ className }: React.ComponentProps<typeof Button>) {
         })
       }}
       className={cn("size-8", className)}
-      title="Toggle layout"
+      title="切换布局"
     >
-      <span className="sr-only">Toggle layout</span>
+      <span className="sr-only">切换布局</span>
       <GalleryHorizontalIcon />
     </Button>
   )

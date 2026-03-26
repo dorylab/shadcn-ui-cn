@@ -70,10 +70,10 @@ export function SiteHeader() {
             </div>
             <div className="flex items-center gap-2 group-has-data-[slot=designer]/layout:hidden">
               <Separator orientation="vertical" />
-              <Button asChild size="sm" className="h-[31px] rounded-lg">
+              <Button asChild size="sm" className="h-7.75 rounded-lg">
                 <Link href="/create">
                   <HugeiconsIcon icon={PlusSignIcon} />
-                  New
+                  新建
                 </Link>
               </Button>
             </div>

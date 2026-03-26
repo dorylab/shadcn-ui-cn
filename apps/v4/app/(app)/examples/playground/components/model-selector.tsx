@@ -44,15 +44,14 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
     <div className="grid gap-3">
       <HoverCard openDelay={200}>
         <HoverCardTrigger asChild>
-          <Label htmlFor="model">Model</Label>
+          <Label htmlFor="model">模型</Label>
         </HoverCardTrigger>
         <HoverCardContent
           align="start"
           className="w-[260px] text-sm"
           side="left"
         >
-          The model which will generate the completion. Some models are suitable
-          for natural language tasks, others specialize in code. Learn more.
+          用于生成补全内容的模型。有些模型适合自然语言任务，另一些则专注于代码。了解更多。
         </HoverCardContent>
       </HoverCard>
       <Popover open={open} onOpenChange={setOpen} {...props}>
@@ -61,10 +60,10 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            aria-label="Select a model"
+            aria-label="选择模型"
             className="w-full justify-between"
           >
-            {selectedModel ? selectedModel.name : "Select a model..."}
+            {selectedModel ? selectedModel.name : "选择模型..."}
             <ChevronsUpDown className="text-muted-foreground" />
           </Button>
         </PopoverTrigger>
@@ -84,7 +83,7 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
                 {peekedModel.strengths ? (
                   <div className="mt-4 grid gap-2">
                     <h5 className="text-sm leading-none font-medium">
-                      Strengths
+                      优势
                     </h5>
                     <ul className="text-sm text-muted-foreground">
                       {peekedModel.strengths}
@@ -95,8 +94,8 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             </HoverCardContent>
             <Command loop>
               <CommandList className="h-(--cmdk-list-height) max-h-[400px]">
-                <CommandInput placeholder="Search Models..." />
-                <CommandEmpty>No Models found.</CommandEmpty>
+                <CommandInput placeholder="搜索模型..." />
+                <CommandEmpty>未找到模型。</CommandEmpty>
                 <HoverCardTrigger />
                 {types.map((type) => (
                   <CommandGroup key={type} heading={type}>

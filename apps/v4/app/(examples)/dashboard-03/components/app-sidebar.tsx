@@ -20,49 +20,49 @@ import { NavSecondary } from "@/app/(examples)/dashboard-03/components/nav-secon
 const data = {
   navMain: [
     {
-      title: "Dashboard",
+      title: "仪表盘",
       url: "/dashboard",
       icon: HomeIcon,
     },
     {
-      title: "Analytics",
+      title: "分析",
       url: "/dashboard/analytics",
       icon: ChartLineIcon,
     },
     {
-      title: "Orders",
+      title: "订单",
       url: "/dashboard/orders",
       icon: ShoppingBagIcon,
     },
     {
-      title: "Products",
+      title: "商品",
       url: "/dashboard/products",
       icon: ShoppingCartIcon,
     },
     {
-      title: "Invoices",
+      title: "发票",
       url: "/dashboard/invoices",
       icon: FileIcon,
     },
     {
-      title: "Customers",
+      title: "客户",
       url: "/dashboard/customers",
       icon: UserIcon,
     },
     {
-      title: "Settings",
+      title: "设置",
       url: "/dashboard/settings",
       icon: Settings2Icon,
     },
   ],
   navSecondary: [
     {
-      title: "Support",
+      title: "支持",
       url: "#",
       icon: LifeBuoy,
     },
     {
-      title: "Feedback",
+      title: "反馈",
       url: "#",
       icon: Send,
     },

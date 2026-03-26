@@ -40,32 +40,32 @@ const desktopData = [
 
 const chartConfig = {
   visitors: {
-    label: "Visitors",
+    label: "访客",
   },
   desktop: {
-    label: "Desktop",
+    label: "桌面端",
   },
   mobile: {
-    label: "Mobile",
+    label: "移动端",
   },
   january: {
-    label: "January",
+    label: "一月",
     color: "var(--chart-1)",
   },
   february: {
-    label: "February",
+    label: "二月",
     color: "var(--chart-2)",
   },
   march: {
-    label: "March",
+    label: "三月",
     color: "var(--chart-3)",
   },
   april: {
-    label: "April",
+    label: "四月",
     color: "var(--chart-4)",
   },
   may: {
-    label: "May",
+    label: "五月",
     color: "var(--chart-5)",
   },
 } satisfies ChartConfig
@@ -104,15 +104,15 @@ export function ChartVisitors() {
     <Card data-chart={id}>
       <ChartStyle id={id} config={chartConfig} />
       <CardHeader>
-        <CardDescription>January - June 2024</CardDescription>
-        <CardTitle className="text-2xl font-bold">1,234 visitors</CardTitle>
+        <CardDescription>2024 年 1 月 - 6 月</CardDescription>
+        <CardTitle className="text-2xl font-bold">1,234 位访客</CardTitle>
         <CardAction>
           <Select value={activeMonth} onValueChange={setActiveMonth}>
             <SelectTrigger
               className="ml-auto h-8 w-[120px]"
-              aria-label="Select a value"
+              aria-label="选择一个值"
             >
-              <SelectValue placeholder="Select month" />
+              <SelectValue placeholder="选择月份" />
             </SelectTrigger>
             <SelectContent align="end">
               {months.map((key) => {

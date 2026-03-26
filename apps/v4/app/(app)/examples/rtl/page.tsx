@@ -4,7 +4,7 @@ import { RtlComponents } from "./components"
 
 export const metadata: Metadata = {
   title: "RTL",
-  description: "RTL example page with right-to-left language support.",
+  description: "带有从右到左语言支持的 RTL 示例页。",
 }
 
 export function RtlPage() {
