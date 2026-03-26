@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: A calendar component that allows users to select a date or a range of dates.
+description: 一个允许用户选择单个日期或日期范围的日历组件。
 base: base
 component: true
 links:
@@ -13,13 +13,13 @@ links:
   previewClassName="h-96"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,17 +33,17 @@ npx shadcn@latest add calendar
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install react-day-picker date-fns
 ```
 
-<Step>Add the `Button` component to your project.</Step>
+<Step>将 `Button` 组件添加到你的项目中。</Step>
 
-The `Calendar` component uses the `Button` component. Make sure you have it installed in your project.
+`Calendar` 组件会使用 `Button` 组件。请确保你的项目中已经安装了它。
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="calendar"
@@ -51,7 +51,7 @@ The `Calendar` component uses the `Button` component. Make sure you have it inst
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -59,7 +59,7 @@ The `Calendar` component uses the `Button` component. Make sure you have it inst
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Calendar } from "@/components/ui/calendar"
@@ -78,19 +78,19 @@ return (
 )
 ```
 
-See the [React DayPicker](https://react-day-picker.js.org) documentation for more information.
+更多信息请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## About
+## 关于
 
-The `Calendar` component is built on top of [React DayPicker](https://react-day-picker.js.org).
+`Calendar` 组件基于 [React DayPicker](https://react-day-picker.js.org) 构建。
 
-## Date Picker
+## 日期选择器
 
-You can use the `<Calendar>` component to build a date picker. See the [Date Picker](/docs/components/base/date-picker) page for more information.
+你可以使用 `<Calendar>` 组件来构建日期选择器。更多信息请参见 [Date Picker](/docs/components/base/date-picker) 页面。
 
-## Persian / Hijri / Jalali Calendar
+## 波斯 / 伊斯兰 / Jalali 日历
 
-To use the Persian calendar, edit `components/ui/calendar.tsx` and replace `react-day-picker` with `react-day-picker/persian`.
+要使用波斯日历，请编辑 `components/ui/calendar.tsx`，并将 `react-day-picker` 替换为 `react-day-picker/persian`。
 
 ```diff
 - import { DayPicker } from "react-day-picker"
@@ -135,9 +135,9 @@ export function CalendarWithTimezone() {
 
 ## Examples
 
-### Basic
+### 基础
 
-A basic calendar component. We used `className="rounded-lg border"` to style the calendar.
+一个基础日历组件。我们使用 `className="rounded-lg border"` 来设置日历样式。
 
 <ComponentPreview
   styleName="base-nova"
@@ -145,9 +145,9 @@ A basic calendar component. We used `className="rounded-lg border"` to style the
   previewClassName="h-96"
 />
 
-### Range Calendar
+### 范围选择日历
 
-Use the `mode="range"` prop to enable range selection.
+使用 `mode="range"` 属性启用范围选择。
 
 <ComponentPreview
   styleName="base-nova"
@@ -155,9 +155,9 @@ Use the `mode="range"` prop to enable range selection.
   previewClassName="h-[36rem] md:h-96"
 />
 
-### Month and Year Selector
+### 月份和年份选择器
 
-Use `captionLayout="dropdown"` to show month and year dropdowns.
+使用 `captionLayout="dropdown"` 显示月份和年份下拉框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -165,7 +165,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-96"
 />
 
-### Presets
+### 预设
 
 <ComponentPreview
   styleName="base-nova"
@@ -173,7 +173,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-[650px]"
 />
 
-### Date and Time Picker
+### 日期和时间选择器
 
 <ComponentPreview
   styleName="base-nova"
@@ -181,7 +181,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-[600px]"
 />
 
-### Booked dates
+### 已预订日期
 
 <ComponentPreview
   styleName="base-nova"
@@ -189,17 +189,17 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   previewClassName="h-96"
 />
 
-### Custom Cell Size
+### 自定义单元格大小
 
 <ComponentPreview
   styleName="base-nova"
   name="calendar-custom-days"
   title="Custom Cell Size"
   description="A calendar with custom cell size that's responsive."
-  className="**:[.preview]:h-[560px]"
+  className="**:[.preview]:h-140"
 />
 
-You can customize the size of calendar cells using the `--cell-size` CSS variable. You can also make it responsive by using breakpoint-specific values:
+你可以使用 `--cell-size` CSS 变量来自定义日历单元格大小。也可以使用特定断点值让它响应式变化：
 
 ```tsx showLineNumbers
 <Calendar
@@ -210,7 +210,7 @@ You can customize the size of calendar cells using the `--cell-size` CSS variabl
 />
 ```
 
-Or use fixed values:
+或者使用固定值：
 
 ```tsx showLineNumbers
 <Calendar
@@ -221,9 +221,9 @@ Or use fixed values:
 />
 ```
 
-### Week Numbers
+### 周数
 
-Use `showWeekNumber` to show week numbers.
+使用 `showWeekNumber` 来显示周数。
 
 <ComponentPreview
   styleName="base-nova"
@@ -233,9 +233,9 @@ Use `showWeekNumber` to show week numbers.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
-See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
+另请参见 [Hijri 指南](#波斯--伊斯兰--jalali-日历)，了解如何启用波斯 / 伊斯兰 / Jalali 日历。
 
 <ComponentPreview
   styleName="base-nova"
@@ -244,7 +244,7 @@ See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Pe
   previewClassName="h-96"
 />
 
-When using RTL, import the locale from `react-day-picker/locale` and pass both the `locale` and `dir` props to the Calendar component:
+在使用 RTL 时，请从 `react-day-picker/locale` 导入 locale，并将 `locale` 和 `dir` 两个属性传给 `Calendar` 组件：
 
 ```tsx showLineNumbers
 import { arSA } from "react-day-picker/locale"

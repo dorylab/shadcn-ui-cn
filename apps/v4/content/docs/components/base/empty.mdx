@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: Use the Empty component to display an empty state.
+description: 使用 Empty 组件显示空状态。
 base: base
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="h-96 p-0"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add empty
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="empty"
@@ -39,7 +39,7 @@ npx shadcn@latest add empty
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add empty
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import {
@@ -66,20 +66,20 @@ import {
     <EmptyMedia variant="icon">
       <Icon />
     </EmptyMedia>
-    <EmptyTitle>No data</EmptyTitle>
-    <EmptyDescription>No data found</EmptyDescription>
+    <EmptyTitle>暂无数据</EmptyTitle>
+    <EmptyDescription>未找到数据</EmptyDescription>
   </EmptyHeader>
   <EmptyContent>
-    <Button>Add data</Button>
+    <Button>添加数据</Button>
   </EmptyContent>
 </Empty>
 ```
 
-## Examples
+## 示例
 
-### Outline
+### 描边
 
-Use the `border` utility class to create an outline empty state.
+使用 `border` 工具类可创建描边空状态。
 
 <ComponentPreview
   styleName="base-nova"
@@ -87,9 +87,9 @@ Use the `border` utility class to create an outline empty state.
   previewClassName="h-96 p-6 md:p-10"
 />
 
-### Background
+### 背景
 
-Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty state.
+使用 `bg-*` 和 `bg-gradient-*` 工具类可为空状态添加背景。
 
 <ComponentPreview
   styleName="base-nova"
@@ -97,9 +97,9 @@ Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty st
   previewClassName="h-96 p-0"
 />
 
-### Avatar
+### 头像
 
-Use the `EmptyMedia` component to display an avatar in the empty state.
+使用 `EmptyMedia` 组件可以在空状态中显示头像。
 
 <ComponentPreview
   styleName="base-nova"
@@ -107,9 +107,9 @@ Use the `EmptyMedia` component to display an avatar in the empty state.
   previewClassName="h-96 p-0"
 />
 
-### Avatar Group
+### 头像组
 
-Use the `EmptyMedia` component to display an avatar group in the empty state.
+使用 `EmptyMedia` 组件可以在空状态中显示头像组。
 
 <ComponentPreview
   styleName="base-nova"
@@ -117,9 +117,9 @@ Use the `EmptyMedia` component to display an avatar group in the empty state.
   previewClassName="h-96 p-0"
 />
 
-### InputGroup
+### 输入组
 
-You can add an `InputGroup` component to the `EmptyContent` component.
+你可以在 `EmptyContent` 组件中添加 `InputGroup` 组件。
 
 <ComponentPreview
   styleName="base-nova"
@@ -129,15 +129,15 @@ You can add an `InputGroup` component to the `EmptyContent` component.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="empty-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
 ### Empty
 
-The main component of the empty state. Wraps the `EmptyHeader` and `EmptyContent` components.
+空状态的主组件。它包裹 `EmptyHeader` 和 `EmptyContent` 组件。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -152,7 +152,7 @@ The main component of the empty state. Wraps the `EmptyHeader` and `EmptyContent
 
 ### EmptyHeader
 
-The `EmptyHeader` component wraps the empty media, title, and description.
+`EmptyHeader` 组件包裹空状态媒体、标题和描述。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -168,7 +168,7 @@ The `EmptyHeader` component wraps the empty media, title, and description.
 
 ### EmptyMedia
 
-Use the `EmptyMedia` component to display the media of the empty state such as an icon or an image. You can also use it to display other components such as an avatar.
+使用 `EmptyMedia` 组件可以显示空状态中的媒体内容，例如图标或图片。它也可以用于显示头像等其他组件。
 
 | Prop        | Type                  | Default   |
 | ----------- | --------------------- | --------- |
@@ -192,7 +192,7 @@ Use the `EmptyMedia` component to display the media of the empty state such as a
 
 ### EmptyTitle
 
-Use the `EmptyTitle` component to display the title of the empty state.
+使用 `EmptyTitle` 组件显示空状态标题。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -204,7 +204,7 @@ Use the `EmptyTitle` component to display the title of the empty state.
 
 ### EmptyDescription
 
-Use the `EmptyDescription` component to display the description of the empty state.
+使用 `EmptyDescription` 组件显示空状态描述。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -216,7 +216,7 @@ Use the `EmptyDescription` component to display the description of the empty sta
 
 ### EmptyContent
 
-Use the `EmptyContent` component to display the content of the empty state such as a button, input or a link.
+使用 `EmptyContent` 组件显示空状态内容，例如按钮、输入框或链接。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |

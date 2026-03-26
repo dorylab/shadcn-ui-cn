@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: A collection of links for navigating websites.
+description: 用于网站导航的一组链接。
 base: base
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   previewClassName="h-96"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -34,13 +34,13 @@ npx shadcn@latest add navigation-menu
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="navigation-menu"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -73,18 +73,18 @@ import {
 <NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+      <NavigationMenuTrigger>项目一</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuLink>Link</NavigationMenuLink>
+        <NavigationMenuLink>链接</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
   </NavigationMenuList>
 </NavigationMenu>
 ```
 
-## Link Component
+## 链接组件
 
-Use the `render` prop to compose a custom link component such as Next.js `Link`.
+使用 `render` 属性可以组合自定义链接组件，例如 Next.js 的 `Link`。
 
 ```tsx showLineNumbers
 import Link from "next/link"
@@ -102,7 +102,7 @@ export function NavigationMenuDemo() {
         render={<Link href="/docs" />}
         className={navigationMenuTriggerStyle()}
       >
-        Documentation
+        文档
       </NavigationMenuLink>
     </NavigationMenuItem>
   )
@@ -111,7 +111,7 @@ export function NavigationMenuDemo() {
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -120,6 +120,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-96"
 />
 
-## API Reference
+## API 参考
 
-See the [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu#api-reference) documentation for more information.
+更多信息请参见 [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu#api-reference) 文档。

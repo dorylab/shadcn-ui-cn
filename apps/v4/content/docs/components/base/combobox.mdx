@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: Autocomplete input with a list of suggestions.
+description: 带有建议列表的自动补全输入框。
 base: base
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   description="A combobox with a list of frameworks."
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,13 +33,13 @@ npx shadcn@latest add combobox
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="combobox"
@@ -47,7 +47,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -90,9 +90,9 @@ export function ExampleCombobox() {
 }
 ```
 
-## Custom Items
+## 自定义项
 
-Use `itemToStringValue` when your items are objects.
+当你的项是对象时，使用 `itemToStringValue`。
 
 ```tsx showLineNumbers
 import * as React from "react"
@@ -139,9 +139,9 @@ export function ExampleComboboxCustomItems() {
 }
 ```
 
-## Multiple Selection
+## 多选
 
-Use `multiple` with chips for multi-select behavior.
+使用 `multiple` 搭配 chips 实现多选行为。
 
 ```tsx showLineNumbers
 import * as React from "react"
@@ -194,65 +194,65 @@ export function ExampleComboboxMultiple() {
 }
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A simple combobox with a list of frameworks.
+一个包含框架列表的简单 combobox。
 
 <ComponentPreview styleName="base-nova" name="combobox-basic" />
 
-### Multiple
+### 多选
 
-A combobox with multiple selection using `multiple` and `ComboboxChips`.
+使用 `multiple` 和 `ComboboxChips` 的多选 combobox。
 
 <ComponentPreview styleName="base-nova" name="combobox-multiple" />
 
-### Clear Button
+### 清除按钮
 
-Use the `showClear` prop to show a clear button.
+使用 `showClear` 属性显示清除按钮。
 
 <ComponentPreview styleName="base-nova" name="combobox-clear" />
 
-### Groups
+### 分组
 
-Use `ComboboxGroup` and `ComboboxSeparator` to group items.
+使用 `ComboboxGroup` 和 `ComboboxSeparator` 对项目分组。
 
 <ComponentPreview styleName="base-nova" name="combobox-groups" />
 
-### Custom Items
+### 自定义项
 
-You can render a custom component inside `ComboboxItem`.
+你可以在 `ComboboxItem` 内渲染自定义组件。
 
 <ComponentPreview styleName="base-nova" name="combobox-custom" />
 
-### Invalid
+### 无效
 
-Use the `aria-invalid` prop to make the combobox invalid.
+使用 `aria-invalid` 属性将 combobox 标记为无效。
 
 <ComponentPreview styleName="base-nova" name="combobox-invalid" />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to disable the combobox.
+使用 `disabled` 属性禁用 combobox。
 
 <ComponentPreview styleName="base-nova" name="combobox-disabled" />
 
-### Auto Highlight
+### 自动高亮
 
-Use the `autoHighlight` prop to automatically highlight the first item on filter.
+使用 `autoHighlight` 属性在筛选时自动高亮第一个项目。
 
 <ComponentPreview styleName="base-nova" name="combobox-auto-highlight" />
 
-### Popup
+### 弹出式
 
-You can trigger the combobox from a button or any other component by using the `render` prop. Move the `ComboboxInput` inside the `ComboboxContent`.
+你可以通过 `render` 属性让按钮或其他组件触发 combobox。把 `ComboboxInput` 移到 `ComboboxContent` 内部。
 
 <ComponentPreview styleName="base-nova" name="combobox-popup" />
 
-### Input Group
+### 输入组
 
-You can add an addon to the combobox by using the `InputGroupAddon` component inside the `ComboboxInput`.
+你可以在 `ComboboxInput` 内使用 `InputGroupAddon` 组件为 combobox 添加附加内容。
 
 <ComponentPreview styleName="base-nova" name="combobox-input-group" />
 

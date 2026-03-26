@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Extends the Dialog component to display content that complements the main content of the screen.
+description: 扩展 Dialog 组件，用于显示与屏幕主内容互补的内容。
 base: base
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="sheet-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add sheet
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="sheet"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -69,36 +69,36 @@ import {
 
 ```tsx showLineNumbers
 <Sheet>
-  <SheetTrigger>Open</SheetTrigger>
+  <SheetTrigger>打开</SheetTrigger>
   <SheetContent>
     <SheetHeader>
-      <SheetTitle>Are you absolutely sure?</SheetTitle>
-      <SheetDescription>This action cannot be undone.</SheetDescription>
+      <SheetTitle>你确定吗？</SheetTitle>
+      <SheetDescription>此操作无法撤销。</SheetDescription>
     </SheetHeader>
   </SheetContent>
 </Sheet>
 ```
 
-## Examples
+## 示例
 
-### Side
+### 方向
 
-Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.
+使用 `SheetContent` 上的 `side` 属性可以设置 sheet 出现的屏幕边缘。可选值为 `top`、`right`、`bottom` 或 `left`。
 
 <ComponentPreview styleName="base-nova" name="sheet-side" />
 
-### No Close Button
+### 无关闭按钮
 
-Use `showCloseButton={false}` on `SheetContent` to hide the close button.
+在 `SheetContent` 上使用 `showCloseButton={false}` 可隐藏关闭按钮。
 
 <ComponentPreview styleName="base-nova" name="sheet-no-close-button" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="sheet-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Dialog](https://base-ui.com/react/components/dialog#api-reference) documentation.
+请参见 [Base UI Dialog](https://base-ui.com/react/components/dialog#api-reference) 文档。

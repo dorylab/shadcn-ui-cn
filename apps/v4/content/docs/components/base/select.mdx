@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Displays a list of options for the user to pick from—triggered by a button.
+description: 通过按钮触发，为用户显示一个可选择的选项列表。
 base: base
 component: true
 featured: true
@@ -11,13 +11,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="select-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,13 +31,13 @@ npx shadcn@latest add select
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="select"
@@ -45,7 +45,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -53,7 +53,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -74,8 +74,8 @@ const items = [
 ]
 
 <Select items={items}>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Theme" />
+  <SelectTrigger style={{ width: "180px" }}>
+  <SelectValue placeholder="主题" />
   </SelectTrigger>
   <SelectContent>
     <SelectGroup>
@@ -89,33 +89,33 @@ const items = [
 </Select>
 ```
 
-## Examples
+## 示例
 
-### Align Item With Trigger
+### 与触发器对齐项目
 
-Use `alignItemWithTrigger` on `SelectContent` to control whether the selected item aligns with the trigger. When `true` (default), the popup positions so the selected item appears over the trigger. When `false`, the popup aligns to the trigger edge.
+在 `SelectContent` 上使用 `alignItemWithTrigger` 可以控制所选项是否与触发器对齐。为 `true`（默认）时，弹层会定位到让选中项出现在触发器上方。为 `false` 时，弹层会与触发器边缘对齐。
 
 <ComponentPreview styleName="base-nova" name="select-align-item" />
 
-### Groups
+### 分组
 
-Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize items.
+使用 `SelectGroup`、`SelectLabel` 和 `SelectSeparator` 来组织选项。
 
 <ComponentPreview styleName="base-nova" name="select-groups" />
 
-### Scrollable
+### 可滚动
 
-A select with many items that scrolls.
+一个包含很多选项并可滚动的选择器。
 
 <ComponentPreview styleName="base-nova" name="select-scrollable" />
 
-### Disabled
+### 禁用
 
 <ComponentPreview styleName="base-nova" name="select-disabled" />
 
-### Invalid
+### 无效
 
-Add the `data-invalid` attribute to the `Field` component and the `aria-invalid` attribute to the `SelectTrigger` component to show an error state.
+给 `Field` 组件添加 `data-invalid` 属性，并给 `SelectTrigger` 组件添加 `aria-invalid` 属性，即可显示错误状态。
 
 ```tsx showLineNumbers /data-invalid/ /aria-invalid/
 <Field data-invalid>
@@ -130,10 +130,10 @@ Add the `data-invalid` attribute to the `Field` component and the `aria-invalid`
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="select-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Select](https://base-ui.com/react/components/select#api-reference) documentation.
+更多信息请参见 [Base UI Select](https://base-ui.com/react/components/select#api-reference) 文档。

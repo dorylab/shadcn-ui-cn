@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: A set of layered sections of content—known as tab panels—that are displayed one at a time.
+description: 一组分层内容区域，也就是标签面板，一次只显示一个。
 base: base
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   previewClassName="h-96"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -34,13 +34,13 @@ npx shadcn@latest add tabs
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="tabs"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,51 +56,51 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 ```
 
 ```tsx showLineNumbers
-<Tabs defaultValue="account" className="w-[400px]">
+<Tabs defaultValue="account" className="w-100">
   <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="account">账户</TabsTrigger>
+    <TabsTrigger value="password">密码</TabsTrigger>
   </TabsList>
-  <TabsContent value="account">Make changes to your account here.</TabsContent>
-  <TabsContent value="password">Change your password here.</TabsContent>
+  <TabsContent value="account">在这里修改你的账户信息。</TabsContent>
+  <TabsContent value="password">在这里修改你的密码。</TabsContent>
 </Tabs>
 ```
 
-## Examples
+## 示例
 
-### Line
+### 线型
 
-Use the `variant="line"` prop on `TabsList` for a line style.
+在 `TabsList` 上使用 `variant="line"` 属性即可得到线型样式。
 
 <ComponentPreview styleName="base-nova" name="tabs-line" />
 
-### Vertical
+### 垂直
 
-Use `orientation="vertical"` for vertical tabs.
+使用 `orientation="vertical"` 创建垂直标签页。
 
 <ComponentPreview styleName="base-nova" name="tabs-vertical" />
 
-### Disabled
+### 禁用
 
 <ComponentPreview styleName="base-nova" name="tabs-disabled" />
 
-### Icons
+### 图标
 
 <ComponentPreview styleName="base-nova" name="tabs-icons" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="tabs-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Tabs](https://base-ui.com/react/components/tabs#api-reference) documentation.
+更多信息请参见 [Base UI Tabs](https://base-ui.com/react/components/tabs#api-reference) 文档。

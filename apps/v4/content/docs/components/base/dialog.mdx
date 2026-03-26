@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+description: 覆盖在主窗口或另一个对话框之上的窗口，会让下方内容失效。
 featured: true
 base: base
 component: true
@@ -15,13 +15,13 @@ links:
   description="A dialog for editing profile details."
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -35,13 +35,13 @@ npx shadcn@latest add dialog
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="dialog"
@@ -49,7 +49,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -72,51 +72,50 @@ import {
 
 ```tsx showLineNumbers
 <Dialog>
-  <DialogTrigger>Open</DialogTrigger>
+  <DialogTrigger>打开</DialogTrigger>
   <DialogContent>
     <DialogHeader>
-      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogTitle>你确定吗？</DialogTitle>
       <DialogDescription>
-        This action cannot be undone. This will permanently delete your account
-        and remove your data from our servers.
+        此操作无法撤销。这会永久删除你的账户，并从我们的服务器中移除你的数据。
       </DialogDescription>
     </DialogHeader>
   </DialogContent>
 </Dialog>
 ```
 
-## Examples
+## 示例
 
-### Custom Close Button
+### 自定义关闭按钮
 
-Replace the default close control with your own button.
+用你自己的按钮替换默认关闭控件。
 
 <ComponentPreview styleName="base-nova" name="dialog-close-button" />
 
-### No Close Button
+### 无关闭按钮
 
-Use `showCloseButton={false}` to hide the close button.
+使用 `showCloseButton={false}` 隐藏关闭按钮。
 
 <ComponentPreview styleName="base-nova" name="dialog-no-close-button" />
 
-### Sticky Footer
+### 固定页脚
 
-Keep actions visible while the content scrolls.
+在内容滚动时保持操作按钮可见。
 
 <ComponentPreview styleName="base-nova" name="dialog-sticky-footer" />
 
-### Scrollable Content
+### 可滚动内容
 
-Long content can scroll while the header stays in view.
+长内容可以滚动，而头部保持可见。
 
 <ComponentPreview styleName="base-nova" name="dialog-scrollable-content" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="dialog-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI](https://base-ui.com/react/components/dialog#api-reference) documentation for more information.
+更多信息请参见 [Base UI](https://base-ui.com/react/components/dialog#api-reference) 文档。
