@@ -7,9 +7,9 @@ import { InfoIcon } from "lucide-react"
 
 In this guide, we will take a look at building forms with Next.js using `useActionState` and Server Actions. We'll cover building forms, validation, pending states, accessibility, and more.
 
-## Demo
+## 演示
 
-We are going to build the following form with a simple text input and a textarea. On submit, we'll use a server action to validate the form data and update the form state.
+我们将使用一个简单的文本输入框和一个文本域来构建下面这个表单。提交时，我们会使用 server action 验证表单数据并更新表单状态。
 
 <ComponentPreview
   name="form-next-demo"
@@ -17,56 +17,55 @@ We are going to build the following form with a simple text input and a textarea
 />
 
 <Callout icon={<InfoIcon />}>
-  **Note:** The examples on this page intentionally disable browser validation
-  to show how schema validation and form errors work in server actions.
+  **注意：** 本页示例故意禁用了浏览器校验，以展示 schema 校验和表单错误在 server action 中的工作方式。
 </Callout>
 
-## Approach
+## 思路
 
-This form leverages Next.js and React's built-in capabilities for form handling. We'll build our form using the `<Field />` component, which gives you **complete flexibility over the markup and styling**.
+这个表单利用了 Next.js 和 React 内置的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它能让你对 **标记和样式拥有完全的灵活性**。
 
-- Uses Next.js `<Form />` component for navigation and progressive enhancement.
-- `<Field />` components for building accessible forms.
-- `useActionState` for managing form state and errors.
-- Handles loading states with the pending prop.
-- Server Actions for handling form submissions.
-- Server-side validation using Zod.
+- 使用 Next.js 的 `<Form />` 组件进行导航和渐进增强。
+- 使用 `<Field />` 组件构建可访问表单。
+- 使用 `useActionState` 管理表单状态和错误。
+- 使用 `pending` 属性处理加载状态。
+- 使用 Server Actions 处理表单提交。
+- 使用 Zod 进行服务端校验。
 
-## Anatomy
+## 结构
 
-Here's a basic example of a form using the `<Field />` component.
+下面是一个使用 `<Field />` 组件的基础表单示例。
 
 ```tsx showLineNumbers
 <Form action={formAction}>
   <FieldGroup>
     <Field data-invalid={!!formState.errors?.title?.length}>
-      <FieldLabel htmlFor="title">Bug Title</FieldLabel>
+      <FieldLabel htmlFor="title">错误标题</FieldLabel>
       <Input
         id="title"
         name="title"
         defaultValue={formState.values.title}
         disabled={pending}
         aria-invalid={!!formState.errors?.title?.length}
-        placeholder="Login button not working on mobile"
+        placeholder="移动端登录按钮无法工作"
         autoComplete="off"
       />
       <FieldDescription>
-        Provide a concise title for your bug report.
+        请为你的错误报告提供一个简洁标题。
       </FieldDescription>
       {formState.errors?.title && (
         <FieldError>{formState.errors.title[0]}</FieldError>
       )}
     </Field>
   </FieldGroup>
-  <Button type="submit">Submit</Button>
+  <Button type="submit">提交</Button>
 </Form>
 ```
 
-## Usage
+## 用法
 
-### Create a form schema
+### 创建表单 schema
 
-We'll start by defining the shape of our form using a Zod schema in a `schema.ts` file.
+首先，我们在 `schema.ts` 文件中使用 Zod schema 定义表单结构。
 
 <Callout icon={<InfoIcon />}>
   **Note:** This example uses `zod v3` for schema validation, but you can
@@ -89,9 +88,9 @@ export const formSchema = z.object({
 })
 ```
 
-### Define the form state type
+### 定义表单状态类型
 
-Next, we'll create a type for our form state that includes values, errors, and success status. This will be used to type the form state on the client and server.
+接着，我们创建一个包含 values、errors 和 success 状态的表单状态类型。它会用于给客户端和服务端的表单状态加类型。
 
 ```tsx showLineNumbers title="schema.ts"
 import { z } from "zod"
@@ -103,39 +102,39 @@ export type FormState = {
 }
 ```
 
-**Important:** We define the schema and the `FormState` type in a separate file so we can import them into both the client and server components.
+**重要：** 我们把 schema 和 `FormState` 类型放在单独的文件中，这样就可以同时在客户端和服务端组件中导入它们。
 
-### Create the Server Action
+### 创建 Server Action
 
-A server action is a function that runs on the server and can be called from the client. We'll use it to validate the form data and update the form state.
+A server action 是一个运行在服务端、可由客户端调用的函数。我们会用它来验证表单数据并更新表单状态。
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-demo-action.ts"
   title="actions.ts"
 />
 
-**Note:** We're returning `values` for error cases. This is because we want to keep the user submitted values in the form state. For success cases, we're returning empty values to reset the form.
+**注意：** 在出错时我们会返回 `values`。这是因为我们希望把用户提交的值保留在表单状态中。成功时，我们返回空值以重置表单。
 
-### Build the form
+### 构建表单
 
-We can now build the form using the `<Field />` component. We'll use the `useActionState` hook to manage the form state, server action, and pending state.
+现在我们可以使用 `<Field />` 组件来构建表单了。我们会使用 `useActionState` hook 来管理表单状态、server action 和 pending 状态。
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-demo.tsx"
   title="form.tsx"
 />
 
-### Done
+### 完成
 
-That's it. You now have a fully accessible form with client and server-side validation.
+就是这样。现在你已经拥有一个带客户端和服务端校验、完全可访问的表单。
 
-When you submit the form, the `formAction` function will be called on the server. The server action will validate the form data and update the form state.
+当你提交表单时，`formAction` 函数会在服务端被调用。这个 server action 会验证表单数据并更新表单状态。
 
 If the form data is invalid, the server action will return the errors to the client. If the form data is valid, the server action will return the success status and update the form state.
 
-## Pending States
+## Pending 状态
 
-Use the `pending` prop from `useActionState` to show loading indicators and disable form inputs.
+使用 `useActionState` 返回的 `pending` 属性来显示加载指示器并禁用表单输入。
 
 ```tsx showLineNumbers {11,26-34}
 "use client"
@@ -174,11 +173,11 @@ export function BugReportForm() {
 }
 ```
 
-## Disabled States
+## 禁用状态
 
-### Submit Button
+### 提交按钮
 
-To disable the submit button, use the `pending` prop on the button's `disabled` prop.
+要禁用提交按钮，请把 `pending` 传给按钮的 `disabled` 属性。
 
 ```tsx showLineNumbers
 <Button type="submit" disabled={pending}>
@@ -188,7 +187,7 @@ To disable the submit button, use the `pending` prop on the button's `disabled` 
 
 ### Field
 
-To apply a disabled state and styling to a `<Field />` component, use the `data-disabled` prop on the `<Field />` component.
+要为 `<Field />` 组件应用禁用状态和样式，请使用 `<Field />` 组件上的 `data-disabled` 属性。
 
 ```tsx showLineNumbers
 <Field data-disabled={pending}>
@@ -197,11 +196,11 @@ To apply a disabled state and styling to a `<Field />` component, use the `data-
 </Field>
 ```
 
-## Validation
+## 校验
 
-### Server-side Validation
+### 服务端校验
 
-Use `safeParse()` on your schema in your server action to validate the form data.
+在 server action 中对 schema 使用 `safeParse()` 来验证表单数据。
 
 ```tsx showLineNumbers title="actions.ts" {12-20}
 "use server"
@@ -232,11 +231,11 @@ export async function bugReportFormAction(
 }
 ```
 
-### Business Logic Validation
+### 业务逻辑校验
 
-You can add additional custom validation logic in your server action.
+你可以在 server action 中加入额外的自定义校验逻辑。
 
-Make sure to return the values on validation errors. This is to ensure that the form state maintains the user's input.
+在校验失败时务必返回 values，这样才能确保表单状态保留用户输入。
 
 ```tsx showLineNumbers title="actions.ts" {22-35}
 "use server"
@@ -282,9 +281,9 @@ export async function bugReportFormAction(
 }
 ```
 
-## Displaying Errors
+## 显示错误
 
-Display errors next to the field using `<FieldError />`. Make sure to add the `data-invalid` prop to the `<Field />` component and `aria-invalid` prop to the input.
+使用 `<FieldError />` 在字段旁边显示错误。请确保给 `<Field />` 组件添加 `data-invalid` 属性，并给输入框添加 `aria-invalid` 属性。
 
 ```tsx showLineNumbers
 <Field data-invalid={!!formState.errors?.email?.length}>
@@ -301,13 +300,13 @@ Display errors next to the field using `<FieldError />`. Make sure to add the `d
 </Field>
 ```
 
-## Resetting the Form
+## 重置表单
 
-When you submit a form with a server action, React will automatically reset the form state to the initial values.
+当你通过 server action 提交表单时，React 会自动将表单状态重置为初始值。
 
-### Reset on Success
+### 成功时重置
 
-To reset the form on success, you can omit the `values` from the server action and React will automatically reset the form state to the initial values. This is standard React behavior.
+要在成功时重置表单，可以在 server action 中省略 `values`，React 就会自动把表单状态重置为初始值。这是标准的 React 行为。
 
 ```tsx showLineNumbers title="actions.ts" {22-26}
 export async function demoFormAction(
@@ -319,7 +318,7 @@ export async function demoFormAction(
     description: formData.get("description") as string,
   }
 
-  // Validation.
+  // 校验。
   if (!result.success) {
     return {
       values,
@@ -328,10 +327,10 @@ export async function demoFormAction(
     }
   }
 
-  // Business logic.
+  // 业务逻辑。
   callYourDatabaseOrAPI(values)
 
-  // Omit the values on success to reset the form state.
+  // 成功时省略 values，以重置表单状态。
   return {
     errors: null,
     success: true,
@@ -339,9 +338,9 @@ export async function demoFormAction(
 }
 ```
 
-### Preserve on Validation Errors
+### 校验失败时保留
 
-To prevent the form from being reset on failure, you can return the values in the server action. This is to ensure that the form state maintains the user's input.
+为了避免失败时表单被重置，你可以在 server action 中返回 values。这样可以确保表单状态保留用户输入。
 
 ```tsx showLineNumbers title="actions.ts" {12-17}
 export async function demoFormAction(
@@ -356,7 +355,7 @@ export async function demoFormAction(
   // Validation.
   if (!result.success) {
     return {
-      // Return the values on validation errors.
+      // 校验失败时返回 values。
       values,
       success: false,
       errors: result.error.flatten().fieldErrors,
@@ -365,9 +364,9 @@ export async function demoFormAction(
 }
 ```
 
-## Complex Forms
+## 复杂表单
 
-Here is an example of a more complex form with multiple fields and validation.
+下面是一个包含多个字段和校验的更复杂表单示例。
 
 <ComponentPreview
   name="form-next-complex"
@@ -382,7 +381,7 @@ Here is an example of a more complex form with multiple fields and validation.
   title="schema.ts"
 />
 
-### Form
+### 表单
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-complex.tsx"

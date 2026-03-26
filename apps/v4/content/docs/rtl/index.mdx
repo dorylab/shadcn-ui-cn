@@ -118,7 +118,7 @@ CLI 还会处理动画类，自动把物理方向动画转换为逻辑等价形�
 
 ## 迁移现有组件
 
-If you have existing components installed before enabling RTL, you can migrate them using the CLI as follows:
+如果你在启用 RTL 之前已经安装了组件，可以按下面的方式通过 CLI 迁移：
 
 <Steps>
 
@@ -130,34 +130,34 @@ npx shadcn@latest migrate rtl [path]
 
 `[path]` accepts a path or glob pattern to migrate. If you don't provide a path, it will migrate all the files in the `ui` directory.
 
-### Manual Migration (Optional)
+### 手动迁移（可选）
 
-The following components are not automatically migrated by the CLI. Follow the RTL support section for each component to manually migrate them.
+以下组件不会被 CLI 自动迁移。请参考每个组件的 RTL 支持部分，手动完成迁移。
 
 - [Calendar](/docs/components/radix/calendar#rtl-support)
 - [Pagination](/docs/components/radix/pagination#rtl-support)
 - [Sidebar](/docs/components/radix/sidebar#rtl-support)
 
-### Migrate Icons
+### 迁移图标
 
-Some icons like `ArrowRightIcon` or `ChevronLeftIcon` might need the `rtl:rotate-180` class to be flipped correctly. Add the `rtl:rotate-180` class to the icon component to flip it correctly.
+某些图标，比如 `ArrowRightIcon` 或 `ChevronLeftIcon`，可能需要使用 `rtl:rotate-180` 类才能正确翻转。把 `rtl:rotate-180` 类添加到图标组件上即可。
 
 ```tsx showLineNumbers /rtl:rotate-180/
 <ArrowRightIcon className="rtl:rotate-180" />
 ```
 
-### Add direction component
+### 添加 direction 组件
 
-Add the direction component to your project.
+将 direction 组件添加到你的项目中。
 
 ```bash
 npx shadcn@latest add direction
 ```
 
-### Add DirectionProvider
+### 添加 DirectionProvider
 
-Follow your framework's documentation for details on how to add the `DirectionProvider` component to your project.
+请根据你所使用框架的文档，将 `DirectionProvider` 组件添加到项目中。
 
-See the [Get Started](#get-started) section for details on how to add the `DirectionProvider` component to your project.
+有关如何添加 `DirectionProvider` 组件的更多细节，请参阅 [开始使用](#get-started) 部分。
 
 </Steps>

@@ -1,9 +1,9 @@
 ---
 title: Astro
-description: Adding dark mode to your astro app.
+description: 为你的 Astro 应用添加深色模式。
 ---
 
-## Create an inline theme script
+## 创建内联主题脚本
 
 ```astro title="src/pages/index.astro"
 ---
@@ -36,7 +36,7 @@ import '../styles/globals.css'
 </html>
 ```
 
-## Add a mode toggle
+## 添加模式切换器
 
 ```tsx title="src/components/ModeToggle.tsx"
 import * as React from "react"
@@ -74,18 +74,18 @@ export function ModeToggle() {
         <Button variant="outline" size="icon">
           <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">切换主题</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setThemeState("theme-light")}>
-          Light
+          浅色
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setThemeState("dark")}>
-          Dark
+          深色
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setThemeState("system")}>
-          System
+          跟随系统
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -93,9 +93,9 @@ export function ModeToggle() {
 }
 ```
 
-## Display the mode toggle
+## 显示模式切换器
 
-Place a mode toggle on your site to toggle between light and dark mode.
+在你的网站中放置一个模式切换器，以便在浅色和深色模式之间切换。
 
 ```astro title="src/pages/index.astro"
 ---

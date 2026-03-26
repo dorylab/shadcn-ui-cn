@@ -1,16 +1,16 @@
 ---
-title: March 2026 - shadcn/cli v4
-description: More capable, easier to use. Built for you and your coding agents. Skills, presets, dry run, new templates, monorepo and more.
+title: 2026 年 3 月 - shadcn/cli v4
+description: 更强大、更易用。为你和你的编码代理打造。包含 skills、预设、dry run、新模板、monorepo 等内容。
 date: 2026-03-06
 ---
 
-We're releasing version 4 of shadcn/cli. More capable, easier to use. Built for you and your coding agents. Here's everything new.
+我们发布了 shadcn/cli 第 4 版。它更强大、更易用，专为你和你的编码代理打造。下面是全部新内容。
 
 ## shadcn/skills
 
 shadcn/skills gives coding agents the context they need to work with your components and registry correctly. It covers both Radix and Base UI primitives, updated APIs, component patterns and registry workflows. The skill also knows how to use the shadcn CLI, when to invoke it and which flags to pass. Agents make fewer mistakes and produce code that actually matches your design system.
 
-You can ask your agent things like:
+你可以让你的代理执行类似这样的任务：
 
 - "create a new vite monorepo"
 - "find me a hero from tailark, add it to the homepage, animate the text using an animation from react-bits"
@@ -20,40 +20,40 @@ You can ask your agent things like:
 npx skills add shadcn/ui
 ```
 
-## Introducing --preset
+## 引入 `--preset`
 
-A preset packs your entire design system config into a short code. Colors, theme, icon library, fonts, radius. One string, everything included.
+预设会把你整个设计系统配置打包成一个短代码。颜色、主题、图标库、字体、圆角，一串字符串全部包含。
 
-Build your preset on [shadcn/create](/create), preview it live and grab the code when you're ready.
+在 [shadcn/create](/create) 中构建你的预设，实时预览，准备好后复制代码即可。
 
 ```bash
 npx shadcn@latest init --preset a1Dg5eFl
 ```
 
-Use it to scaffold projects from custom config, share with your team or publish in your registry. Drop it in prompts so your agent knows where to start. Use it across Claude, Codex, v0, Replit. Take your preset with you.
+你可以用它从自定义配置脚手架项目、与团队共享，或者发布到你的 registry 中。把它放进提示词里，让你的代理知道从哪里开始。它也可以在 Claude、Codex、v0、Replit 之间通用。
 
-## Switching presets
+## 切换预设
 
-When you're working on a new app, it can take a few tries to find something you like so we've made switching presets really easy. Run `init --preset` in your app, and the CLI will take care of reconfiguring everything, including your components.
+当你在处理新应用时，可能需要试几次才能找到喜欢的方案，所以我们把切换预设做得非常简单。只需在应用中运行 `init --preset`，CLI 就会帮你重新配置一切，包括组件。
 
 ```bash
 npx shadcn@latest init --preset ad3qkJ7
 ```
 
-## Skills + Presets
+## Skills + 预设
 
-Your agent knows how to use presets. Scaffold a project, switch design systems, try something new.
+你的代理知道如何使用预设。你可以脚手架项目、切换设计系统、尝试新方案。
 
 - "create a new next app using --preset adtk27v"
 - "let's try --preset adtk27v"
 
-## New shadcn/create
+## 全新的 shadcn/create
 
-To help you build custom presets, we rebuilt [shadcn/create](/create). It now includes a library of UI components you can use to preview your presets. See how your colors, fonts and radius apply to real components before you start building.
+为了帮助你构建自定义预设，我们重建了 [shadcn/create](/create)。它现在包含一个 UI 组件库，可用于预览你的预设。在开始构建之前，就能看到颜色、字体和圆角如何作用于真实组件。
 
-## New --dry-run, --diff, and --view flags
+## 新增 `--dry-run`、`--diff` 和 `--view` 参数
 
-Inspect what a registry will add to your project before anything gets written. Review the payload yourself or pipe it to your coding agent for a second look.
+在任何内容写入之前，先检查 registry 会向你的项目添加什么。你可以自己查看负载，也可以把它传给编码代理再检查一次。
 
 ```bash
 npx shadcn@latest add button --dry-run
@@ -61,17 +61,17 @@ npx shadcn@latest add button --diff
 npx shadcn@latest add button --view
 ```
 
-## Updating primitives
+## 更新 primitives
 
-You can use the `--diff` flag to check for registry updates. Or ask your agent: "check for updates from @shadcn and merge with my local changes".
+你可以使用 `--diff` 参数检查 registry 更新。或者让你的代理执行：“检查 @shadcn 的更新并与我的本地修改合并”。
 
 ```bash
 npx shadcn@latest add button --diff
 ```
 
-## shadcn init --template
+## `shadcn init --template`
 
-`shadcn init` now scaffolds full project templates for Next.js, Vite, Laravel, React Router, Astro and TanStack Start. Dark mode included for Next.js and Vite.
+`shadcn init` 现在可以为 Next.js、Vite、Laravel、React Router、Astro 和 TanStack Start 脚手架完整项目模板。Next.js 和 Vite 还包含深色模式。
 
 ```bash
 npx shadcn@latest init
@@ -91,25 +91,25 @@ Use `--monorepo` to set up a monorepo.
 npx shadcn@latest init -t next --monorepo
 ```
 
-## shadcn init --base
+## `shadcn init --base`
 
-Pick your primitives. Use `--base` to start a project with Radix or Base UI.
+选择你的 primitives。使用 `--base` 即可用 Radix 或 Base UI 启动项目。
 
 ```bash
 npx shadcn@latest init --base radix
 ```
 
-## shadcn info
+## `shadcn info`
 
-The `info` command now shows the full picture: framework, version, CSS vars, which components are installed, and where to find docs and examples for every component. Great for giving coding agents the context they need to work with your project.
+`info` 命令现在会显示完整信息：框架、版本、CSS 变量、已安装哪些组件，以及每个组件的文档和示例在哪里。它非常适合为编码代理提供处理项目所需的上下文。
 
 ```bash
 npx shadcn@latest info
 ```
 
-## shadcn docs
+## `shadcn docs`
 
-Get docs, code and examples for any UI component right from the CLI. Gives your coding agent the context to use your primitives correctly.
+直接从 CLI 获取任意 UI 组件的文档、代码和示例。它会给你的编码代理提供正确使用 primitives 所需的上下文。
 
 ```bash
 npx shadcn@latest docs combobox
@@ -120,11 +120,11 @@ combobox
   - api       https://base-ui.com/react/components/combobox
 ```
 
-## registry:base and registry:font
+## `registry:base` 和 `registry:font`
 
-Registries can now distribute an entire design system as a single payload using `registry:base`. Components, dependencies, CSS vars, fonts, config. One install, everything set up.
+Registries 现在可以使用 `registry:base` 以单个载荷分发整个设计系统。组件、依赖、CSS 变量、字体、配置，一次安装全部就绪。
 
-Fonts are now a first-class registry type. Install and configure them the same way you install components.
+字体现在是一级 registry 类型。安装和配置字体的方式与安装组件相同。
 
 ```json title="font-inter.json" showLineNumbers
 {
@@ -145,7 +145,7 @@ Fonts are now a first-class registry type. Install and configure them the same w
 npx shadcn@latest add font-inter
 ```
 
-## Links
+## 链接
 
 - [shadcn/skills](/skills)
 - [shadcn/create](/create)

@@ -1,13 +1,13 @@
 ---
 title: Remix
-description: Adding dark mode to your Remix app.
+description: 为你的 Remix 应用添加深色模式。
 ---
 
 <Steps>
 
-## Modify your tailwind.css file
+## 修改你的 tailwind.css 文件
 
-Add `:root[class~="dark"]` to your tailwind.css file. This will allow you to use the `dark` class on your html element to apply dark mode styles.
+将 `:root[class~="dark"]` 添加到你的 tailwind.css 文件中。这样你就可以在 html 元素上使用 `dark` 类来应用深色模式样式。
 
 ```css {2} title="app/tailwind.css" showLineNumbers
 .dark,
@@ -16,20 +16,20 @@ Add `:root[class~="dark"]` to your tailwind.css file. This will allow you to use
 }
 ```
 
-## Install remix-themes
+## 安装 remix-themes
 
-Start by installing `remix-themes`:
+先安装 `remix-themes`：
 
 ```bash
 npm install remix-themes
 ```
 
-## Create a session storage and theme session resolver
+## 创建 session 存储和主题 session resolver
 
 ```tsx title="app/sessions.server.tsx" showLineNumbers
 import { createThemeSessionResolver } from "remix-themes"
 
-// You can default to 'development' if process.env.NODE_ENV is not set
+// 如果没有设置 process.env.NODE_ENV，可以默认使用 'development'
 const isProduction = process.env.NODE_ENV === "production"
 
 const sessionStorage = createCookieSessionStorage({
@@ -39,7 +39,7 @@ const sessionStorage = createCookieSessionStorage({
     httpOnly: true,
     sameSite: "lax",
     secrets: ["s3cr3t"],
-    // Set domain and secure only if in production
+    // 仅在生产环境下设置 domain 和 secure
     ...(isProduction
       ? { domain: "your-production-domain.com", secure: true }
       : {}),
@@ -49,9 +49,9 @@ const sessionStorage = createCookieSessionStorage({
 export const themeSessionResolver = createThemeSessionResolver(sessionStorage)
 ```
 
-## Set up Remix Themes
+## 配置 Remix Themes
 
-Add the `ThemeProvider` to your root layout.
+将 `ThemeProvider` 添加到你的根布局中。
 
 ```tsx {1-3,6-11,15-22,25-26,28,33} title="app/root.tsx" showLineNumbers
 import clsx from "clsx"
@@ -59,16 +59,16 @@ import { PreventFlashOnWrongTheme, ThemeProvider, useTheme } from "remix-themes"
 
 import { themeSessionResolver } from "./sessions.server"
 
-// Return the theme from the session storage using the loader
+// 使用 loader 从 session 存储中返回主题
 export async function loader({ request }: LoaderFunctionArgs) {
   const { getTheme } = await themeSessionResolver(request)
   return {
     theme: getTheme(),
   }
 }
-// Wrap your app with ThemeProvider.
-// `specifiedTheme` is the stored theme in the session storage.
-// `themeAction` is the action name that's used to change the theme in the session storage.
+// 使用 ThemeProvider 包裹你的应用。
+// `specifiedTheme` 是保存在 session 存储中的主题。
+// `themeAction` 是用于修改 session 存储中主题的 action 名称。
 export default function AppWithProviders() {
   const data = useLoaderData<typeof loader>()
   return (
@@ -101,9 +101,9 @@ export function App() {
 }
 ```
 
-## Add an action route
+## 添加 action 路由
 
-Create a file in `/routes/action.set-theme.ts`. Ensure that you pass the filename to the ThemeProvider component. This route is used to store the preferred theme in the session storage when the user changes it.
+在 `/routes/action.set-theme.ts` 中创建一个文件。确保将文件名传递给 ThemeProvider 组件。用户切换主题时，这个路由会把偏好的主题保存到 session 存储中。
 
 ```tsx title="app/routes/action.set-theme.ts" showLineNumbers
 import { createThemeAction } from "remix-themes"
@@ -113,9 +113,9 @@ import { themeSessionResolver } from "./sessions.server"
 export const action = createThemeAction(themeSessionResolver)
 ```
 
-## Add a mode toggle
+## 添加模式切换器
 
-Place a mode toggle on your site to toggle between light and dark mode.
+在你的网站中放置一个模式切换器，以便在浅色和深色模式之间切换。
 
 ```tsx title="components/mode-toggle.tsx" showLineNumbers
 import { Moon, Sun } from "lucide-react"
@@ -138,15 +138,15 @@ export function ModeToggle() {
         <Button variant="ghost" size="icon">
           <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">切换主题</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme(Theme.LIGHT)}>
-          Light
+          浅色
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme(Theme.DARK)}>
-          Dark
+          深色
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

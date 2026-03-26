@@ -379,12 +379,12 @@ const form = useForm({
 />
 ```
 
-### Checkbox
+### 复选框
 
-- For checkbox, use `field.state.value` and `field.handleChange` on the `<Checkbox />` component.
-- To show errors, add the `aria-invalid` prop to the `<Checkbox />` component and the `data-invalid` prop to the `<Field />` component.
-- For checkbox arrays, use `mode="array"` on the `<form.Field />` component and TanStack Form's array helpers.
-- Remember to add `data-slot="checkbox-group"` to the `<FieldGroup />` component for proper styling and spacing.
+- 对于复选框，使用 `<Checkbox />` 组件上的 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<Checkbox />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
+- 对于复选框数组，请在 `<form.Field />` 组件上使用 `mode="array"`，并配合 TanStack Form 的数组辅助方法。
+- 记得给 `<FieldGroup />` 组件添加 `data-slot="checkbox-group"`，以便获得正确的样式和间距。
 
 <ComponentPreview
   name="form-tanstack-checkbox"
@@ -443,10 +443,10 @@ const form = useForm({
 />
 ```
 
-### Radio Group
+### 单选组
 
-- For radio groups, use `field.state.value` and `field.handleChange` on the `<RadioGroup />` component.
-- To show errors, add the `aria-invalid` prop to the `<RadioGroupItem />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于单选组，使用 `<RadioGroup />` 组件上的 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<RadioGroupItem />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   name="form-tanstack-radiogroup"
@@ -496,10 +496,10 @@ const form = useForm({
 />
 ```
 
-### Switch
+### 开关
 
-- For switches, use `field.state.value` and `field.handleChange` on the `<Switch />` component.
-- To show errors, add the `aria-invalid` prop to the `<Switch />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于开关，使用 `<Switch />` 组件上的 `field.state.value` 和 `field.handleChange`。
+- 要显示错误，请给 `<Switch />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   name="form-tanstack-switch"
@@ -536,9 +536,9 @@ const form = useForm({
 />
 ```
 
-### Complex Forms
+### 复杂表单
 
-Here is an example of a more complex form with multiple fields and validation.
+下面是一个包含多个字段和校验的更复杂表单示例。
 
 <ComponentPreview
   name="form-tanstack-complex"
@@ -546,9 +546,9 @@ Here is an example of a more complex form with multiple fields and validation.
   chromeLessOnMobile
 />
 
-## Resetting the Form
+## 重置表单
 
-Use `form.reset()` to reset the form to its default values.
+使用 `form.reset()` 将表单重置为默认值。
 
 ```tsx showLineNumbers
 <Button type="button" variant="outline" onClick={() => form.reset()}>
@@ -556,9 +556,9 @@ Use `form.reset()` to reset the form to its default values.
 </Button>
 ```
 
-## Array Fields
+## 数组字段
 
-TanStack Form provides powerful array field management with `mode="array"`. This allows you to dynamically add, remove, and update array items with full validation support.
+TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。它支持在完整校验的前提下动态添加、删除和更新数组项。
 
 <ComponentPreview
   name="form-tanstack-array"
@@ -566,11 +566,11 @@ TanStack Form provides powerful array field management with `mode="array"`. This
   chromeLessOnMobile
 />
 
-This example demonstrates managing multiple email addresses with array fields. Users can add up to 5 email addresses, remove individual addresses, and each address is validated independently.
+这个示例演示了如何使用数组字段管理多个邮箱地址。用户最多可以添加 5 个邮箱地址，可以删除单个地址，并且每个地址都会独立校验。
 
-### Array Field Structure
+### 数组字段结构
 
-Use `mode="array"` on the parent field to enable array field management.
+在父字段上使用 `mode="array"` 以启用数组字段管理。
 
 ```tsx showLineNumbers title="form.tsx" {3,12-14}
 <form.Field
@@ -594,9 +594,9 @@ Use `mode="array"` on the parent field to enable array field management.
 />
 ```
 
-### Nested Fields
+### 嵌套字段
 
-Access individual array items using bracket notation: `fieldName[index].propertyName`. This example uses `InputGroup` to display the remove button inline with the input.
+使用方括号语法访问单个数组项：`fieldName[index].propertyName`。这个示例使用 `InputGroup` 将删除按钮与输入框并排显示。
 
 ```tsx showLineNumbers title="form.tsx"
 <form.Field
@@ -642,9 +642,9 @@ Access individual array items using bracket notation: `fieldName[index].property
 />
 ```
 
-### Adding Items
+### 添加项目
 
-Use `field.pushValue(item)` to add items to an array field. You can disable the button when the array reaches its maximum length.
+使用 `field.pushValue(item)` 向数组字段添加项目。当数组达到最大长度时，你可以禁用按钮。
 
 ```tsx showLineNumbers title="form.tsx"
 <Button
@@ -654,13 +654,13 @@ Use `field.pushValue(item)` to add items to an array field. You can disable the 
   onClick={() => field.pushValue({ address: "" })}
   disabled={field.state.value.length >= 5}
 >
-  Add Email Address
+  添加邮箱地址
 </Button>
 ```
 
-### Removing Items
+### 删除项目
 
-Use `field.removeValue(index)` to remove items from an array field. You can conditionally show the remove button only when there's more than one item.
+使用 `field.removeValue(index)` 从数组字段中删除项目。你也可以只在项目多于一个时显示删除按钮。
 
 ```tsx showLineNumbers title="form.tsx"
 {
@@ -675,9 +675,9 @@ Use `field.removeValue(index)` to remove items from an array field. You can cond
 }
 ```
 
-### Array Validation
+### 数组校验
 
-Validate array fields using Zod's array methods.
+使用 Zod 的 array 方法校验数组字段。
 
 ```tsx showLineNumbers title="form.tsx"
 const formSchema = z.object({
