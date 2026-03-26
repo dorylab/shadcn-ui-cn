@@ -22,8 +22,8 @@ export function LockButton({
   return (
     <button
       type="button"
-      title={locked ? "Unlock" : "Lock"}
-      aria-label={locked ? "Unlock" : "Lock"}
+      title={locked ? "解锁" : "锁定"}
+      aria-label={locked ? "解锁" : "锁定"}
       onClick={() => toggleLock(param)}
       data-locked={locked}
       className={cn(

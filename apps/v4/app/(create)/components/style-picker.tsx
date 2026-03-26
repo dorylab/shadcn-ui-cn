@@ -32,7 +32,7 @@ export function StylePicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Style</div>
+            <div className="text-xs text-muted-foreground">风格</div>
             <div className="text-sm font-medium text-foreground">
               {currentStyle?.title}
             </div>

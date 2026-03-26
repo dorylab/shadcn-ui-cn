@@ -18,22 +18,22 @@ export function HistoryButtons() {
       <Button
         variant="ghost"
         size="icon"
-        title="Undo"
+        title="撤销"
         disabled={!canGoBack}
         onClick={goBack}
       >
         <HugeiconsIcon icon={Undo02Icon} />
-        <span className="sr-only">Undo</span>
+        <span className="sr-only">撤销</span>
       </Button>
       <Button
         variant="ghost"
         size="icon"
-        title="Redo"
+        title="重做"
         disabled={!canGoForward}
         onClick={goForward}
       >
         <HugeiconsIcon icon={Redo02Icon} />
-        <span className="sr-only">Redo</span>
+        <span className="sr-only">重做</span>
       </Button>
     </div>
   )

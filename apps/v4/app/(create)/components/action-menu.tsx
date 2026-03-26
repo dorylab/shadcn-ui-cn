@@ -33,9 +33,9 @@ export function ActionMenu({
   return (
     <CommandDialog open={open} onOpenChange={setOpen} className="animate-none!">
       <Command loop>
-        <CommandInput placeholder="Search" />
+        <CommandInput placeholder="搜索" />
         <CommandList>
-          <CommandEmpty>No items found.</CommandEmpty>
+          <CommandEmpty>未找到项目。</CommandEmpty>
           <CommandGroup>
             {groups.map((group) =>
               group.items.map((item) => (
@@ -67,7 +67,7 @@ export function ActionMenuScript() {
       dangerouslySetInnerHTML={{
         __html: `
             (function() {
-              // Forward Cmd/Ctrl + K (and P) to parent
+              // 将 Cmd/Ctrl + K（以及 P）转发给父页面
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'k' || e.key === 'p') && (e.metaKey || e.ctrlKey)) {
                   e.preventDefault();

@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { RADII, type RadiusValue } from "@/registry/config"
 import { LockButton } from "@/app/(create)/components/lock-button"
+import { getRadiusLabel } from "@/app/(create)/lib/labels"
 import {
   Picker,
   PickerContent,
@@ -37,9 +38,9 @@ export function RadiusPicker({
       <Picker>
         <PickerTrigger disabled={isRadiusLocked}>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Radius</div>
+            <div className="text-xs text-muted-foreground">圆角</div>
             <div className="text-sm font-medium text-foreground">
-              {currentRadius?.label}
+              {getRadiusLabel(currentRadius?.name)}
             </div>
           </div>
           <div className="pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 rotate-90 items-center justify-center text-base text-foreground select-none md:right-2.5">
@@ -82,7 +83,7 @@ export function RadiusPicker({
                   value={defaultRadius.name}
                   closeOnClick={isMobile}
                 >
-                  {defaultRadius.label}
+                  {getRadiusLabel(defaultRadius.name)}
                 </PickerRadioItem>
               )}
             </PickerGroup>
@@ -94,7 +95,7 @@ export function RadiusPicker({
                   value={radius.name}
                   closeOnClick={isMobile}
                 >
-                  {radius.label}
+                  {getRadiusLabel(radius.name)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

@@ -37,7 +37,7 @@ export function CopyPreset({ className }: React.ComponentProps<typeof Button>) {
         className
       )}
     >
-      <span>{hasCopied ? "Copied" : `--preset ${presetCode}`}</span>
+      <span>{hasCopied ? "已复制" : `--preset ${presetCode}`}</span>
     </Button>
   )
 }

@@ -3,7 +3,7 @@ import { type RegistryItem } from "shadcn/schema"
 export const THEMES: RegistryItem[] = [
   {
     name: "neutral",
-    title: "Neutral",
+    title: "中性色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -77,7 +77,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "stone",
-    title: "Stone",
+    title: "石色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -151,7 +151,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "zinc",
-    title: "Zinc",
+    title: "锌灰",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -225,7 +225,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "mauve",
-    title: "Mauve",
+    title: "木槿紫",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -299,7 +299,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "olive",
-    title: "Olive",
+    title: "橄榄绿",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -373,7 +373,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "mist",
-    title: "Mist",
+    title: "薄雾蓝",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -447,7 +447,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "taupe",
-    title: "Taupe",
+    title: "灰褐色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -521,7 +521,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "amber",
-    title: "Amber",
+    title: "琥珀色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -554,7 +554,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "blue",
-    title: "Blue",
+    title: "蓝色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -587,7 +587,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "cyan",
-    title: "Cyan",
+    title: "青色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -620,7 +620,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "emerald",
-    title: "Emerald",
+    title: "翠绿",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -653,7 +653,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "fuchsia",
-    title: "Fuchsia",
+    title: "品红",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -686,7 +686,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "green",
-    title: "Green",
+    title: "绿色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -719,7 +719,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "indigo",
-    title: "Indigo",
+    title: "靛蓝",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -752,7 +752,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "lime",
-    title: "Lime",
+    title: "酸橙绿",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -785,7 +785,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "orange",
-    title: "Orange",
+    title: "橙色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -818,7 +818,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "pink",
-    title: "Pink",
+    title: "粉色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -851,7 +851,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "purple",
-    title: "Purple",
+    title: "紫色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -884,7 +884,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "red",
-    title: "Red",
+    title: "红色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -917,7 +917,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "rose",
-    title: "Rose",
+    title: "玫瑰红",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -951,7 +951,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "sky",
-    title: "Sky",
+    title: "天蓝",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -984,7 +984,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "teal",
-    title: "Teal",
+    title: "蓝绿色",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -1017,7 +1017,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "violet",
-    title: "Violet",
+    title: "紫罗兰",
     type: "registry:theme",
     cssVars: {
       light: {
@@ -1050,7 +1050,7 @@ export const THEMES: RegistryItem[] = [
   },
   {
     name: "yellow",
-    title: "Yellow",
+    title: "黄色",
     type: "registry:theme",
     cssVars: {
       light: {

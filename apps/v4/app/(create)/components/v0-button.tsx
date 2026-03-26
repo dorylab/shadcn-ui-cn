@@ -29,8 +29,8 @@ export function V0Button({ className }: { className?: string }) {
 
   const title = React.useMemo(() => {
     return params.base && params.style
-      ? `New ${params.base}-${params.style} project`
-      : "New Project"
+      ? `新建 ${params.base}-${params.style} 项目`
+      : "新建项目"
   }, [params.base, params.style])
 
   if (!isMounted) {
@@ -50,7 +50,7 @@ export function V0Button({ className }: { className?: string }) {
         />
       }
     >
-      <span>Open in</span>
+      <span>在 V0 中打开</span>
       <Icons.v0 className="size-5" data-icon="inline-end" />
     </Button>
   )

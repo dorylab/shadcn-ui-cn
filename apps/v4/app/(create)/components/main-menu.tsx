@@ -46,34 +46,34 @@ export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
             className
           )}
         >
-          <span className="font-medium">Menu</span>
+          <span className="font-medium">菜单</span>
           <HugeiconsIcon icon={Menu09Icon} strokeWidth={2} className="size-5" />
         </PickerTrigger>
         <PickerContent side="right" align="start" alignOffset={-8}>
           <PickerGroup>
             <PickerItem onClick={openActionMenu}>
-              Navigate...
+              跳转...
               <PickerShortcut>{isMac ? "⌘P" : "Ctrl+P"}</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={randomize}>
-              Shuffle <PickerShortcut>R</PickerShortcut>
+              随机 <PickerShortcut>R</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={toggleTheme}>
-              Light/Dark <PickerShortcut>D</PickerShortcut>
+              浅色 / 深色 <PickerShortcut>D</PickerShortcut>
             </PickerItem>
           </PickerGroup>
           <PickerSeparator />
           <PickerGroup>
             <PickerItem onClick={goBack} disabled={!canGoBack}>
-              Undo <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
+              撤销 <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={goForward} disabled={!canGoForward}>
-              Redo{" "}
+              重做{" "}
               <PickerShortcut>{isMac ? "⇧⌘Z" : "Ctrl+Shift+Z"}</PickerShortcut>
             </PickerItem>
             <PickerSeparator />
             <PickerItem onClick={() => setShowResetDialog(true)}>
-              Reset <PickerShortcut>⇧R</PickerShortcut>
+              重置 <PickerShortcut>⇧R</PickerShortcut>
             </PickerItem>
           </PickerGroup>
         </PickerContent>

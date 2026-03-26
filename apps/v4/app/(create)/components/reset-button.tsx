@@ -20,14 +20,14 @@ export function ResetDialog() {
     <AlertDialog open={showResetDialog} onOpenChange={setShowResetDialog}>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogTitle>Reset to defaults?</AlertDialogTitle>
+          <AlertDialogTitle>重置为默认值？</AlertDialogTitle>
           <AlertDialogDescription>
-            This will reset all customization options to their default values.
+            这会将所有自定义选项恢复为默认值。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={confirmReset}>Reset</AlertDialogAction>
+          <AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction onClick={confirmReset}>重置</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
