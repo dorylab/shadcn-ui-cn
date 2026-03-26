@@ -57,7 +57,7 @@ export function ChartColorPicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Chart Color</div>
+            <div className="text-xs text-muted-foreground">图表颜色</div>
             <div className="text-sm font-medium text-foreground">
               {currentChartColor?.title}
             </div>

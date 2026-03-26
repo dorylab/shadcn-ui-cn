@@ -128,31 +128,31 @@ export function ProjectForm({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button className={cn(className)} />}>
-        Create Project
+        创建项目
       </DialogTrigger>
       <DialogContent className="dark no-scrollbar max-h-[calc(100svh-2rem)] overflow-y-auto rounded-2xl p-6 shadow-xl **:data-[slot=field-separator]:h-2 sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Create Project</DialogTitle>
+          <DialogTitle>创建项目</DialogTitle>
           <DialogDescription>
-            Pick a template and configure your project.
+            选择一个模板并配置你的项目。
           </DialogDescription>
         </DialogHeader>
         <div>
           <FieldGroup>
             <FieldSeparator className="-mx-6" />
             <Field className="-mt-2 gap-3">
-              <FieldLabel>Template</FieldLabel>
+              <FieldLabel>模板</FieldLabel>
               <TemplateGrid template={params.template} setParams={setParams} />
             </Field>
             <FieldSeparator className="-mx-6" />
             <Field className="-mt-2">
-              <FieldLabel>Base</FieldLabel>
+              <FieldLabel>基础</FieldLabel>
               <BaseGrid base={params.base} setParams={setParams} />
             </Field>
             <FieldSeparator className="-mx-6" />
             <FieldSet>
               <FieldLegend variant="label" className="sr-only">
-                Options
+                选项
               </FieldLegend>
               <Field
                 orientation="horizontal"
@@ -165,7 +165,7 @@ export function ProjectForm({
                       __html: TURBOREPO_LOGO,
                     }}
                   />
-                  Create a monorepo
+                  创建单仓库
                 </FieldLabel>
                 <Switch
                   id="monorepo"
@@ -186,7 +186,7 @@ export function ProjectForm({
               <Field orientation="horizontal">
                 <FieldLabel htmlFor="rtl">
                   <HugeiconsIcon icon={Globe02Icon} className="size-4" />
-                  Enable RTL support
+                  启用 RTL 支持
                 </FieldLabel>
                 <Switch
                   id="rtl"
@@ -236,7 +236,7 @@ export function ProjectForm({
                   ) : (
                     <HugeiconsIcon icon={Copy01Icon} />
                   )}
-                  <span className="sr-only">Copy command</span>
+                  <span className="sr-only">复制命令</span>
                 </Button>
               </div>
               {Object.entries(commands).map(([key, cmd]) => {
@@ -254,7 +254,7 @@ export function ProjectForm({
               })}
             </Tabs>
             <Button onClick={handleCopy} className="h-9 w-full">
-              {hasCopied ? "Copied" : "Copy Command"}
+              {hasCopied ? "已复制" : "复制命令"}
             </Button>
           </div>
         </DialogFooter>
@@ -340,7 +340,7 @@ const BaseGrid = React.memo(function BaseGrid({
     <RadioGroup
       value={base}
       onValueChange={handleBaseChange}
-      aria-label="Base"
+      aria-label="基础"
       className="grid grid-cols-2 gap-2"
     >
       {BASES.map((item) => (

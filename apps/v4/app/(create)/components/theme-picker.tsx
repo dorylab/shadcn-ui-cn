@@ -49,7 +49,7 @@ export function ThemePicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Theme</div>
+            <div className="text-xs text-muted-foreground">主题</div>
             <div className="text-sm font-medium text-foreground">
               {currentTheme?.title}
             </div>

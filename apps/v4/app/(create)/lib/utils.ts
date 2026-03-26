@@ -1,8 +1,10 @@
 import { type RegistryItem } from "shadcn/schema"
 
+import { getItemGroupLabel } from "@/app/(create)/lib/labels"
+
 const mapping = {
-  "registry:block": "Blocks",
-  "registry:example": "Components",
+  "registry:block": getItemGroupLabel("registry:block"),
+  "registry:example": getItemGroupLabel("registry:example"),
 }
 
 export function groupItemsByType(

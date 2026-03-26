@@ -144,7 +144,7 @@ export function Preview() {
           ref={iframeRef}
           src={iframeSrc}
           className="z-10 size-full flex-1"
-          title="Preview"
+          title="预览"
         />
       </div>
     </div>

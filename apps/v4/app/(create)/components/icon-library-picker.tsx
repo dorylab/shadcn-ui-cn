@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { iconLibraries, type IconLibraryName } from "@/registry/config"
 import { LockButton } from "@/app/(create)/components/lock-button"
+import { getIconLibraryLabel } from "@/app/(create)/lib/labels"
 import {
   Picker,
   PickerContent,
@@ -128,9 +129,9 @@ export function IconLibraryPicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Icon Library</div>
+            <div className="text-xs text-muted-foreground">图标库</div>
             <div className="text-sm font-medium text-foreground">
-              {currentIconLibrary?.title}
+              {getIconLibraryLabel(currentIconLibrary?.name)}
             </div>
           </div>
           <div className="pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 items-center justify-center text-base text-foreground select-none md:right-2.5 *:[svg]:text-foreground!">
@@ -155,7 +156,7 @@ export function IconLibraryPicker({
                   value={iconLibrary.name}
                   closeOnClick={isMobile}
                 >
-                  {iconLibrary.title}
+                  {getIconLibraryLabel(iconLibrary.name)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

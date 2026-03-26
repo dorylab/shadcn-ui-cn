@@ -5,6 +5,7 @@ import * as React from "react"
 import { useMounted } from "@/hooks/use-mounted"
 import { BASE_COLORS, type BaseColorName } from "@/registry/config"
 import { LockButton } from "@/app/(create)/components/lock-button"
+import { getBaseColorLabel } from "@/app/(create)/lib/labels"
 import {
   Picker,
   PickerContent,
@@ -35,9 +36,9 @@ export function BaseColorPicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Base Color</div>
+            <div className="text-xs text-muted-foreground">基础色</div>
             <div className="text-sm font-medium text-foreground">
-              {currentBaseColor?.title}
+              {getBaseColorLabel(currentBaseColor?.name)}
             </div>
           </div>
           {mounted && (
@@ -70,7 +71,7 @@ export function BaseColorPicker({
                   value={baseColor.name}
                   closeOnClick={isMobile}
                 >
-                  {baseColor.title}
+                  {getBaseColorLabel(baseColor.name)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

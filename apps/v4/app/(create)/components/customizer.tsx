@@ -72,14 +72,14 @@ export function Customizer({
           <ChartColorPicker isMobile={isMobile} anchorRef={anchorRef} />
           <FieldSeparator className="hidden md:block" />
           <FontPicker
-            label="Heading"
+            label="标题字体"
             param="fontHeading"
             fonts={FONT_HEADING_OPTIONS}
             isMobile={isMobile}
             anchorRef={anchorRef}
           />
           <FontPicker
-            label="Font"
+            label="正文字体"
             param="font"
             fonts={FONTS}
             isMobile={isMobile}

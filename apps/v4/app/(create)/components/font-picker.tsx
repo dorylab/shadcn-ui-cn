@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { LockButton } from "@/app/(create)/components/lock-button"
+import { getFontGroupLabel } from "@/app/(create)/lib/labels"
 import {
   Picker,
   PickerContent,
@@ -66,7 +67,7 @@ export function FontPicker({
   const displayFontName = inheritsBodyFont
     ? currentBodyFont?.name
     : currentFont?.name
-  const inheritFontLabel = currentBodyFont ? currentBodyFont.name : "Body font"
+  const inheritFontLabel = currentBodyFont ? currentBodyFont.name : "正文字体"
   const groupedFonts = React.useMemo(() => {
     const pickerFonts =
       param === "fontHeading"
@@ -86,7 +87,7 @@ export function FontPicker({
 
     return Array.from(groups.entries()).map(([type, items]) => ({
       type,
-      label: `${type.charAt(0).toUpperCase()}${type.slice(1)}`,
+      label: getFontGroupLabel(type),
       items,
     }))
   }, [fonts, param])

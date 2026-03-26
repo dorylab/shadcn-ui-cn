@@ -51,7 +51,7 @@ export function ShareButton() {
           data-icon="inline-start"
         />
       )}
-      Share
+      分享
     </Button>
   )
 }

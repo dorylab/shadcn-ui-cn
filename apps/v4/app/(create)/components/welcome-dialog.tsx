@@ -47,19 +47,18 @@ export function WelcomeDialog() {
         </div>
         <DialogHeader className="gap-1 p-4">
           <DialogTitle className="text-left text-base">
-            Build your own shadcn/ui
+            打造你自己的 shadcn/ui
           </DialogTitle>
           <DialogDescription className="text-left leading-relaxed text-foreground">
-            Customize everything from the ground up. Pick your component
-            library, font, color scheme, and more.
+            从零开始自定义一切。选择组件库、字体、配色方案等内容。
           </DialogDescription>
           <DialogDescription className="mt-2 text-left leading-relaxed font-medium text-foreground">
-            Available for all major React frameworks.
+            支持主流 React 框架。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="m-0">
           <DialogClose render={<Button className="w-full" />}>
-            Get Started
+            立即开始
           </DialogClose>
         </DialogFooter>
       </DialogContent>
