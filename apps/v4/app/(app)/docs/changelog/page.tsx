@@ -12,19 +12,19 @@ export const dynamic = "force-static"
 
 export function generateMetadata() {
   return {
-    title: "Changelog",
-    description: "Latest updates and announcements.",
+    title: "更新日志",
+    description: "最新更新与公告。",
     openGraph: {
-      title: "Changelog",
-      description: "Latest updates and announcements.",
+      title: "更新日志",
+      description: "最新更新与公告。",
       type: "article",
       url: absoluteUrl("/docs/changelog"),
       images: [
         {
           url: `/og?title=${encodeURIComponent(
-            "Changelog"
+            "更新日志"
           )}&description=${encodeURIComponent(
-            "Latest updates and announcements."
+            "最新更新与公告。"
           )}`,
         },
       ],
@@ -48,7 +48,7 @@ export default function ChangelogPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <h1 className="scroll-m-24 text-4xl font-semibold tracking-tight sm:text-3xl">
-                Changelog
+                更新日志
               </h1>
               <Button variant="secondary" size="sm" asChild>
                 <a href="/rss.xml" target="_blank" rel="noopener noreferrer">
@@ -58,7 +58,7 @@ export default function ChangelogPage() {
               </Button>
             </div>
             <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
-              Latest updates and announcements.
+              最新更新与公告。
             </p>
           </div>
           <div className="w-full flex-1 pb-16 sm:pb-0">
@@ -80,7 +80,7 @@ export default function ChangelogPage() {
             {olderPages.length > 0 && (
               <div id="more-updates" className="mb-24 scroll-mt-24">
                 <h2 className="mb-6 font-heading text-xl font-semibold tracking-tight">
-                  More Updates
+                  更多更新
                 </h2>
                 <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
                   {olderPages.map((page) => {
@@ -111,7 +111,7 @@ export default function ChangelogPage() {
         <div className="no-scrollbar flex flex-col gap-8 overflow-y-auto px-8">
           <div className="flex flex-col gap-2 p-4 pt-0 text-sm">
             <p className="sticky top-0 h-6 bg-background text-xs font-medium text-muted-foreground">
-              On This Page
+              本页内容
             </p>
             {latestPages.map((page) => {
               const data = page.data as ChangelogPageData
@@ -130,7 +130,7 @@ export default function ChangelogPage() {
                 href="#more-updates"
                 className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground"
               >
-                More Updates
+                更多更新
               </a>
             )}
           </div>

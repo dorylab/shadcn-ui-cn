@@ -37,7 +37,7 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      View as Markdown
+            以 Markdown 查看
     </a>
   ),
   v0: (url: string) => (

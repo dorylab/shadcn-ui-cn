@@ -155,8 +155,8 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
         onValueChange={(value) => setView(value as "preview" | "code")}
       >
         <TabsList className="grid h-8! grid-cols-2 items-center rounded-lg p-1 *:data-[slot=tabs-trigger]:h-6 *:data-[slot=tabs-trigger]:rounded-sm *:data-[slot=tabs-trigger]:px-2 *:data-[slot=tabs-trigger]:text-xs">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
+          <TabsTrigger value="preview">预览</TabsTrigger>
+          <TabsTrigger value="code">代码</TabsTrigger>
         </TabsList>
       </Tabs>
       <Separator orientation="vertical" className="mx-2 h-4!" />
@@ -179,13 +179,13 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
             }}
             className="gap-1 *:data-[slot=toggle-group-item]:size-6! *:data-[slot=toggle-group-item]:rounded-sm!"
           >
-            <ToggleGroupItem value="100%" title="Desktop">
+            <ToggleGroupItem value="100%" title="桌面端">
               <Monitor />
             </ToggleGroupItem>
-            <ToggleGroupItem value="60%" title="Tablet">
+            <ToggleGroupItem value="60%" title="平板端">
               <Tablet />
             </ToggleGroupItem>
-            <ToggleGroupItem value="30%" title="Mobile">
+            <ToggleGroupItem value="30%" title="移动端">
               <Smartphone />
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4!" />
@@ -194,10 +194,10 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               variant="ghost"
               className="size-6 rounded-sm p-0"
               asChild
-              title="Open in New Tab"
+              title="在新标签页中打开"
             >
               <Link href={`/view/${styleName}/${item.name}`} target="_blank">
-                <span className="sr-only">Open in New Tab</span>
+                <span className="sr-only">在新标签页中打开</span>
                 <Fullscreen />
               </Link>
             </Button>
@@ -206,7 +206,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               size="icon"
               variant="ghost"
               className="size-6 rounded-sm p-0"
-              title="Refresh Preview"
+              title="刷新预览"
               onClick={() => {
                 if (setIframeKey) {
                   setIframeKey((k) => k + 1)
@@ -214,7 +214,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               }}
             >
               <RotateCw />
-              <span className="sr-only">Refresh Preview</span>
+              <span className="sr-only">刷新预览</span>
             </Button>
           </ToggleGroup>
         </div>
@@ -228,7 +228,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
           }}
         >
           {isCopied ? <Check /> : <Terminal />}
-          <span>npx shadcn add {item.name}</span>
+          <span>复制安装命令：npx shadcn add {item.name}</span>
         </Button>
         <Separator orientation="vertical" className="mx-1 h-4!" />
         <OpenInV0Button name={item.name} />
@@ -379,7 +379,7 @@ export function BlockViewerFileTree() {
     <SidebarProvider className="flex min-h-full! flex-col border-r">
       <Sidebar collapsible="none" className="w-full flex-1">
         <SidebarGroupLabel className="h-12 rounded-none border-b px-4 text-sm">
-          Files
+          文件
         </SidebarGroupLabel>
         <SidebarGroup className="p-0">
           <SidebarGroupContent>
@@ -482,7 +482,7 @@ function BlockCopyCodeButton() {
         })
       }}
     >
-      {isCopied ? <Check /> : <Clipboard />}
+          {isCopied ? <Check /> : <Clipboard />}
     </Button>
   )
 }

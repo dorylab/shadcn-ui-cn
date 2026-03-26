@@ -80,7 +80,7 @@ export function DocsTableOfContents({
             size="sm"
             className={cn("h-8 md:h-7", className)}
           >
-            <IconMenu3 /> 本页内容
+            <IconMenu3 /> 本页目录
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -108,7 +108,7 @@ export function DocsTableOfContents({
   return (
     <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
       <p className="sticky top-0 h-6 bg-background text-xs font-medium text-muted-foreground">
-        本页内容
+        本页目录
       </p>
       {toc.map((item) => (
         <a

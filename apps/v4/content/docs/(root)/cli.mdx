@@ -13,35 +13,35 @@ description: 使用 shadcn CLI 向项目添加组件。
 npx shadcn@latest init
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn init [options] [components...]
 
-initialize your project and install dependencies
+初始化你的项目并安装依赖
 
 Arguments:
-  components              name, url or local path to component
+  components              组件的名称、URL 或本地路径
 
 Options:
-  -t, --template <template>  the template to use. (next, vite, start, react-router, laravel, astro)
-  -b, --base <base>          the component library to use. (radix, base)
-  -p, --preset [name]        use a preset configuration. (name, URL, or preset code)
-  -n, --name <name>          the name for the new project.
-  -d, --defaults             use default configuration. (default: false)
-  -y, --yes                  skip confirmation prompt. (default: true)
-  -f, --force                force overwrite of existing configuration. (default: false)
-  -c, --cwd <cwd>            the working directory. defaults to the current directory.
-  -s, --silent               mute output. (default: false)
-  --monorepo                 scaffold a monorepo project.
-  --no-monorepo              skip the monorepo prompt.
-  --reinstall                re-install existing UI components.
-  --no-reinstall             do not re-install existing UI components.
-  --rtl                      enable RTL support.
-  --no-rtl                   disable RTL support.
-  --css-variables            use css variables for theming. (default: true)
-  --no-css-variables         do not use css variables for theming.
-  -h, --help                 display help for command
+  -t, --template <template>  要使用的模板。（next、vite、start、react-router、laravel、astro）
+  -b, --base <base>          要使用的组件库。（radix、base）
+  -p, --preset [name]        使用预设配置。（名称、URL 或预设代码）
+  -n, --name <name>          新项目的名称。
+  -d, --defaults             使用默认配置。（默认：false）
+  -y, --yes                  跳过确认提示。（默认：true）
+  -f, --force                强制覆盖现有配置。（默认：false）
+  -c, --cwd <cwd>            工作目录。默认是当前目录。
+  -s, --silent               静默输出。（默认：false）
+  --monorepo                 生成 monorepo 项目骨架。
+  --no-monorepo              跳过 monorepo 提示。
+  --reinstall                重新安装已有的 UI 组件。
+  --no-reinstall             不重新安装已有的 UI 组件。
+  --rtl                      启用 RTL 支持。
+  --no-rtl                   禁用 RTL 支持。
+  --css-variables            使用 CSS 变量进行主题设置。（默认：true）
+  --no-css-variables         不使用 CSS 变量进行主题设置。
+  -h, --help                 显示命令帮助
 ```
 
 `create` 命令是 `init` 的别名：
@@ -60,27 +60,27 @@ npx shadcn@latest create
 npx shadcn@latest add [component]
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn add [options] [components...]
 
-add a component to your project
+向你的项目添加一个组件
 
 Arguments:
-  components           name, url or local path to component
+  components           组件的名称、URL 或本地路径
 
 Options:
-  -y, --yes            skip confirmation prompt. (default: false)
-  -o, --overwrite      overwrite existing files. (default: false)
-  -c, --cwd <cwd>      the working directory. defaults to the current directory.
-  -a, --all            add all available components (default: false)
-  -p, --path <path>    the path to add the component to.
-  -s, --silent         mute output. (default: false)
-  --dry-run            preview changes without writing files. (default: false)
-  --diff [path]        show diff for a file.
-  --view [path]        show file contents.
-  -h, --help           display help for command
+  -y, --yes            跳过确认提示。（默认：false）
+  -o, --overwrite      覆盖已有文件。（默认：false）
+  -c, --cwd <cwd>      工作目录。默认是当前目录。
+  -a, --all            添加所有可用组件。（默认：false）
+  -p, --path <path>    组件要添加到的路径。
+  -s, --silent         静默输出。（默认：false）
+  --dry-run            在不写入文件的情况下预览更改。（默认：false）
+  --diff [path]        显示文件差异。
+  --view [path]        显示文件内容。
+  -h, --help           显示命令帮助
 ```
 
 ---
@@ -110,14 +110,14 @@ npx shadcn@latest view @acme/auth @v0/dashboard
 ```bash
 Usage: shadcn view [options] <items...>
 
-view items from the registry
+查看 registry 中的项目
 
 Arguments:
-  items            the item names or URLs to view
+  items            要查看的项目名称或 URL
 
 Options:
-  -c, --cwd <cwd>  the working directory. defaults to the current directory.
-  -h, --help       display help for command
+  -c, --cwd <cwd>  工作目录。默认是当前目录。
+  -h, --help       显示命令帮助
 ```
 
 ---
@@ -153,18 +153,18 @@ npx shadcn@latest list @acme
 ```bash
 Usage: shadcn search|list [options] <registries...>
 
-search items from registries
+在多个 registry 中搜索项目
 
 Arguments:
-  registries             the registry names or urls to search items from. Names
-                         must be prefixed with @.
+  registries             用于搜索项目的 registry 名称或 URL。名称
+                         必须以 @ 开头。
 
 Options:
-  -c, --cwd <cwd>        the working directory. defaults to the current directory.
-  -q, --query <query>    query string
-  -l, --limit <number>   maximum number of items to display per registry (default: "100")
-  -o, --offset <number>  number of items to skip (default: "0")
-  -h, --help             display help for command
+  -c, --cwd <cwd>        工作目录。默认是当前目录。
+  -q, --query <query>    查询字符串
+  -l, --limit <number>   每个 registry 显示的项目最大数量（默认："100"）
+  -o, --offset <number>  要跳过的项目数量（默认："0"）
+  -h, --help             显示命令帮助
 ```
 
 ---
@@ -184,15 +184,15 @@ npx shadcn@latest build
 ```bash
 Usage: shadcn build [options] [registry]
 
-build components for a shadcn registry
+为 shadcn registry 构建组件
 
 Arguments:
-  registry             path to registry.json file (default: "./registry.json")
+  registry             registry.json 文件路径（默认："./registry.json"）
 
 Options:
-  -o, --output <path>  destination directory for json files (default: "./public/r")
-  -c, --cwd <cwd>      the working directory. defaults to the current directory.
-  -h, --help           display help for command
+  -o, --output <path>  JSON 文件输出目录（默认："./public/r")
+  -c, --cwd <cwd>      工作目录。默认是当前目录。
+  -h, --help           显示命令帮助
 ```
 
 如需自定义输出目录，请使用 `--output` 选项。
@@ -216,16 +216,16 @@ npx shadcn@latest docs [component]
 ```bash
 Usage: shadcn docs [options] [component]
 
-fetch documentation and API references for components
+获取组件的文档和 API 参考
 
 Arguments:
-  component          the component to get docs for
+  component          要获取文档的组件
 
 Options:
-  -c, --cwd <cwd>    the working directory. defaults to the current directory.
-  -b, --base <base>  the base to use either 'base' or 'radix'. defaults to project base.
-  --json             output as JSON. (default: false)
-  -h, --help         display help for command
+  -c, --cwd <cwd>    工作目录。默认是当前目录。
+  -b, --base <base>  要使用的 base，可选 'base' 或 'radix'。默认使用项目 base。
+  --json             以 JSON 输出。（默认：false）
+  -h, --help         显示命令帮助
 ```
 
 ---
@@ -243,12 +243,12 @@ npx shadcn@latest info
 ```bash
 Usage: shadcn info [options]
 
-get information about your project
+获取项目信息
 
 Options:
-  -c, --cwd <cwd>  the working directory. defaults to the current directory.
-  --json            output as JSON. (default: false)
-  -h, --help        display help for command
+  -c, --cwd <cwd>  工作目录。默认是当前目录。
+  --json            以 JSON 输出。（默认：false）
+  -h, --help        显示命令帮助
 ```
 
 ---
@@ -265,9 +265,9 @@ npx shadcn@latest migrate [migration]
 
 | Migration | Description                                             |
 | --------- | ------------------------------------------------------- |
-| `icons`   | Migrate your UI components to a different icon library. |
-| `radix`   | Migrate to radix-ui.                                    |
-| `rtl`     | Migrate your components to support RTL (right-to-left). |
+  | `icons`   | 将你的 UI 组件迁移到其他图标库。 |
+  | `radix`   | 迁移到 radix-ui。 |
+  | `rtl`     | 迁移你的组件以支持 RTL（从右到左）。 |
 
 **Options**
 
@@ -299,9 +299,9 @@ npx shadcn@latest migrate rtl
 
 这会：
 
-1. Update `components.json` to set `rtl: true`
-2. Transform physical CSS properties to logical equivalents (e.g., `ml-4` → `ms-4`, `text-left` → `text-start`)
-3. Add `rtl:` variants where needed (e.g., `space-x-4` → `space-x-4 rtl:space-x-reverse`)
+1. 更新 `components.json`，将 `rtl` 设为 `true`
+2. 将物理 CSS 属性转换为逻辑属性等价项（例如 `ml-4` → `ms-4`，`text-left` → `text-start`）
+3. 在需要的地方添加 `rtl:` 变体（例如 `space-x-4` → `space-x-4 rtl:space-x-reverse`）
 
 **迁移特定文件**
 
@@ -329,8 +329,8 @@ npx shadcn@latest migrate radix
 
 这会：
 
-1. Transform imports from `@radix-ui/react-*` to `radix-ui`
-2. Add the `radix-ui` package to your `package.json`
+1. 将 `@radix-ui/react-*` 的导入转换为 `radix-ui`
+2. 将 `radix-ui` 包添加到你的 `package.json`
 
 **迁移前**
 

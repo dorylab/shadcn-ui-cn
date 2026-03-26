@@ -12,9 +12,9 @@ import {
 import { PageNav } from "@/components/page-nav"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
-const title = "Building Blocks for the Web"
+const title = "面向 Web 的构建块"
 const description =
-  "Clean, modern building blocks. Copy and paste into your apps. Works with all React frameworks. Open Source. Free forever."
+  "简洁、现代的构建块。可复制到你的应用中。兼容所有 React 框架。开源，永久免费。"
 
 export const metadata: Metadata = {
   title,
@@ -53,10 +53,10 @@ export default function BlocksLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild size="sm">
-            <a href="#blocks">Browse Blocks</a>
+            <a href="#blocks">浏览区块</a>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">查看组件</Link>
           </Button>
         </PageActions>
       </PageHeader>
@@ -68,7 +68,7 @@ export default function BlocksLayout({
           size="sm"
           className="mr-7 hidden shadow-none lg:flex"
         >
-          <Link href="/blocks/sidebar">Browse all blocks</Link>
+          <Link href="/blocks/sidebar">浏览全部区块</Link>
         </Button>
       </PageNav>
       <div className="container-wrapper flex-1 section-soft md:py-12">

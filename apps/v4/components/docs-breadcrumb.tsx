@@ -33,7 +33,7 @@ export function DocsBreadcrumb({
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href="/docs" className="hover:text-accent-foreground">
-              Docs
+              文档
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
