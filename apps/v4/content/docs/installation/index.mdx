@@ -1,47 +1,47 @@
 ---
-title: Installation
-description: How to install dependencies and structure your app.
+title: 安装
+description: 如何安装依赖并组织你的应用结构。
 ---
 
 <Callout className="mb-6 border-emerald-600 bg-emerald-100 dark:border-emerald-400 dark:bg-emerald-900">
 
-**Recommended for new projects:** Use [shadcn/create](/create) to build your preset visually and generate the right setup command for your framework.
+**推荐用于新项目：** 使用 [shadcn/create](/create) 可视化构建你的预设，并为你的框架生成正确的设置命令。
 
 </Callout>
 
-Choose the setup that matches your starting point.
+选择与你的起点相匹配的安装方式。
 
 <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
   <LinkedCard
     href="#use-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">使用 shadcn/create</div>
     <div className="leading-relaxed text-muted-foreground">
-      Build your preset visually and generate a setup command.
+      可视化构建预设并生成设置命令。
     </div>
   </LinkedCard>
   <LinkedCard href="#use-cli" className="items-start gap-1 p-6 text-sm md:p-6">
-    <div className="font-medium">Use the CLI</div>
+    <div className="font-medium">使用 CLI</div>
     <div className="leading-relaxed text-muted-foreground">
-      Scaffold a supported template directly from the terminal.
+      直接在终端中为受支持的模板创建脚手架。
     </div>
   </LinkedCard>
   <LinkedCard
     href="#existing-project"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Existing Project</div>
+    <div className="font-medium">现有项目</div>
     <div className="leading-relaxed text-muted-foreground">
-      Add shadcn/ui to an app you already created.
+      将 shadcn/ui 添加到你已经创建好的应用中。
     </div>
   </LinkedCard>
 </div>
 
 <div id="use-create" className="scroll-mt-24" />
-## Use shadcn/create
+## 使用 shadcn/create
 
-Build your preset visually, preview your choices, and generate a framework-specific setup command.
+可视化构建预设、预览你的选择，并生成针对特定框架的设置命令。
 
 <Button asChild size="sm">
   <Link
@@ -50,35 +50,35 @@ Build your preset visually, preview your choices, and generate a framework-speci
     rel="noopener noreferrer"
     className="mt-6 no-underline!"
   >
-    Open shadcn/create
+    打开 shadcn/create
   </Link>
 </Button>
 
-Available for Next.js, Vite, Laravel, React Router, Astro, and TanStack Start.
+支持 Next.js、Vite、Laravel、React Router、Astro 和 TanStack Start。
 
 <div id="use-cli" className="scroll-mt-24" />
-## Use the CLI
+## 使用 CLI
 
-Use the CLI to scaffold a new project directly from the terminal:
+使用 CLI 直接在终端中为新项目创建脚手架：
 
 ```bash
 npx shadcn@latest init -t [framework]
 ```
 
-Supported templates: `next`, `vite`, `start`, `react-router`, and `astro`.
+支持的模板：`next`、`vite`、`start`、`react-router` 和 `astro`。
 
-For Laravel, create the app first with `laravel new`, then run `npx shadcn@latest init`.
+对于 Laravel，请先使用 `laravel new` 创建应用，然后运行 `npx shadcn@latest init`。
 
 <div id="existing-project" className="scroll-mt-24" />
-## Existing Project
+## 现有项目
 
-Each framework guide includes an `Existing Project` section with the manual setup steps for that framework.
+每个框架指南都包含一个 `现有项目` 小节，其中列出了该框架的手动设置步骤。
 
-Pick your framework below and follow that path.
+在下面选择你的框架，并按照对应路径进行操作。
 
-## Choose Your Framework
+## 选择你的框架
 
-For Laravel, start with `laravel new` before using `shadcn/create` or `shadcn init`.
+对于 Laravel，请先运行 `laravel new`，然后再使用 `shadcn/create` 或 `shadcn init`。
 
 <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
   <LinkedCard href="/docs/installation/next">

@@ -1,32 +1,27 @@
 ---
 title: Monorepo
-description: Using shadcn/ui components and CLI in a monorepo.
+description: 在 monorepo 中使用 shadcn/ui 组件和 CLI。
 ---
 
-Until now, using shadcn/ui in a monorepo was a bit of a pain. You could add
-components using the CLI, but you had to manage where the components
-were installed and manually fix import paths.
+到目前为止，在 monorepo 中使用 shadcn/ui 多少有点麻烦。你可以通过 CLI 添加组件，但需要自己管理组件的安装位置，并手动修正导入路径。
 
-With the new monorepo support in the CLI, we've made it a lot easier to use
-shadcn/ui in a monorepo.
+借助 CLI 新增的 monorepo 支持，在 monorepo 中使用 shadcn/ui 已经容易很多了。
 
-The CLI now understands the monorepo structure and will install the components,
-dependencies and registry dependencies to the correct paths and handle imports
-for you.
+CLI 现在能够理解 monorepo 结构，并把组件、依赖和注册库依赖安装到正确路径，同时替你处理导入。
 
-## Getting started
+## 开始使用
 
 <Steps>
 
-### Create a new monorepo project
+### 创建新的 monorepo 项目
 
-To create a new monorepo project, run the `init` command with the `--monorepo` flag.
+要创建新的 monorepo 项目，请在 `init` 命令中使用 `--monorepo` 标志。
 
 ```bash
 npx shadcn@latest init --monorepo
 ```
 
-Then select the template you want to use.
+然后选择你想使用的模板。
 
 ```bash
 ? Select a template ›
@@ -37,14 +32,13 @@ Then select the template you want to use.
     Astro
 ```
 
-This will create a new monorepo project with two workspaces: `web` and `ui`,
-and [Turborepo](https://turbo.build/repo/docs) as the build system.
+这会创建一个带有两个工作区：`web` 和 `ui` 的新 monorepo 项目，并使用 [Turborepo](https://turbo.build/repo/docs) 作为构建系统。
 
-Everything is set up for you, so you can start adding components to your project.
+一切都会为你配置好，因此你可以直接开始向项目中添加组件。
 
-### Add components to your project
+### 向项目添加组件
 
-To add components to your project, run the `add` command **in the path of your app**.
+要向项目添加组件，请在**你的应用路径中**运行 `add` 命令。
 
 ```bash
 cd apps/web
@@ -54,14 +48,13 @@ cd apps/web
 npx shadcn@latest add [COMPONENT]
 ```
 
-The CLI will figure out what type of component you are adding and install the
-correct files to the correct path.
+CLI 会判断你正在添加什么类型的组件，并把正确的文件安装到正确的路径中。
 
-For example, if you run `npx shadcn@latest add button`, the CLI will install the button component under `packages/ui` and update the import path for components in `apps/web`.
+例如，如果你运行 `npx shadcn@latest add button`，CLI 会把按钮组件安装到 `packages/ui` 下，并更新 `apps/web` 中组件的导入路径。
 
-If you run `npx shadcn@latest add login-01`, the CLI will install the `button`, `label`, `input` and `card` components under `packages/ui` and the `login-form` component under `apps/web/components`.
+如果你运行 `npx shadcn@latest add login-01`，CLI 会把 `button`、`label`、`input` 和 `card` 组件安装到 `packages/ui` 下，并把 `login-form` 组件安装到 `apps/web/components` 下。
 
-### Importing components
+### 导入组件
 
 You can import components from the `@workspace/ui` package as follows:
 
@@ -78,9 +71,9 @@ import { cn } from "@workspace/ui/lib/utils"
 
 </Steps>
 
-## File Structure
+## 文件结构
 
-When you create a new monorepo project, the CLI will create the following file structure:
+当你创建一个新的 monorepo 项目时，CLI 会创建如下文件结构：
 
 ```txt
 apps
@@ -107,11 +100,11 @@ package.json
 turbo.json
 ```
 
-## Requirements
+## 要求
 
-1. Every workspace must have a `components.json` file. A `package.json` file tells npm how to install the dependencies. A `components.json` file tells the CLI how and where to install components.
+1. 每个工作区都必须有一个 `components.json` 文件。`package.json` 文件告诉 npm 如何安装依赖，`components.json` 文件告诉 CLI 如何以及安装到哪里。
 
-2. The `components.json` file must properly define aliases for the workspace. This tells the CLI how to import components, hooks, utilities, etc.
+2. `components.json` 文件必须为工作区正确定义别名，这会告诉 CLI 如何导入组件、Hooks、工具函数等。
 
 ```json showLineNumbers title="apps/web/components.json"
 {
@@ -159,8 +152,8 @@ turbo.json
 }
 ```
 
-3. Ensure you have the same `style`, `iconLibrary` and `baseColor` in both `components.json` files.
+3. 确保两个 `components.json` 文件中的 `style`、`iconLibrary` 和 `baseColor` 保持一致。
 
-4. **For Tailwind CSS v4, leave the `tailwind` config empty in the `components.json` file.**
+4. **对于 Tailwind CSS v4，请在 `components.json` 文件中保持 `tailwind` 配置为空。**
 
-By following these requirements, the CLI will be able to install ui components, blocks, libs and hooks to the correct paths and handle imports for you.
+遵循这些要求后，CLI 就能把 ui 组件、blocks、libs 和 hooks 安装到正确路径，并替你处理导入。

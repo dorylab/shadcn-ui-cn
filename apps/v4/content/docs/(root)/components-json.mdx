@@ -1,28 +1,27 @@
 ---
 title: components.json
-description: Configuration for your project.
+description: 你的项目配置。
 ---
 
-The `components.json` file holds configuration for your project.
+`components.json` 文件保存了你项目的配置。
 
-We use it to understand how your project is set up and how to generate components customized for your project.
+我们用它来理解你的项目是如何设置的，以及如何生成适合你项目的组件。
 
 <Callout className="mt-6" title="Note: The `components.json` file is optional">
-  It is **only required if you're using the CLI** to add components to your
-  project. If you're using the copy and paste method, you don't need this file.
+  它**只有在你使用 CLI** 向项目中添加组件时才是必需的。如果你使用复制粘贴的方式，就不需要这个文件。
 </Callout>
 
-You can create a `components.json` file in your project by running the following command:
+你可以通过运行以下命令，在项目中创建一个 `components.json` 文件：
 
 ```bash
 npx shadcn@latest init
 ```
 
-See the <Link href="/docs/cli">CLI section</Link> for more information.
+更多信息请参见 <Link href="/docs/cli">CLI 部分</Link>。
 
 ## $schema
 
-You can see the JSON Schema for `components.json` [here](https://ui.shadcn.com/schema.json).
+你可以在 [这里](https://ui.shadcn.com/schema.json) 查看 `components.json` 的 JSON Schema。
 
 ```json title="components.json"
 {
@@ -32,7 +31,7 @@ You can see the JSON Schema for `components.json` [here](https://ui.shadcn.com/s
 
 ## style
 
-The style for your components. **This cannot be changed after initialization.**
+你的组件样式。**初始化后无法更改。**
 
 ```json title="components.json"
 {
@@ -40,17 +39,17 @@ The style for your components. **This cannot be changed after initialization.**
 }
 ```
 
-The `default` style has been deprecated. Use the `new-york` style instead.
+`default` 样式已经弃用。请改用 `new-york` 样式。
 
 ## tailwind
 
-Configuration to help the CLI understand how Tailwind CSS is set up in your project.
+用于帮助 CLI 理解你项目中 Tailwind CSS 设置的配置。
 
-See the <Link href="/docs/installation">installation section</Link> for how to set up Tailwind CSS.
+有关如何设置 Tailwind CSS，请参阅 <Link href="/docs/installation">安装部分</Link>。
 
 ### tailwind.config
 
-Path to where your `tailwind.config.js` file is located. **For Tailwind CSS v4, leave this blank.**
+你的 `tailwind.config.js` 文件所在路径。**对于 Tailwind CSS v4，请保持为空。**
 
 ```json title="components.json"
 {
@@ -62,7 +61,7 @@ Path to where your `tailwind.config.js` file is located. **For Tailwind CSS v4, 
 
 ### tailwind.css
 
-Path to the CSS file that imports Tailwind CSS into your project.
+导入 Tailwind CSS 到项目中的 CSS 文件路径。
 
 ```json title="components.json"
 {
@@ -74,7 +73,7 @@ Path to the CSS file that imports Tailwind CSS into your project.
 
 ### tailwind.baseColor
 
-This is used to generate the default theme tokens for your components. **This cannot be changed after initialization.**
+这用于为你的组件生成默认主题 token。**初始化后无法更改。**
 
 ```json title="components.json"
 {
@@ -86,9 +85,9 @@ This is used to generate the default theme tokens for your components. **This ca
 
 ### tailwind.cssVariables
 
-We use and recommend CSS variables for theming.
+我们使用并推荐用 CSS 变量来做主题。
 
-Set `tailwind.cssVariables` to `true` to generate semantic theme tokens like `background`, `foreground`, and `primary`. Set it to `false` to generate inline Tailwind color utilities instead.
+将 `tailwind.cssVariables` 设为 `true` 可生成诸如 `background`、`foreground` 和 `primary` 之类的语义化主题 token。将其设为 `false` 则会生成内联的 Tailwind 颜色工具类。
 
 ```json title="components.json"
 {
@@ -98,13 +97,13 @@ Set `tailwind.cssVariables` to `true` to generate semantic theme tokens like `ba
 }
 ```
 
-For more information, see the <Link href="/docs/theming">theming docs</Link>.
+更多信息请参见 <Link href="/docs/theming">主题文档</Link>。
 
-**This cannot be changed after initialization.** To switch between CSS variables and utility classes, you'll have to delete and re-install your components.
+**初始化后无法更改。** 如果要在 CSS 变量和工具类之间切换，你需要删除并重新安装组件。
 
 ### tailwind.prefix
 
-The prefix to use for your Tailwind CSS utility classes. Components will be added with this prefix.
+Tailwind CSS 工具类使用的前缀。添加组件时会使用这个前缀。
 
 ```json title="components.json"
 {
@@ -116,9 +115,9 @@ The prefix to use for your Tailwind CSS utility classes. Components will be adde
 
 ## rsc
 
-Whether or not to enable support for React Server Components.
+是否启用 React Server Components 支持。
 
-The CLI automatically adds a `use client` directive to client components when set to `true`.
+当设为 `true` 时，CLI 会自动为客户端组件添加 `use client` 指令。
 
 ```json title="components.json"
 {
@@ -128,9 +127,9 @@ The CLI automatically adds a `use client` directive to client components when se
 
 ## tsx
 
-Choose between TypeScript or JavaScript components.
+在 TypeScript 或 JavaScript 组件之间进行选择。
 
-Setting this option to `false` allows components to be added as JavaScript with the `.jsx` file extension.
+将此选项设为 `false` 后，组件会以 JavaScript 形式添加，并使用 `.jsx` 文件扩展名。
 
 ```json title="components.json"
 {
@@ -140,18 +139,17 @@ Setting this option to `false` allows components to be added as JavaScript with 
 
 ## aliases
 
-The CLI uses these values and the `paths` config from your `tsconfig.json` or `jsconfig.json` file to place generated components in the correct location.
+CLI 会使用这些值以及你 `tsconfig.json` 或 `jsconfig.json` 文件中的 `paths` 配置，把生成的组件放到正确位置。
 
-Path aliases have to be set up in your `tsconfig.json` or `jsconfig.json` file.
+路径别名必须在你的 `tsconfig.json` 或 `jsconfig.json` 文件中设置好。
 
 <Callout className="mt-6">
-  **Important:** If you're using the `src` directory, make sure it is included
-  under `paths` in your `tsconfig.json` or `jsconfig.json` file.
+  **重要：** 如果你使用 `src` 目录，请确保它已包含在 `tsconfig.json` 或 `jsconfig.json` 文件的 `paths` 中。
 </Callout>
 
 ### aliases.utils
 
-Import alias for your utility functions.
+用于工具函数的导入别名。
 
 ```json title="components.json"
 {
@@ -163,7 +161,7 @@ Import alias for your utility functions.
 
 ### aliases.components
 
-Import alias for your components.
+用于组件的导入别名。
 
 ```json title="components.json"
 {
@@ -175,9 +173,9 @@ Import alias for your components.
 
 ### aliases.ui
 
-Import alias for `ui` components.
+用于 `ui` 组件的导入别名。
 
-The CLI will use the `aliases.ui` value to determine where to place your `ui` components. Use this config if you want to customize the installation directory for your `ui` components.
+CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果你想自定义 `ui` 组件的安装目录，可以使用这个配置。
 
 ```json title="components.json"
 {
@@ -189,7 +187,7 @@ The CLI will use the `aliases.ui` value to determine where to place your `ui` co
 
 ### aliases.lib
 
-Import alias for `lib` functions such as `format-date` or `generate-id`.
+用于 `lib` 函数的导入别名，例如 `format-date` 或 `generate-id`。
 
 ```json title="components.json"
 {
@@ -201,7 +199,7 @@ Import alias for `lib` functions such as `format-date` or `generate-id`.
 
 ### aliases.hooks
 
-Import alias for `hooks` such as `use-media-query` or `use-toast`.
+用于 `hooks` 的导入别名，例如 `use-media-query` 或 `use-toast`。
 
 ```json title="components.json"
 {
@@ -213,13 +211,13 @@ Import alias for `hooks` such as `use-media-query` or `use-toast`.
 
 ## registries
 
-Configure multiple resource registries for your project. This allows you to install components, libraries, utilities, and other resources from various sources including private registries.
+为你的项目配置多个资源注册库。这样你就可以从包括私有注册库在内的各种来源安装组件、库、工具函数和其他资源。
 
-See the <Link href="/docs/registry/namespace">Namespaced Registries</Link> documentation for detailed information.
+有关详细信息，请参阅 <Link href="/docs/registry/namespace">命名空间注册库</Link> 文档。
 
-### Basic Configuration
+### 基础配置
 
-Configure registries with URL templates:
+使用 URL 模板配置注册库：
 
 ```json title="components.json"
 {
@@ -231,11 +229,11 @@ Configure registries with URL templates:
 }
 ```
 
-The `{name}` placeholder is replaced with the resource name when installing.
+安装时，`{name}` 占位符会被资源名称替换。
 
-### Advanced Configuration with Authentication
+### 带身份验证的高级配置
 
-For private registries that require authentication:
+对于需要身份验证的私有注册库：
 
 ```json title="components.json"
 {
@@ -254,24 +252,24 @@ For private registries that require authentication:
 }
 ```
 
-Environment variables in the format `${VAR_NAME}` are automatically expanded from your environment.
+格式为 `${VAR_NAME}` 的环境变量会自动从你的环境中展开。
 
-### Using Namespaced Registries
+### 使用命名空间注册库
 
-Once configured, install resources using the namespace syntax:
+配置完成后，可以使用命名空间语法安装资源：
 
 ```bash
-# Install from a configured registry
+# 从已配置的注册库安装
 npx shadcn@latest add @v0/dashboard
 
-# Install from private registry
+# 从私有注册库安装
 npx shadcn@latest add @private/button
 
-# Install multiple resources
+# 安装多个资源
 npx shadcn@latest add @acme/header @internal/auth-utils
 ```
 
-### Example: Multiple Registry Setup
+### 示例：多注册库配置
 
 ```json title="components.json"
 {
@@ -294,10 +292,10 @@ npx shadcn@latest add @acme/header @internal/auth-utils
 }
 ```
 
-This configuration allows you to:
+这个配置可以让你：
 
-- Install public components from shadcn/ui
-- Access private company UI components with authentication
-- Use team-specific resources with versioning
+- 从 shadcn/ui 安装公共组件
+- 通过身份验证访问私有公司的 UI 组件
+- 使用带版本管理的团队专属资源
 
-For more information about authentication, see the <Link href="/docs/registry/authentication">Authentication</Link> documentation.
+有关身份验证的更多信息，请参阅 <Link href="/docs/registry/authentication">身份验证</Link> 文档。
