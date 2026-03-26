@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+description: 当元素获得键盘焦点或鼠标悬停时显示相关信息的弹出层。
 base: radix
 component: true
 links:
@@ -10,25 +10,25 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="tooltip-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
 <Steps className="mb-0 pt-2">
 
-<Step>Run the following command:</Step>
+<Step>运行以下命令：</Step>
 
 ```bash
 npx shadcn@latest add tooltip
 ```
 
-<Step>Add the `TooltipProvider` to the root of your app.</Step>
+<Step>将 `TooltipProvider` 添加到应用根部。</Step>
 
 ```tsx title="app/layout.tsx" showLineNumbers {1,7}
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -52,13 +52,13 @@ export default function RootLayout({ children }) {
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="tooltip"
@@ -66,9 +66,9 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
-<Step>Add the `TooltipProvider` to the root of your app.</Step>
+<Step>将 `TooltipProvider` 添加到应用根部。</Step>
 
 ```tsx title="app/layout.tsx" showLineNumbers {1,7}
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -90,7 +90,7 @@ export default function RootLayout({ children }) {
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -109,30 +109,30 @@ import {
 </Tooltip>
 ```
 
-## Examples
+## 示例
 
-### Side
+### 侧边
 
-Use the `side` prop to change the position of the tooltip.
+使用 `side` 属性可以改变 tooltip 的位置。
 
 <ComponentPreview styleName="radix-nova" name="tooltip-sides" />
 
-### With Keyboard Shortcut
+### 带键盘快捷键
 
 <ComponentPreview styleName="radix-nova" name="tooltip-keyboard" />
 
-### Disabled Button
+### 禁用按钮
 
-Show a tooltip on a disabled button by wrapping it with a span.
+通过用 span 包裹禁用按钮，也可以显示 tooltip。
 
 <ComponentPreview styleName="radix-nova" name="tooltip-disabled" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="tooltip-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Radix Tooltip](https://www.radix-ui.com/docs/primitives/components/tooltip#api-reference) documentation.
+更多信息请参见 [Radix UI Tooltip](https://www.radix-ui.com/docs/primitives/components/tooltip#api-reference) 文档。

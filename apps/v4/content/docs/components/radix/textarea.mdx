@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Displays a form textarea or a component that looks like a textarea.
+description: 显示一个表单文本域，或一个看起来像文本域的组件。
 base: radix
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="*:max-w-xs"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add textarea
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="textarea"
@@ -39,7 +39,7 @@ npx shadcn@latest add textarea
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add textarea
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Textarea } from "@/components/ui/textarea"
@@ -57,11 +57,11 @@ import { Textarea } from "@/components/ui/textarea"
 <Textarea />
 ```
 
-## Examples
+## 示例
 
-### Field
+### 字段
 
-Use `Field`, `FieldLabel`, and `FieldDescription` to create a textarea with a label and description.
+使用 `Field`、`FieldLabel` 和 `FieldDescription` 创建一个带标签和描述的文本域。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -69,9 +69,9 @@ Use `Field`, `FieldLabel`, and `FieldDescription` to create a textarea with a la
   previewClassName="*:max-w-xs"
 />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to disable the textarea. To style the disabled state, add the `data-disabled` attribute to the `Field` component.
+使用 `disabled` 属性禁用文本域。要为禁用状态添加样式，请给 `Field` 组件添加 `data-disabled` 属性。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -79,9 +79,9 @@ Use the `disabled` prop to disable the textarea. To style the disabled state, ad
   previewClassName="*:max-w-xs"
 />
 
-### Invalid
+### 无效
 
-Use the `aria-invalid` prop to mark the textarea as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.
+使用 `aria-invalid` 属性将文本域标记为无效。要为无效状态添加样式，请给 `Field` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -89,9 +89,9 @@ Use the `aria-invalid` prop to mark the textarea as invalid. To style the invali
   previewClassName="*:max-w-xs"
 />
 
-### Button
+### 按钮
 
-Pair with `Button` to create a textarea with a submit button.
+与 `Button` 搭配使用，可以创建带提交按钮的文本域。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -101,6 +101,6 @@ Pair with `Button` to create a textarea with a submit button.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="textarea-rtl" direction="rtl" />

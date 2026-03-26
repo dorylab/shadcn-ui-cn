@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Displays a button or a component that looks like a button.
+description: 显示一个按钮，或一个看起来像按钮的组件。
 featured: true
 base: radix
 component: true
@@ -8,13 +8,13 @@ component: true
 
 <ComponentPreview styleName="radix-nova" name="button-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -28,13 +28,13 @@ npx shadcn@latest add button
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="button"
@@ -42,7 +42,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -50,7 +50,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -60,11 +60,11 @@ import { Button } from "@/components/ui/button"
 <Button variant="outline">Button</Button>
 ```
 
-## Cursor
+## 光标
 
-Tailwind v4 [switched](https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor) from `cursor: pointer` to `cursor: default` for the button component.
+Tailwind v4 已将按钮组件的默认光标从 `cursor: pointer` [改为](https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor) `cursor: default`。
 
-If you want to keep the `cursor: pointer` behavior, add the following code to your CSS file:
+如果你想保留 `cursor: pointer` 的行为，请把下面的代码添加到你的 CSS 文件中：
 
 ```css showLineNumbers title="globals.css"
 @layer base {
@@ -75,86 +75,87 @@ If you want to keep the `cursor: pointer` behavior, add the following code to yo
 }
 ```
 
-## Examples
+## 示例
 
-### Size
+### 尺寸
 
-Use the `size` prop to change the size of the button.
+使用 `size` 属性来改变按钮大小。
 
 <ComponentPreview styleName="radix-nova" name="button-size" />
 
-### Default
+### 默认
 
 <ComponentPreview styleName="radix-nova" name="button-default" />
 
-### Outline
+### 描边
 
 <ComponentPreview styleName="radix-nova" name="button-outline" />
 
-### Secondary
+### 次要
 
 <ComponentPreview styleName="radix-nova" name="button-secondary" />
 
-### Ghost
+### 幽灵
 
 <ComponentPreview styleName="radix-nova" name="button-ghost" />
 
-### Destructive
+### 危险
 
 <ComponentPreview styleName="radix-nova" name="button-destructive" />
 
-### Link
+### 链接
 
 <ComponentPreview styleName="radix-nova" name="button-link" />
 
-### Icon
+### 图标
 
 <ComponentPreview styleName="radix-nova" name="button-icon" />
 
-### With Icon
+### 带图标
 
-Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attribute to the icon for the correct spacing.
+记得给图标添加 `data-icon="inline-start"` 或 `data-icon="inline-end"` 属性，以获得正确的间距。
 
 <ComponentPreview styleName="radix-nova" name="button-with-icon" />
 
-### Rounded
+### 圆角
 
-Use the `rounded-full` class to make the button rounded.
+使用 `rounded-full` 类让按钮变成圆形。
 
 <ComponentPreview styleName="radix-nova" name="button-rounded" />
 
-### Spinner
+### 加载状态
 
-Render a `<Spinner />` component inside the button to show a loading state. Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attribute to the spinner for the correct spacing.
+在按钮内部渲染 `<Spinner />` 组件以显示加载状态。记得给 spinner 添加 `data-icon="inline-start"` 或 `data-icon="inline-end"` 属性，以获得正确的间距。
 
 <ComponentPreview styleName="radix-nova" name="button-spinner" />
 
-### Button Group
+### 按钮组
 
-To create a button group, use the `ButtonGroup` component. See the [Button Group](/docs/components/radix/button-group) documentation for more details.
+要创建按钮组，请使用 `ButtonGroup` 组件。更多细节请参见 [Button Group](/docs/components/radix/button-group) 文档。
 
 <ComponentPreview styleName="radix-nova" name="button-group-demo" />
 
-### As Child
+### 作为链接
 
-You can use the `asChild` prop on `<Button />` to make another component look like a button. Here's an example of a link that looks like a button.
+你可以使用 `buttonVariants` 辅助函数让链接看起来像按钮。
+
+**不要把 `<Button render={<a />} nativeButton={false} />` 用在链接上。** Radix UI 的 `Button` 组件总是会应用 `role="button"`，这会覆盖 `<a>` 元素原本的语义链接角色。请改用 `buttonVariants` 搭配普通的 `<a>` 标签。
 
 <ComponentPreview styleName="radix-nova" name="button-aschild" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="button-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
 ### Button
 
-The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.
+`Button` 组件是对 `button` 元素的封装，会添加多种样式和功能。
 
 | Prop      | Type                                                                                 | Default     |
 | --------- | ------------------------------------------------------------------------------------ | ----------- |
 | `variant` | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`        | `"default"` |
 | `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
-| `asChild` | `boolean`                                                                            | `false`     |

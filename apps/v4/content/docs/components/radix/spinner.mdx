@@ -1,19 +1,19 @@
 ---
 title: Spinner
-description: An indicator that can be used to show a loading state.
+description: 可用于显示加载状态的指示器。
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="spinner-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,7 +27,7 @@ npx shadcn@latest add spinner
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="spinner"
@@ -35,7 +35,7 @@ npx shadcn@latest add spinner
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add spinner
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
@@ -53,9 +53,9 @@ import { Spinner } from "@/components/ui/spinner"
 <Spinner />
 ```
 
-## Customization
+## 自定义
 
-You can replace the default spinner icon with any other icon by editing the `Spinner` component.
+你可以通过编辑 `Spinner` 组件，把默认 spinner 图标替换成任意其他图标。
 
 <ComponentPreview styleName="radix-nova" name="spinner-custom" />
 
@@ -78,23 +78,23 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
 export { Spinner }
 ```
 
-## Examples
+## 示例
 
-### Size
+### 尺寸
 
-Use the `size-*` utility class to change the size of the spinner.
+使用 `size-*` 工具类改变 spinner 的大小。
 
 <ComponentPreview styleName="radix-nova" name="spinner-size" />
 
-### Button
+### 按钮
 
-Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.
+在按钮中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
 
 <ComponentPreview styleName="radix-nova" name="spinner-button" />
 
-### Badge
+### 徽标
 
-Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.
+在徽标中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
 
 <ComponentPreview styleName="radix-nova" name="spinner-badge" />
 
@@ -108,6 +108,6 @@ Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` be
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="spinner-rtl" direction="rtl" />

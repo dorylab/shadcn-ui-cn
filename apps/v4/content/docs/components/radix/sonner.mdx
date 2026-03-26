@@ -1,6 +1,6 @@
 ---
 title: Sonner
-description: An opinionated toast component for React.
+description: 一个面向 React 的约定式 toast 组件。
 base: radix
 component: true
 links:
@@ -9,29 +9,29 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="sonner-demo" />
 
-## About
+## 关于
 
-Sonner is built and maintained by [emilkowalski](https://twitter.com/emilkowalski).
+Sonner 由 [emilkowalski](https://twitter.com/emilkowalski) 构建并维护。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
 <Steps className="mb-0 pt-2">
 
-<Step>Run the following command:</Step>
+<Step>运行以下命令：</Step>
 
 ```bash
 npx shadcn@latest add sonner
 ```
 
-<Step>Add the Toaster component</Step>
+<Step>添加 Toaster 组件。</Step>
 
 ```tsx title="app/layout.tsx" {1,9} showLineNumbers
 import { Toaster } from "@/components/ui/sonner"
@@ -57,13 +57,13 @@ export default function RootLayout({ children }) {
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install sonner next-themes
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="sonner"
@@ -71,7 +71,7 @@ npm install sonner next-themes
   styleName="radix-nova"
 />
 
-<Step>Add the Toaster component</Step>
+<Step>添加 Toaster 组件。</Step>
 
 ```tsx showLineNumbers title="app/layout.tsx" {1,8}
 import { Toaster } from "@/components/ui/sonner"
@@ -95,7 +95,7 @@ export default function RootLayout({ children }) {
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { toast } from "sonner"
@@ -105,22 +105,22 @@ import { toast } from "sonner"
 toast("Event has been created.")
 ```
 
-## Examples
+## 示例
 
-### Types
+### 类型
 
 <ComponentPreview styleName="radix-nova" name="sonner-types" />
 
-### Description
+### 描述
 
 <ComponentPreview styleName="radix-nova" name="sonner-description" />
 
-### Position
+### 位置
 
-Use the `position` prop to change the position of the toast.
+使用 `position` 属性可以更改 toast 的位置。
 
 <ComponentPreview styleName="radix-nova" name="sonner-position" />
 
-## API Reference
+## API 参考
 
-See the [Sonner API Reference](https://sonner.emilkowal.ski/getting-started) for more information.
+更多信息请参见 [Sonner API 参考](https://sonner.emilkowal.ski/getting-started)。

@@ -1,6 +1,6 @@
 ---
 title: Direction
-description: A provider component that sets the text direction for your application.
+description: 用于设置应用文本方向的 provider 组件。
 base: radix
 component: true
 links:
@@ -8,9 +8,9 @@ links:
   api: https://www.radix-ui.com/primitives/docs/utilities/direction-provider#api-reference
 ---
 
-The `DirectionProvider` component is used to set the text direction (`ltr` or `rtl`) for your application. This is essential for supporting right-to-left languages like Arabic, Hebrew, and Persian.
+`DirectionProvider` 组件用于为你的应用设置文本方向（`ltr` 或 `rtl`）。这对于支持阿拉伯语、希伯来语和波斯语等从右到左的语言至关重要。
 
-Here's a preview of the component in RTL mode. Use the language selector to switch the language. To see more examples, look for the RTL section on components pages.
+下面是该组件在 RTL 模式下的预览。使用语言选择器切换语言。要查看更多示例，请查看各组件页面中的 RTL 部分。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -20,13 +20,13 @@ Here's a preview of the component in RTL mode. Use the language selector to swit
   hideCode
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 
 <TabsContent value="cli">
@@ -41,13 +41,13 @@ npx shadcn@latest add direction
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="direction"
@@ -55,7 +55,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -63,7 +63,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { DirectionProvider } from "@/components/ui/direction"
@@ -81,7 +81,7 @@ import { DirectionProvider } from "@/components/ui/direction"
 
 ## useDirection
 
-The `useDirection` hook is used to get the current direction of the application.
+`useDirection` hook 用于获取应用当前的方向。
 
 ```tsx showLineNumbers
 import { useDirection } from "@/components/ui/direction"

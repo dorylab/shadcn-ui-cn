@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: A modal dialog that interrupts the user with important content and expects a response.
+description: 一个模态对话框，会用重要内容打断用户并要求回应。
 featured: true
 base: radix
 component: true
@@ -15,13 +15,13 @@ links:
   previewClassName="h-56"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -35,13 +35,13 @@ npx shadcn@latest add alert-dialog
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="alert-dialog"
@@ -49,7 +49,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -94,11 +94,11 @@ import {
 </AlertDialog>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A basic alert dialog with a title, description, and cancel and continue buttons.
+一个包含标题、描述以及取消和继续按钮的基础警示对话框。
 
 <ComponentPreview
   name="alert-dialog-basic"
@@ -106,9 +106,9 @@ A basic alert dialog with a title, description, and cancel and continue buttons.
   previewClassName="h-56"
 />
 
-### Small
+### 小尺寸
 
-Use the `size="sm"` prop to make the alert dialog smaller.
+使用 `size="sm"` 属性让警示对话框更小。
 
 <ComponentPreview
   name="alert-dialog-small"
@@ -116,9 +116,9 @@ Use the `size="sm"` prop to make the alert dialog smaller.
   previewClassName="h-56"
 />
 
-### Media
+### 媒体
 
-Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.
+使用 `AlertDialogMedia` 组件为警示对话框添加图标或图片等媒体元素。
 
 <ComponentPreview
   name="alert-dialog-media"
@@ -126,9 +126,9 @@ Use the `AlertDialogMedia` component to add a media element such as an icon or i
   previewClassName="h-56"
 />
 
-### Small with Media
+### 带媒体的小尺寸
 
-Use the `size="sm"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.
+使用 `size="sm"` 属性让警示对话框更小，再使用 `AlertDialogMedia` 组件添加图标或图片等媒体元素。
 
 <ComponentPreview
   name="alert-dialog-small-media"
@@ -136,9 +136,9 @@ Use the `size="sm"` prop to make the alert dialog smaller and the `AlertDialogMe
   previewClassName="h-56"
 />
 
-### Destructive
+### 危险操作
 
-Use the `AlertDialogAction` component to add a destructive action button to the alert dialog.
+使用 `AlertDialogAction` 组件为警示对话框添加危险操作按钮。
 
 <ComponentPreview
   name="alert-dialog-destructive"
@@ -148,7 +148,7 @@ Use the `AlertDialogAction` component to add a destructive action button to the 
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -157,14 +157,14 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-56"
 />
 
-## API Reference
+## API 参考
 
 ### size
 
-Use the `size` prop on the `AlertDialogContent` component to control the size of the alert dialog. It accepts the following values:
+在 `AlertDialogContent` 组件上使用 `size` 属性来控制警示对话框的大小。可接受以下值：
 
 | Prop   | Type                | Default     |
 | ------ | ------------------- | ----------- |
 | `size` | `"default" \| "sm"` | `"default"` |
 
-For more information about the other components and their props, see the [Radix UI documentation](https://www.radix-ui.com/primitives/docs/components/alert-dialog#api-reference).
+关于其他组件及其属性的更多信息，请参见 [Radix UI 文档](https://www.radix-ui.com/docs/primitives/components/alert-dialog#api-reference)。

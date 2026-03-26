@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.
+description: 一组可选按钮，也就是单选按钮，同一时间最多只能选中其中一个。
 base: radix
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="radio-group-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add radio-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="radio-group"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Label } from "@/components/ui/label"
@@ -72,41 +72,41 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 </RadioGroup>
 ```
 
-## Examples
+## 示例
 
-### Description
+### 描述
 
-Radio group items with a description using the `Field` component.
+使用 `Field` 组件为单选组项添加描述。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-description" />
 
-### Choice Card
+### 选择卡片
 
-Use `FieldLabel` to wrap the entire `Field` for a clickable card-style selection.
+使用 `FieldLabel` 包裹整个 `Field`，可以创建可点击的卡片式选择。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-choice-card" />
 
-### Fieldset
+### 字段集
 
-Use `FieldSet` and `FieldLegend` to group radio items with a label and description.
+使用 `FieldSet` 和 `FieldLegend` 将单选项按标签和描述分组。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-fieldset" />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop on `RadioGroupItem` to disable individual items.
+在 `RadioGroup` 上使用 `disabled` 属性来禁用所有选项。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-disabled" />
 
-### Invalid
+### 无效
 
-Use `aria-invalid` on `RadioGroupItem` and `data-invalid` on `Field` to show validation errors.
+在 `RadioGroupItem` 上使用 `aria-invalid`，并在 `Field` 上使用 `data-invalid`，即可显示校验错误。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-invalid" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -114,6 +114,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   direction="rtl"
 />
 
-## API Reference
+## API 参考
 
-See the [Radix UI Radio Group](https://www.radix-ui.com/docs/primitives/components/radio-group#api-reference) documentation.
+更多信息请参见 [Radix UI Radio Group](https://www.radix-ui.com/docs/primitives/components/radio-group#api-reference) 文档。

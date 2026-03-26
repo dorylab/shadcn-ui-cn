@@ -1,19 +1,19 @@
 ---
 title: Pagination
-description: Pagination with page navigation, next and previous links.
+description: 带有页码导航、上一页和下一页链接的分页组件。
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="pagination-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,7 +27,7 @@ npx shadcn@latest add pagination
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="pagination"
@@ -35,7 +35,7 @@ npx shadcn@latest add pagination
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add pagination
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -84,25 +84,25 @@ import {
 </Pagination>
 ```
 
-## Examples
+## 示例
 
-### Simple
+### 简洁
 
-A simple pagination with only page numbers.
+一个只显示页码的简洁分页。
 
 <ComponentPreview styleName="radix-nova" name="pagination-simple" />
 
-### Icons Only
+### 仅图标
 
-Use just the previous and next buttons without page numbers. This is useful for data tables with a rows per page selector.
+只使用上一页和下一页按钮，不显示页码。它适合带有每页行数选择器的数据表。
 
 <ComponentPreview styleName="radix-nova" name="pagination-icons-only" />
 
 ## Next.js
 
-By default the `<PaginationLink />` component will render an `<a />` tag.
+默认情况下，`<PaginationLink />` 组件会渲染为 `<a />` 标签。
 
-To use the Next.js `<Link />` component, make the following updates to `pagination.tsx`.
+如需使用 Next.js 的 `<Link />` 组件，请按如下方式修改 `pagination.tsx`。
 
 ```diff showLineNumbers /typeof Link/ {1}
 + import Link from "next/link"
@@ -124,13 +124,13 @@ const PaginationLink = ({...props }: ) => (
 
 <Callout className="mt-6">
 
-**Note:** We are making updates to the cli to automatically do this for you.
+**注意：** 我们正在更新 CLI，以便自动为你完成这一步。
 
 </Callout>
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -138,15 +138,15 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   direction="rtl"
 />
 
-## Changelog
+## 变更日志
 
-### RTL Support
+### RTL 支持
 
-If you're upgrading from a previous version of the `Pagination` component, you'll need to apply the following updates to add the `text` prop:
+如果你是从旧版 `Pagination` 组件升级，则需要应用以下更新来添加 `text` 属性：
 
 <Steps>
 
-<Step>Update `PaginationPrevious`.</Step>
+<Step>更新 `PaginationPrevious`。</Step>
 
 ```diff
   function PaginationPrevious({
@@ -172,7 +172,7 @@ If you're upgrading from a previous version of the `Pagination` component, you'l
   }
 ```
 
-<Step>Update `PaginationNext`.</Step>
+<Step>更新 `PaginationNext`。</Step>
 
 ```diff
   function PaginationNext({

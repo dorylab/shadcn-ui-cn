@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+description: 显示任务完成进度的指示器，通常以进度条形式呈现。
 base: radix
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="progress-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add progress
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="progress"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Progress } from "@/components/ui/progress"
@@ -62,26 +62,26 @@ import { Progress } from "@/components/ui/progress"
 <Progress value={33} />
 ```
 
-## Examples
+## 示例
 
-### Label
+### 标签
 
-Use a `Field` component to add a label to the progress bar.
+使用 `ProgressLabel` 和 `ProgressValue` 添加标签和数值显示。
 
 <ComponentPreview styleName="radix-nova" name="progress-label" />
 
-### Controlled
+### 受控
 
-A progress bar that can be controlled by a slider.
+一个可以通过滑块控制的进度条。
 
 <ComponentPreview styleName="radix-nova" name="progress-controlled" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="progress-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Radix UI Progress](https://www.radix-ui.com/docs/primitives/components/progress#api-reference) documentation.
+更多信息请参见 [Radix UI Progress](https://www.radix-ui.com/docs/primitives/components/progress#api-reference) 文档。

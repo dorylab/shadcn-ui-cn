@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+description: 覆盖在主窗口或另一个对话框之上的窗口，会让下方内容失效。
 featured: true
 base: radix
 component: true
@@ -12,16 +12,16 @@ links:
 <ComponentPreview
   styleName="radix-nova"
   name="dialog-demo"
-  description="A dialog for editing profile details."
+  description="用于编辑个人资料详情的对话框。"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -35,13 +35,13 @@ npx shadcn@latest add dialog
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="dialog"
@@ -49,7 +49,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -85,38 +85,38 @@ import {
 </Dialog>
 ```
 
-## Examples
+## 示例
 
-### Custom Close Button
+### 自定义关闭按钮
 
-Replace the default close control with your own button.
+用你自己的按钮替换默认关闭控件。
 
 <ComponentPreview styleName="radix-nova" name="dialog-close-button" />
 
-### No Close Button
+### 无关闭按钮
 
-Use `showCloseButton={false}` to hide the close button.
+使用 `showCloseButton={false}` 隐藏关闭按钮。
 
 <ComponentPreview styleName="radix-nova" name="dialog-no-close-button" />
 
-### Sticky Footer
+### 固定页脚
 
-Keep actions visible while the content scrolls.
+在内容滚动时保持操作按钮可见。
 
 <ComponentPreview styleName="radix-nova" name="dialog-sticky-footer" />
 
-### Scrollable Content
+### 可滚动内容
 
-Long content can scroll while the header stays in view.
+长内容可以滚动，而头部保持可见。
 
 <ComponentPreview styleName="radix-nova" name="dialog-scrollable-content" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="dialog-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Radix UI](https://www.radix-ui.com/docs/primitives/components/dialog#api-reference) documentation for more information.
+更多信息请参见 [Radix UI](https://www.radix-ui.com/docs/primitives/components/dialog#api-reference) 文档。

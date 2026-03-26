@@ -1,6 +1,6 @@
 ---
 title: Table
-description: A responsive table component.
+description: 一个响应式表格组件。
 base: radix
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="h-[30rem]"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add table
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="table"
@@ -39,7 +39,7 @@ npx shadcn@latest add table
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add table
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -83,31 +83,31 @@ import {
 </Table>
 ```
 
-## Examples
+## 示例
 
-### Footer
+### 页脚
 
-Use the `<TableFooter />` component to add a footer to the table.
+使用 `<TableFooter />` 组件可以为表格添加页脚。
 
 <ComponentPreview styleName="radix-nova" name="table-footer" />
 
-### Actions
+### 操作
 
-A table showing actions for each row using a `<DropdownMenu />` component.
+使用 `<DropdownMenu />` 组件为每一行显示操作的表格。
 
 <ComponentPreview styleName="radix-nova" name="table-actions" />
 
-## Data Table
+## 数据表格
 
-You can use the `<Table />` component to build more complex data tables. Combine it with [@tanstack/react-table](https://tanstack.com/table/v8) to create tables with sorting, filtering and pagination.
+你可以使用 `<Table />` 组件构建更复杂的数据表格。将它与 [@tanstack/react-table](https://tanstack.com/table/v8) 结合，可以创建带排序、筛选和分页的表格。
 
-See the [Data Table](/docs/components/data-table) documentation for more information.
+更多信息请参见 [Data Table](/docs/components/data-table) 文档。
 
-You can also see an example of a data table in the [Tasks](/examples/tasks) demo.
+你也可以在 [Tasks](/examples/tasks) 演示中查看数据表格示例。
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"

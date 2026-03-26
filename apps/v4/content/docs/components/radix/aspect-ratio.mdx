@@ -1,22 +1,19 @@
 ---
 title: Aspect Ratio
-description: Displays content within a desired ratio.
+description: 在所需比例内显示内容。
 base: radix
 component: true
-links:
-  doc: https://www.radix-ui.com/primitives/docs/components/aspect-ratio
-  api: https://www.radix-ui.com/primitives/docs/components/aspect-ratio#api-reference
 ---
 
 <ComponentPreview name="aspect-ratio-demo" styleName="radix-nova" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +27,13 @@ npx shadcn@latest add aspect-ratio
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="aspect-ratio"
@@ -44,7 +41,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +49,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -64,17 +61,17 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
 </AspectRatio>
 ```
 
-## Examples
+## 示例
 
-### Square
+### 正方形
 
-A square aspect ratio component using the `ratio={1 / 1}` prop. This is useful for displaying images in a square format.
+使用 `ratio={1 / 1}` 属性的正方形比例组件。适合以正方形格式展示图片。
 
 <ComponentPreview name="aspect-ratio-square" styleName="radix-nova" />
 
-### Portrait
+### 竖版
 
-A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is useful for displaying images in a portrait format.
+使用 `ratio={9 / 16}` 属性的竖版比例组件。适合以竖版格式展示图片。
 
 <ComponentPreview
   name="aspect-ratio-portrait"
@@ -84,7 +81,7 @@ A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is usefu
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -93,15 +90,15 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-96"
 />
 
-## API Reference
+## API 参考
 
 ### AspectRatio
 
-The `AspectRatio` component displays content within a desired ratio.
+`AspectRatio` 组件用于在所需比例内显示内容。
 
 | Prop        | Type     | Default | Required |
 | ----------- | -------- | ------- | -------- |
 | `ratio`     | `number` | -       | Yes      |
 | `className` | `string` | -       | No       |
 
-For more information, see the [Radix UI documentation](https://www.radix-ui.com/primitives/docs/components/aspect-ratio#api-reference).
+更多信息请参见 [Radix UI 文档](https://www.radix-ui.com/docs/primitives/components/aspect-ratio#api-reference)。

@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of two-state buttons that can be toggled on or off.
+description: 一组可开启或关闭的双状态按钮。
 base: radix
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add toggle-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install radix-ui
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="toggle-group"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -66,39 +66,39 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 </ToggleGroup>
 ```
 
-## Examples
+## 示例
 
-### Outline
+### 描边
 
-Use `variant="outline"` for an outline style.
+使用 `variant="outline"` 可获得描边样式。
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-outline" />
 
-### Size
+### 尺寸
 
-Use the `size` prop to change the size of the toggle group.
+使用 `size` 属性可以改变切换组的大小。
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-sizes" />
 
-### Spacing
+### 间距
 
-Use `spacing` to add spacing between toggle group items.
+使用 `spacing` 可以增加切换组项目之间的间距。
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-spacing" />
 
-### Vertical
+### 垂直
 
-Use `orientation="vertical"` for vertical toggle groups.
+使用 `orientation="vertical"` 可创建垂直切换组。
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-vertical" />
 
-### Disabled
+### 禁用
 
 <ComponentPreview styleName="radix-nova" name="toggle-group-disabled" />
 
-### Custom
+### 自定义
 
-A custom toggle group example.
+一个自定义切换组示例。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -108,7 +108,7 @@ A custom toggle group example.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -116,6 +116,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   direction="rtl"
 />
 
-## API Reference
+## API 参考
 
-See the [Radix Toggle Group](https://www.radix-ui.com/docs/primitives/components/toggle-group#api-reference) documentation.
+请参见 [Radix UI Toggle Group](https://www.radix-ui.com/docs/primitives/components/toggle-group#api-reference) 文档。

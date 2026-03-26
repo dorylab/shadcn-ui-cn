@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+description: 结合标签、控件和帮助文本，以构建可访问的表单字段和分组输入。
 base: radix
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="h-[800px] p-6 md:h-[850px]"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,7 +31,7 @@ npx shadcn@latest add field
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="field"
@@ -39,7 +39,7 @@ npx shadcn@latest add field
   styleName="radix-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add field
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -87,9 +87,9 @@ import {
 </FieldSet>
 ```
 
-## Anatomy
+## 结构
 
-The `Field` family is designed for composing accessible forms. A typical field is structured as follows:
+`Field` 系列旨在帮助你组合出可访问的表单。一个典型的字段结构如下：
 
 ```tsx showLineNumbers
 <Field>
@@ -100,37 +100,37 @@ The `Field` family is designed for composing accessible forms. A typical field i
 </Field>
 ```
 
-- `Field` is the core wrapper for a single field.
-- `FieldContent` is a flex column that groups label and description. Not required if you have no description.
-- Wrap related fields with `FieldGroup`, and use `FieldSet` with `FieldLegend` for semantic grouping.
+- `Field` 是单个字段的核心包装器。
+- `FieldContent` 是一个 flex 列容器，用于组合标签和描述。如果没有描述，则不是必需的。
+- 使用 `FieldGroup` 包裹相关字段，使用 `FieldSet` 搭配 `FieldLegend` 做语义分组。
 
-## Form
+## 表单
 
-See the [Form](/docs/forms) documentation for building forms with the `Field` component and [React Hook Form](/docs/forms/react-hook-form) or [Tanstack Form](/docs/forms/tanstack-form).
+请参见 [Form](/docs/forms) 文档，了解如何使用 `Field` 组件结合 [React Hook Form](/docs/forms/react-hook-form) 或 [Tanstack Form](/docs/forms/tanstack-form) 构建表单。
 
-## Examples
+## 示例
 
-### Input
+### 输入框
 
 <ComponentPreview styleName="radix-nova" name="field-input" />
 
-### Textarea
+### 文本域
 
 <ComponentPreview styleName="radix-nova" name="field-textarea" />
 
-### Select
+### 选择器
 
 <ComponentPreview styleName="radix-nova" name="field-select" />
 
-### Slider
+### 滑块
 
 <ComponentPreview styleName="radix-nova" name="field-slider" />
 
-### Fieldset
+### 字段集
 
 <ComponentPreview styleName="radix-nova" name="field-fieldset" />
 
-### Checkbox
+### 复选框
 
 <ComponentPreview
   styleName="radix-nova"
@@ -138,23 +138,23 @@ See the [Form](/docs/forms) documentation for building forms with the `Field` co
   previewClassName="h-[32rem]"
 />
 
-### Radio
+### 单选
 
 <ComponentPreview styleName="radix-nova" name="field-radio" />
 
-### Switch
+### 开关
 
 <ComponentPreview styleName="radix-nova" name="field-switch" />
 
-### Choice Card
+### 选择卡片
 
-Wrap `Field` components inside `FieldLabel` to create selectable field groups. This works with `RadioItem`, `Checkbox` and `Switch` components.
+将 `Field` 组件包裹在 `FieldLabel` 中，可以创建可选择的字段组。这适用于 `RadioItem`、`Checkbox` 和 `Switch` 组件。
 
 <ComponentPreview styleName="radix-nova" name="field-choice-card" />
 
-### Field Group
+### 字段组
 
-Stack `Field` components with `FieldGroup`. Add `FieldSeparator` to divide them.
+使用 `FieldGroup` 堆叠多个 `Field` 组件。添加 `FieldSeparator` 可以将它们分隔开。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -164,7 +164,7 @@ Stack `Field` components with `FieldGroup`. Add `FieldSeparator` to divide them.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -173,11 +173,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-auto p-6"
 />
 
-## Responsive Layout
+## 响应式布局
 
-- **Vertical fields:** Default orientation stacks label, control, and helper text—ideal for mobile-first layouts.
-- **Horizontal fields:** Set `orientation="horizontal"` on `Field` to align the label and control side-by-side. Pair with `FieldContent` to keep descriptions aligned.
-- **Responsive fields:** Set `orientation="responsive"` for automatic column layouts inside container-aware parents. Apply `@container/field-group` classes on `FieldGroup` to switch orientations at specific breakpoints.
+- **垂直字段**：默认方向会将标签、控件和辅助文本堆叠起来，非常适合移动优先布局。
+- **水平字段**：在 `Field` 上设置 `orientation="horizontal"`，即可让标签和控件并排显示。配合 `FieldContent` 可以保持描述对齐。
+- **响应式字段**：设置 `orientation="responsive"`，即可在支持容器查询的父级中自动生成列布局。在 `FieldGroup` 上应用 `@container/field-group` 类，可以在特定断点切换方向。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -185,11 +185,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-[650px] p-6 md:h-[500px] md:p-10"
 />
 
-## Validation and Errors
+## 校验与错误
 
-- Add `data-invalid` to `Field` to switch the entire block into an error state.
-- Add `aria-invalid` on the input itself for assistive technologies.
-- Render `FieldError` immediately after the control or inside `FieldContent` to keep error messages aligned with the field.
+- 给 `Field` 添加 `data-invalid` 可以让整个块切换到错误状态。
+- 在输入控件本身上添加 `aria-invalid`，方便辅助技术识别。
+- 将 `FieldError` 放在控件后面，或者放在 `FieldContent` 内，以保持错误消息与字段对齐。
 
 ```tsx showLineNumbers /data-invalid/ /aria-invalid/
 <Field data-invalid>
@@ -199,17 +199,17 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
 </Field>
 ```
 
-## Accessibility
+## 可访问性
 
-- `FieldSet` and `FieldLegend` keep related controls grouped for keyboard and assistive tech users.
-- `Field` outputs `role="group"` so nested controls inherit labeling from `FieldLabel` and `FieldLegend` when combined.
-- Apply `FieldSeparator` sparingly to ensure screen readers encounter clear section boundaries.
+- `FieldSet` 和 `FieldLegend` 会把相关控件分组，方便键盘和辅助技术用户使用。
+- `Field` 会输出 `role="group"`，因此当和 `FieldLabel`、`FieldLegend` 组合时，嵌套控件可以继承标签语义。
+- 请谨慎使用 `FieldSeparator`，以确保屏幕阅读器能够清晰感知区段边界。
 
-## API Reference
+## API 参考
 
 ### FieldSet
 
-Container that renders a semantic `fieldset` with spacing presets.
+渲染语义化 `fieldset` 且带有间距预设的容器。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -224,7 +224,7 @@ Container that renders a semantic `fieldset` with spacing presets.
 
 ### FieldLegend
 
-Legend element for a `FieldSet`. Switch to the `label` variant to align with label sizing.
+`FieldSet` 的 legend 元素。切换到 `label` 变体可以与标签尺寸对齐。
 
 | Prop        | Type                  | Default    |
 | ----------- | --------------------- | ---------- |
@@ -235,11 +235,11 @@ Legend element for a `FieldSet`. Switch to the `label` variant to align with lab
 <FieldLegend variant="label">Notification Preferences</FieldLegend>
 ```
 
-The `FieldLegend` has two variants: `legend` and `label`. The `label` variant applies label sizing and alignment. Handy if you have nested `FieldSet`.
+`FieldLegend` 有两个变体：`legend` 和 `label`。`label` 变体会应用标签尺寸和对齐方式。如果你有嵌套的 `FieldSet`，它会很有用。
 
 ### FieldGroup
 
-Layout wrapper that stacks `Field` components and enables container queries for responsive orientations.
+一个布局包装器，用于堆叠 `Field` 组件，并为响应式方向启用容器查询。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -254,7 +254,7 @@ Layout wrapper that stacks `Field` components and enables container queries for 
 
 ### Field
 
-The core wrapper for a single field. Provides orientation control, invalid state styling, and spacing.
+单个字段的核心包装器。提供方向控制、无效状态样式和间距。
 
 | Prop           | Type                                         | Default      |
 | -------------- | -------------------------------------------- | ------------ |
