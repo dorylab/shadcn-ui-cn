@@ -35,44 +35,44 @@ const data = {
   },
   teams: [
     {
-      name: "Acme Inc",
+      name: "示例公司",
       logo: GalleryVerticalEnd,
-      plan: "Enterprise",
+      plan: "企业版",
     },
     {
-      name: "Acme Corp.",
+      name: "示例集团",
       logo: AudioWaveform,
-      plan: "Startup",
+      plan: "初创版",
     },
     {
-      name: "Evil Corp.",
+      name: "虚构公司",
       logo: Command,
-      plan: "Free",
+      plan: "免费版",
     },
   ],
   navMain: [
     {
-      title: "Playground",
+      title: "演示区",
       url: "#",
       icon: SquareTerminal,
       isActive: true,
       items: [
         {
-          title: "History",
+          title: "历史",
           url: "#",
         },
         {
-          title: "Starred",
+          title: "已加星标",
           url: "#",
         },
         {
-          title: "Settings",
+          title: "设置",
           url: "#",
         },
       ],
     },
     {
-      title: "Models",
+      title: "模型",
       url: "#",
       icon: Bot,
       items: [
@@ -81,57 +81,57 @@ const data = {
           url: "#",
         },
         {
-          title: "Explorer",
+          title: "探索器",
           url: "#",
         },
         {
-          title: "Quantum",
+          title: "量子",
           url: "#",
         },
       ],
     },
     {
-      title: "Documentation",
+      title: "文档",
       url: "#",
       icon: BookOpen,
       items: [
         {
-          title: "Introduction",
+          title: "简介",
           url: "#",
         },
         {
-          title: "Get Started",
+          title: "开始使用",
           url: "#",
         },
         {
-          title: "Tutorials",
+          title: "教程",
           url: "#",
         },
         {
-          title: "Changelog",
+          title: "更新日志",
           url: "#",
         },
       ],
     },
     {
-      title: "Settings",
+      title: "设置",
       url: "#",
       icon: Settings2,
       items: [
         {
-          title: "General",
+          title: "常规",
           url: "#",
         },
         {
-          title: "Team",
+          title: "团队",
           url: "#",
         },
         {
-          title: "Billing",
+          title: "账单",
           url: "#",
         },
         {
-          title: "Limits",
+          title: "限制",
           url: "#",
         },
       ],
@@ -139,17 +139,17 @@ const data = {
   ],
   projects: [
     {
-      name: "Design Engineering",
+      name: "设计工程",
       url: "#",
       icon: Frame,
     },
     {
-      name: "Sales & Marketing",
+      name: "销售与营销",
       url: "#",
       icon: PieChart,
     },
     {
-      name: "Travel",
+      name: "旅行",
       url: "#",
       icon: Map,
     },

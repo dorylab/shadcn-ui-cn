@@ -1,26 +1,26 @@
 export const registryCategories = [
   {
-    name: "Sidebar",
+    name: "侧边栏",
     slug: "sidebar",
     hidden: false,
   },
   {
-    name: "Dashboard",
+    name: "仪表盘",
     slug: "dashboard",
     hidden: true,
   },
   {
-    name: "Authentication",
+    name: "身份验证",
     slug: "authentication",
     hidden: true,
   },
   {
-    name: "Login",
+    name: "登录",
     slug: "login",
     hidden: false,
   },
   {
-    name: "Signup",
+    name: "注册",
     slug: "signup",
     hidden: false,
   },

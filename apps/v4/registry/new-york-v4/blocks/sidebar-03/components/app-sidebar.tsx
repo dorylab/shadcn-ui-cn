@@ -19,122 +19,122 @@ import {
 const data = {
   navMain: [
     {
-      title: "Getting Started",
+      title: "快速开始",
       url: "#",
       items: [
         {
-          title: "Installation",
+          title: "安装",
           url: "#",
         },
         {
-          title: "Project Structure",
+          title: "项目结构",
           url: "#",
         },
       ],
     },
     {
-      title: "Build Your Application",
+      title: "构建你的应用",
       url: "#",
       items: [
         {
-          title: "Routing",
+          title: "路由",
           url: "#",
         },
         {
-          title: "Data Fetching",
+          title: "数据获取",
           url: "#",
           isActive: true,
         },
         {
-          title: "Rendering",
+          title: "渲染",
           url: "#",
         },
         {
-          title: "Caching",
+          title: "缓存",
           url: "#",
         },
         {
-          title: "Styling",
+          title: "样式",
           url: "#",
         },
         {
-          title: "Optimizing",
+          title: "优化",
           url: "#",
         },
         {
-          title: "Configuring",
+          title: "配置",
           url: "#",
         },
         {
-          title: "Testing",
+          title: "测试",
           url: "#",
         },
         {
-          title: "Authentication",
+          title: "身份验证",
           url: "#",
         },
         {
-          title: "Deploying",
+          title: "部署",
           url: "#",
         },
         {
-          title: "Upgrading",
+          title: "升级",
           url: "#",
         },
         {
-          title: "Examples",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "API Reference",
-      url: "#",
-      items: [
-        {
-          title: "Components",
-          url: "#",
-        },
-        {
-          title: "File Conventions",
-          url: "#",
-        },
-        {
-          title: "Functions",
-          url: "#",
-        },
-        {
-          title: "next.config.js Options",
-          url: "#",
-        },
-        {
-          title: "CLI",
-          url: "#",
-        },
-        {
-          title: "Edge Runtime",
+          title: "示例",
           url: "#",
         },
       ],
     },
     {
-      title: "Architecture",
+      title: "API 参考",
       url: "#",
       items: [
         {
-          title: "Accessibility",
+          title: "组件",
           url: "#",
         },
         {
-          title: "Fast Refresh",
+          title: "文件约定",
           url: "#",
         },
         {
-          title: "Next.js Compiler",
+          title: "函数",
           url: "#",
         },
         {
-          title: "Supported Browsers",
+          title: "next.config.js 选项",
+          url: "#",
+        },
+        {
+          title: "命令行",
+          url: "#",
+        },
+        {
+          title: "边缘运行时",
+          url: "#",
+        },
+      ],
+    },
+    {
+      title: "架构",
+      url: "#",
+      items: [
+        {
+          title: "可访问性",
+          url: "#",
+        },
+        {
+          title: "快速刷新",
+          url: "#",
+        },
+        {
+          title: "Next.js 编译器",
+          url: "#",
+        },
+        {
+          title: "支持的浏览器",
           url: "#",
         },
         {
@@ -144,11 +144,11 @@ const data = {
       ],
     },
     {
-      title: "Community",
+      title: "社区",
       url: "#",
       items: [
         {
-          title: "Contribution Guide",
+          title: "贡献指南",
           url: "#",
         },
       ],
@@ -168,7 +168,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <GalleryVerticalEnd className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">Documentation</span>
+                  <span className="font-medium">文档</span>
                   <span className="">v1.0.0</span>
                 </div>
               </a>

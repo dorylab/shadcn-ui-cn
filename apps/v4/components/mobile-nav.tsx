@@ -17,17 +17,17 @@ import {
 } from "@/registry/new-york-v4/ui/popover"
 
 const TOP_LEVEL_SECTIONS = [
-  { name: "Introduction", href: "/docs" },
+  { name: "介绍", href: "/docs" },
   {
-    name: "Components",
+    name: "组件",
     href: "/docs/components",
   },
   {
-    name: "Installation",
+    name: "安装",
     href: "/docs/installation",
   },
   {
-    name: "Theming",
+    name: "主题",
     href: "/docs/theming",
   },
   {
@@ -39,23 +39,23 @@ const TOP_LEVEL_SECTIONS = [
     href: "/docs/rtl",
   },
   {
-    name: "Skills",
+    name: "技能",
     href: "/docs/skills",
   },
   {
-    name: "MCP Server",
+    name: "MCP 服务",
     href: "/docs/mcp",
   },
   {
-    name: "Registry",
+    name: "注册表",
     href: "/docs/registry",
   },
   {
-    name: "Forms",
+    name: "表单",
     href: "/docs/forms",
   },
   {
-    name: "Changelog",
+    name: "更新日志",
     href: "/docs/changelog",
   },
 ]
@@ -98,7 +98,7 @@ export function MobileNav({
                 )}
               />
             </div>
-            <span className="sr-only">Toggle Menu</span>
+            <span className="sr-only">切换菜单</span>
           </div>
           <span className="flex h-8 items-center text-lg leading-none font-medium">
             菜单
@@ -143,7 +143,7 @@ export function MobileNav({
                     {PAGES_NEW.includes(href) && (
                       <span
                         className="flex size-2 rounded-full bg-blue-500"
-                        title="New"
+                        title="新增"
                       />
                     )}
                   </MobileLink>

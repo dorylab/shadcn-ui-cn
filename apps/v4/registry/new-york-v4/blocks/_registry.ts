@@ -4,7 +4,7 @@ export const blocks: Registry["items"] = [
   {
     name: "dashboard-01",
     type: "registry:block",
-    description: "A dashboard with sidebar, charts and data table.",
+    description: "带有侧边栏、图表和数据表的仪表盘。",
     dependencies: [
       "@dnd-kit/core",
       "@dnd-kit/modifiers",
@@ -91,7 +91,7 @@ export const blocks: Registry["items"] = [
   {
     name: "sidebar-01",
     type: "registry:block",
-    description: "A simple sidebar with navigation grouped by section.",
+    description: "一个按分组展示导航的简洁侧边栏。",
     registryDependencies: [
       "sidebar",
       "breadcrumb",
@@ -122,7 +122,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-02",
-    description: "A sidebar with collapsible sections.",
+    description: "带有可折叠分组的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -154,7 +154,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-03",
-    description: "A sidebar with submenus.",
+    description: "带有子菜单的侧边栏。",
     type: "registry:block",
     registryDependencies: ["sidebar", "breadcrumb"],
     files: [
@@ -172,7 +172,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-04",
-    description: "A floating sidebar with submenus.",
+    description: "带有子菜单的浮动侧边栏。",
     type: "registry:block",
     registryDependencies: ["sidebar", "breadcrumb", "separator"],
     files: [
@@ -190,7 +190,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-05",
-    description: "A sidebar with collapsible submenus.",
+    description: "带有可折叠子菜单的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -218,7 +218,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-06",
-    description: "A sidebar with submenus as dropdowns.",
+    description: "将子菜单以下拉菜单形式呈现的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -251,7 +251,7 @@ export const blocks: Registry["items"] = [
   {
     name: "sidebar-07",
     type: "registry:block",
-    description: "A sidebar that collapses to icons.",
+    description: "可折叠为图标模式的侧边栏。",
     registryDependencies: [
       "sidebar",
       "breadcrumb",
@@ -291,7 +291,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-08",
-    description: "An inset sidebar with secondary navigation.",
+    description: "带有二级导航的内嵌侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -332,7 +332,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-09",
-    description: "Collapsible nested sidebars.",
+    description: "可折叠的嵌套侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -363,7 +363,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-10",
-    description: "A sidebar in a popover.",
+    description: "弹出层中的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -412,7 +412,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-11",
-    description: "A sidebar with a collapsible file tree.",
+    description: "带有可折叠文件树的侧边栏。",
     type: "registry:block",
     registryDependencies: ["sidebar", "breadcrumb", "separator", "collapsible"],
     files: [
@@ -430,7 +430,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-12",
-    description: "A sidebar with a calendar.",
+    description: "带有日历的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -468,7 +468,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-13",
-    description: "A sidebar in a dialog.",
+    description: "对话框中的侧边栏。",
     type: "registry:block",
     registryDependencies: ["sidebar", "breadcrumb", "button", "dialog"],
     files: [
@@ -486,7 +486,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-14",
-    description: "A sidebar on the right.",
+    description: "位于右侧的侧边栏。",
     type: "registry:block",
     registryDependencies: ["sidebar", "breadcrumb"],
     files: [
@@ -504,7 +504,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-15",
-    description: "A left and right sidebar.",
+    description: "左右双侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -567,7 +567,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "sidebar-16",
-    description: "A sidebar with a sticky site header.",
+    description: "带有粘性站点页眉的侧边栏。",
     type: "registry:block",
     registryDependencies: [
       "sidebar",
@@ -618,7 +618,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "login-01",
-    description: "A simple login form.",
+    description: "一个简洁的登录表单。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label", "field"],
     files: [
@@ -636,7 +636,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "login-02",
-    description: "A two column login page with a cover image.",
+    description: "带封面图的双栏登录页。",
     type: "registry:block",
     registryDependencies: ["button", "input", "label", "field"],
     files: [
@@ -654,7 +654,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "login-03",
-    description: "A login page with a muted background color.",
+    description: "带柔和背景色的登录页。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label", "field"],
     files: [
@@ -672,7 +672,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "login-04",
-    description: "A login page with form and image.",
+    description: "包含表单和图片的登录页。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label", "field"],
     files: [
@@ -690,7 +690,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "login-05",
-    description: "A simple email-only login page.",
+    description: "仅使用邮箱登录的简洁页面。",
     type: "registry:block",
     registryDependencies: ["button", "input", "label", "field"],
     files: [
@@ -708,7 +708,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "signup-01",
-    description: "A simple signup form.",
+    description: "一个简洁的注册表单。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label"],
     files: [
@@ -726,7 +726,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "signup-02",
-    description: "A two column signup page with a cover image.",
+    description: "带封面图的双栏注册页。",
     type: "registry:block",
     registryDependencies: ["button", "input", "label", "field"],
     files: [
@@ -744,7 +744,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "signup-03",
-    description: "A signup page with a muted background color.",
+    description: "带柔和背景色的注册页。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label", "field"],
     files: [
@@ -762,7 +762,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "signup-04",
-    description: "A signup page with form and image.",
+    description: "包含表单和图片的注册页。",
     type: "registry:block",
     registryDependencies: ["button", "card", "input", "label", "field"],
     files: [
@@ -780,7 +780,7 @@ export const blocks: Registry["items"] = [
   },
   {
     name: "signup-05",
-    description: "A simple signup form with social providers.",
+    description: "带社交登录提供商的简洁注册表单。",
     type: "registry:block",
     registryDependencies: ["button", "input", "label"],
     files: [

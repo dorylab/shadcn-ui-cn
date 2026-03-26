@@ -28,7 +28,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
             ) : (
               <IconCopy className="size-4" />
             )}
-            Copy page
+            复制页面
           </button>
         </li>
         <li>
@@ -46,7 +46,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            View as Markdown
+            以 Markdown 查看
           </a>
         </li>
         <li>
@@ -64,7 +64,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
             >
               <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z" />
             </svg>
-            Open in v0
+            在 v0 中打开
           </a>
         </li>
         <li>
@@ -84,7 +84,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            Open in ChatGPT
+            在 ChatGPT 中打开
           </a>
         </li>
         <li>
@@ -104,7 +104,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            Open in Claude
+            在 Claude 中打开
           </a>
         </li>
         <li>
@@ -170,7 +170,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 strokeLinejoin="round"
               />
             </svg>
-            Open in Scira
+            在 Scira 中打开
           </a>
         </li>
       </ul>
