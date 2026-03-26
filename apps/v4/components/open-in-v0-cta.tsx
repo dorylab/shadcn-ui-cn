@@ -11,26 +11,26 @@ export function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
       )}
     >
       <div className="text-base leading-tight font-semibold text-balance group-hover:underline">
-        Deploy your shadcn/ui app on Vercel
+        用 Dory 探索你的数据
       </div>
       <div className="text-muted-foreground">
-        Trusted by OpenAI, Sonos, Adobe, and more.
+        AI 驱动的 SQL 工作台，连接 Postgres / MySQL 等数据库，快速查询与分析数据。
       </div>
       <div className="text-muted-foreground">
-        Vercel provides tools and infrastructure to deploy apps and features at
-        scale.
+        用 AI 快速得到答案，开源且免费。
       </div>
       <Button variant="outline" size="sm" className="mt-2 w-fit">
-        Deploy Now
+        立即打开
       </Button>
       <a
-        href="https://vercel.com/new?utm_source=shadcn_site&utm_medium=web&utm_campaign=docs_cta_deploy_now_callout"
+        href="https://github.com/dorylab/dory"
         target="_blank"
         rel="noreferrer"
         className="absolute inset-0"
       >
-        <span className="sr-only">Deploy to Vercel</span>
+        <span className="sr-only">用 Dory 探索你的数据</span>
       </a>
     </div>
   )
 }
+
