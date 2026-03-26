@@ -132,8 +132,7 @@ description: 如何在 Tailwind v4 和 React 19 中使用 shadcn/ui。
 ## 升级你的项目
 
 <Callout className="mt-6 mb-6 border-blue-600 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 [&_code]:bg-blue-100 dark:[&_code]:bg-blue-900">
-  **重要：** 在升级之前，请阅读 [Tailwind v4 Compatibility
-  Docs](https://tailwindcss.com/docs/compatibility)，并确认你的项目已经准备好升级。Tailwind v4 使用前沿的浏览器特性，专为现代浏览器设计。
+  **重要：** 在升级之前，请阅读 [Tailwind v4 兼容性文档](https://tailwindcss.com/docs/compatibility)，并确认你的项目已经准备好升级。Tailwind v4 使用前沿的浏览器特性，专为现代浏览器设计。
 </Callout>
 
 使用 `shadcn/ui` 的一个主要优势是，最终得到的代码和你自己手写的一模一样，没有隐藏的抽象层。
@@ -200,12 +199,12 @@ codemod 会把你的 CSS 变量作为引用迁移到 `@theme` 指令下。
 ```diff
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "桌面端",
 -    color: "hsl(var(--chart-1))",
 +    color: "var(--chart-1)",
   },
   mobile: {
-    label: "Mobile",
+    label: "移动端",
 -   color: "hsl(var(--chart-2))",
 +   color: "var(--chart-2)",
   },
