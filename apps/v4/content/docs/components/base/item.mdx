@@ -1,21 +1,21 @@
 ---
 title: Item
-description: A versatile component for displaying content with media, title, description, and actions.
+description: 一个用于展示媒体、标题、描述和操作的多功能组件。
 base: base
 component: true
 ---
 
 <ComponentPreview styleName="base-nova" name="item-demo" />
 
-The `Item` component is a straightforward flex container that can house nearly any type of content. Use it to display a title, description, and actions. Group it with the `ItemGroup` component to create a list of items.
+`Item` 组件是一个简单的 flex 容器，可以容纳几乎任何类型的内容。可用来显示标题、描述和操作。将它与 `ItemGroup` 组件组合，可以创建项目列表。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -29,7 +29,7 @@ npx shadcn@latest add item
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="item"
@@ -37,7 +37,7 @@ npx shadcn@latest add item
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -45,7 +45,7 @@ npx shadcn@latest add item
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -73,15 +73,15 @@ import {
 </Item>
 ```
 
-## Item vs Field
+## Item 与 Field
 
-Use `Field` if you need to display a form input such as a checkbox, input, radio, or select.
+如果你需要显示复选框、输入框、单选按钮或选择框等表单输入，请使用 `Field`。
 
-If you only need to display content such as a title, description, and actions, use `Item`.
+如果你只需要显示标题、描述和操作等内容，请使用 `Item`。
 
-## Variant
+## 变体
 
-Use the `variant` prop to change the visual style of the item.
+使用 `variant` 属性可以改变项目的视觉样式。
 
 <ComponentPreview
   styleName="base-nova"
@@ -89,9 +89,9 @@ Use the `variant` prop to change the visual style of the item.
   previewClassName="h-96"
 />
 
-## Size
+## 尺寸
 
-Use the `size` prop to change the size of the item. Available sizes are `default`, `sm`, and `xs`.
+使用 `size` 属性可以改变项目大小。可选尺寸为 `default`、`sm` 和 `xs`。
 
 <ComponentPreview
   styleName="base-nova"
@@ -99,29 +99,29 @@ Use the `size` prop to change the size of the item. Available sizes are `default
   previewClassName="h-96"
 />
 
-## Examples
+## 示例
 
-### Icon
+### 图标
 
-Use `ItemMedia` with `variant="icon"` to display an icon.
+使用 `variant="icon"` 的 `ItemMedia` 可以显示图标。
 
 <ComponentPreview styleName="base-nova" name="item-icon" />
 
-### Avatar
+### 头像
 
-You can use `ItemMedia` with `variant="avatar"` to display an avatar.
+你可以使用 `variant="avatar"` 的 `ItemMedia` 来显示头像。
 
 <ComponentPreview styleName="base-nova" name="item-avatar" />
 
-### Image
+### 图片
 
-Use `ItemMedia` with `variant="image"` to display an image.
+使用 `variant="image"` 的 `ItemMedia` 可以显示图片。
 
 <ComponentPreview styleName="base-nova" name="item-image" />
 
-### Group
+### 分组
 
-Use `ItemGroup` to group related items together.
+使用 `ItemGroup` 可以将相关项目分组。
 
 <ComponentPreview
   styleName="base-nova"
@@ -129,9 +129,9 @@ Use `ItemGroup` to group related items together.
   previewClassName="h-96"
 />
 
-### Header
+### 标题栏
 
-Use `ItemHeader` to add a header above the item content.
+使用 `ItemHeader` 可在项目内容上方添加标题栏。
 
 <ComponentPreview
   styleName="base-nova"
@@ -139,9 +139,9 @@ Use `ItemHeader` to add a header above the item content.
   previewClassName="h-96"
 />
 
-### Link
+### 链接
 
-Use the `render` prop to render the item as a link. The hover and focus states will be applied to the anchor element.
+使用 `render` 属性可以将项目渲染为链接。悬停和聚焦状态会应用到 anchor 元素上。
 
 <ComponentPreview styleName="base-nova" name="item-link" />
 
@@ -151,27 +151,27 @@ Use the `render` prop to render the item as a link. The hover and focus states w
     <HomeIcon />
   </ItemMedia>
   <ItemContent>
-    <ItemTitle>Dashboard</ItemTitle>
-    <ItemDescription>Overview of your account and activity.</ItemDescription>
+    <ItemTitle>控制台</ItemTitle>
+    <ItemDescription>你的账户与活动概览。</ItemDescription>
   </ItemContent>
 </Item>
 ```
 
-### Dropdown
+### 下拉菜单
 
 <ComponentPreview styleName="base-nova" name="item-dropdown" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="item-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
 ### Item
 
-The main component for displaying content with media, title, description, and actions.
+用于展示媒体、标题、描述和操作的主组件。
 
 | Prop      | Type                                | Default     |
 | --------- | ----------------------------------- | ----------- |
@@ -181,7 +181,7 @@ The main component for displaying content with media, title, description, and ac
 
 ### ItemGroup
 
-A container that groups related items together with consistent styling.
+用于以一致样式将相关项目组合在一起的容器。
 
 ```tsx
 <ItemGroup>
@@ -192,7 +192,7 @@ A container that groups related items together with consistent styling.
 
 ### ItemSeparator
 
-A separator between items in a group.
+用于分组中项目之间的分隔符。
 
 ```tsx
 <ItemGroup>
@@ -204,7 +204,7 @@ A separator between items in a group.
 
 ### ItemMedia
 
-Use `ItemMedia` to display media content such as icons, images, or avatars.
+使用 `ItemMedia` 可以显示图标、图片或头像等媒体内容。
 
 | Prop      | Type                             | Default     |
 | --------- | -------------------------------- | ----------- |
@@ -224,7 +224,7 @@ Use `ItemMedia` to display media content such as icons, images, or avatars.
 
 ### ItemContent
 
-Wraps the title and description of the item.
+用于包裹项目的标题和描述。
 
 ```tsx
 <ItemContent>
@@ -235,7 +235,7 @@ Wraps the title and description of the item.
 
 ### ItemTitle
 
-Displays the title of the item.
+用于显示项目标题。
 
 ```tsx
 <ItemTitle>Item Title</ItemTitle>
@@ -243,7 +243,7 @@ Displays the title of the item.
 
 ### ItemDescription
 
-Displays the description of the item.
+用于显示项目描述。
 
 ```tsx
 <ItemDescription>Item description</ItemDescription>
@@ -251,7 +251,7 @@ Displays the description of the item.
 
 ### ItemActions
 
-Container for action buttons or other interactive elements.
+用于放置操作按钮或其他交互元素的容器。
 
 ```tsx
 <ItemActions>

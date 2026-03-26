@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Displays a callout for user attention.
+description: 显示一个用于吸引用户注意的提示块。
 base: base
 component: true
 ---
@@ -11,13 +11,13 @@ component: true
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,11 +31,11 @@ npx shadcn@latest add alert
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource name="alert" title="components/ui/alert.tsx" />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add alert
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -57,9 +57,9 @@ import {
 ```tsx showLineNumbers
 <Alert>
   <InfoIcon />
-  <AlertTitle>Heads up!</AlertTitle>
+  <AlertTitle>注意！</AlertTitle>
   <AlertDescription>
-    You can add components and dependencies to your app using the cli.
+    你可以使用 CLI 向应用中添加组件和依赖。
   </AlertDescription>
   <AlertAction>
     <Button variant="outline">Enable</Button>
@@ -67,11 +67,11 @@ import {
 </Alert>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A basic alert with an icon, title and description.
+一个带图标、标题和描述的基础提示。
 
 <ComponentPreview
   styleName="base-nova"
@@ -79,9 +79,9 @@ A basic alert with an icon, title and description.
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### Destructive
+### 危险
 
-Use `variant="destructive"` to create a destructive alert.
+使用 `variant="destructive"` 创建危险提示。
 
 <ComponentPreview
   styleName="base-nova"
@@ -89,9 +89,9 @@ Use `variant="destructive"` to create a destructive alert.
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### Action
+### 操作
 
-Use `AlertAction` to add a button or other action element to the alert.
+使用 `AlertAction` 为提示添加按钮或其他操作元素。
 
 <ComponentPreview
   styleName="base-nova"
@@ -99,9 +99,9 @@ Use `AlertAction` to add a button or other action element to the alert.
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### Custom Colors
+### 自定义颜色
 
-You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert` component.
+你可以通过给 `Alert` 组件添加自定义类，例如 `bg-amber-50 dark:bg-amber-950`，来定制提示颜色。
 
 <ComponentPreview
   styleName="base-nova"
@@ -111,7 +111,7 @@ You can customize the alert colors by adding custom classes such as `bg-amber-50
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -120,11 +120,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-## API Reference
+## API 参考
 
 ### Alert
 
-The `Alert` component displays a callout for user attention.
+`Alert` 组件用于显示吸引用户注意的提示块。
 
 | Prop      | Type                         | Default     |
 | --------- | ---------------------------- | ----------- |
@@ -132,7 +132,7 @@ The `Alert` component displays a callout for user attention.
 
 ### AlertTitle
 
-The `AlertTitle` component displays the title of the alert.
+`AlertTitle` 组件用于显示提示的标题。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -140,7 +140,7 @@ The `AlertTitle` component displays the title of the alert.
 
 ### AlertDescription
 
-The `AlertDescription` component displays the description or content of the alert.
+`AlertDescription` 组件用于显示提示的描述或内容。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -148,7 +148,7 @@ The `AlertDescription` component displays the description or content of the aler
 
 ### AlertAction
 
-The `AlertAction` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.
+`AlertAction` 组件会显示一个操作元素（例如按钮），并绝对定位在提示框右上角。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |

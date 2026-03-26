@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Displays rich content in a portal, triggered by a button.
+description: 通过按钮触发，在 portal 中显示丰富内容。
 base: base
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="popover-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add popover
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="popover"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -68,43 +68,43 @@ import {
 ```tsx showLineNumbers
 <Popover>
   <PopoverTrigger render={<Button variant="outline" />}>
-    Open Popover
+    打开 Popover
   </PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Title</PopoverTitle>
-      <PopoverDescription>Description text here.</PopoverDescription>
+      <PopoverDescription>这里是描述文本。</PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
 </Popover>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A simple popover with a header, title, and description.
+一个带有头部、标题和描述的简单 popover。
 
 <ComponentPreview styleName="base-nova" name="popover-basic" />
 
-### Align
+### 对齐
 
-Use the `align` prop on `PopoverContent` to control the horizontal alignment.
+使用 `PopoverContent` 上的 `align` 属性控制水平对齐方式。
 
 <ComponentPreview styleName="base-nova" name="popover-alignments" />
 
-### With Form
+### 带表单
 
-A popover with form fields inside.
+一个内部包含表单字段的 popover。
 
 <ComponentPreview styleName="base-nova" name="popover-form" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="popover-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Popover](https://base-ui.com/react/components/popover#api-reference) documentation.
+更多信息请参见 [Base UI Popover](https://base-ui.com/react/components/popover#api-reference) 文档。

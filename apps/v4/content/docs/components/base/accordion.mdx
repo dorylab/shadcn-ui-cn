@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: A vertically stacked set of interactive headings that each reveal a section of content.
+description: 一组垂直排列的可交互标题，每个标题都会展开一段内容。
 base: base
 component: true
 links:
@@ -15,13 +15,13 @@ links:
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 
 <TabsContent value="cli">
@@ -36,13 +36,13 @@ npx shadcn@latest add accordion
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="accordion"
@@ -50,7 +50,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -58,7 +58,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -80,11 +80,11 @@ import {
 </Accordion>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A basic accordion that shows one item at a time. The first item is open by default.
+一个一次只显示一项的基础手风琴。第一项默认展开。
 
 <ComponentPreview
   styleName="base-nova"
@@ -93,9 +93,9 @@ A basic accordion that shows one item at a time. The first item is open by defau
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-### Multiple
+### 多选
 
-Use the `multiple` prop to allow multiple items to be open at the same time.
+使用 `multiple` 属性可以让多个项目同时展开。
 
 <ComponentPreview
   styleName="base-nova"
@@ -104,9 +104,9 @@ Use the `multiple` prop to allow multiple items to be open at the same time.
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[450px]"
 />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop on `AccordionItem` to disable individual items.
+在 `AccordionItem` 上使用 `disabled` 属性即可禁用单个项目。
 
 <ComponentPreview
   styleName="base-nova"
@@ -115,9 +115,9 @@ Use the `disabled` prop on `AccordionItem` to disable individual items.
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-### Borders
+### 边框
 
-Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.
+给 `Accordion` 添加 `border`，再给 `AccordionItem` 添加 `border-b last:border-b-0`，即可为项目添加边框。
 
 <ComponentPreview
   styleName="base-nova"
@@ -126,9 +126,9 @@ Add `border` to the `Accordion` and `border-b last:border-b-0` to the `Accordion
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-### Card
+### 卡片
 
-Wrap the `Accordion` in a `Card` component.
+将 `Accordion` 包裹在 `Card` 组件中。
 
 <ComponentPreview
   styleName="base-nova"
@@ -139,7 +139,7 @@ Wrap the `Accordion` in a `Card` component.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -148,6 +148,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   direction="rtl"
 />
 
-## API Reference
+## API 参考
 
-See the [Base UI](https://base-ui.com/react/components/accordion#api-reference) documentation for more information.
+更多信息请参见 [Base UI](https://base-ui.com/react/components/accordion#api-reference) 文档。

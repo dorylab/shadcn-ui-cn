@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: Accessible one-time password component with copy-paste functionality.
+description: 一个支持复制粘贴的一次性密码输入组件，且具有可访问性。
 base: base
 component: true
 links:
@@ -9,17 +9,17 @@ links:
 
 <ComponentPreview styleName="base-nova" name="input-otp-demo" />
 
-## About
+## 关于
 
-Input OTP is built on top of [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz).
+Input OTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 构建，作者是 [@guilherme_rodz](https://twitter.com/guilherme_rodz)。
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,13 +33,13 @@ npx shadcn@latest add input-otp
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install input-otp
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="input-otp"
@@ -47,7 +47,7 @@ npm install input-otp
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -55,7 +55,7 @@ npm install input-otp
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -82,9 +82,9 @@ import {
 </InputOTP>
 ```
 
-## Pattern
+## 模式
 
-Use the `pattern` prop to define a custom pattern for the OTP input.
+使用 `pattern` 属性可以为 OTP 输入框定义自定义模式。
 
 ```tsx showLineNumbers {1,5}
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
@@ -96,45 +96,45 @@ import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
 <ComponentPreview styleName="base-nova" name="input-otp-pattern" />
 
-## Examples
+## 示例
 
-### Separator
+### 分隔符
 
-Use the `<InputOTPSeparator />` component to add a separator between input groups.
+使用 `<InputOTPSeparator />` 组件可在输入组之间添加分隔符。
 
 <ComponentPreview styleName="base-nova" name="input-otp-separator" />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to disable the input.
+使用 `disabled` 属性可以禁用输入框。
 
 <ComponentPreview styleName="base-nova" name="input-otp-disabled" />
 
-### Controlled
+### 受控
 
-Use the `value` and `onChange` props to control the input value.
+使用 `value` 和 `onChange` 属性来控制输入值。
 
 <ComponentPreview styleName="base-nova" name="input-otp-controlled" />
 
-### Invalid
+### 无效
 
-Use `aria-invalid` on the slots to show an error state.
+在槽位上使用 `aria-invalid` 可以显示错误状态。
 
 <ComponentPreview styleName="base-nova" name="input-otp-invalid" />
 
-### Four Digits
+### 四位数字
 
-A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` prop.
+这是 PIN 码的常见模式。它使用 `pattern={REGEXP_ONLY_DIGITS}` 属性。
 
 <ComponentPreview styleName="base-nova" name="input-otp-four-digits" />
 
-### Alphanumeric
+### 字母数字
 
-Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
+使用 `REGEXP_ONLY_DIGITS_AND_CHARS` 可同时接受字母和数字。
 
 <ComponentPreview styleName="base-nova" name="input-otp-alphanumeric" />
 
-### Form
+### 表单
 
 <ComponentPreview
   styleName="base-nova"
@@ -144,10 +144,10 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="input-otp-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [input-otp](https://input-otp.rodz.dev) documentation for more information.
+更多信息请参见 [input-otp](https://input-otp.rodz.dev) 文档。

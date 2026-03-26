@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: An input where the user selects a value from within a given range.
+description: 一个用于从给定范围内选择数值的输入控件。
 base: base
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="slider-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add slider
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="slider"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Slider } from "@/components/ui/slider"
@@ -62,42 +62,42 @@ import { Slider } from "@/components/ui/slider"
 <Slider defaultValue={[33]} max={100} step={1} />
 ```
 
-## Examples
+## 示例
 
-### Range
+### 范围
 
-Use an array with two values for a range slider.
+使用包含两个值的数组即可创建范围滑块。
 
 <ComponentPreview styleName="base-nova" name="slider-range" />
 
-### Multiple Thumbs
+### 多个滑块点
 
-Use an array with multiple values for multiple thumbs.
+使用包含多个值的数组即可创建多个滑块点。
 
 <ComponentPreview styleName="base-nova" name="slider-multiple" />
 
-### Vertical
+### 垂直
 
-Use `orientation="vertical"` for a vertical slider.
+使用 `orientation="vertical"` 可创建垂直滑块。
 
 <ComponentPreview styleName="base-nova" name="slider-vertical" />
 
-### Controlled
+### 受控
 
 <ComponentPreview styleName="base-nova" name="slider-controlled" />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to disable the slider.
+使用 `disabled` 属性可以禁用滑块。
 
 <ComponentPreview styleName="base-nova" name="slider-disabled" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="slider-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) documentation.
+请参见 [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) 文档。

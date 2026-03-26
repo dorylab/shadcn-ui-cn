@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: Add addons, buttons, and helper content to inputs.
+description: 为输入框添加附加内容、按钮和辅助内容。
 base: base
 component: true
 ---
@@ -13,13 +13,13 @@ import { IconInfoCircle } from "@tabler/icons-react"
   previewClassName="h-[26rem]"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -33,7 +33,7 @@ npx shadcn@latest add input-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="input-group"
@@ -41,7 +41,7 @@ npx shadcn@latest add input-group
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -49,7 +49,7 @@ npx shadcn@latest add input-group
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -64,26 +64,26 @@ import {
 
 ```tsx showLineNumbers
 <InputGroup>
-  <InputGroupInput placeholder="Search..." />
+  <InputGroupInput placeholder="搜索..." />
   <InputGroupAddon>
     <SearchIcon />
   </InputGroupAddon>
 </InputGroup>
 ```
 
-## Align
+## 对齐
 
-Use the `align` prop on `InputGroupAddon` to position the addon relative to the input.
+使用 `InputGroupAddon` 上的 `align` 属性可以相对于输入框定位附加内容。
 
 <Callout>
-  For proper focus management, `InputGroupAddon` should always be placed after
-  `InputGroupInput` or `InputGroupTextarea` in the DOM. Use the `align` prop to
-  visually position the addon.
+  为了正确管理焦点，`InputGroupAddon` 应始终在 DOM 中位于
+  `InputGroupInput` 或 `InputGroupTextarea` 之后。使用 `align` 属性
+  可以在视觉上定位附加内容。
 </Callout>
 
 ### inline-start
 
-Use `align="inline-start"` to position the addon at the start of the input. This is the default.
+使用 `align="inline-start"` 可将附加内容定位在输入框起始侧。这是默认值。
 
 <ComponentPreview
   styleName="base-nova"
@@ -93,7 +93,7 @@ Use `align="inline-start"` to position the addon at the start of the input. This
 
 ### inline-end
 
-Use `align="inline-end"` to position the addon at the end of the input.
+使用 `align="inline-end"` 可将附加内容定位在输入框末尾。
 
 <ComponentPreview
   styleName="base-nova"
@@ -103,7 +103,7 @@ Use `align="inline-end"` to position the addon at the end of the input.
 
 ### block-start
 
-Use `align="block-start"` to position the addon above the input.
+使用 `align="block-start"` 可将附加内容定位在输入框上方。
 
 <ComponentPreview
   styleName="base-nova"
@@ -113,7 +113,7 @@ Use `align="block-start"` to position the addon above the input.
 
 ### block-end
 
-Use `align="block-end"` to position the addon below the input.
+使用 `align="block-end"` 可将附加内容定位在输入框下方。
 
 <ComponentPreview
   styleName="base-nova"
@@ -121,9 +121,9 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-[26rem]"
 />
 
-## Examples
+## 示例
 
-### Icon
+### 图标
 
 <ComponentPreview
   styleName="base-nova"
@@ -131,7 +131,7 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-80"
 />
 
-### Text
+### 文本
 
 <ComponentPreview
   styleName="base-nova"
@@ -139,7 +139,7 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-80"
 />
 
-### Button
+### 按钮
 
 <ComponentPreview
   styleName="base-nova"
@@ -155,7 +155,7 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-40"
 />
 
-### Dropdown
+### 下拉菜单
 
 <ComponentPreview
   styleName="base-nova"
@@ -163,7 +163,7 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-56"
 />
 
-### Spinner
+### 加载指示器
 
 <ComponentPreview
   styleName="base-nova"
@@ -171,7 +171,7 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-80"
 />
 
-### Textarea
+### 文本域
 
 <ComponentPreview
   styleName="base-nova"
@@ -179,11 +179,11 @@ Use `align="block-end"` to position the addon below the input.
   previewClassName="h-96"
 />
 
-### Custom Input
+### 自定义输入
 
-Add the `data-slot="input-group-control"` attribute to your custom input for automatic focus state handling.
+为你的自定义输入添加 `data-slot="input-group-control"` 属性，即可自动处理焦点状态。
 
-Here's an example of a custom resizable textarea from a third-party library.
+下面是一个来自第三方库的可调整大小文本域示例。
 
 <ComponentPreview
   styleName="base-nova"
@@ -193,7 +193,7 @@ Here's an example of a custom resizable textarea from a third-party library.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -202,11 +202,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-[30rem]"
 />
 
-## API Reference
+## API 参考
 
 ### InputGroup
 
-The main component that wraps inputs and addons.
+用于包裹输入框和附加内容的主组件。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -221,11 +221,11 @@ The main component that wraps inputs and addons.
 
 ### InputGroupAddon
 
-Displays icons, text, buttons, or other content alongside inputs.
+在输入框旁显示图标、文本、按钮或其他内容。
 
 <Callout icon={<IconInfoCircle />} title="Focus Navigation">
-  For proper focus navigation, the `InputGroupAddon` component should be placed
-  after the input. Set the `align` prop to position the addon.
+  为了正确进行焦点导航，`InputGroupAddon` 组件应放在输入框之后。
+  通过 `align` 属性来定位附加内容。
 </Callout>
 
 | Prop        | Type                                                             | Default          |
@@ -252,7 +252,7 @@ The `InputGroupAddon` component can have multiple `InputGroupButton` components 
 
 ### InputGroupButton
 
-Displays buttons within input groups.
+在输入组中显示按钮。
 
 | Prop        | Type                                                                          | Default   |
 | ----------- | ----------------------------------------------------------------------------- | --------- |

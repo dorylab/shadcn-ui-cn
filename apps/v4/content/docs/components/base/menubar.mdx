@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+description: 桌面应用中常见的持久菜单，可快速访问一组固定命令。
 base: base
 component: true
 links:
@@ -10,13 +10,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="menubar-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -30,13 +30,13 @@ npx shadcn@latest add menubar
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="menubar"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -70,54 +70,54 @@ import {
 ```tsx showLineNumbers
 <Menubar>
   <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarTrigger>文件</MenubarTrigger>
     <MenubarContent>
       <MenubarGroup>
         <MenubarItem>
-          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+          新建标签页 <MenubarShortcut>⌘T</MenubarShortcut>
         </MenubarItem>
-        <MenubarItem>New Window</MenubarItem>
+        <MenubarItem>新建窗口</MenubarItem>
       </MenubarGroup>
       <MenubarSeparator />
       <MenubarGroup>
-        <MenubarItem>Share</MenubarItem>
-        <MenubarItem>Print</MenubarItem>
+        <MenubarItem>分享</MenubarItem>
+        <MenubarItem>打印</MenubarItem>
       </MenubarGroup>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>
 ```
 
-## Examples
+## 示例
 
-### Checkbox
+### 复选项
 
-Use `MenubarCheckboxItem` for toggleable options.
+使用 `MenubarCheckboxItem` 可创建可切换的选项。
 
 <ComponentPreview styleName="base-nova" name="menubar-checkbox" />
 
-### Radio
+### 单选
 
-Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
+使用 `MenubarRadioGroup` 和 `MenubarRadioItem` 可创建单选项。
 
 <ComponentPreview styleName="base-nova" name="menubar-radio" />
 
-### Submenu
+### 子菜单
 
-Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
+使用 `MenubarSub`、`MenubarSubTrigger` 和 `MenubarSubContent` 可创建嵌套菜单。
 
 <ComponentPreview styleName="base-nova" name="menubar-submenu" />
 
-### With Icons
+### 带图标
 
 <ComponentPreview styleName="base-nova" name="menubar-icons" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="menubar-rtl" direction="rtl" />
 
-## API Reference
+## API 参考
 
-See the [Base UI Menubar](https://base-ui.com/react/components/menubar#api-reference) documentation.
+请参见 [Base UI Menubar](https://base-ui.com/react/components/menubar#api-reference) 文档。

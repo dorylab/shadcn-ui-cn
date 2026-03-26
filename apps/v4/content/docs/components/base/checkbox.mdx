@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: A control that allows the user to toggle between checked and not checked.
+description: 一个允许用户在选中和未选中之间切换的控件。
 base: base
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   previewClassName="h-80"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -34,13 +34,13 @@ npx shadcn@latest add checkbox
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="checkbox"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
@@ -66,10 +66,10 @@ import { Checkbox } from "@/components/ui/checkbox"
 <Checkbox />
 ```
 
-## Checked State
+## 选中状态
 
-Use `defaultChecked` for uncontrolled checkboxes, or `checked` and
-`onCheckedChange` to control the state.
+对于非受控复选框，使用 `defaultChecked`；或者使用 `checked` 和
+`onCheckedChange` 来控制状态。
 
 ```tsx showLineNumbers
 import * as React from "react"
@@ -81,40 +81,40 @@ export function Example() {
 }
 ```
 
-## Invalid State
+## 无效状态
 
-Set `aria-invalid` on the checkbox and `data-invalid` on the field wrapper to
-show the invalid styles.
+在复选框上设置 `aria-invalid`，并在字段包装器上设置 `data-invalid`，
+即可显示无效样式。
 
 <ComponentPreview styleName="base-nova" name="checkbox-invalid" />
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-Pair the checkbox with `Field` and `FieldLabel` for proper layout and labeling.
+将复选框与 `Field` 和 `FieldLabel` 搭配使用，可以获得正确的布局和标签。
 
 <ComponentPreview styleName="base-nova" name="checkbox-basic" />
 
-### Description
+### 描述
 
-Use `FieldContent` and `FieldDescription` for helper text.
+使用 `FieldContent` 和 `FieldDescription` 来显示辅助文本。
 
 <ComponentPreview styleName="base-nova" name="checkbox-description" />
 
-### Disabled
+### 禁用
 
-Use the `disabled` prop to prevent interaction and add the `data-disabled` attribute to the `<Field>` component for disabled styles.
+使用 `disabled` 属性可以阻止交互，并给 `<Field>` 组件添加 `data-disabled` 属性以应用禁用样式。
 
 <ComponentPreview styleName="base-nova" name="checkbox-disabled" />
 
-### Group
+### 分组
 
-Use multiple fields to create a checkbox list.
+使用多个字段可以创建复选框列表。
 
 <ComponentPreview styleName="base-nova" name="checkbox-group" />
 
-### Table
+### 表格
 
 <ComponentPreview
   styleName="base-nova"
@@ -124,7 +124,7 @@ Use multiple fields to create a checkbox list.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -133,6 +133,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-80"
 />
 
-## API Reference
+## API 参考
 
-See the [Base UI](https://base-ui.com/react/components/checkbox#api-reference) documentation for more information.
+更多信息请参见 [Base UI](https://base-ui.com/react/components/checkbox#api-reference) 文档。

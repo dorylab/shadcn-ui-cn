@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: An image element with a fallback for representing the user.
+description: 一个带有回退内容的图片元素，用于表示用户。
 base: base
 component: true
 links:
@@ -14,13 +14,13 @@ links:
   previewClassName="h-72"
 />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -34,13 +34,13 @@ npx shadcn@latest add avatar
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="avatar"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -69,21 +69,21 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 </Avatar>
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
-A basic avatar component with an image and a fallback.
+一个带有图片和回退内容的基础头像组件。
 
 <ComponentPreview styleName="base-nova" name="avatar-basic" />
 
-### Badge
+### 徽标
 
-Use the `AvatarBadge` component to add a badge to the avatar. The badge is positioned at the bottom right of the avatar.
+使用 `AvatarBadge` 组件可以为头像添加徽标。徽标会显示在头像右下角。
 
 <ComponentPreview styleName="base-nova" name="avatar-badge" />
 
-Use the `className` prop to add custom styles to the badge such as custom colors, sizes, etc.
+使用 `className` 属性可以为徽标添加自定义样式，例如自定义颜色、尺寸等。
 
 ```tsx showLineNumbers
 <Avatar>
@@ -93,45 +93,45 @@ Use the `className` prop to add custom styles to the badge such as custom colors
 </Avatar>
 ```
 
-### Badge with Icon
+### 带图标的徽标
 
-You can also use an icon inside `<AvatarBadge>`.
+你也可以在 `<AvatarBadge>` 中使用图标。
 
 <ComponentPreview styleName="base-nova" name="avatar-badge-icon" />
 
-### Avatar Group
+### 头像组
 
-Use the `AvatarGroup` component to add a group of avatars.
+使用 `AvatarGroup` 组件添加一个头像组。
 
 <ComponentPreview styleName="base-nova" name="avatar-group" />
 
-### Avatar Group Count
+### 头像组计数
 
-Use `<AvatarGroupCount>` to add a count to the group.
+使用 `<AvatarGroupCount>` 为头像组添加数量显示。
 
 <ComponentPreview styleName="base-nova" name="avatar-group-count" />
 
-### Avatar Group with Icon
+### 带图标的头像组计数
 
-You can also use an icon inside `<AvatarGroupCount>`.
+你也可以在 `<AvatarGroupCount>` 中使用图标。
 
 <ComponentPreview styleName="base-nova" name="avatar-group-count-icon" />
 
-### Sizes
+### 尺寸
 
-Use the `size` prop to change the size of the avatar.
+使用 `size` 属性可以改变头像大小。
 
 <ComponentPreview styleName="base-nova" name="avatar-size" />
 
-### Dropdown
+### 下拉菜单
 
-You can use the `Avatar` component as a trigger for a dropdown menu.
+你可以将 `Avatar` 组件用作下拉菜单的触发器。
 
 <ComponentPreview styleName="base-nova" name="avatar-dropdown" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -140,11 +140,11 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-72"
 />
 
-## API Reference
+## API 参考
 
 ### Avatar
 
-The `Avatar` component is the root component that wraps the avatar image and fallback.
+`Avatar` 组件是根组件，用于包裹头像图片和回退内容。
 
 | Prop        | Type                        | Default     |
 | ----------- | --------------------------- | ----------- |
@@ -153,7 +153,7 @@ The `Avatar` component is the root component that wraps the avatar image and fal
 
 ### AvatarImage
 
-The `AvatarImage` component displays the avatar image. It accepts all Base UI Avatar Image props.
+`AvatarImage` 组件用于显示头像图片。它接受 Base UI Avatar Image 的所有属性。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -163,7 +163,7 @@ The `AvatarImage` component displays the avatar image. It accepts all Base UI Av
 
 ### AvatarFallback
 
-The `AvatarFallback` component displays a fallback when the image fails to load. It accepts all Base UI Avatar Fallback props.
+`AvatarFallback` 组件会在图片加载失败时显示回退内容。它接受 Base UI Avatar Fallback 的所有属性。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -171,7 +171,7 @@ The `AvatarFallback` component displays a fallback when the image fails to load.
 
 ### AvatarBadge
 
-The `AvatarBadge` component displays a badge indicator on the avatar, typically positioned at the bottom right.
+`AvatarBadge` 组件会在头像上显示徽标指示器，通常位于右下角。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -179,7 +179,7 @@ The `AvatarBadge` component displays a badge indicator on the avatar, typically 
 
 ### AvatarGroup
 
-The `AvatarGroup` component displays a group of avatars with overlapping styling.
+`AvatarGroup` 组件用于显示带有重叠样式的头像组。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
@@ -187,10 +187,10 @@ The `AvatarGroup` component displays a group of avatars with overlapping styling
 
 ### AvatarGroupCount
 
-The `AvatarGroupCount` component displays a count indicator in an avatar group, typically showing the number of additional avatars.
+`AvatarGroupCount` 组件会在头像组中显示数量指示器，通常表示额外头像的数量。
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
 | `className` | `string` | -       |
 
-For more information about Base UI Avatar props, see the [Base UI documentation](https://base-ui.com/react/components/avatar#api-reference).
+有关 Base UI Avatar 属性的更多信息，请参见 [Base UI 文档](https://base-ui.com/react/components/avatar#api-reference)。

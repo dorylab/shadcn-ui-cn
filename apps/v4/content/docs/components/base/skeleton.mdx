@@ -1,19 +1,19 @@
 ---
 title: Skeleton
-description: Use to show a placeholder while content is loading.
+description: 用于在内容加载时显示占位符。
 base: base
 component: true
 ---
 
 <ComponentPreview styleName="base-nova" name="skeleton-demo" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -27,7 +27,7 @@ npx shadcn@latest add skeleton
 
 <Steps className="mb-0 pt-2">
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="skeleton"
@@ -35,7 +35,7 @@ npx shadcn@latest add skeleton
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -43,23 +43,23 @@ npx shadcn@latest add skeleton
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
 ```
 
 ```tsx
-<Skeleton className="h-[20px] w-[100px] rounded-full" />
+<Skeleton className="h-5 w-24 rounded-full" />
 ```
 
-## Examples
+## 示例
 
-### Avatar
+### 头像
 
 <ComponentPreview styleName="base-nova" name="skeleton-avatar" />
 
-### Card
+### 卡片
 
 <ComponentPreview
   styleName="base-nova"
@@ -67,20 +67,20 @@ import { Skeleton } from "@/components/ui/skeleton"
   previewClassName="h-80"
 />
 
-### Text
+### 文本
 
 <ComponentPreview styleName="base-nova" name="skeleton-text" />
 
-### Form
+### 表单
 
 <ComponentPreview styleName="base-nova" name="skeleton-form" />
 
-### Table
+### 表格
 
 <ComponentPreview styleName="base-nova" name="skeleton-table" />
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="skeleton-rtl" direction="rtl" />

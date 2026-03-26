@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: An interactive component which expands/collapses a panel.
+description: 一个可展开和折叠面板的交互式组件。
 base: base
 component: true
 featured: true
@@ -11,13 +11,13 @@ links:
 
 <ComponentPreview styleName="base-nova" name="collapsible-demo" align="start" />
 
-## Installation
+## 安装
 
 <CodeTabs>
 
 <TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
 </TabsList>
 <TabsContent value="cli">
 
@@ -31,13 +31,13 @@ npx shadcn@latest add collapsible
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the following dependencies:</Step>
+<Step>安装以下依赖：</Step>
 
 ```bash
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>将以下代码复制并粘贴到你的项目中。</Step>
 
 <ComponentSource
   name="collapsible"
@@ -45,7 +45,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>更新 import 路径以匹配你的项目结构。</Step>
 
 </Steps>
 
@@ -53,7 +53,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## Usage
+## 用法
 
 ```tsx showLineNumbers
 import {
@@ -65,17 +65,16 @@ import {
 
 ```tsx showLineNumbers
 <Collapsible>
-  <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+  <CollapsibleTrigger>我可以在项目中使用它吗？</CollapsibleTrigger>
   <CollapsibleContent>
-    Yes. Free to use for personal and commercial projects. No attribution
-    required.
+    可以。可免费用于个人和商业项目，无需署名。
   </CollapsibleContent>
 </Collapsible>
 ```
 
-## Controlled State
+## 受控状态
 
-Use the `open` and `onOpenChange` props to control the state.
+使用 `open` 和 `onOpenChange` 属性来控制状态。
 
 ```tsx showLineNumbers
 import * as React from "react"
@@ -92,9 +91,9 @@ export function Example() {
 }
 ```
 
-## Examples
+## 示例
 
-### Basic
+### 基础
 
 <ComponentPreview
   styleName="base-nova"
@@ -102,15 +101,15 @@ export function Example() {
   align="start"
 />
 
-### Settings Panel
+### 设置面板
 
-Use a trigger button to reveal additional settings.
+使用触发按钮显示更多设置。
 
 <ComponentPreview styleName="base-nova" name="collapsible-settings" />
 
-### File Tree
+### 文件树
 
-Use nested collapsibles to build a file tree.
+使用嵌套的 collapsible 构建文件树。
 
 <ComponentPreview
   styleName="base-nova"
@@ -120,7 +119,7 @@ Use nested collapsibles to build a file tree.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -129,6 +128,6 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   align="start"
 />
 
-## API Reference
+## API 参考
 
-See the [Base UI](https://base-ui.com/react/components/collapsible#api-reference) documentation for more information.
+更多信息请参见 [Base UI](https://base-ui.com/react/components/collapsible#api-reference) 文档。
