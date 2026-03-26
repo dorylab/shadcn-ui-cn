@@ -48,7 +48,7 @@ export function ChartRevenue() {
   return (
     <Card>
       <CardHeader>
-        <CardDescription>January - June 2024</CardDescription>
+        <CardDescription>2024 年 1 月 - 6 月</CardDescription>
         <CardTitle className="text-3xl font-bold tracking-tight">
           $45,231.89
         </CardTitle>
@@ -99,10 +99,10 @@ export function ChartRevenue() {
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+          本月上升 5.2% <TrendingUp className="h-4 w-4" />
         </div>
         <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
+          显示过去 6 个月的总访客数
         </div>
       </CardFooter>
     </Card>

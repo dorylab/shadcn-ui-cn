@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils"
 
 export type Language = "en" | "ar" | "he"
+export type Language = "en" | "ar" | "he" | "zh"
 
 export type Direction = "ltr" | "rtl"
 
@@ -31,6 +32,7 @@ export const languageOptions = [
   { value: "en", label: "English" },
   { value: "ar", label: "Arabic (العربية)" },
   { value: "he", label: "Hebrew (עברית)" },
+  { value: "zh", label: "中文" },
 ] as const
 
 type LanguageContextType = {
@@ -87,7 +89,7 @@ export function LanguageSelector({
   value,
   onValueChange,
   className,
-  languages = ["en", "ar", "he"],
+  languages = ["en", "ar", "he", "zh"],
 }: LanguageSelectorProps & {
   className?: string
   languages?: Language[]

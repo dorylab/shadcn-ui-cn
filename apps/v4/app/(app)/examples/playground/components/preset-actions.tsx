@@ -48,47 +48,44 @@ export function PresetActions() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => setIsOpen(true)}>
-            Content filter preferences
+            内容过滤偏好
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onSelect={() => setShowDeleteDialog(true)}
             className="text-red-600"
           >
-            Delete preset
+            删除预设
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <Dialog open={open} onOpenChange={setIsOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Content filter preferences</DialogTitle>
+            <DialogTitle>内容过滤偏好</DialogTitle>
             <DialogDescription>
-              The content filter flags text that may violate our content policy.
-              It&apos;s powered by our moderation endpoint which is free to use
-              to moderate your OpenAI API traffic. Learn more.
+              内容过滤会标记可能违反内容政策的文本。它由我们的审核接口提供支持，可免费用于审核你的 OpenAI API 流量。了解更多。
             </DialogDescription>
           </DialogHeader>
           <div className="py-6">
             <h4 className="text-sm text-muted-foreground">
-              Playground Warnings
+              游乐场警告
             </h4>
             <div className="flex items-start justify-between gap-4 pt-3">
               <Switch name="show" id="show" defaultChecked={true} />
               <Label className="grid gap-1 font-normal" htmlFor="show">
                 <span className="font-semibold">
-                  Show a warning when content is flagged
+                  内容被标记时显示警告
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  A warning will be shown when sexual, hateful, violent or
-                  self-harm content is detected.
+                  当检测到色情、仇恨、暴力或自残内容时，会显示警告。
                 </span>
               </Label>
             </div>
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="secondary">Close</Button>
+              <Button variant="secondary">关闭</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>
@@ -96,22 +93,21 @@ export function PresetActions() {
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>你确定吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This preset will no longer be
-              accessible by you or others you&apos;ve shared it with.
+              此操作无法撤销。这个预设将不再能被你或你分享过的人访问。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button
               variant="destructive"
               onClick={() => {
                 setShowDeleteDialog(false)
-                toast.success("This preset has been deleted.")
+                toast.success("预设已删除。")
               }}
             >
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -10,8 +10,8 @@ import { UserNav } from "./components/user-nav"
 import { taskSchema } from "./data/schema"
 
 export const metadata: Metadata = {
-  title: "Tasks",
-  description: "A task and issue tracker build using Tanstack Table.",
+  title: "任务",
+  description: "使用 TanStack Table 构建的任务与问题跟踪器。",
 }
 
 // Simulate a database read for tasks.
@@ -50,10 +50,10 @@ export default async function TaskPage() {
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Welcome back!
+              欢迎回来！
             </h2>
             <p className="text-muted-foreground">
-              Here&apos;s a list of your tasks for this month.
+              这是你本月任务的列表。
             </p>
           </div>
           <div className="flex items-center gap-2">

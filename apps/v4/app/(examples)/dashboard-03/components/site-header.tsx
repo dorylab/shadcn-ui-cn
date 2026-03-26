@@ -48,7 +48,7 @@ export function SiteHeader() {
           className="gap-2.5 has-[>svg]:px-2"
         >
           <SidebarIcon />
-          <span className="truncate font-medium">Acme Inc</span>
+          <span className="truncate font-medium">Acme 公司</span>
         </Button>
         <Separator
           orientation="vertical"
@@ -58,7 +58,7 @@ export function SiteHeader() {
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="/" className="capitalize">
-                Home
+                首页
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />

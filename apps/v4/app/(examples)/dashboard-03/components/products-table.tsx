@@ -63,9 +63,9 @@ export function ProductsTable({
       <CardHeader className="flex flex-row items-center justify-between">
         <Tabs defaultValue="all">
           <TabsList className="w-full @3xl/page:w-fit">
-            <TabsTrigger value="all">All Products</TabsTrigger>
-            <TabsTrigger value="in-stock">In Stock</TabsTrigger>
-            <TabsTrigger value="low-stock">Low Stock</TabsTrigger>
+            <TabsTrigger value="all">全部商品</TabsTrigger>
+            <TabsTrigger value="in-stock">库存充足</TabsTrigger>
+            <TabsTrigger value="low-stock">库存不足</TabsTrigger>
             <TabsTrigger value="add-product" asChild>
               <button>
                 <PlusIcon />
@@ -76,20 +76,20 @@ export function ProductsTable({
         <div className="hidden items-center gap-2 **:data-[slot=button]:size-8 **:data-[slot=select-trigger]:h-8 @3xl/page:flex">
           <Select defaultValue="all">
             <SelectTrigger>
-              <span className="text-sm text-muted-foreground">Category:</span>
-              <SelectValue placeholder="Select a product" />
+              <span className="text-sm text-muted-foreground">类别：</span>
+              <SelectValue placeholder="选择商品" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All</SelectItem>
-              <SelectItem value="in-stock">In Stock</SelectItem>
-              <SelectItem value="low-stock">Low Stock</SelectItem>
-              <SelectItem value="archived">Archived</SelectItem>
+              <SelectItem value="all">全部</SelectItem>
+              <SelectItem value="in-stock">库存充足</SelectItem>
+              <SelectItem value="low-stock">库存不足</SelectItem>
+              <SelectItem value="archived">已归档</SelectItem>
             </SelectContent>
           </Select>
           <Select defaultValue="all">
             <SelectTrigger>
-              <span className="text-sm text-muted-foreground">Price:</span>
-              <SelectValue placeholder="Select a product" />
+              <span className="text-sm text-muted-foreground">价格：</span>
+              <SelectValue placeholder="选择商品" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">$100-$200</SelectItem>
@@ -100,14 +100,14 @@ export function ProductsTable({
           </Select>
           <Select defaultValue="all">
             <SelectTrigger>
-              <span className="text-sm text-muted-foreground">Status:</span>
-              <SelectValue placeholder="Select a product" />
+              <span className="text-sm text-muted-foreground">状态：</span>
+              <SelectValue placeholder="选择商品" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">In Stock</SelectItem>
-              <SelectItem value="in-stock">Low Stock</SelectItem>
-              <SelectItem value="low-stock">Archived</SelectItem>
-              <SelectItem value="archived">Archived</SelectItem>
+              <SelectItem value="all">库存充足</SelectItem>
+              <SelectItem value="in-stock">库存不足</SelectItem>
+              <SelectItem value="low-stock">已归档</SelectItem>
+              <SelectItem value="archived">已归档</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" size="icon">
@@ -125,11 +125,11 @@ export function ProductsTable({
               <TableHead className="w-12 px-4">
                 <Checkbox />
               </TableHead>
-              <TableHead>Product</TableHead>
-              <TableHead className="text-right">Price</TableHead>
-              <TableHead className="text-right">Stock</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Date Added</TableHead>
+              <TableHead>商品</TableHead>
+              <TableHead className="text-right">价格</TableHead>
+              <TableHead className="text-right">库存</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead>添加日期</TableHead>
               <TableHead />
             </TableRow>
           </TableHeader>
@@ -157,7 +157,7 @@ export function ProductsTable({
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  {new Date(product.dateAdded).toLocaleDateString("en-US", {
+                  {new Date(product.dateAdded).toLocaleDateString("zh-CN", {
                     month: "long",
                     day: "numeric",
                     year: "numeric",
@@ -171,9 +171,9 @@ export function ProductsTable({
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuItem>编辑</DropdownMenuItem>
                       <DropdownMenuItem variant="destructive">
-                        Delete
+                        删除
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -184,8 +184,8 @@ export function ProductsTable({
         </Table>
       </CardContent>
       <CardFooter className="flex flex-col items-center justify-between border-t pt-6 @3xl/page:flex-row">
-        <div className="hidden text-sm text-muted-foreground @3xl/page:block">
-          Showing 1-10 of 100 products
+          <div className="hidden text-sm text-muted-foreground @3xl/page:block">
+          显示 1-10 条，共 100 件商品
         </div>
         <Pagination className="mx-0 w-fit">
           <PaginationContent>

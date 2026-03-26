@@ -61,28 +61,28 @@ export function NavUser({
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Sparkles />
-            Upgrade to Pro
+            升级到 Pro
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <BadgeCheck />
-            Account
+            账户
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCard />
-            Billing
+            账单
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Bell />
-            Notifications
+            通知
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOut />
-          Log out
+          退出登录
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

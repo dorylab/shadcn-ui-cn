@@ -41,7 +41,7 @@ export default function AuthenticationPage() {
             "absolute top-4 right-4 md:top-8 md:right-8"
           )}
         >
-          Login
+          登录
         </Link>
         <div className="relative hidden h-full flex-col p-10 text-primary lg:flex dark:border-r">
           <div className="absolute inset-0 bg-primary/5" />
@@ -62,9 +62,7 @@ export default function AuthenticationPage() {
           </div>
           <div className="relative z-20 mt-auto">
             <blockquote className="leading-normal text-balance">
-              &ldquo;This library has saved me countless hours of work and
-              helped me deliver stunning designs to my clients faster than ever
-              before.&rdquo; - Sofia Davis
+              &ldquo;这个库为我节省了无数小时的工作时间，并帮助我比以往更快地向客户交付出色的设计。&rdquo; - Sofia Davis
             </blockquote>
           </div>
         </div>
@@ -72,17 +70,17 @@ export default function AuthenticationPage() {
           <div className="mx-auto flex w-full flex-col justify-center gap-6 sm:w-[350px]">
             <div className="flex flex-col gap-2 text-center">
               <h1 className="text-2xl font-semibold tracking-tight">
-                Create an account
+                创建账户
               </h1>
               <p className="text-sm text-muted-foreground">
-                Enter your email below to create your account
+                在下方输入你的邮箱以创建账户
               </p>
             </div>
             <UserAuthForm />
             <FieldDescription className="px-6 text-center">
-              By clicking continue, you agree to our{" "}
-              <Link href="/terms">Terms of Service</Link> and{" "}
-              <Link href="/privacy">Privacy Policy</Link>.
+              点击继续即表示你同意我们的{" "}
+              <Link href="/terms">服务条款</Link> 和{" "}
+              <Link href="/privacy">隐私政策</Link>。
             </FieldDescription>
           </div>
         </div>

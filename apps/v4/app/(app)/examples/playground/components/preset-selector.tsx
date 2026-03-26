@@ -38,20 +38,20 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
         <Button
           variant="outline"
           role="combobox"
-          aria-label="Load a preset..."
+          aria-label="加载预设..."
           aria-expanded={open}
           className="flex-1 justify-between md:max-w-[200px] lg:max-w-[300px]"
         >
-          {selectedPreset ? selectedPreset.name : "Load a preset..."}
+          {selectedPreset ? selectedPreset.name : "加载预设..."}
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0">
         <Command>
-          <CommandInput placeholder="Search presets..." />
+          <CommandInput placeholder="搜索预设..." />
           <CommandList>
-            <CommandEmpty>No presets found.</CommandEmpty>
-            <CommandGroup heading="Examples">
+            <CommandEmpty>未找到预设。</CommandEmpty>
+            <CommandGroup heading="示例">
               {presets.map((preset) => (
                 <CommandItem
                   key={preset.id}
@@ -74,7 +74,7 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup>
-              <CommandItem>More examples</CommandItem>
+              <CommandItem>更多示例</CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>

@@ -26,7 +26,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
         <HoverCardTrigger asChild>
           <div className="grid gap-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="maxlength">Maximum Length</Label>
+              <Label htmlFor="maxlength">最大长度</Label>
               <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
                 {value}
               </span>
@@ -37,7 +37,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
               defaultValue={value}
               step={10}
               onValueChange={setValue}
-              aria-label="Maximum Length"
+              aria-label="最大长度"
             />
           </div>
         </HoverCardTrigger>
@@ -46,9 +46,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
           className="w-[260px] text-sm"
           side="left"
         >
-          The maximum number of tokens to generate. Requests can use up to 2,048
-          or 4,000 tokens, shared between prompt and completion. The exact limit
-          varies by model.
+          可生成的最大 token 数。请求最多可使用 2,048 或 4,000 个 token，由提示和补全过程共享。具体上限取决于模型。
         </HoverCardContent>
       </HoverCard>
     </div>

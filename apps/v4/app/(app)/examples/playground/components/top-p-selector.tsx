@@ -46,8 +46,7 @@ export function TopPSelector({ defaultValue }: TopPSelectorProps) {
           className="w-[260px] text-sm"
           side="left"
         >
-          Control diversity via nucleus sampling: 0.5 means half of all
-          likelihood-weighted options are considered.
+          通过 nucleus sampling 控制多样性：0.5 表示会考虑所有按概率加权选项中的一半。
         </HoverCardContent>
       </HoverCard>
     </div>
