@@ -14,13 +14,13 @@ export function ItemDemo() {
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Two-factor authentication</ItemTitle>
+          <ItemTitle>双重身份验证</ItemTitle>
           <ItemDescription className="text-pretty xl:hidden 2xl:block">
-            Verify via email or phone number.
+            通过电子邮件或手机号进行验证。
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Enable</Button>
+          <Button size="sm">启用</Button>
         </ItemActions>
       </Item>
       <Item variant="outline" size="sm" asChild>
@@ -29,7 +29,7 @@ export function ItemDemo() {
             <BadgeCheckIcon className="size-5" />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Your profile has been verified.</ItemTitle>
+            <ItemTitle>您的资料已验证。</ItemTitle>
           </ItemContent>
           <ItemActions>
             <ChevronRightIcon className="size-4" />

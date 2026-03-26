@@ -41,15 +41,13 @@ export function EmptyAvatarGroup() {
             </Avatar>
           </AvatarGroup>
         </EmptyMedia>
-        <EmptyTitle>No Team Members</EmptyTitle>
-        <EmptyDescription>
-          Invite your team to collaborate on this project.
-        </EmptyDescription>
+        <EmptyTitle>暂无团队成员</EmptyTitle>
+        <EmptyDescription>邀请您的团队协作完成此项目。</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm">
           <PlusIcon />
-          Invite Members
+          邀请成员
         </Button>
       </EmptyContent>
     </Empty>
