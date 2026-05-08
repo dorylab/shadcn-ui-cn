@@ -23,7 +23,7 @@ export function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
         立即打开
       </Button>
       <a
-        href="https://github.com/dorylab/dory"
+        href="https://www.getdory.dev?utm_source=shadcnuicn&utm_medium=referral&utm_campaign=shadcn_ui_cn"
         target="_blank"
         rel="noreferrer"
         className="absolute inset-0"
