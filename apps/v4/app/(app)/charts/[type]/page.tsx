@@ -1,7 +1,8 @@
 import * as React from "react"
+import { type Metadata } from "next"
 import { notFound } from "next/navigation"
+import { cn } from "cn"
 
-import { cn } from "@/lib/utils"
 import {
   ChartDisplay,
   getCachedRegistryItem,
@@ -47,6 +48,23 @@ export async function generateStaticParams() {
   }))
 }
 
+export async function generateMetadata({ params }: ChartPageProps) {
+  const { type } = await params
+
+  if (!chartTypes.includes(type as ChartType)) {
+    return notFound()
+  }
+
+  const title = `${type.charAt(0).toUpperCase() + type.slice(1)} Charts`
+
+  return {
+    title,
+    alternates: {
+      canonical: `/charts/${type}`,
+    },
+  } satisfies Metadata
+}
+
 export default async function ChartPage({ params }: ChartPageProps) {
   const { type } = await params
 
@@ -88,7 +106,7 @@ export default async function ChartPage({ params }: ChartPageProps) {
             <ChartDisplay
               key={chart.name}
               chart={chart}
-              style={activeStyle.name}
+              styleName={activeStyle.name}
               className={cn(chart.fullWidth && "md:col-span-2 lg:col-span-3")}
             />
           ) : (

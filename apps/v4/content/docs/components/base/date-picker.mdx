@@ -1,28 +1,28 @@
 ---
 title: Date Picker
-description: 一个支持范围选择和预设的日期选择器组件。
+description: "一个支持范围选择和预设的日期选择器组件。"
 base: base
 component: true
 ---
 
 <ComponentPreview styleName="base-nova" name="date-picker-demo" />
 
-## 安装
+## 安装 [#installation]
 
 Date Picker 由 `<Popover />` 和 `<Calendar />` 组件组合构成。
 
 请参见 [Popover](/docs/components/base/popover#installation) 和 [Calendar](/docs/components/base/calendar#installation) 组件的安装说明。
 
-## 使用
+## 用法 [#usage]
 
 ```tsx showLineNumbers title="components/example-date-picker.tsx"
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -46,7 +46,7 @@ export function DatePickerDemo() {
         }
       >
         <CalendarIcon />
-        {date ? format(date, "PPP") : <span>选择日期</span>}
+        {date ? format(date, "PPP") : <span>Pick a date</span>}
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar mode="single" selected={date} onSelect={setDate} />
@@ -58,39 +58,48 @@ export function DatePickerDemo() {
 
 更多信息请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+日期选择器是由 `Popover` 和 `Calendar` 构建而成的。实际上，并没有名为 `DatePicker` 的根组件。
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+    └── Calendar
+```
+
+## 基础用法 [#basic]
 
 一个基础日期选择器组件。
 
 <ComponentPreview styleName="base-nova" name="date-picker-basic" />
 
-### 范围选择器
+## 范围选择器 [#range-picker]
 
 用于选择日期范围的日期选择器组件。
 
 <ComponentPreview styleName="base-nova" name="date-picker-range" />
 
-### 出生日期
+## 出生日期 [#date-of-birth]
 
 用于选择出生日期的日期选择器组件。该组件包含一个用于选择日期和月份的下拉标题布局。
 
 <ComponentPreview styleName="base-nova" name="date-picker-dob" />
 
-### 输入框
+## 输入框 [#input]
 
 一个带输入框的日期选择器组件，用于选择日期。
 
 <ComponentPreview styleName="base-nova" name="date-picker-input" />
 
-### 时间选择器
+## 时间选择器 [#time-picker]
 
 一个带时间输入框的日期选择器组件，用于选择时间。
 
 <ComponentPreview styleName="base-nova" name="date-picker-time" />
 
-### 自然语言选择器
+## 自然语言选择器 [#natural-language-picker]
 
 该组件使用 `chrono-node` 库来解析自然语言日期。
 
@@ -98,7 +107,7 @@ export function DatePickerDemo() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"

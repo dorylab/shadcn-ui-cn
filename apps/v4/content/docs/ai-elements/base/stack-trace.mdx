@@ -1,0 +1,172 @@
+---
+title: "堆栈跟踪"
+description: "显示失败的工具调用及其相关的堆栈帧信息。"
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="stack-trace-demo"
+  previewClassName="h-auto"
+/>
+
+“Stack Trace”指的是导致工具调用失败的代码行。错误信息的标题通常就是“Failed: TypeError”。可以查看这些错误信息，其中会包含与具体文件及代码行相关的详细信息。
+
+堆栈跟踪信息是通过 `Trace` 构建的，其中 `TraceCollapsible` 用于表示各个帧的信息。
+
+## 安装 [#installation]
+
+Stack Trace是由 [轨迹](/docs/components/base/trace) 和 [代码块](/docs/components/base/code-block) 这两个组件组合而成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible code-block
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="base-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+const [error, ...frames] = stack.split("\n").map((line) => line.trim())
+
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine status="error">
+        <TraceIcon>
+          <CircleXIcon />
+        </TraceIcon>
+        <TraceTitle>Failed: {error}</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <div className="flex flex-col gap-2 rounded-md bg-muted p-3 font-mono text-xs">
+        <p className="text-destructive">{error}</p>
+        <ol>
+          {frames.map((frame, index) => (
+            <li
+              key={index}
+              className={
+                frame.includes("node_modules") ? undefined : "text-foreground"
+              }
+            >
+              {frame}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+标题过长时会截断，因此请在上方保留完整的错误信息。弱化来自 `node_modules` 的栈帧，突出应用代码中的栈帧。
+
+## 框架链接 [#frame-links]
+
+将你自己的框架转化为可以打开相应文件的链接。让这些框架能够折叠起来，这样，那些需要修复的框架就可以被优先处理。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="stack-trace-frames"
+  previewClassName="h-auto"
+/>
+
+## AI SDK
+
+当一个工具抛出时，其部分是`output-error`. 默认`errorText`只是错误消息，没有帧。 Return `error.stack` from `onError` in `toUIMessageStreamResponse`以发送它们。
+
+```ts showLineNumbers title="app/api/chat/route.ts"
+return result.toUIMessageStreamResponse({
+  onError: (error) =>
+    error instanceof Error ? (error.stack ?? error.message) : String(error),
+})
+```
+
+该堆栈会显示来自服务器的文件路径，因此只应在开发阶段使用它。
+
+```tsx showLineNumbers
+if (part.state === "output-error") {
+  const [error, ...frames] = part.errorText
+    .split("\n")
+    .map((line) => line.trim())
+
+  return <TraceCollapsible>…</TraceCollapsible>
+}
+```
+
+将其他工具的状态映射为 [工具](/docs/ai-elements/base/tool#states) 格式。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果你添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的堆栈跟踪信息，那么你的项目就会有一个名为 `components/ai-elements/stack-trace.tsx` 的包装层。请将这个提示信息粘贴到你的编码工具中，以便在 Trace 上重新生成该代码。每个导出文件都会保留其名称和属性，因此使用这些文件的代码仍然可以继续正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/stack-trace.tsx from AI SDK Elements to the shadcn/ui Trace component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Trace: npx shadcn@latest add trace
+2. Read https://ui.shadcn.com/docs/ai-elements/base/stack-trace.md and build Stack Trace the same way.
+3. Rebuild each part:
+   - StackTrace renders a Trace with a TraceCollapsible. Keep trace, open, defaultOpen, onOpenChange and onFilePathClick, and the parsing.
+   - StackTraceHeader renders a TraceCollapsibleTrigger with a TraceLine with status="error" and a TraceIcon.
+   - StackTraceError renders a TraceTitle, like "Failed: TypeError: …". Keep StackTraceErrorType and StackTraceErrorMessage as spans inside it.
+   - StackTraceContent renders a TraceCollapsibleContent.
+   - StackTraceFrames renders the frames as a list in a muted, monospace block. Dim the frames from node_modules, and keep the file path buttons.
+   - StackTraceExpandButton renders nothing, since the whole line opens the frames.
+   - Buttons cannot sit inside a trigger. Render StackTraceActions and StackTraceCopyButton next to the TraceCollapsibleTrigger, not inside it.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/base/trace#api-reference)。

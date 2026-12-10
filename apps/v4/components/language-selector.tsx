@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
+
 import {
   Select,
   SelectContent,
@@ -8,25 +10,23 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/examples/base/ui/select"
+} from "@/styles/base-nova/ui/select"
 
-import { cn } from "@/lib/utils"
-
-export type Language = "en" | "ar" | "he"
 export type Language = "en" | "ar" | "he" | "zh"
 
 export type Direction = "ltr" | "rtl"
 
+type Translation<T> = {
+  dir: Direction
+  locale?: string
+  values: T
+}
+
 export type Translations<
   T extends Record<string, string> = Record<string, string>,
-> = Record<
-  Language,
-  {
-    dir: Direction
-    locale?: string
-    values: T
-  }
->
+> = Record<Exclude<Language, "zh">, Translation<T>> & {
+  zh?: Translation<T>
+}
 
 export const languageOptions = [
   { value: "en", label: "English" },
@@ -76,7 +76,7 @@ export function useTranslation<T extends Record<string, string>>(
   const language = context?.language ?? localLanguage
   const setLanguage = context?.setLanguage ?? setLocalLanguage
 
-  const { dir, locale, values: t } = translations[language]
+  const { dir, locale, values: t } = translations[language] ?? translations.en
   return { language, setLanguage, dir, locale, t }
 }
 

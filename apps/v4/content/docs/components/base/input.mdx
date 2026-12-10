@@ -1,6 +1,6 @@
 ---
 title: Input
-description: 一个用于表单和用户数据输入的文本输入组件，内置样式和可访问性特性。
+description: "一个用于表单和用户数据输入的文本输入组件，内置样式和可访问性特性。"
 base: base
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="*:max-w-xs"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add input
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="input"
@@ -39,7 +39,7 @@ npx shadcn@latest add input
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add input
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { Input } from "@/components/ui/input"
@@ -57,9 +57,7 @@ import { Input } from "@/components/ui/input"
 <Input />
 ```
 
-## 示例
-
-### 基础
+## 基础用法 [#basic]
 
 <ComponentPreview
   styleName="base-nova"
@@ -67,9 +65,9 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 字段
+## 字段 [#field]
 
-使用 `Field`、`FieldLabel` 和 `FieldDescription` 创建带标签和描述的输入框。
+使用 `Field`、`FieldLabel` 和 `FieldDescription` 来创建一个具有标签和描述的输入。
 
 <ComponentPreview
   styleName="base-nova"
@@ -77,7 +75,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 字段组
+## 字段组 [#field-group]
 
 使用 `FieldGroup` 来展示多个 `Field` 块并构建表单。
 
@@ -87,7 +85,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 禁用
+## 禁用 [#disabled]
 
 使用 `disabled` 属性禁用输入框。要为禁用状态添加样式，请给 `Field` 组件添加 `data-disabled` 属性。
 
@@ -97,7 +95,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 无效
+## 无效 [#invalid]
 
 使用 `aria-invalid` 属性标记输入框无效。要为无效状态添加样式，请给 `Field` 组件添加 `data-invalid` 属性。
 
@@ -107,7 +105,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 文件
+## 文件 [#file]
 
 使用 `type="file"` 属性创建文件输入框。
 
@@ -117,7 +115,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 行内
+## 行内 [#inline]
 
 使用带有 `orientation="horizontal"` 的 `Field` 来创建行内输入框。
 配合 `Button` 可以创建带按钮的搜索输入框。
@@ -128,7 +126,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 网格
+## 网格 [#grid]
 
 使用网格布局将多个输入框并排放置。
 
@@ -138,7 +136,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="p-6"
 />
 
-### 必填
+## 必填 [#required]
 
 使用 `required` 属性标记必填输入框。
 
@@ -148,7 +146,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 徽标
+## 徽标 [#badge]
 
 在标签中使用 `Badge` 来突出显示推荐字段。
 
@@ -158,7 +156,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 输入组
+## 输入组 [#input-group]
 
 要在输入框内添加图标、文本或按钮，请使用 `InputGroup` 组件。更多示例请参见 [Input Group](/docs/components/input-group) 组件。
 
@@ -168,7 +166,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 按钮组
+## 按钮组 [#button-group]
 
 要给输入框添加按钮，请使用 `ButtonGroup` 组件。更多示例请参见 [Button Group](/docs/components/button-group) 组件。
 
@@ -178,7 +176,7 @@ import { Input } from "@/components/ui/input"
   previewClassName="*:max-w-xs"
 />
 
-### 表单
+## 表单 [#form]
 
 一个完整的表单示例，包含多个输入框、一个选择器和一个按钮。
 
@@ -190,7 +188,7 @@ import { Input } from "@/components/ui/input"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl).
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"

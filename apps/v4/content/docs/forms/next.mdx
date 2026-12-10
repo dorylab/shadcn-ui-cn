@@ -1,37 +1,38 @@
 ---
-title: Next.js
-description: Build forms in React using useActionState and Server Actions.
+title: "Next.js"
+description: "在 React 中，可以使用 `useActionState` 和 `Server Actions` 来构建表单。"
 ---
 
 import { InfoIcon } from "lucide-react"
 
-In this guide, we will take a look at building forms with Next.js using `useActionState` and Server Actions. We'll cover building forms, validation, pending states, accessibility, and more.
+在本指南中，我们将介绍如何使用 Next.js 和 `useActionState`、Server Actions 来构建表单。我们会涵盖表单的构建、验证、状态管理、可访问性等方面的内容。
 
-## 演示
+## 演示 [#demo]
 
 我们将使用一个简单的文本输入框和一个文本域来构建下面这个表单。提交时，我们会使用 server action 验证表单数据并更新表单状态。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-next-demo"
   className="[&_.preview]:h-[700px] [&_pre]:h-[700px]!"
 />
 
 <Callout icon={<InfoIcon />}>
-  **注意：** 本页示例故意禁用了浏览器校验，以展示 schema 校验和表单错误在 server action 中的工作方式。
+  注意：此页面上的示例是为了展示在服务器操作中，模式验证和表单错误是如何产生的而设计的。
 </Callout>
 
-## 思路
+## 思路 [#approach]
 
 这个表单利用了 Next.js 和 React 内置的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它能让你对 **标记和样式拥有完全的灵活性**。
 
 - 使用 Next.js 的 `<Form />` 组件进行导航和渐进增强。
-- 使用 `<Field />` 组件构建可访问表单。
+- 使用 `<Field />` 组件构建可访问的表单。
 - 使用 `useActionState` 管理表单状态和错误。
-- 使用 `pending` 属性处理加载状态。
+- 能够处理带有待处理属性的加载状态。
 - 使用 Server Actions 处理表单提交。
 - 使用 Zod 进行服务端校验。
 
-## 结构
+## 组件结构 [#anatomy]
 
 下面是一个使用 `<Field />` 组件的基础表单示例。
 
@@ -39,38 +40,36 @@ In this guide, we will take a look at building forms with Next.js using `useActi
 <Form action={formAction}>
   <FieldGroup>
     <Field data-invalid={!!formState.errors?.title?.length}>
-      <FieldLabel htmlFor="title">错误标题</FieldLabel>
+      <FieldLabel htmlFor="title">Bug Title</FieldLabel>
       <Input
         id="title"
         name="title"
         defaultValue={formState.values.title}
         disabled={pending}
         aria-invalid={!!formState.errors?.title?.length}
-        placeholder="移动端登录按钮无法工作"
+        placeholder="Login button not working on mobile"
         autoComplete="off"
       />
       <FieldDescription>
-        请为你的错误报告提供一个简洁标题。
+        Provide a concise title for your bug report.
       </FieldDescription>
       {formState.errors?.title && (
         <FieldError>{formState.errors.title[0]}</FieldError>
       )}
     </Field>
   </FieldGroup>
-  <Button type="submit">提交</Button>
+  <Button type="submit">Submit</Button>
 </Form>
 ```
 
-## 用法
+## 用法 [#usage]
 
-### 创建表单 schema
+### 创建表单 schema [#create-a-form-schema]
 
 首先，我们在 `schema.ts` 文件中使用 Zod schema 定义表单结构。
 
 <Callout icon={<InfoIcon />}>
-  **Note:** This example uses `zod v3` for schema validation, but you can
-  replace it with any other schema validation library. Make sure your schema
-  library conforms to the Standard Schema specification.
+  注意：此示例中使用的是 `zod v3` 作为模式验证工具，但您可以使用其他任何适合的模式验证库来替代它。请确保所使用的模式验证库符合标准模式规范。
 </Callout>
 
 ```tsx showLineNumbers title="schema.ts"
@@ -88,7 +87,7 @@ export const formSchema = z.object({
 })
 ```
 
-### 定义表单状态类型
+### 定义表单状态类型 [#define-the-form-state-type]
 
 接着，我们创建一个包含 values、errors 和 success 状态的表单状态类型。它会用于给客户端和服务端的表单状态加类型。
 
@@ -104,7 +103,7 @@ export type FormState = {
 
 **重要：** 我们把 schema 和 `FormState` 类型放在单独的文件中，这样就可以同时在客户端和服务端组件中导入它们。
 
-### 创建 Server Action
+### 创建 Server Action [#create-the-server-action]
 
 A server action 是一个运行在服务端、可由客户端调用的函数。我们会用它来验证表单数据并更新表单状态。
 
@@ -115,7 +114,7 @@ A server action 是一个运行在服务端、可由客户端调用的函数。�
 
 **注意：** 在出错时我们会返回 `values`。这是因为我们希望把用户提交的值保留在表单状态中。成功时，我们返回空值以重置表单。
 
-### 构建表单
+### 构建表单 [#build-the-form]
 
 现在我们可以使用 `<Field />` 组件来构建表单了。我们会使用 `useActionState` hook 来管理表单状态、server action 和 pending 状态。
 
@@ -124,15 +123,15 @@ A server action 是一个运行在服务端、可由客户端调用的函数。�
   title="form.tsx"
 />
 
-### 完成
+### 完成 [#done]
 
 就是这样。现在你已经拥有一个带客户端和服务端校验、完全可访问的表单。
 
 当你提交表单时，`formAction` 函数会在服务端被调用。这个 server action 会验证表单数据并更新表单状态。
 
-If the form data is invalid, the server action will return the errors to the client. If the form data is valid, the server action will return the success status and update the form state.
+如果窗体数据无效，服务器动作会将错误还给客户端。如果窗体数据有效，服务器动作会返回成功状态并更新窗体状态。
 
-## Pending 状态
+## Pending 状态 [#pending-states]
 
 使用 `useActionState` 返回的 `pending` 属性来显示加载指示器并禁用表单输入。
 
@@ -173,9 +172,9 @@ export function BugReportForm() {
 }
 ```
 
-## 禁用状态
+## 禁用状态 [#disabled-states]
 
-### 提交按钮
+### 提交按钮 [#submit-button]
 
 要禁用提交按钮，请把 `pending` 传给按钮的 `disabled` 属性。
 
@@ -185,7 +184,7 @@ export function BugReportForm() {
 </Button>
 ```
 
-### Field
+### 字段 [#field]
 
 要为 `<Field />` 组件应用禁用状态和样式，请使用 `<Field />` 组件上的 `data-disabled` 属性。
 
@@ -196,9 +195,9 @@ export function BugReportForm() {
 </Field>
 ```
 
-## 校验
+## 校验 [#validation]
 
-### 服务端校验
+### 服务端校验 [#server-side-validation]
 
 在 server action 中对 schema 使用 `safeParse()` 来验证表单数据。
 
@@ -231,7 +230,7 @@ export async function bugReportFormAction(
 }
 ```
 
-### 业务逻辑校验
+### 业务逻辑校验 [#business-logic-validation]
 
 你可以在 server action 中加入额外的自定义校验逻辑。
 
@@ -281,7 +280,7 @@ export async function bugReportFormAction(
 }
 ```
 
-## 显示错误
+## 显示错误 [#displaying-errors]
 
 使用 `<FieldError />` 在字段旁边显示错误。请确保给 `<Field />` 组件添加 `data-invalid` 属性，并给输入框添加 `aria-invalid` 属性。
 
@@ -300,11 +299,11 @@ export async function bugReportFormAction(
 </Field>
 ```
 
-## 重置表单
+## 重置表单 [#resetting-the-form]
 
 当你通过 server action 提交表单时，React 会自动将表单状态重置为初始值。
 
-### 成功时重置
+### 成功时重置 [#reset-on-success]
 
 要在成功时重置表单，可以在 server action 中省略 `values`，React 就会自动把表单状态重置为初始值。这是标准的 React 行为。
 
@@ -318,7 +317,7 @@ export async function demoFormAction(
     description: formData.get("description") as string,
   }
 
-  // 校验。
+  // Validation.
   if (!result.success) {
     return {
       values,
@@ -327,10 +326,10 @@ export async function demoFormAction(
     }
   }
 
-  // 业务逻辑。
+  // Business logic.
   callYourDatabaseOrAPI(values)
 
-  // 成功时省略 values，以重置表单状态。
+  // Omit the values on success to reset the form state.
   return {
     errors: null,
     success: true,
@@ -338,7 +337,7 @@ export async function demoFormAction(
 }
 ```
 
-### 校验失败时保留
+### 校验失败时保留 [#preserve-on-validation-errors]
 
 为了避免失败时表单被重置，你可以在 server action 中返回 values。这样可以确保表单状态保留用户输入。
 
@@ -355,7 +354,7 @@ export async function demoFormAction(
   // Validation.
   if (!result.success) {
     return {
-      // 校验失败时返回 values。
+      // Return the values on validation errors.
       values,
       success: false,
       errors: result.error.flatten().fieldErrors,
@@ -364,31 +363,32 @@ export async function demoFormAction(
 }
 ```
 
-## 复杂表单
+## 复杂表单 [#complex-forms]
 
 下面是一个包含多个字段和校验的更复杂表单示例。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-next-complex"
   className="[&_.preview]:h-[1100px] [&_pre]:h-[1100px]!"
   hideCode
 />
 
-### Schema
+### Schema 规范 [#schema]
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-complex-schema.ts"
   title="schema.ts"
 />
 
-### 表单
+### 表单 [#form]
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-complex.tsx"
   title="form.tsx"
 />
 
-### Server Action
+### 服务器操作 [#server-action]
 
 <ComponentSource
   src="/registry/new-york-v4/examples/form-next-complex-action.ts"

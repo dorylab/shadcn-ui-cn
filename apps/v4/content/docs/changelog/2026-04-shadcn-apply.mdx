@@ -1,0 +1,21 @@
+---
+title: "2026 年 4 月 - shadcn apply"
+description: "在现有项目中切换预设设置，而无需重新开始整个过程。"
+date: 2026-04-08
+---
+
+我们添加了 `shadcn apply`，这样你就可以在现有的项目中切换预设设置，而无需重新开始操作。
+
+当您在现有项目中运行 `npx shadcn@latest apply` 时，我们会应用一个新的预设设置，重新安装您现有的组件，同时更新您的主题、颜色、CSS 变量、字体以及图标等元素。
+
+```bash
+npx shadcn@latest apply --preset b2D0vQ7G4
+```
+
+即使预设的 URL 是用不同的数值生成的，CLI 仍然会保留当前项目的基线和 RTL 设置。
+
+<Button asChild size="sm">
+  <Link href="/create" className="mt-6 no-underline!">
+    试试预设吧。
+  </Link>
+</Button>

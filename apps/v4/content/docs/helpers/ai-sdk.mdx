@@ -1,0 +1,951 @@
+---
+title: "AI SDK"
+description: "通过 useChat 来创建 AI SDK 消息，从而实现无需模型、API 路由、网络请求或 API 密钥即可进行预定义的对话处理。"
+---
+
+`@shadcn/helpers/ai-sdk`允许你用代码编写人工智能对话，并通过`useChat`进行流式传输。在这个过程中，不需要使用模型、API接口、网络请求或API密钥。
+
+因为对话流程是在真实的 `useChat` 生命周期中进行的，所以你的各个组件的行为与在生产环境中时完全一样。
+
+它支持 AI SDK 中的所有功能：推理、工具、数据、文件、源代码以及自定义部件。工具调用也可以暂停，以便用户进行输入操作，包括获得用户的批准。详情请参阅 [人类处于决策中心](#human-in-the-loop)。
+
+```ts showLineNumbers
+import { createChat } from "@shadcn/helpers/ai-sdk"
+
+const chat = createChat()
+  .user("What changed in this release?")
+  .assistant("The release adds keyboard shortcuts and faster search.")
+  .user("Can you show me the shortcuts?")
+  .assistant("Press ⌘K to search and ⌘Enter to submit.")
+```
+
+将聊天信息传递给 `useChat`，同时附上相关的初始消息和本地传输信息。
+`useChat`接收到的，其实与从流传输的响应中得到的`UIMessage[]`内容是相同的。
+
+```tsx showLineNumbers
+import { useChat } from "@ai-sdk/react"
+
+function Chat() {
+  const { messages, sendMessage } = useChat({
+    messages: chat.get(0), // starts with no messages.
+    transport: chat.transport(),
+  })
+
+  const nextMessage = chat.next(messages)
+
+  return (
+    <button
+      disabled={!nextMessage}
+      onClick={() => {
+        if (nextMessage) {
+          void sendMessage(nextMessage)
+        }
+      }}
+    >
+      Send next message
+    </button>
+  )
+}
+```
+
+`get(0)`开始时没有任何消息。`sendMessage(nextMessage)`则发送下一个预定义的用户消息；之后，传输模块会发送其辅助响应。
+
+---
+
+## 它的用途/功能 [#what-its-for]
+
+这个辅助工具将你的聊天界面与模型和后端分离开来，这样你就可以单独处理前端部分的操作了。它可以在离线状态下运行，而且每次运行的方式都是一样的。
+
+- 构建各种组件。开发消息气泡、工具卡片以及推理功能。
+  无需先连接模型，就能实现与真实流输出相媲美的效果。
+- 预览与演示。提供可复制的预览内容、截图以及视频。
+  这种模型从来都不依赖于真实的模型来构建。
+- 编写文档。包含各种对话的电力相关文档示例。
+  在每次加载时都是如此。
+- 测试内容：针对确定性流进行断言，且无需进行任何网络调用。
+  象征性的支出，或者那种不可靠的模型输出结果。
+
+---
+
+## 安装 [#installation]
+
+```bash
+npm install @shadcn/helpers
+```
+
+这个帮助器与您现有的 AI SDK 设置( `ai` 和
+`@ai-sdk/react`）。从`@shadcn/helpers/ai-sdk`中导入辅助工具。
+
+---
+
+## 用法 [#usage]
+
+请创建一个对话，将对话内容传递给 `useChat`，然后再通过 `next()` 发送出每个预定义的用户消息。
+
+```tsx showLineNumbers {3-4,6-10,12-13,16-21,28-34}
+"use client"
+
+import { useChat } from "@ai-sdk/react"
+import { createChat } from "@shadcn/helpers/ai-sdk"
+
+const chat = createChat()
+  .user("What changed in this release?")
+  .assistant("The release adds keyboard shortcuts and faster search.")
+  .user("Can you show me the shortcuts?")
+  .assistant("Press ⌘K to search and ⌘Enter to submit.")
+
+const initialMessages = chat.get(0)
+const transport = chat.transport()
+
+export function Chat() {
+  const { messages, sendMessage, status } = useChat({
+    messages: initialMessages,
+    transport,
+  })
+  const nextMessage = chat.next(messages)
+  const isBusy = status === "submitted" || status === "streaming"
+
+  return (
+    <div>
+      {messages.map((message) => (
+        <div key={message.id}>{/* Render the message */}</div>
+      ))}
+      <button
+        disabled={!nextMessage || isBusy}
+        onClick={() => {
+          if (nextMessage && !isBusy) {
+            void sendMessage(nextMessage)
+          }
+        }}
+      >
+        Send
+      </button>
+    </div>
+  )
+}
+```
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="ai-sdk-helper-demo"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16 dark:bg-background"
+/>
+
+---
+
+## 用户消息 [#user-messages]
+
+使用此帮助添加的信件使用 `user` 和 `assistant` 角色。 使用 `user()` 添加用户信件。 现有的 AI SDK 信件在您从 `createChat({ messages })` 开始时会保存。
+
+```ts
+const chat = createChat().user("What changed in this release?")
+
+const [message] = chat.get()
+
+message.role // "user"
+message.parts // [{ type: "text", text: "What changed in this release?" }]
+```
+
+在您需要时，通过一个 `id` 或元数据作为第二个参数。
+
+```ts
+chat.user("What changed in this release?", {
+  id: "user-release-question",
+  metadata: {
+    source: "docs",
+  },
+})
+```
+
+用户信件也可以包括文件。 见[文件](#files).
+
+---
+
+## 辅助消息 [#assistant-messages]
+
+使用 `assistant()` 添加一个助理消息。
+
+```ts
+const chat = createChat().assistant(
+  "The release adds keyboard shortcuts and faster search."
+)
+
+const [message] = chat.get()
+
+message.role // "assistant"
+message.parts // [{ type: "text", text: "The release adds...", state: "done" }]
+```
+
+字符串创建一个文本部分。您也可以通过一系列的 AI SDK 消息部分。
+
+```ts
+chat.assistant([
+  { type: "text", text: "The release adds keyboard shortcuts." },
+  { type: "text", text: "Search is faster too." },
+])
+```
+
+当信件的文本超过纯文本时使用写手调用。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.reasoning("I should summarize the release.")
+  writer.text("The release adds keyboard shortcuts and faster search.")
+})
+```
+
+编剧会按照你所说的顺序增加部分内容。
+
+---
+
+## 消息部分 [#message-parts]
+
+助理信件可以包含许多部分类型。 添加到 `writer` 传递到 `assistant()` 时，顺序为：
+
+- [文本](#text) 和 [推理过程](#reasoning)
+- [工具调用](#tool-calls)
+- [Data](#data)
+- [文件](#files) 和 [来源](#sources)
+- [步骤开始](#step-starts) 和 [定制零件](#custom-parts)
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.reasoning("Let me check the weather.")
+  writer
+    .tool("getWeather", { input: { city: "San Francisco" } })
+    .output({ city: "San Francisco", temperature: 18, condition: "Breezy" })
+  writer.text("It is 18°C and breezy in San Francisco.")
+})
+```
+
+---
+
+## 文本 [#text]
+
+使用 `text()` 添加文本部分。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.text("The release adds keyboard shortcuts.")
+  writer.text(" Search is faster too.")
+})
+```
+
+每个调用创建单独的文本部分。 与 `chat.transport()` 聊天时，文字流逐字表达。
+
+使用`mode: "instant"`即刻发送整个部分，或使用`delayMs`来改变其文本三角体之间的延迟。
+
+```ts
+writer.text("Done.", { mode: "instant" })
+writer.text("This part streams more slowly.", { delayMs: 100 })
+```
+
+当文本部分需要稳定的标识符时，通过一个 `id`.
+
+```ts
+writer.text("The final answer.", { id: "answer" })
+```
+
+---
+
+## 推理过程 [#reasoning]
+
+使用`reasoning()`来添加推理部分。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.reasoning("I should check the latest conditions first.")
+  writer.text("Let me check the weather.")
+})
+```
+
+理性使用相同的`id`,`delayMs`,和`mode`选项作为文本。
+
+```ts
+writer.reasoning("Checking the forecast.", { mode: "instant" })
+```
+
+---
+
+## 工具调用 [#tool-calls]
+
+使用 `tool()` 添加工具调用。 它返回一个从输入到输出都跟随工具的手柄。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer
+    .tool("getWeather", {
+      title: "Checking weather",
+      input: { city: "San Francisco" },
+    })
+    .sleep(900)
+    .output({
+      city: "San Francisco",
+      temperature: 18,
+      condition: "Breezy",
+    })
+
+  writer.text("It is 18°C and breezy in San Francisco.")
+})
+```
+
+该工具可以完成`output()`,`error()`,或`denied()`.
+
+```ts
+writer.tool("getWeather", { input: { city: "San Francisco" } }).error()
+
+writer.tool("getWeather", { input: { city: "San Francisco" } }).denied()
+```
+
+将 `{ preliminary: true }` 传递到 `output()` 在最终输出前进行流化进度，作为流化 `execute` 的工具，部分为 `output-available` 与 `preliminary: true` 并排，直到最终 `output()` 替换它。 使用它来进行流化自己的步骤的子代理。
+
+```ts
+writer
+  .tool("researchAgent", { input: { task: "Find the image cache key." } })
+  .output({ steps: ["Searched for cacheKey"] }, { preliminary: true })
+  .sleep(900)
+  .output({ steps: ["Searched for cacheKey", "Read optimize-images.ts"] })
+```
+
+通过`dynamic: true`来创建AI SDK `dynamic-tool`部分，而不是打字的`tool-<name>`部分。
+
+```ts
+writer.tool("getWeather", {
+  dynamic: true,
+  input: { city: "San Francisco" },
+  output: { city: "San Francisco", temperature: 18, condition: "Breezy" },
+})
+```
+
+输入工具名称、 输入和输出，将您的消息类型传递给 `createChat`。 它需要与 `useChat` 相同的类型参数。
+
+```ts
+import type { UIMessage } from "ai"
+
+type Tools = {
+  getWeather: {
+    input: { city: string }
+    output: { city: string; temperature: number; condition: string }
+  }
+}
+
+type ChatMessage = UIMessage<unknown, Record<string, never>, Tools>
+
+const chat = createChat<ChatMessage>()
+```
+
+定义信件类型一次，并同时用于 `createChat` 和 `useChat`。
+
+```ts
+const { messages } = useChat<ChatMessage>({
+  messages: chat.get(0),
+  transport: chat.transport(),
+})
+```
+
+一个工具调用也可以等待用户而不是完成脚本。参见 [人类处于决策中心](#human-in-the-loop)。
+
+---
+
+## 人类处于决策中心 [#human-in-the-loop]
+
+工具调用可以暂停并手控到真正的用户。 帮助者既支持AI SDK 人行即时流量：客户端执行工具，用户提供输出，又支持批准权工具，用户在脚本输出流之前批准或否认。
+
+### 暂停工具调用 [#pause-a-tool-call]
+
+留下一个工具调用未解决的暂停转弯。 输入流、 转弯结束，部分会留在 `input-available` 状态中，直到客户端用 `addToolOutput` 提供其输出。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.text("Answer these and I'll tailor the prototype.")
+  writer.tool("askQuestions", { input: { questions } })
+})
+```
+
+### 需要获得批准 [#require-approval]
+
+通过 `needsApproval: true` 暂停在用户的决定后。 `output` 然后表示"在批准后流出这个",而不是"立即解决". Denial streams `tool-output-denied` 自动，而 `errorText` 带有 `needsApproval` 脚本的工具在批准后失败。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.text("That will archive 3 drafts. I need your approval.")
+  writer.tool("archiveDrafts", {
+    input: { count: 3 },
+    needsApproval: true,
+    output: { archived: 3 },
+  })
+})
+```
+
+调用 `output()`, `error()`, 或 `denied()` 在 `needsApproval` 调用掷出的手柄上，用户的决定解决了它。
+
+### 继续下去吧。 [#continuations]
+
+暂停转会后立即调回脚本成为续作。 脚本构建后不会实现。 当后续请求到达时它会运行，其上下文包括 `toolCall` : 暂停调用与用户的所做所为相配合。
+
+```ts
+chat
+  .assistant(({ writer }) => {
+    writer.tool("askQuestions", { input: { questions } })
+  })
+  .assistant(({ writer, toolCall }) => {
+    writer.text(
+      toolCall?.name === "askQuestions" && toolCall.output
+        ? `Starting with ${toolCall.output.answers.direction}.`
+        : "Starting now."
+    )
+  })
+```
+
+对于一个客户端执行的工具，`toolCall.output`是用户提交的输出。 对于批准，`toolCall.approved`和`toolCall.denied`会携带决定，在回调内容之前的脚本输出流。
+
+| 属性         | 说明                                                                                |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `name`       | 该工具的名称。通过比较它，可以缩小范围，将 `input` 和 `output` 这两个选项排除在外。 |
+| `toolCallId` | 暂停的呼叫的ID。                                                                    |
+| `input`      | 工具输入。                                                                          |
+| `output`     | 用户提交的输出结果，或者经过审核后的最终输出结果。                                  |
+| `approved`   | 当用户批准时，会触发`true`操作。此时只会有审批流程发生而已。                        |
+| `denied`     | 当用户拒绝时，系统会执行 `true` 操作。只有经过批准的请求才会被处理。                |
+
+持续上下文还包括`messages`,即时笔录，以及`toolCalls`,当一个转弯不止一个时，每次暂停的呼叫。
+
+续作必须保持纯洁，再生成再用当前抄本重新解析，所以变更后的决定产生另一个分支。
+
+### 客户端布线 [#client-wiring]
+
+客户端使用AI SDK作为-is. 提交客户端执行工具与`addToolOutput`的输出，用`addToolApprovalResponse`回答一个批准，让`sendAutomaticallyWhen`发送后续请求。
+
+```tsx
+import {
+  lastAssistantMessageIsCompleteWithApprovalResponses,
+  lastAssistantMessageIsCompleteWithToolCalls,
+} from "ai"
+
+const { messages, addToolOutput, addToolApprovalResponse } = useChat({
+  messages: chat.get(0),
+  transport: chat.transport(),
+  sendAutomaticallyWhen: (options) =>
+    lastAssistantMessageIsCompleteWithToolCalls(options) ||
+    lastAssistantMessageIsCompleteWithApprovalResponses(options),
+})
+```
+
+```tsx
+// In a pending tool part renderer.
+addToolOutput({
+  tool: "askQuestions",
+  toolCallId: part.toolCallId,
+  output: { answers },
+})
+
+// In an approval-requested part renderer.
+addToolApprovalResponse({ id: part.approval.id, approved: true })
+```
+
+继续流作为暂停助理消息的新步骤。 客户端将其部分合并到该消息中，而不是添加新消息，帮助者释放步骤边界，并省略继续流的消息 ID , 这样合并将保留在原位，自动发送不会重触发。
+
+在开发中，当一个`needsApproval`的呼叫在之后没有继续转动时，以及当一个续用在没有等待的工具调用的情况下解决时，帮助者会发出警告。
+
+---
+
+## 数据 [#data]
+
+使用`data()`来添加一个键入的`data-*`部分。
+
+```ts
+type DataParts = {
+  weather: {
+    city: string
+    status: "loading" | "success"
+    temperature?: number
+    condition?: string
+  }
+}
+
+const chat = createChat<UIMessage<unknown, DataParts>>().assistant(
+  ({ writer }) => {
+    writer.data({
+      type: "data-weather",
+      id: "weather-sf",
+      data: { city: "San Francisco", status: "loading" },
+    })
+  }
+)
+```
+
+再次发送相同的 `type` 和 `id` 以更新已设置的部分。 这对加载成功等状态有用。
+
+```ts
+writer.data({
+  type: "data-weather",
+  id: "weather-sf",
+  data: {
+    city: "San Francisco",
+    status: "success",
+    temperature: 27,
+    condition: "Breezy",
+  },
+})
+```
+
+设定 `transient: true` 用于更新，该更新应当流到客户端，但不应留在最后信件中。
+
+```ts
+writer.data({
+  type: "data-weather",
+  data: { city: "San Francisco", status: "loading" },
+  transient: true,
+})
+```
+
+---
+
+## 文件 [#files]
+
+将文件添加到使用 `files` 选项的用户信件中。
+
+```ts
+chat.user("Summarize this report.", {
+  files: [
+    {
+      filename: "report.pdf",
+      mediaType: "application/pdf",
+      url: "https://example.com/report.pdf",
+    },
+  ],
+})
+```
+
+使用 `file()` 在助理消息中添加一个文件。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.file({
+    filename: "summary.md",
+    mediaType: "text/markdown",
+    url: "https://example.com/summary.md",
+  })
+})
+```
+
+将 `reasoningFile()` 用于一个推理部分所附的文件。
+
+```ts
+writer.reasoningFile({
+  filename: "notes.txt",
+  mediaType: "text/plain",
+  url: "https://example.com/notes.txt",
+})
+```
+
+---
+
+## 来源 [#sources]
+
+使用`sourceUrl()`来添加一个URL源。
+
+```ts
+writer.sourceUrl({
+  sourceId: "source-1",
+  title: "Release notes",
+  url: "https://example.com/releases",
+})
+```
+
+使用 `sourceDocument()` 添加文档源。
+
+```ts
+writer.sourceDocument({
+  sourceId: "source-2",
+  title: "Product brief",
+  mediaType: "application/pdf",
+  filename: "brief.pdf",
+})
+```
+
+---
+
+## 步骤开始 [#step-starts]
+
+使用`stepStart()`来添加AI SDK阶梯边界。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.stepStart()
+  writer.reasoning("I should search the release notes.")
+  writer.stepStart()
+  writer.text("Here is what changed.")
+})
+```
+
+---
+
+## 定制零件 [#custom-parts]
+
+使用 `custom()` 添加自定义部分。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.custom("app.approval")
+})
+```
+
+消息接收到一个带有给定的 `kind` 的 `custom` 部分。 AI SDK 以 `{provider}.{provider-type}` 格式期望类型。 呼叫 `custom()` 不带同类使用 `"test.output"` .
+
+---
+
+## 阅读消息 [#reading-messages]
+
+使用 `get()` 从对话开始返回消息。
+
+```ts
+chat.get() // Every message.
+chat.get(2) // The first two messages.
+chat.get(0) // An empty initial conversation.
+```
+
+`get()`返回克隆消息，而不更改聊天内容，在第一个[继续转弯](#continuations)之前停止，因为一个续作没有直播记录，没有消息，在`count`到达一个过时丢弃。
+
+使用 `next()` 在已显示信件后查找下一个预定义的用户信件。
+
+```ts
+const initialMessages = chat.get(2)
+const nextMessage = chat.next(initialMessages)
+```
+
+`next()`总是接受一个消息记录，而不是索引，当没有消息存在时，它会返回下一个用户消息或`null`.
+
+---
+
+## 从现有的消息开始处理 [#start-from-existing-messages]
+
+传`messages`从保存的对话或固定中继续。
+
+```ts
+import { createChat } from "@shadcn/helpers/ai-sdk"
+import type { UIMessage } from "ai"
+
+declare const savedMessages: UIMessage[]
+
+const chat = createChat({ messages: savedMessages })
+  .user("What should we do next?")
+  .assistant("Turn the open questions into a checklist.")
+```
+
+现有的ID,元数据，以及部件都保存下来。
+
+---
+
+## 运输 [#transport]
+
+`transport()`创建了AI SDK `ChatTransport`,可以直接传递给`useChat`.
+
+```ts
+const transport = chat.transport()
+
+const { messages, sendMessage } = useChat({
+  messages: chat.get(0),
+  transport,
+})
+```
+
+当 `sendMessage()` 运行时，传输会通过正常的 AI SDK 聊天生命周期找到遵循当前记录的助理消息，并流出。 它会首先使用消息ID, 并返回到匹配最新消息的角色和文本。 自动发送后的工具结果和批准回复会解决下一个 [继续](#continuations) ; 只有再生会通过它的消息ID 来重播一个转折。
+
+### 选项 [#options]
+
+| 选项       | 类型                                              | 默认 | 说明                                                               |
+| ---------- | ------------------------------------------------- | ---- | ------------------------------------------------------------------ |
+| `delayMs`  | `number`                                          | `50` | 文本与推理之间的延迟。可以使用 `0` 或 `undefined` 来消除这种延迟。 |
+| `fallback` | `string`、`UIMessagePart[]`，或者是一个回调函数。 | 无   | 在没有预定义的助手回应时，对流的响应。                             |
+
+传输级的 `delayMs` 是每个流线文本和推理部分的默认值，它以 `writer.text(..., { delayMs })` 或 `writer.reasoning(..., { delayMs })` 覆盖其中一部分。
+
+```ts
+const transport = chat.transport({
+  delayMs: 25,
+})
+```
+
+### 备用方案/替代方案 [#fallback]
+
+当对话没有预定义的助手回复时使用 `fallback`。 预定义的回复用完后，演示可以继续使用。
+
+```ts
+const transport = chat.transport({
+  fallback: "This demo has no more predefined replies.",
+})
+```
+
+倒置也可以是AI SDK信件部件的阵列或写作机的回调，回调接收到收到的记录稿，这样就可以从当前状态产生响应。
+
+```ts
+const transport = chat.transport({
+  fallback: ({ writer, messages }) => {
+    writer.text(`This example already has ${messages.length} messages.`, {
+      mode: "instant",
+    })
+  },
+})
+```
+
+退后响应流如助手响应，但不添加到预定义的对话中。如果没有一个，当对话耗尽时，传输会扔出 `"No assistant response found for this transcript."`。
+
+从 `useChat` 调用 `stop()` 中止活动传输流。 无法支持重联; `reconnectToStream()` 返回 `null`。
+
+---
+
+## 时机 [#timing]
+
+使用延迟来复制真实反应的速度。
+
+```ts
+const chat = createChat()
+  .user("Give me a project update.")
+  .sleep(800)
+  .assistant(({ writer }) => {
+    writer.text("The first milestone is complete.", { mode: "instant" })
+    writer.sleep(500)
+    writer.text(" The next one is ready.")
+  })
+
+const transport = chat.transport({ delayMs: 50 })
+```
+
+- `chat.sleep(ms)`在下一个助手响应开始前等待。
+- `writer.sleep(ms)`在助理响应的各个部分之间等待。
+- `tool.sleep(ms)`在工具的输入与其结果之间等待。
+- `transport({ delayMs })`设定了文本和推理三角体之间的默认延迟。
+- `writer.text(text, { delayMs })`和`writer.reasoning(text, { delayMs })`对一个部分的延迟进行覆盖。
+- `mode: "instant"`发送一个三角洲的完整文本或推理部分。
+
+对于快速测试，使用`chat.transport({ delayMs: 0 })`和即时文本。
+
+---
+
+## 错误 [#errors]
+
+在聊天时使用 `error()`, 当整个助手响应失败时。
+
+```ts
+const chat = createChat()
+  .user("Load the report.")
+  .error("The report could not be loaded.")
+```
+
+使用 `writer.error()` 在其它部件流出后失败。
+
+```ts
+chat.assistant(({ writer }) => {
+  writer.text("I found the report.")
+  writer.error("The connection closed before it could be read.")
+})
+```
+
+---
+
+## 元数据与标识符 [#metadata-and-ids]
+
+传递单个消息的元数据。其类型通过 `get()`、 `next()` 和传输保存。
+
+```ts
+type Metadata = {
+  model: string
+}
+
+const chat = createChat<UIMessage<Metadata>>()
+  .user("Hello", { metadata: { model: "demo" } })
+  .assistant("Hi.", {
+    id: "assistant-welcome",
+    metadata: { model: "demo" },
+  })
+```
+
+当固定图需要自定义前缀或固定时钟时使用聊天选项。
+
+```ts
+const chat = createChat({
+  messageIdPrefix: "demo-message",
+  toolCallIdPrefix: "demo-tool",
+  sourceIdPrefix: "demo-source",
+  now: "2026-01-01T00:00:00.000Z",
+})
+```
+
+---
+
+## API 参考 [#api-reference]
+
+以上各节涵盖了共同的流量，本参考列出每一个公共出口和选择。
+
+### `createChat()`
+
+创建一个输入的对讲器，并返回流畅的聊天界面。
+
+```ts
+function createChat<UI_MESSAGE extends UIMessage = UIMessage>(
+  options?: CreateChatOptions<UI_MESSAGE>
+): AiSdkChat<UI_MESSAGE>
+```
+
+#### 类型参数 [#type-parameters]
+
+| 参数         | 说明                                                                        |
+| ------------ | --------------------------------------------------------------------------- |
+| `UI_MESSAGE` | 用于对话的 `UIMessage` 类型，相同的参数 `useChat` 接受。 定义一次并分享它。 |
+
+消息类型带有元数据形状，输入的`data-*`部分，以及工具定义。
+
+```ts
+type ChatMessage = UIMessage<Metadata, DataParts, Tools>
+```
+
+#### Options
+
+| 选项               | 类型             | 默认                         | 说明                                    |
+| ------------------ | ---------------- | ---------------------------- | --------------------------------------- |
+| `messages`         | `UIMessage[]`    | `[]`                         | 从已有的语录开始。 信件被复制。         |
+| `messageIdPrefix`  | `string`         | `"msg"`                      | 生成消息ID的前缀。                      |
+| `toolCallIdPrefix` | `string`         | `"call"`                     | 生成的工具调用ID的前缀。                |
+| `sourceIdPrefix`   | `string`         | `"source"`                   | 生成源代码的前缀。                      |
+| `now`              | `Date \| string` | `"2026-01-01T00:00:00.000Z"` | 用于生成 `createdAt` 元数据的固定时间。 |
+
+在`messages`中发现的ID被保留，因此新生成的ID在现有的记录后继续。
+
+### `AiSdkChat`
+
+每一个添加内容的方法都会返回相同的聊天，因此调用可以被连锁。
+
+| 方式                          | 返回值              | 说明                                  |
+| ----------------------------- | ------------------- | ------------------------------------- |
+| `user(text?, options?)`       | `AiSdkChat`         | 添加带有文本和可选文件的用户消息。    |
+| `assistant(input?, options?)` | `AiSdkChat`         | 添加文本、 部件或作者回调的助理消息。 |
+| `sleep(delayMs)`              | `AiSdkChat`         | 等下一位助理回复开始                  |
+| `error(errorText?)`           | `AiSdkChat`         | 添加一个助理响应，以释放出错误。      |
+| `get(count?)`                 | `UIMessage[]`       | 从对话开始时返回克隆信件。            |
+| `next(messages)`              | `UIMessage \| null` | 在记录后返回下一个预定义的用户信息。  |
+| `transport(options?)`         | `ChatTransport`     | 创建 `useChat` 使用的传输。           |
+
+调用无内容的 `user()` 或 `assistant()` 使用 `"Summarize the uploaded receipt."`. 调用无消息的 `error()` 使用 `"An error occurred."`. `get(count)` 投射时，`count`为负数或不是整数。
+
+#### `user()` Options
+
+| 选项       | 类型            | 说明                           |
+| ---------- | --------------- | ------------------------------ |
+| `id`       | `string`        | 请使用具体的消息ID。           |
+| `metadata` | `METADATA`      | 设置此信件的元数据。           |
+| `files`    | `FilePayload[]` | 在用户文本部分后添加文件部分。 |
+
+用户文件有此形状 :
+
+```ts
+type FilePayload = {
+  type?: "file"
+  mediaType: string
+  url: string
+  filename?: string
+  providerMetadata?: Record<string, unknown>
+}
+```
+
+#### `assistant()` Input
+
+| 输入框                 | 结果                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `string`               | 一个文字部分，逐字流出。                                                                                                                   |
+| `UIMessagePart[]`      | 静态AI SDK部件 流在其现有的顺序。                                                                                                          |
+| `({ writer }) => void` | 用于脚本部件、工具、错误和时间的同步调用。在暂停转弯后，它会变成一个 [继续](#continuations),并接收 `toolCall`, `toolCalls`,和 `messages`。 |
+
+#### `assistant()` Options
+
+| 选项       | 类型       | 说明                 |
+| ---------- | ---------- | -------------------- |
+| `id`       | `string`   | 请使用具体的消息ID。 |
+| `metadata` | `METADATA` | 设置此信件的元数据。 |
+
+#### `transport()` Options
+
+| 选项       | 类型                                                          | 默认 | 说明                                                               |
+| ---------- | ------------------------------------------------------------- | ---- | ------------------------------------------------------------------ |
+| `delayMs`  | `number`                                                      | `50` | 文本与推理之间的延迟。可以使用 `0` 或 `undefined` 来消除这种延迟。 |
+| `fallback` | `string \| UIMessagePart[] \| ({ writer, messages }) => void` | 无   | 在没有预设助手回复时使用的反应。                                   |
+
+参见[运输](#transport)的匹配，倒置，中止，以及流动行为。
+
+### Writer
+
+编程器在`assistant(({ writer }) => {})`内部可以使用，并可以回调。
+
+| 方式                         | 说明                                             |
+| ---------------------------- | ------------------------------------------------ |
+| `text(text?, options?)`      | 添加文本部分。                                   |
+| `reasoning(text?, options?)` | 增加推理部分。                                   |
+| `tool(name, options?)`       | 添加一个打字或动态工具调用并返回其生命周期控点。 |
+| `data(part)`                 | 添加或更新输入的数据部分。                       |
+| `file(options?)`             | 添加文件部分。                                   |
+| `reasoningFile(options?)`    | 添加推理文件部分。                               |
+| `sourceUrl(options?)`        | 添加 URL 源部分。                                |
+| `sourceDocument(options?)`   | 添加文档源部分。                                 |
+| `stepStart()`                | 添加AI SDK 阶梯边界。                            |
+| `custom(kind?)`              | 与给定的 `kind` 添加自定义部分。                 |
+| `sleep(delayMs)`             | 在下一个写手事件之前暂停。                       |
+| `error(errorText?)`          | 释放错误，并结束响应，而不包含 `finish` 块。     |
+
+无内容呼叫`text()`使用`"Summarize the uploaded receipt."`. 无内容呼叫`reasoning()`使用`"I need to inspect the available context before answering."`. 无信息呼叫`error()`使用`"An error occurred."`.
+
+#### 文本与推理选项 [#text-and-reasoning-options]
+
+| 选项      | 类型                    | 默认       | 说明                                   |
+| --------- | ----------------------- | ---------- | -------------------------------------- |
+| `id`      | `string`                | 已生成     | 使用稳定部分的ID.                      |
+| `delayMs` | `number`                | 运输       | 克服这部分的运输延误。                 |
+| `mode`    | `"stream" \| "instant"` | `"stream"` | 流词三角洲或发出整个部分在一个三角洲。 |
+
+#### 工具选项 [#tool-options]
+
+| 选项               | 类型                      | 说明                                                                        |
+| ------------------ | ------------------------- | --------------------------------------------------------------------------- |
+| `toolCallId`       | `string`                  | 使用特定工具调用ID.                                                         |
+| `title`            | `string`                  | 在工具部分添加显示标题。                                                    |
+| `toolMetadata`     | `Record<string, unknown>` | 添加提供者或应用程序元数据。                                                |
+| `providerExecuted` | `boolean`                 | 标注该调用由提供者执行。                                                    |
+| `input`            | `TOOLS[NAME]["input"]`    | 设置输入的工具输入。                                                        |
+| `output`           | `TOOLS[NAME]["output"]`   | 立即返回带类型的结果。设置 `needsApproval` 后，等到用户批准再流式传输结果。 |
+| `errorText`        | `string`                  | 立即以错误结束。 使用 `needsApproval` , 在批准后流出它。                    |
+| `dynamic`          | `boolean`                 | 释放一个`dynamic-tool`部分，而不是`tool-<name>`.                            |
+| `needsApproval`    | `boolean`                 | 暂停用户决定后的转弯。 请参见 [人类处于决策中心](#human-in-the-loop)。      |
+| `approvalId`       | `string`                  | 使用特定批准身份证明。                                                      |
+
+`tool()`返回一个带有 `sleep(delayMs)`, `output(value, { preliminary? })`, `error(errorText?)`, `denied()` 的手柄，`preliminary: true` 将输出流出而不完成调用。 当工具生命周期需要在其输入和结果之间发生事件时，请使用手柄。 在没有消息的情况下调用 `tool.error()` 时，使用 `"Tool call failed."`。 解析方法将调用到 `needsApproval` 调用上。
+
+数据输入 [#-data-input]
+
+```ts
+writer.data({
+  type: "data-name",
+  id: "optional-id",
+  data: value,
+  transient: false,
+})
+```
+
+重复相同的 `type` 和 `id` 替换了先前的数据部分。一个切换部分流到客户端，但没有包含在 `get()` 返回的最后信件中。
+
+#### 文件与来源选项 [#file-and-source-options]
+
+| Method             | Fields                                                                |
+| ------------------ | --------------------------------------------------------------------- |
+| `file()`           | `mediaType?`, `url?`, `filename?`, `providerMetadata?`                |
+| `reasoningFile()`  | `mediaType?`, `url?`, `filename?`, `providerMetadata?`                |
+| `sourceUrl()`      | `sourceId?`, `url?`, `title?`, `providerMetadata?`                    |
+| `sourceDocument()` | `sourceId?`, `mediaType?`, `title?`, `filename?`, `providerMetadata?` |
+
+这些方法提供了省略字段的样本默认值。当有效载荷重要时，将明确值传递给组件或测试。
+
+### Types
+
+| 导出                | 说明                                    |
+| ------------------- | --------------------------------------- |
+| `AiSdkChat`         | `createChat()` 返回的已打入的流畅聊天。 |
+| `CreateChatOptions` | `createChat()`接受的选项。              |

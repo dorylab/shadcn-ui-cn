@@ -11,7 +11,7 @@ description: 在 Next.js 15 和 React 19 中使用 shadcn/ui。
 
 如果你使用的是 `npm`，可以通过一个标志来安装 shadcn/ui 依赖。运行 `shadcn` CLI 时，它会提示你选择一个标志。pnpm、bun 和 yarn 不需要额外标志。
 
-各个包对 React 19 的支持状态请查看 [升级状态](#upgrade-status)。
+各个包对 React 19 的支持状态请查看 [升级状态](#升级状态)。
 
 ## 发生了什么？
 
@@ -29,7 +29,6 @@ React 19 现在已经是 [rc](https://www.npmjs.com/package/react?activeTab=vers
 ```
 
 为了支持 React 19，包维护者需要测试并更新他们的包，把 React 19 加入 peer dependency。你可以通过运行 `npm info <package> peerDependencies` 来检查某个包是否把 React 19 列为 peer dependency。
-
 
 与此同时，如果你安装的包**没有**把 React 19 列为 peer dependency，你会看到类似下面的错误信息：
 
@@ -120,22 +119,22 @@ Some packages may fail to install due to peer dependency issues (see https://ui.
 - ✅ - 可在 npm、pnpm 和 bun 下与 React 19 一起工作。
 - 🚧 - 可在 pnpm 和 bun 下与 React 19 一起工作。npm 需要加标志。PR 正在进行中。
 
-| Package                                                                            | Status | Note                                                        |
-| ---------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------- |
-| [radix-ui](https://www.npmjs.com/package/@radix-ui/react-icons)                    | ✅     |                                                             |
-| [lucide-react](https://www.npmjs.com/package/lucide-react)                         | ✅     |                                                             |
-| [class-variance-authority](https://www.npmjs.com/package/class-variance-authority) | ✅     | Does not list React 19 as a peer dependency.                |
-| [tailwindcss-animate](https://www.npmjs.com/package/tailwindcss-animate)           | ✅     | Does not list React 19 as a peer dependency.                |
-| [embla-carousel-react](https://www.npmjs.com/package/embla-carousel-react)         | ✅     |                                                             |
-| [recharts](https://www.npmjs.com/package/recharts)                                 | ✅     | See note [below](#recharts)                                 |
-| [react-hook-form](https://www.npmjs.com/package/react-hook-form)                   | ✅     |                                                             |
-| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels)     | ✅     |                                                             |
-| [sonner](https://www.npmjs.com/package/sonner)                                     | ✅     |                                                             |
-| [react-day-picker](https://www.npmjs.com/package/react-day-picker)                 | ✅     | Works with flag for npm. Work to upgrade to v9 in progress. |
-| [input-otp](https://www.npmjs.com/package/input-otp)                               | ✅     |                                                             |
-| [vaul](https://www.npmjs.com/package/vaul)                                         | ✅     |                                                             |
-| [@radix-ui/react-icons](https://www.npmjs.com/package/@radix-ui/react-icons)       | ✅     | See [PR #194](https://github.com/radix-ui/icons/pull/194)   |
-| [cmdk](https://www.npmjs.com/package/cmdk)                                         | ✅     |                                                             |
+| Package                                                                            | Status                                              | Note                                                      |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- |
+| [radix-ui](https://www.npmjs.com/package/@radix-ui/react-icons)                    | ✅                                                  |                                                           |
+| [lucide-react](https://www.npmjs.com/package/lucide-react)                         | ✅                                                  |                                                           |
+| [class-variance-authority](https://www.npmjs.com/package/class-variance-authority) | ✅                                                  | 未将 React 19 声明为对等依赖。                            |
+| [tailwindcss-animate](https://www.npmjs.com/package/tailwindcss-animate)           | ✅                                                  | 未将 React 19 声明为对等依赖。                            |
+| [embla-carousel-react](https://www.npmjs.com/package/embla-carousel-react)         | ✅                                                  |                                                           |
+| [recharts](https://www.npmjs.com/package/recharts)                                 | ✅ 见附注[下级](#recharts)                          |
+| [react-hook-form](https://www.npmjs.com/package/react-hook-form)                   | ✅                                                  |                                                           |
+| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels)     | ✅                                                  |                                                           |
+| [sonner](https://www.npmjs.com/package/sonner)                                     | ✅                                                  |                                                           |
+| [react-day-picker](https://www.npmjs.com/package/react-day-picker)                 | ✅ Npm 工作旗下。 工作升级为 v9 正在进行。 @ @ info |
+| [input-otp](https://www.npmjs.com/package/input-otp)                               | ✅                                                  |                                                           |
+| [vaul](https://www.npmjs.com/package/vaul)                                         | ✅                                                  |                                                           |
+| [@radix-ui/react-icons](https://www.npmjs.com/package/@radix-ui/react-icons)       | ✅                                                  | See [PR #194](https://github.com/radix-ui/icons/pull/194) |
+| [cmdk](https://www.npmjs.com/package/cmdk)                                         | ✅                                                  |                                                           |
 
 如果你有任何问题，请在 GitHub 上 [提交 issue](https://github.com/shadcn/ui/issues)。
 

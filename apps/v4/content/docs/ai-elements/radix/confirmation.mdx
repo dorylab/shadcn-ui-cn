@@ -1,0 +1,145 @@
+---
+title: "确认"
+description: "在工具运行之前，需要先获得批准。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="confirmation-demo"
+  previewClassName="h-auto"
+/>
+
+在工具运行之前，系统会询问用户是否同意。这个问题以“[条目](/docs/components/radix/item)”的形式呈现，同时有“拒绝”和“批准”两个选项。当用户做出回应后，通话状态就会变为“[工具](/docs/ai-elements/radix/tool)”。
+
+## 安装 [#installation]
+
+确认功能是由 [条目](/docs/components/radix/item) 和 [按钮](/docs/components/radix/button) 这两个组件共同构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add item button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add item button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="item"
+  title="components/ui/item.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+<Item variant="outline" size="sm">
+  <ItemMedia variant="icon">
+    <TerminalIcon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Run {part.input.command}?</ItemTitle>
+    <ItemDescription>The command runs in this project.</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm" variant="outline" onClick={deny}>
+      Deny
+    </Button>
+    <Button size="sm" onClick={approve}>
+      Approve
+    </Button>
+  </ItemActions>
+</Item>
+```
+
+## AI SDK
+
+虽然这部分的内容是 `approval-requested`，但请回答相应的批准编号。如果获得 `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses` 的批准，那么聊天就可以继续下去了。每获得一个批准后，都需要有一个相应的答案。
+
+```tsx showLineNumbers
+addToolApprovalResponse({
+  id: part.approval.id,
+  approved: true,
+})
+```
+
+```tsx showLineNumbers
+useChat({
+  sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+})
+```
+
+批准这些工具的输出结果。拒绝 `output-denied` 这些输出结果。无论如何，这部分内容都将被视为工具的产出。
+
+请参阅 [工具](/docs/ai-elements/radix/tool#approval)。
+
+## AI SDK 辅助工具 [#ai-sdk-helper]
+
+要使用 [`createChat`](/docs/helpers/ai-sdk) 来执行审批操作，请在该工具中设置 `needsApproval`。在审批完成后，会输出 `output` 数据；下一个代理会读取 `toolCall.approved` 数据来进行处理。
+
+```ts showLineNumbers
+const chat = createChat()
+  .user("Clean up the build folder.")
+  .assistant(({ writer }) => {
+    writer.tool("runCommand", {
+      input: { command: "rm -rf dist" },
+      needsApproval: true,
+      output: { stdout: "" },
+    })
+  })
+  .assistant(({ writer, toolCall }) => {
+    writer.text(
+      toolCall?.approved
+        ? "Removed the dist folder."
+        : "Okay, I left the dist folder in place."
+    )
+  })
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果你添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的确认功能，那么你的项目就会拥有一个 `components/ai-elements/confirmation.tsx` 包装层。请将这个提示信息粘贴到你的编码工具中，以便在 Item 和 Button 上重新构建该功能。每个导出文件都会保留其名称和相关属性，因此使用这些文件的代码仍然可以正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/confirmation.tsx from AI SDK Elements to the shadcn/ui Item and Button components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add item button
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/confirmation.md and build Confirmation the same way.
+3. Rebuild each part:
+   - Confirmation renders an Item with variant="outline" and size="sm", instead of an Alert. Keep the approval and state props and the context they feed.
+   - ConfirmationTitle renders an ItemContent with an ItemTitle.
+   - ConfirmationActions renders an ItemActions.
+   - ConfirmationAction renders a Button with size="sm".
+   - Keep ConfirmationRequest, ConfirmationAccepted and ConfirmationRejected as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

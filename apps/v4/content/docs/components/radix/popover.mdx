@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: 通过按钮触发，在 portal 中显示丰富内容。
+description: "通过按钮触发，在 portal 中显示丰富内容。"
 base: radix
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="popover-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add popover
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="popover"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -79,21 +79,29 @@ import {
 </Popover>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `Popover`：
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+```
+
+## 基础用法 [#basic]
 
 一个带有头部、标题和描述的简单 popover。
 
 <ComponentPreview styleName="radix-nova" name="popover-basic" />
 
-### 对齐
+## 对齐 [#align]
 
 使用 `PopoverContent` 上的 `align` 属性控制水平对齐方式。
 
 <ComponentPreview styleName="radix-nova" name="popover-alignments" />
 
-### 带表单
+## 带表单 [#with-form]
 
 一个内部包含表单字段的 popover。
 
@@ -101,10 +109,10 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="popover-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI Popover](https://www.radix-ui.com/docs/primitives/components/popover#api-reference) 文档。

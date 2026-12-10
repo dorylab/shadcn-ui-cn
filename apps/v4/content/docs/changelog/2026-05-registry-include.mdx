@@ -1,0 +1,112 @@
+---
+title: "2026 年 5 月 - 注册表的 include 与校验"
+description: "组织并验证源注册信息。"
+date: 2026-05-20
+---
+
+此次发布为注册表编辑器带来了两项更新：
+
+- `include`，用于从多个`registry.json`中组合出大型的源寄存器。
+  文件。
+- `shadcn registry validate`用于在发布之前检查源寄存器的值。
+
+这样一来，就更容易维护源文件和动态注册表了，而无需手动保存一个庞大的 `registry.json` 文件。
+
+现在，注册表作者可以跨多个平台来组织一个庞大的源代码注册表。
+将`registry.json`文件与`shadcn build`文件结合起来。
+
+```txt /registry.json/
+registry.json
+components
+└── ui
+    ├── button.tsx
+    ├── input.tsx
+    └── registry.json
+hooks
+├── registry.json
+├── use-media-query.ts
+└── use-toggle.ts
+```
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers {6-7}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+所包含的 `registry.json` 文件都是有效的注册表文件，可以用于组成整个系统。不过，`name` 和 `homepage` 文件则可能被忽略。只有根目录级别的 `registry.json` 文件才需要定义注册表元数据。
+
+```json title="components/ui/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 构建输出结果 [#build-output]
+
+`shadcn build` 可以处理包含的各个注册表项，并将它们进行扁平化处理后写入到文件中。
+`registry.json` 不包含 `include`. 项文件路径从根注册表保存，因此在 `components/ui/registry.json` 中声明的文件为
+`components/ui/button.tsx` 已添加到注册表中。
+
+## 验证你的注册表信息是否正确。 [#validate-your-registry]
+
+现在，你可以在发布或提供某个源注册表之前对其进行验证。
+
+```bash
+npx shadcn registry validate
+```
+
+验证过程是直接针对源注册文件进行的。因此，无需先运行 `shadcn build` 程序。
+
+该命令会检查根目录下的 `registry.json` 文件、包含在内的注册表文件、项目模式是否正确、项目名称是否重复、包含的规则以及本地项目的文件路径。该工具会在一次运行过程中检测出所有可处理的错误。
+
+## 注册表加载器 [#registry-loaders]
+
+`shadcn/registry`包还包含了`loadRegistry`的功能。
+`loadRegistryItem`，用于动态注册表路由。
+
+```ts title="app/r/registry.json/route.ts" showLineNumbers
+import { loadRegistry } from "shadcn/registry"
+
+export async function GET() {
+  const registry = await loadRegistry()
+
+  return Response.json(registry)
+}
+```
+
+```ts title="app/r/[name].json/route.ts" showLineNumbers
+import { loadRegistryItem } from "shadcn/registry"
+
+export async function GET(
+  _: Request,
+  { params }: { params: Promise<{ name: string }> }
+) {
+  const { name } = await params
+  const item = await loadRegistryItem(name)
+
+  return Response.json(item)
+}
+```
+
+请查看 [registry.json 文档说明](/docs/registry/registry-json#include) 的相关内容。
+如需了解更多信息，请访问 [入门指南](/docs/registry/getting-started#structure-your-registry)。

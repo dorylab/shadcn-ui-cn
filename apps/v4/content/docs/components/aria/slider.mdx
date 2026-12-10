@@ -1,0 +1,101 @@
+---
+title: Slider
+description: "一个用于从给定范围内选择数值的输入控件。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Slider
+  api: https://react-aria.adobe.com/Slider#api
+---
+
+<ComponentPreview styleName="aria-nova" name="slider-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add slider
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="slider"
+  title="components/ui/slider.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} />
+```
+
+## 范围 [#range]
+
+使用包含两个值的数组即可创建范围滑块。
+
+<ComponentPreview styleName="aria-nova" name="slider-range" />
+
+## 多个滑块点 [#multiple-thumbs]
+
+使用包含多个值的数组即可创建多个滑块点。
+
+<ComponentPreview styleName="aria-nova" name="slider-multiple" />
+
+## 垂直 [#vertical]
+
+使用 `orientation="vertical"` 可创建垂直滑块。
+
+<ComponentPreview styleName="aria-nova" name="slider-vertical" />
+
+## 受控 [#controlled]
+
+<ComponentPreview styleName="aria-nova" name="slider-controlled" />
+
+## 禁用 [#disabled]
+
+使用 `disabled` 属性可以禁用滑块。
+
+<ComponentPreview styleName="aria-nova" name="slider-disabled" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="slider-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria 滑块](https://react-aria.adobe.com/Slider#api) 文档。

@@ -1,0 +1,300 @@
+---
+title: Attachment
+description: "显示包含媒体文件或图片的附件信息，包括相关媒体内容、元数据、上传状态以及操作选项。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-demo"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+`Attachment`组件会显示文件或图片的附件信息，包括文件的媒体类型、名称以及元数据。此外，该组件还提供了一些可选的操作功能以及上传状态信息。适用于聊天窗口、消息线程以及上传列表中的文件和图片的展示。
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add attachment
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="attachment"
+  title="components/ui/attachment.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/components/ui/attachment"
+```
+
+```tsx
+<Attachment>
+  <AttachmentMedia>
+    <FileTextIcon />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+      <XIcon />
+    </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+## 组件结构 [#composition]
+
+请使用以下格式来构建附件：
+
+```text
+Attachment
+├── AttachmentMedia
+├── AttachmentContent
+│   ├── AttachmentTitle
+│   └── AttachmentDescription
+├── AttachmentActions
+│   └── AttachmentAction
+└── AttachmentTrigger
+```
+
+使用 `AttachmentGroup` 可以将多个附件以可滚动的形式排列在一行中：
+
+```text
+AttachmentGroup
+├── Attachment
+└── Attachment
+```
+
+## 功能 [#features]
+
+- 通过 `AttachmentMedia` 实现图标与图像媒体的传输
+- 上传状态：`idle`、`uploading`、`processing`、`error`以及`done`。这些文件在上传过程中具有内置的装饰效果，并且还会产生光泽效果。
+- 三种尺寸，以及水平或垂直方向的选择
+- 一个完整的 `AttachmentTrigger` 卡片，在保持各个操作可点击的同时，还能打开链接或对话框。
+- 可滚动的、具有边缘渐变的 `AttachmentGroup` 型号
+- 可通过各部分的 `className` 属性自定义样式
+
+## 图片 [#image]
+
+将 `variant="image"` 设置为 `AttachmentMedia`，并在其中渲染一个 `<img>`。使用 `orientation="vertical"` 来将媒体元素堆叠在内容之上。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-image"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+## 状态 [#states]
+
+将 `state` 设置为反映上传生命周期的变量。`uploading` 和 `processing` 则用于显示标题信息。而 `error` 则采用破坏性处理方式。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-states"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+## 尺寸 [#sizes]
+
+使用 `size` 可以在 `default`、`sm` 和 `xs` 之间切换。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-sizes"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+## 分组 [#group]
+
+将附件包裹在 `AttachmentGroup` 中，这样就能将它们以水平滚动的方式排列出来，同时还能实现边缘的淡出效果。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-group"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+## 触发因素 [#trigger]
+
+添加 `AttachmentTrigger` 这个元素后，整个卡片就会变成一个可以打开链接或弹窗的界面。这样一来，这些操作按钮仍然可以被点击。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="attachment-trigger"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background"
+/>
+
+```tsx showLineNumbers
+<Dialog>
+  <Attachment>
+    {/* media, content, actions */}
+    <DialogTrigger asChild>
+      <AttachmentTrigger aria-label="Preview research-summary.pdf" />
+    </DialogTrigger>
+  </Attachment>
+  <DialogContent>{/* ... */}</DialogContent>
+</Dialog>
+```
+
+## 无障碍访问 [#accessibility]
+
+`AttachmentAction` 会渲染出 `Button` 的视觉效果，而 `AttachmentTrigger` 则会将真实的 `<button>` 进行渲染（或者通过 `asChild` 来渲染你的元素）。请按照以下说明进行操作，这样两者都能正常运作并得到有效的渲染效果。
+
+### 为纯图标操作添加无障碍标签 [#label-icon-only-actions]
+
+`AttachmentAction`通常只是表示图标而已，因此，可以为每个图标分配一个`aria-label`，来表示该图标的功能及其目标对象。
+
+```tsx showLineNumbers
+<AttachmentAction aria-label="Remove sales-dashboard.pdf">
+  <XIcon />
+</AttachmentAction>
+```
+
+### 为触发器贴上标签 [#label-the-trigger]
+
+`AttachmentTrigger`只是简单地覆盖着这张卡片，并没有添加任何文字内容。因此，为了体现其作用，应该给它一个`aria-label`的评分吧。
+
+```tsx showLineNumbers
+<AttachmentTrigger asChild>
+  <a
+    href={url}
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Open workspace.png"
+  />
+</AttachmentTrigger>
+```
+
+触发点位于堆叠顺序的末尾，因此 `AttachmentAction` 和 `AttachmentTrigger` 并不会相互干扰——两者都可以单独被点击或选择。
+
+### 键盘滚动 [#keyboard-scrolling]
+
+`AttachmentGroup`在水平方向上可以滚动。当其附件具有交互功能时，用户可以通过点击这些附件来触发相应的动作或操作。对于一排用于展示的附件来说，可以通过添加`tabIndex={0}`、`role="group"`和`aria-label`来实现对这些附件的聚焦与滚动功能。
+
+### 超越色彩的意义 [#meaning-beyond-color]
+
+`error`状态使用的是一种具有破坏性的颜色来表示该状态。因此，需要保留`AttachmentDescription`中的故障原因信息，这样才能通过颜色来准确判断出该状态。
+
+## API 参考 [#api-reference]
+
+### 附件 [#attachment]
+
+根部附着容器。
+
+| 属性          | 类型                                                         | 默认           | 说明                                     |
+| ------------- | ------------------------------------------------------------ | -------------- | ---------------------------------------- |
+| `state`       | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"`       | 上传状态。负责驱动样式和光泽效果的处理。 |
+| `size`        | `"default" \| "sm" \| "xs"`                                  | `"default"`    | 附件的大小。                             |
+| `orientation` | `"horizontal" \| "vertical"`                                 | `"horizontal"` | 将媒体内容放置在内容的旁边或上方。       |
+| `className`   | `string`                                                     | -              | 添加到根元素的额外类名。                 |
+
+### AttachmentMedia
+
+用于预览图标或图片的媒体区域。
+
+| 属性        | 类型                | 默认     | 说明                           |
+| ----------- | ------------------- | -------- | ------------------------------ |
+| `variant`   | `"icon" \| "image"` | `"icon"` | 媒体是否持有图标或 `<img>`。   |
+| `className` | `string`            | -        | 需要添加到媒体槽中的其他课程。 |
+
+### AttachmentContent
+
+将标题和描述整合在一起。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 添加到内容插槽的额外类名。 |
+
+### AttachmentTitle
+
+附件的名称。当该附件为 `uploading` 或 `processing` 时，该名称会闪烁显示。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到标题的额外类名。 |
+
+### AttachmentDescription
+
+次要元数据，例如文件类型、文件大小或上传状态等。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到描述的额外类名。 |
+
+### AttachmentActions
+
+用于执行一个或多个操作的容器，与附件的末端相连。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 添加到操作区域的额外类名。 |
+
+### AttachmentAction
+
+一个动作按钮。它渲染出一个 [`Button`](/docs/components/button) 形状，并能够接受所有的相关元素。
+
+| 属性       | 类型                                  | 默认        | 说明                                |
+| ---------- | ------------------------------------- | ----------- | ----------------------------------- |
+| `size`     | `Button["size"]`                      | `"icon-xs"` | 按钮的大小。                        |
+| `...props` | `React.ComponentProps<typeof Button>` | -           | 属性被分发给了位于下方的 `Button`。 |
+
+### AttachmentTrigger
+
+一种完整的卡片覆盖层，可以激活该附件功能。默认情况下，会显示“`<button>`”字样。
+
+| 属性       | 类型                             | 默认    | 说明                                 |
+| ---------- | -------------------------------- | ------- | ------------------------------------ |
+| `asChild`  | `boolean`                        | `false` | 将其渲染为普通的元素，比如一个链接。 |
+| `...props` | `React.ComponentProps<"button">` | -       | 属性被分发给了触发元素。             |
+
+### AttachmentGroup
+
+以水平滚动的方式排列附件，使得附件能够整齐地排成一行。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 需要应用于该组的其他类别。 |

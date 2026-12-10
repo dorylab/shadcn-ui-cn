@@ -1,0 +1,188 @@
+---
+title: "推理过程"
+description: "显示代理的思维方式，即其思考过程。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="reasoning-demo"
+  previewClassName="h-auto"
+/>
+
+“推理”是代理进行思考的过程。它首先读取“思考”这一信息，然后开始执行相应的操作；当操作完成后，它又会读取“结束”这一信息，从而关闭整个过程。而“思考”这一过程则发生在内部，这条线可以显示出完成整个过程所花费的时间。
+
+推理过程是以 `Trace` 为基础的，而用于思考的则是 `TraceCollapsible`。
+
+## 安装 [#installation]
+
+推理功能是由 [轨迹](/docs/components/radix/trace) 组件来实现的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <CircleCheckIcon />
+        </TraceIcon>
+        <TraceTitle>Thought</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent className="whitespace-pre-wrap">
+      {text}
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## 持续时间 [#duration]
+
+AI SDK并不对推理过程进行计时处理。可以在服务器上进行测量，将测量结果作为消息元数据发送出去，然后在标题下方的 `TraceDescription` 区域中显示出来。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="reasoning-duration"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+<TraceLine>
+  <TraceIcon>
+    <CircleCheckIcon />
+  </TraceIcon>
+  <TraceTitle>Thought</TraceTitle>
+  <TraceDescription>{seconds}s</TraceDescription>
+</TraceLine>
+```
+
+## AI SDK
+
+将每个 `reasoning` 部分都渲染成一条线。它最初是一个简单的 `TraceLine`，当文本到达时，它就变成了 `TraceCollapsible`。所以在模型写入任何内容之前，其实并没有什么需要打开的东西。模型在等待的过程中会保持打开状态，而当任务完成之后，模型就会关闭。如果有人试图打开或关闭它，那么他们的选择就决定了最终的结果。请参阅 [打开状态](/docs/components/radix/trace#open-state) 的相关内容。
+
+```tsx showLineNumbers
+function ReasoningLine({ text, running }: { text: string; running: boolean }) {
+  const [open, setOpen] = React.useState<boolean>()
+
+  const line = (
+    <TraceLine status={running ? "running" : undefined}>
+      <TraceIcon>
+        {running ? (
+          <LoaderCircleIcon className="animate-spin" />
+        ) : (
+          <CircleCheckIcon />
+        )}
+      </TraceIcon>
+      <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+    </TraceLine>
+  )
+
+  if (text.length === 0) {
+    return line
+  }
+
+  return (
+    <TraceCollapsible open={open ?? running} onOpenChange={setOpen}>
+      <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
+      <TraceCollapsibleContent className="whitespace-pre-wrap">
+        {text}
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  )
+}
+```
+
+```tsx showLineNumbers
+<Trace>
+  {message.parts
+    .filter((part) => part.type === "reasoning")
+    .map((part, index) => (
+      <ReasoningLine
+        key={index}
+        text={part.text}
+        running={streaming && part.state === "streaming"}
+      />
+    ))}
+</Trace>
+```
+
+有些模型会在一条消息中发送多个推理结果。这些结果都是位于同一个`Trace`中的行。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了 “Reasoning from [AI SDK Elements](https://elements.ai-sdk.dev)”，那么您的项目就会拥有一个名为 `components/ai-elements/reasoning.tsx` 的包装层。请将这个提示语粘贴到您的编码工具中，以便在 Trace 上重新构建该代码。每个导出结果都会保留其名称和属性，因此使用这些代码的程序仍然可以正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/reasoning.tsx from AI SDK Elements to the shadcn/ui Trace component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Trace: npx shadcn@latest add trace
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/reasoning.md and build Reasoning the same way.
+3. Rebuild each part:
+   - Reasoning renders a Trace with a TraceCollapsible. Keep isStreaming, open, defaultOpen, onOpenChange and duration, and the useReasoning context.
+   - ReasoningTrigger renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle. Set status="running" while isStreaming is true, instead of the Shimmer. The title reads "Thinking" while it streams, then the duration, like "Thought for 5s".
+   - ReasoningContent renders a TraceCollapsibleContent. Keep Streamdown for the text.
+   - Keep the open behavior: open while it streams, close when it finishes, unless the person opened or closed it.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/radix/trace#api-reference)。

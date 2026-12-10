@@ -1,11 +1,11 @@
 ---
-title: 示例
-description: "注册表 item 的示例：样式、组件、css vars 等。"
+title: "示例"
+description: "注册表项的示例：样式、组件、CSS变量等。"
 ---
 
-## registry:style
+## 注册样式 [#registrystyle]
 
-### 扩展 shadcn/ui 的自定义样式
+### 扩展 shadcn/ui 的自定义样式 [#custom-style-that-extends-shadcnui]
 
 下面这个注册表 item 是一个扩展 shadcn/ui 的自定义样式。在执行 `npx shadcn init` 时，它会：
 
@@ -40,7 +40,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 从零开始的自定义样式
+### 从零开始的自定义样式 [#custom-style-from-scratch]
 
 下面这个注册表 item 是一个不扩展 shadcn/ui 的自定义样式。请看 `extends: none` 字段。
 
@@ -48,7 +48,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 
 在执行 `npx shadcn add` 时，它会：
 
-- 安装 `tailwind-merge` 和 `clsx` 作为依赖。
+- 请将 `cn` 作为依赖项进行安装。
 - 从 shadcn/ui 注册表添加 `utils` registry item。
 - 从远程注册表添加 `button`、`input`、`label` 和 `select` 组件。
 - 安装新的 css vars：`main`、`bg`、`border`、`text`、`ring`。
@@ -59,7 +59,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
   "extends": "none",
   "name": "new-style",
   "type": "registry:style",
-  "dependencies": ["tailwind-merge", "clsx"],
+  "dependencies": ["cn"],
   "registryDependencies": [
     "utils",
     "https://example.com/r/button.json",
@@ -89,9 +89,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## registry:theme
+## 注册主题：主题 [#registrytheme]
 
-### 自定义主题
+### 自定义主题 [#custom-theme]
 
 ```json title="example-theme.json" showLineNumbers
 {
@@ -123,7 +123,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 自定义颜色
+### 自定义颜色 [#custom-colors]
 
 下面这个样式会先使用 shadcn/ui 的默认值初始化，然后再添加一个自定义的 `brand` 颜色。
 
@@ -143,9 +143,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## registry:block
+## 注册信息：区块 [#registryblock]
 
-### 自定义 block
+### 自定义 block [#custom-block]
 
 这个 block 会安装来自 shadcn/ui 注册表的 `login-01` block。
 
@@ -172,7 +172,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 安装 block 并覆盖原语
+### 安装 block 并覆盖原语 [#install-a-block-and-override-primitives]
 
 你可以从 shadcn/ui 注册表安装一个 block，并用你自己的自定义原语覆盖它。
 
@@ -195,9 +195,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## registry:ui
+## 注册信息：UI [#registryui]
 
-### UI 组件
+### UI 组件 [#ui-component]
 
 `registry:ui` item 是一个可复用的 UI 组件。它可以包含依赖、注册表依赖和 CSS 变量。
 
@@ -217,7 +217,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 带 CSS 变量的 UI 组件
+### 带 CSS 变量的 UI 组件 [#ui-component-with-css-variables]
 
 ```json title="sidebar.json" showLineNumbers
 {
@@ -248,9 +248,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## registry:lib
+## 注册信息：lib [#registrylib]
 
-### 工具库
+### 工具库 [#utility-library]
 
 `registry:lib` item 是一个工具库。你可以用它来共享辅助函数、常量或其他非组件代码。
 
@@ -259,20 +259,20 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
   "type": "registry:lib",
-  "dependencies": ["clsx", "tailwind-merge"],
+  "dependencies": ["cn"],
   "files": [
     {
       "path": "lib/utils.ts",
-      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}",
+      "content": "export { cn } from \"cn\"",
       "type": "registry:lib"
     }
   ]
 }
 ```
 
-## registry:hook
+## 注册表：钩子 [#registryhook]
 
-### 自定义 hook
+### 自定义 hook [#custom-hook]
 
 `registry:hook` item 是一个自定义 React hook。
 
@@ -291,7 +291,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 带依赖的 hook
+### 带依赖的 hook [#hook-with-dependencies]
 
 ```json title="use-debounce.json" showLineNumbers
 {
@@ -309,9 +309,90 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## registry:font
+## 目标占位符 [#target-placeholders]
 
-### 自定义字体
+当注册表项需要将文件安装到用户的配置好的 shadcn 目录时，应使用 `files[].target` 占位符。可用的占位符有：
+`@components/`、`@ui/`、`@lib/`和`@hooks/`。
+
+这些占位符是从 `components.json` 中解析出来的，因此，对于使用 `@/` 的项目来说，同样的注册表项仍然有效。无论是自定义的 TypeScript 别名、包导入还是工作区包导出，都适用相同的规则。
+
+在占位符之后的任何内容都会被保留下来。例如：
+`@ui/ai/prompt-input.tsx`被安装在用户的`ui`目录下，具体位置为`ai/prompt-input.tsx`。
+
+```json title="alias-child.json" showLineNumbers {9,15,21}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alias-child",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "registry/new-york/alias/target-alias-button.tsx",
+      "type": "registry:ui",
+      "target": "@ui/target-alias-button.tsx",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/target-alias-helper.ts",
+      "type": "registry:lib",
+      "target": "@lib/target-alias-helper.ts",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx",
+      "content": "..."
+    }
+  ]
+}
+```
+
+注册表依赖项也可以使用目标占位符。在以下示例中，子项会安装一个用户界面组件和一个辅助组件，而父项则会安装一个应用程序组件以及一个Hook。
+
+```json title="alias-parent.json" showLineNumbers {7,13}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alias-parent",
+  "type": "registry:item",
+  "registryDependencies": ["https://example.com/r/alias-child.json"],
+  "files": [
+    {
+      "path": "registry/new-york/alias/target-alias-panel.tsx",
+      "type": "registry:component",
+      "target": "@components/target-alias-panel.tsx",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/use-target-alias.ts",
+      "type": "registry:hook",
+      "target": "@hooks/use-target-alias.ts",
+      "content": "..."
+    }
+  ]
+}
+```
+
+`target`可以控制文件的存储位置，即使该存储位置与文件`type`的存储位置不同。
+
+```json title="type-mismatch.json" showLineNumbers {9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-mismatch",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "registry/new-york/example/format-date.ts",
+      "type": "registry:ui",
+      "target": "@lib/format-date.ts",
+      "content": "..."
+    }
+  ]
+}
+```
+
+## 注册表：字体 [#registryfont]
+
+### 自定义字体 [#custom-font]
 
 `registry:font` item 会安装一个 Google 字体。`font` 字段是必需的，用来配置字体族、提供方、导入名和 CSS 变量。
 
@@ -331,7 +412,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 等宽字体
+### 等宽字体 [#monospace-font]
 
 ```json title="font-jetbrains-mono.json" showLineNumbers
 {
@@ -350,7 +431,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 衬线字体
+### 衬线字体 [#serif-font]
 
 ```json title="font-lora.json" showLineNumbers
 {
@@ -368,7 +449,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 带自定义选择器的字体
+### 带自定义选择器的字体 [#font-with-custom-selector]
 
 使用 `selector` 字段可以把字体应用到特定 CSS 选择器，而不是全局应用到 `html`。这对于标题字体或其他定向字体应用很有用。
 
@@ -391,32 +472,32 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 
 当设置了 `selector` 时，字体工具类（例如 `font-heading`）会通过 CSS `@apply` 应用到 `@layer base` 中指定的选择器，而不是添加到 `<html>` 元素上。CSS 变量仍然会注入到 `<html>` 上，因此全局都可用。
 
-## registry:base
+## 注册信息：基础信息 [#registrybase]
 
-### 自定义 base
+### 自定义 base [#custom-base]
 
 `registry:base` item 是一个完整的设计系统基础。它定义了项目所需的全部依赖、CSS 变量和配置。`config` 字段是 `registry:base` item 独有的。
 
 `config` 字段接受以下属性（全部可选）：
 
-| Property             | Type                                                                         | Description                                                     |
-| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `style`              | `string`                                                                     | The style name for the base.                                    |
-| `iconLibrary`        | `string`                                                                     | The icon library to use (e.g. `lucide`).                        |
-| `rsc`                | `boolean`                                                                    | Whether to enable React Server Components. Defaults to `false`. |
-| `tsx`                | `boolean`                                                                    | Whether to use TypeScript. Defaults to `true`.                  |
-| `rtl`                | `boolean`                                                                    | Whether to enable right-to-left support. Defaults to `false`.   |
-| `menuColor`          | `"default" \| "inverted" \| "default-translucent" \| "inverted-translucent"` | The menu color scheme. Defaults to `"default"`.                 |
-| `menuAccent`         | `"subtle" \| "bold"`                                                         | The menu accent style. Defaults to `"subtle"`.                  |
-| `tailwind.baseColor` | `string`                                                                     | The base color name (e.g. `neutral`, `slate`, `zinc`).          |
-| `tailwind.css`       | `string`                                                                     | Path to the Tailwind CSS file.                                  |
-| `tailwind.prefix`    | `string`                                                                     | A prefix to add to all Tailwind classes.                        |
-| `aliases.components` | `string`                                                                     | Import alias for components.                                    |
-| `aliases.utils`      | `string`                                                                     | Import alias for utilities.                                     |
-| `aliases.ui`         | `string`                                                                     | Import alias for UI components.                                 |
-| `aliases.lib`        | `string`                                                                     | Import alias for lib.                                           |
-| `aliases.hooks`      | `string`                                                                     | Import alias for hooks.                                         |
-| `registries`         | `Record<string, string \| object>`                                           | Custom registry URLs. Keys must start with `@`.                 |
+| 属性                 | 类型                                                                         | 说明                                                 |
+| -------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `style`              | `string`                                                                     | 该基础模型的命名方式。                               |
+| `iconLibrary`        | `string`                                                                     | 要使用的图标库（例如：`lucide`）。                   |
+| `rsc`                | `boolean`                                                                    | 是否启用 React Server Components。默认值为 `false`。 |
+| `tsx`                | `boolean`                                                                    | 是否使用 TypeScript。默认为 `true`。                 |
+| `rtl`                | `boolean`                                                                    | 是否启用从右向左的显示方式。默认值为 `false`。       |
+| `menuColor`          | `"default" \| "inverted" \| "default-translucent" \| "inverted-translucent"` | 菜单的颜色方案。默认值为 `"default"`。               |
+| `menuAccent`         | `"subtle" \| "bold"`                                                         | 菜单的强调风格。默认为 `"subtle"`。                  |
+| `tailwind.baseColor` | `string`                                                                     | 基础颜色名称（例如：`neutral`、`slate`、`zinc`）。   |
+| `tailwind.css`       | `string`                                                                     | 通往 Tailwind CSS 文件的路径。                       |
+| `tailwind.prefix`    | `string`                                                                     | 这是一个可以添加到所有 Tailwind 类中的前缀。         |
+| `aliases.components` | `string`                                                                     | 为组件导入别名。                                     |
+| `aliases.utils`      | `string`                                                                     | 为公用设施导入别名。                                 |
+| `aliases.ui`         | `string`                                                                     | 为 UI 组件导入别名。                                 |
+| `aliases.lib`        | `string`                                                                     | 为 lib 导入别名。                                    |
+| `aliases.hooks`      | `string`                                                                     | 导入钩子的别名。                                     |
+| `registries`         | `Record<string, string \| object>`                                           | 自定义的注册表 URL。密钥必须以 `@` 开头。            |
 
 ```json title="custom-base.json" showLineNumbers
 {
@@ -464,7 +545,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 从零创建 base
+### 从零创建 base [#base-from-scratch]
 
 使用 `extends: none` 可以创建一个不继承 shadcn/ui 默认值的 base。
 
@@ -481,7 +562,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
       "baseColor": "slate"
     }
   },
-  "dependencies": ["tailwind-merge", "clsx", "tw-animate-css", "lucide-react"],
+  "dependencies": ["cn", "tw-animate-css", "lucide-react"],
   "registryDependencies": ["utils", "font-geist"],
   "cssVars": {
     "light": {
@@ -496,9 +577,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## 常用字段
+## 常用字段 [#common-fields]
 
-### 作者
+### 作者 [#author]
 
 使用 `author` 字段为你的注册表 item 添加署名。
 
@@ -518,7 +599,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 开发依赖
+### 开发依赖 [#dev-dependencies]
 
 使用 `devDependencies` 字段把包安装为开发依赖。
 
@@ -538,7 +619,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 元数据
+### 元数据 [#metadata]
 
 使用 `meta` 字段为你的注册表 item 附加任意元数据。它可以用来存储工具或脚本可使用的自定义数据。
 
@@ -561,9 +642,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## CSS 变量
+## CSS 变量 [#css-variables]
 
-### 自定义主题变量
+### 自定义主题变量 [#custom-theme-variables]
 
 把自定义主题变量添加到 `theme` 对象中。
 
@@ -581,7 +662,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 覆盖 Tailwind CSS 变量
+### 覆盖 Tailwind CSS 变量 [#override-tailwind-css-variables]
 
 ```json title="example-theme.json" showLineNumbers
 {
@@ -601,9 +682,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## 添加自定义 CSS
+## 添加自定义 CSS [#add-custom-css]
 
-### 基础样式
+### 基础样式 [#base-styles]
 
 ```json title="example-base.json" showLineNumbers
 {
@@ -623,7 +704,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 组件
+### 组件 [#components]
 
 ```json title="example-card.json" showLineNumbers
 {
@@ -643,9 +724,9 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## 添加自定义工具类
+## 添加自定义工具类 [#add-custom-utilities]
 
-### 简单工具类
+### 简单工具类 [#simple-utility]
 
 ```json title="example-component.json" showLineNumbers
 {
@@ -660,7 +741,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 复杂工具类
+### 复杂工具类 [#complex-utility]
 
 ```json title="example-utility.json" showLineNumbers
 {
@@ -679,7 +760,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### 函数式工具类
+### 函数式工具类 [#functional-utilities]
 
 ```json title="example-functional.json" showLineNumbers
 {
@@ -694,11 +775,11 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## 添加 CSS 导入
+## 添加 CSS 导入 [#add-css-imports]
 
 使用 `@import` 可以给你的注册表 item 添加 CSS 导入。导入语句会放在 CSS 文件顶部。
 
-### Basic import
+### 基本进口 [#basic-import]
 
 ```json title="example-import.json" showLineNumbers
 {
@@ -712,7 +793,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### Import with url() syntax
+### 使用 url() 语法进行导入 [#import-with-url-syntax]
 
 ```json title="example-url-import.json" showLineNumbers
 {
@@ -726,7 +807,7 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-### Import with media queries
+### 使用媒体查询进行导入 [#import-with-media-queries]
 
 ```json title="example-media-import.json" showLineNumbers
 {
@@ -740,13 +821,13 @@ description: "注册表 item 的示例：样式、组件、css vars 等。"
 }
 ```
 
-## Add custom plugins
+## 添加自定义插件 [#add-custom-plugins]
 
-Use `@plugin` to add Tailwind plugins to your registry item. Plugins will be automatically placed after imports and before other content.
+使用 `@plugin` 将 Tailwind 插件添加到你的注册表中。这些插件会在导入之后，但在其他内容之前被自动放置到相应的位置。
 
-**Important:** When using plugins from npm packages, you must also add them to the `dependencies` array.
+**重要提示：** 当使用来自 npm 包的插件时，必须将它们添加到 `dependencies` 数组中。
 
-### Basic plugin usage
+### 基本插件使用方式 [#basic-plugin-usage]
 
 ```json title="example-plugin.json" showLineNumbers
 {
@@ -760,9 +841,9 @@ Use `@plugin` to add Tailwind plugins to your registry item. Plugins will be aut
 }
 ```
 
-### Plugin with npm dependency
+### 带有 npm 依赖项的插件 [#plugin-with-npm-dependency]
 
-When using plugins from npm packages like `@tailwindcss/typography`, include them in the dependencies.
+当使用来自 npm 包的插件时，比如 `@tailwindcss/typography`，需要将它们包含在依赖项中。
 
 ```json title="example-typography.json" showLineNumbers
 {
@@ -781,7 +862,7 @@ When using plugins from npm packages like `@tailwindcss/typography`, include the
 }
 ```
 
-### Scoped and file-based plugins
+### 范围可调节且基于文件的插件 [#scoped-and-file-based-plugins]
 
 ```json title="example-scoped-plugin.json" showLineNumbers
 {
@@ -796,9 +877,9 @@ When using plugins from npm packages like `@tailwindcss/typography`, include the
 }
 ```
 
-### Multiple plugins with automatic ordering
+### 多种插件，均可实现自动排序功能 [#multiple-plugins-with-automatic-ordering]
 
-When you add multiple plugins, they are automatically grouped together and deduplicated.
+当你添加多个插件时，它们会自动被组合在一起，同时还会被消除重复的内容。
 
 ```json title="example-multiple-plugins.json" showLineNumbers
 {
@@ -818,9 +899,9 @@ When you add multiple plugins, they are automatically grouped together and dedup
 }
 ```
 
-## Combined imports and plugins
+## 综合进口与插件 [#combined-imports-and-plugins]
 
-When using both `@import` and `@plugin` directives, imports are placed first, followed by plugins, then other CSS content.
+当同时使用 `@import` 和 `@plugin` 指令时，导入内容应放在最前面，接着是插件，然后再是其他 CSS 内容。
 
 ```json title="example-combined.json" showLineNumbers
 {
@@ -845,9 +926,9 @@ When using both `@import` and `@plugin` directives, imports are placed first, fo
 }
 ```
 
-## Add custom animations
+## 添加自定义动画效果 [#add-custom-animations]
 
-Note: you need to define both `@keyframes` in css and `theme` in cssVars to use animations.
+注意：要使用动画效果，需要在 CSS 中定义 `@keyframes`，同时在 cssVars 中也需要定义 `theme`。
 
 ```json title="example-component.json" showLineNumbers
 {
@@ -872,9 +953,9 @@ Note: you need to define both `@keyframes` in css and `theme` in cssVars to use 
 }
 ```
 
-## Add environment variables
+## 添加环境变量 [#add-environment-variables]
 
-You can add environment variables using the `envVars` field.
+您可以使用 `envVars` 字段来添加环境变量。
 
 ```json title="example-item.json" showLineNumbers {5-9}
 {
@@ -889,21 +970,21 @@ You can add environment variables using the `envVars` field.
 }
 ```
 
-Environment variables are added to the `.env.local` or `.env` file. Existing variables are not overwritten.
+环境变量会添加到 `.env.local` 或 `.env` 文件中。已有变量不会被覆盖。
 
 <Callout>
 
-**IMPORTANT:** Use `envVars` to add development or example variables. Do NOT use it to add production variables.
+**重要：** 请使用 `envVars` 添加开发环境或示例变量。不要用它来添加生产环境变量。
 
 </Callout>
 
-## Universal Items
+## 通用物品 [#universal-items]
 
-As of `2.9.0`, you can create universal items that can be installed without framework detection or components.json.
+截至 `2.9.0` 版本，您可以创建无需框架检测或 Components.json 文件即可安装的通用物品。
 
-To make an item universal i.e framework agnostic, all the files in the item must have an explicit target.
+为了使某个项目具有通用性，即不依赖于具体的框架，那么该项目中所有的文件都必须有一个明确的“目标”。
 
-Here's an example of a registry item that installs custom Cursor rules for _python_:
+以下是一个注册表项的示例，该注册表项用于为 _python_ 安装自定义的 Cursor 规则。
 
 ```json title=".cursor/rules/custom-python.mdc" showLineNumbers {9}
 {
@@ -921,7 +1002,7 @@ Here's an example of a registry item that installs custom Cursor rules for _pyth
 }
 ```
 
-Here's another example for installing a custom ESLint config:
+这是另一个关于如何安装自定义 ESLint 配置的例子：
 
 ```json title=".eslintrc.json" showLineNumbers {9}
 {
@@ -939,7 +1020,7 @@ Here's another example for installing a custom ESLint config:
 }
 ```
 
-You can also have a universal item that installs multiple files:
+你还可以拥有一个能够安装多个文件的通用工具。
 
 ```json title="my-custom-starter-template.json" showLineNumbers {9}
 {

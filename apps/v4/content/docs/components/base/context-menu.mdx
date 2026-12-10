@@ -1,6 +1,6 @@
 ---
 title: Context Menu
-description: 通过右键点击触发，显示一个操作菜单。
+description: "通过右键点击触发，显示一个操作菜单。"
 base: base
 component: true
 links:
@@ -14,7 +14,7 @@ links:
   description="一个包含子菜单项的上下文菜单。"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -40,7 +40,7 @@ npx shadcn@latest add context-menu
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="context-menu"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -69,67 +69,96 @@ import {
 
 ```tsx showLineNumbers
 <ContextMenu>
-  <ContextMenuTrigger>在此处右键点击</ContextMenuTrigger>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>个人资料</ContextMenuItem>
-    <ContextMenuItem>账单</ContextMenuItem>
-    <ContextMenuItem>团队</ContextMenuItem>
-    <ContextMenuItem>订阅</ContextMenuItem>
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+    <ContextMenuItem>Subscription</ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `ContextMenu`：
+
+```text
+ContextMenu
+├── ContextMenuTrigger
+└── ContextMenuContent
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuItem
+    │   └── ContextMenuItem
+    ├── ContextMenuSeparator
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuCheckboxItem
+    │   └── ContextMenuCheckboxItem
+    ├── ContextMenuSeparator
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   └── ContextMenuRadioGroup
+    │       ├── ContextMenuRadioItem
+    │       └── ContextMenuRadioItem
+    └── ContextMenuSub
+        ├── ContextMenuSubTrigger
+        └── ContextMenuSubContent
+            └── ContextMenuGroup
+                ├── ContextMenuItem
+                └── ContextMenuItem
+```
+
+## 基础用法 [#basic]
 
 一个包含少量操作的简单上下文菜单。
 
 <ComponentPreview styleName="base-nova" name="context-menu-basic" />
 
-### 子菜单
+## 子菜单 [#submenu]
 
 使用 `ContextMenuSub` 可嵌套次级操作。
 
 <ComponentPreview styleName="base-nova" name="context-menu-submenu" />
 
-### 快捷键
+## 快捷键 [#shortcuts]
 
 添加 `ContextMenuShortcut` 可以显示键盘提示。
 
 <ComponentPreview styleName="base-nova" name="context-menu-shortcuts" />
 
-### 分组
+## 分组 [#groups]
 
 将相关操作分组，并用分隔线分开。
 
 <ComponentPreview styleName="base-nova" name="context-menu-groups" />
 
-### 图标
+## 图标 [#icons]
 
 将图标与标签结合，便于快速浏览。
 
 <ComponentPreview styleName="base-nova" name="context-menu-icons" />
 
-### 复选项
+## 复选项 [#checkboxes]
 
 使用 `ContextMenuCheckboxItem` 可创建切换项。
 
 <ComponentPreview styleName="base-nova" name="context-menu-checkboxes" />
 
-### 单选
+## 单选 [#radio]
 
 使用 `ContextMenuRadioItem` 可创建互斥选项。
 
 <ComponentPreview styleName="base-nova" name="context-menu-radio" />
 
-### 危险操作
+## 危险操作 [#destructive]
 
 使用 `variant="destructive"` 可以将菜单项样式设置为危险操作。
 
 <ComponentPreview styleName="base-nova" name="context-menu-destructive" />
 
-### 位置
+## 方向 [#sides]
 
 使用 side 和 align 属性控制子菜单位置。
 
@@ -137,7 +166,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -149,7 +178,7 @@ import {
 
 ```tsx showLineNumbers
 <ContextMenu>
-  <ContextMenuTrigger>在此处右键点击</ContextMenuTrigger>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
   <ContextMenuContent side="inline-end">
     <ContextMenuItem>Profile</ContextMenuItem>
     <ContextMenuItem>Billing</ContextMenuItem>
@@ -159,6 +188,6 @@ import {
 </ContextMenu>
 ```
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Base UI](https://base-ui.com/react/components/context-menu#api-reference) 文档。

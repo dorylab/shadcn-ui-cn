@@ -1,0 +1,570 @@
+---
+title: Code Block
+description: "可以显示代码、终端输出结果以及差异信息。同时，还可以选择是否显示标题、行号，以及复制功能的按钮。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-demo"
+  previewClassName="h-auto"
+/>
+
+`CodeBlock` 显示代码，终端输出，日志和diffs,它有一个标题和动作，行号，包装，diff和突出显示的行，以及一个[轨迹](/docs/components/radix/trace)中工具输出的小尺寸。
+
+语法高亮显示是可选的，它属于一个独立的Hook。因此，只显示普通输出的区块就会保持较小的尺寸。
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install shiki
+```
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="code-block"
+  title="components/ui/code-block.tsx"
+  styleName="radix-rhea"
+/>
+
+<ComponentSource
+  src="/registry/bases/radix/hooks/use-highlighted-code.ts"
+  title="hooks/use-highlighted-code.ts"
+  styleName="radix-rhea"
+/>
+
+<ComponentSource
+  src="/registry/bases/radix/lib/highlighter.tsx"
+  title="lib/highlighter.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+`code-block`还会为[语法高亮显示](#syntax-highlighting)安装`useHighlightedCode`软件。
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockFooter,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@/components/ui/code-block"
+```
+
+```tsx showLineNumbers
+<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle>Terminal</CodeBlockTitle>
+    <CodeBlockActions>
+      <CodeBlockCopyButton value={output} />
+    </CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent>{output}</CodeBlockContent>
+</CodeBlock>
+```
+
+## 组件结构 [#composition]
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+│       └── CodeBlockCopyButton
+├── CodeBlockActions (floating, when there is no header)
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+```
+
+`CodeBlockContent`可以接受字符串或`CodeBlockLine`的列表作为输入。当需要处理不同的行变体或高亮显示的标记时，可以使用这些参数。
+
+## 功能 [#features]
+
+- 它的传输成本很低。当一个字符串被处理时，它会被视为一个文本节点；而当有新的行代码到达时，高亮标记功能会将其分解为独立的代码行。
+- 它能够完美地复制文件内容。行号和差异标记被忽略，而空白行则被保留下来，继续在复制后的文件中存在。
+- 内容是从左向右阅读的。内容始终为 `dir="ltr"` 的格式。页眉也遵循着页面的方向。
+- 它无需使用 WASM 即可实现功能。`useHighlightedCode` 使用的是 Shiki 的 JavaScript 引擎，每次使用某种语言时都会重新加载该语言的相关内容，并且在终端输出中显示 ANSI 颜色。而在服务器上，`highlightCode` 则让 Shiki 不包含在客户端代码中。
+- 它适用于那些需要显示代码的场景。可以在消息中、Markdown格式的文本中、Trace行中、制表符中、对话框中，或者`typeset`容器中使用它。
+- 内容会沿着键盘滚动显示。这些内容是可以被聚焦的，当鼠标悬停在内容上时，相关的操作也会随之显示出来。
+
+## 基础用法 [#basic]
+
+将字符串传递给 `CodeBlockContent`。这样，它会被渲染为一个文本节点，因此在处理输出流时，成本相对较低。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-basic"
+  previewClassName="h-auto"
+/>
+
+## 标题栏 [#header]
+
+`CodeBlockHeader`持有`CodeBlockTitle`和`CodeBlockActions`。而`CodeBlockCopyButton`则复制了它的`value`。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-header"
+  previewClassName="h-auto"
+/>
+
+较长的标题会直接被截断。若想将标题与某个文件关联起来，可以在“`CodeBlockTitle`”前后加上一个锚点。
+
+```tsx showLineNumbers
+<CodeBlockHeader>
+  <a href="/files/route.ts">
+    <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
+  </a>
+</CodeBlockHeader>
+```
+
+## 操作 [#actions]
+
+`CodeBlockActions`可以包含任意数量的按钮。对于循环切换功能，需要自己保存该状态，然后将其传递给`wrap`。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-actions"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+const [wrap, setWrap] = React.useState(false)
+
+<CodeBlockActions>
+  <Button
+    variant="ghost"
+    size="icon-xs"
+    aria-label="Wrap lines"
+    aria-pressed={wrap}
+    onClick={() => setWrap(!wrap)}
+  >
+    <WrapTextIcon />
+  </Button>
+  <CodeBlockCopyButton value={output} />
+</CodeBlockActions>
+<CodeBlockContent wrap={wrap}>{output}</CodeBlockContent>
+```
+
+## 浮动操作 [#floating-actions]
+
+如果没有标题，那么只需将 `CodeBlockActions` 直接放在 `CodeBlock` 的内部即可。这些元素会显示在界面的顶端位置，并且除非用户将鼠标悬停在某个块上或将其选中，否则它们不会显示出来。不过，在触摸屏上，这些元素总是会显示的。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-floating-actions"
+  previewClassName="h-auto"
+/>
+
+## 行号 [#line-numbers]
+
+将 `lineNumbers` 添加到 `CodeBlockContent` 中。字符串被拆分成多行，而数字则不会通过选择来复制。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-line-numbers"
+  previewClassName="h-auto"
+/>
+
+## 起点线 [#start-line]
+
+将 `startLine` 设置为从给定行开始的行数，这样就能得到文件中间部分的片段了。此时，空白区域的大小会根据需要来调整，以容纳最宽的行数。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-start-line"
+  previewClassName="h-auto"
+/>
+
+## 包裹 [#wrap]
+
+默认情况下，会有很长的行数。为了让这些行数能够换行显示，可以添加 `wrap` 这个字符。这样就能更好地显示工具的输出结果以及错误信息了。如果想要让读者能够自由地切换这种显示方式，可以参考 [操作](#actions) 这个字符的用法。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-wrap"
+  previewClassName="h-auto"
+/>
+
+## 突出显示的行 [#highlighted-lines]
+
+将每一行都渲染为 `CodeBlockLine` 格式，同时给需要突出显示的线条设置 `variant="highlighted"` 格式。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-highlighted-lines"
+  previewClassName="h-auto"
+/>
+
+## 差异 [#diff]
+
+将 `variant="added"` 或 `variant="removed"` 设置为 `CodeBlockLine`。每一种设置都会增加一个 `+` 或 `−` 标记。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-diff"
+  previewClassName="h-auto"
+/>
+
+## 高度 [#height]
+
+在 `CodeBlockContent` 上，使用 `max-h-*` 类来设置高度。内容会在该块内滚动显示。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-height"
+  previewClassName="h-auto"
+/>
+
+`CodeBlockContent`的边缘会逐渐模糊，而[`scroll-fade`](/docs/utils/scroll-fade)则会在左右方向上进行滚动；当超出边界时，它会在上下方向上滚动。再加上`scroll-fade-y`，这样就可以形成一个不会超出边界的块状结构了。
+
+## 显示更多内容 [#show-more]
+
+`CodeBlockFooter`是一个位于内容下方的插槽。对于“显示更多”功能，需要在内容折叠的状态下将其关闭，同时在页脚中添加“`xs`”和“`Button`”。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-show-more"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+const [expanded, setExpanded] = React.useState(false)
+const id = React.useId()
+
+<CodeBlockContent
+  id={id}
+  className={expanded ? undefined : "max-h-64 overflow-y-hidden scroll-fade-y"}
+>
+  {code}
+</CodeBlockContent>
+<CodeBlockFooter className="justify-center">
+  <Button
+    variant="ghost"
+    size="xs"
+    aria-expanded={expanded}
+    aria-controls={id}
+    onClick={() => setExpanded(!expanded)}
+  >
+    {expanded ? "Show less" : "Show more"}
+  </Button>
+</CodeBlockFooter>
+```
+
+### 最高高度 [#max-height]
+
+为了防止长块占据整个页面，应该提高上限值，而不是将其移除。这样，扩展的内容就会滚动显示，而页面边缘也会随之淡出。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-show-more-scroll"
+  previewClassName="h-auto"
+/>
+
+## 尺寸 [#size]
+
+将 `size="sm"` 用于工具及 [轨迹](#trace) 输出，它有更紧的垫装和 `text-xs` 文本。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-size"
+  previewClassName="h-auto"
+/>
+
+## 危险操作 [#destructive]
+
+当出现错误或失败的输出时，请使用 `variant="destructive"` 来表示。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-destructive"
+  previewClassName="h-auto"
+/>
+
+## 轨迹 [#trace]
+
+在 `TraceCollapsibleContent` 中插入 `CodeBlock` 和 `size="sm"`，以用于工具与终端输出。接着，将 `wrap` 和 `max-h-64` 类添加到 `CodeBlockContent` 中，这样，当输出内容超出显示范围时，内容会滚动显示。该块会自行设置文本颜色，因此 `TraceCollapsibleContent` 不会影响到其颜色设置。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-trace"
+  previewClassName="h-auto"
+/>
+
+## 选项卡 [#tabs]
+
+显示几份名为 [选项卡](/docs/components/radix/tabs) 的文件，每個 `TabsContent` 目录下都对应着一份 `CodeBlock` 文件。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-tabs"
+  previewClassName="h-auto"
+/>
+
+## 消息 [#message]
+
+在 [消息](/docs/components/radix/message) 这个字符串中，将 `CodeBlock` 放在段落之间。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-chat"
+  previewClassName="h-auto"
+/>
+
+## Typeset
+
+在 [`typeset`](/docs/typeset) 容器中，`CodeBlock` 会保持自己的样式，其上方所占的空间与普通段落相同。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-typeset"
+  previewClassName="h-auto"
+/>
+
+## RTL
+
+为了在 shadcn/ui 中实现 RTL 支持，请参考 [RTL配置指南](/docs/rtl) 文件中的说明。代码始终是从左到右进行读取的。头部信息的排列顺序则遵循页面的方向。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="code-block-rtl"
+  direction="rtl"
+/>
+
+## 语法高亮显示 [#syntax-highlighting]
+
+`useHighlightedCode`与[志喜](https://shiki.style)一起使用，而`CodeBlockLine`则每行返回一个React节点。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-highlighting"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+const lines = useHighlightedCode(code, "json")
+
+<CodeBlock>
+  <CodeBlockContent>
+    {lines.map((line, index) => (
+      <CodeBlockLine key={index}>{line}</CodeBlockLine>
+    ))}
+  </CodeBlockContent>
+</CodeBlock>
+```
+
+Shiki使用了自己的JavaScript正则表达式引擎，因此不需要加载任何WASM代码。
+
+### 语言 [#languages]
+
+每种语言在首次被使用时都会被加载到内存中。请修改 `lib/highlighter.tsx` 中的列表内容。不在列表中出现的语言将以纯文本的形式显示。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-languages"
+  previewClassName="h-auto"
+/>
+
+该列表包含以下型号：`bash`、`css`、`diff`、`html`、`javascript`、`json`、`jsx`、`markdown`、`python`、`sql`、`tsx`、`typescript`以及`yaml`。此外，还有诸如`ts`、`js`、`sh`和`yml`这样的别名型号。
+
+### 终端输出结果 [#terminal-output]
+
+请将 `"ansi"` 作为用于渲染终端输出中颜色的语言。如果没有使用它，那么转义码将以文本形式显示。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-ansi"
+  previewClassName="h-auto"
+/>
+
+ANSI颜色不会在行与行之间传递。
+
+### 服务端渲染 [#server-rendering]
+
+`highlightCode`是一种异步机制，它运行在服务器组件中。因此，Shiki不需要被包含在客户端组件中。
+
+```tsx showLineNumbers
+import { highlightCode } from "@/lib/highlighter"
+
+export async function ServerCode({ code }: { code: string }) {
+  const lines = (await highlightCode(code, "tsx")) ?? code.split("\n")
+
+  return (
+    <CodeBlock>
+      <CodeBlockContent lineNumbers>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index}>{line}</CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+}
+```
+
+### 流式传输 [#streaming]
+
+在代码流进行的过程中，Hook只会处理那些新出现的行，从最后一行开始重新处理这些行。那些没有发生变化的行则仍然保持原来的节点结构，因此 React 会忽略这些行。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-streaming"
+  previewClassName="h-auto"
+/>
+
+### Markdown
+
+用[Streamdown](https://streamdown.ai)将消息渲染，用`components.code`将路由栅栏码传送到一个`CodeBlock`. Streamdown将`data-block`设置在栅栏码上，因此内线码保持内线。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="code-block-markdown"
+  previewClassName="h-auto"
+/>
+
+`useIsCodeFenceIncomplete`会一直返回`true`，直到关闭栅栏为止。可以在代码尚未完成时使用它来禁用复制按钮。不过，这种方法只有在Streamdown接收到`isAnimating`时才会生效。因此，在消息正在传输期间，应该传递`isAnimating`。
+
+```tsx showLineNumbers
+<Streamdown components={{ code: MarkdownCode }} isAnimating={isStreaming}>
+  {text}
+</Streamdown>
+```
+
+## 无障碍访问 [#accessibility]
+
+- `CodeBlockContent`实际上是一个`pre`，只不过它包含了`code`元素。同时，它还会自动设置`dir="ltr"`的值。因此，在RTL页面上，代码是从左到右依次读取的。
+- `CodeBlockContent`包含`tabIndex={0}`，因此，使用键盘的用户可以轻松地聚焦和滚动它。而`tabIndex={-1}`则可以消除那些不必要的标签标记。
+- 浮动按钮在鼠标悬停时才会显示出来，而不仅仅是在点击按钮时才会显示。这样一来，使用键盘的用户也能轻松访问这些按钮。
+- 行号对屏幕阅读器来说是不可见的。
+- 这些线条上都有 `+` 或 `−` 的标记，同时还有不同的颜色标记。因此，这种变化并不依赖于颜色本身。
+- `CodeBlockCopyButton`被标记为“复制”。在成功复制之后，系统会发出提示信息，表示“已复制”。
+- 请为 `aria-pressed` 设置一个状态标记，以便能够知道它的当前状态。
+- 在`CodeBlockContent`的`id`上给出一个显示更多按钮`aria-expanded`和点`aria-controls`.
+
+## API 参考 [#api-reference]
+
+### CodeBlock
+
+承载标题、内容和页脚信息的页面表面。
+
+| 属性        | 类型                         | 默认        | 说明                                              |
+| ----------- | ---------------------------- | ----------- | ------------------------------------------------- |
+| `variant`   | `"default" \| "destructive"` | `"default"` | 这块材料的质地/特性。                             |
+| `size`      | `"default" \| "sm"`          | `"default"` | `"sm"`有更紧的垫装和`text-xs`代码，用于工具输出。 |
+| `className` | `string`                     | -           | 需要应用到该块中的其他类。                        |
+
+### CodeBlockHeader
+
+在标题和操作选项的上方，会有一行文字。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到头部的额外类名。 |
+
+### CodeBlockTitle
+
+一个文件名或标签，可以附加一个可选的图标。该名称会被截断处理。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到标题的额外类名。 |
+
+### CodeBlockActions
+
+它位于标题的末尾处，持有各种按钮。作为 `CodeBlock` 的直接子节点，它以浮动的方式呈现出来。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 添加到操作区域的额外类名。 |
+
+### CodeBlockCopyButton
+
+这是一个带有幽灵图标的按钮，可以将 `value` 复制到剪贴板中。它接受 [`Button`](/docs/components/radix/button) 作为辅助工具来使用。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `value`     | `string` | -    | 需要复制的文本。           |
+| `className` | `string` | -    | 需要应用到按钮上的额外类。 |
+
+### CodeBlockContent
+
+`pre`，它会在滚动或缠绕的过程中发生变化。
+
+| 属性          | 类型              | 默认    | 说明                                                   |
+| ------------- | ----------------- | ------- | ------------------------------------------------------ |
+| `children`    | `React.ReactNode` | -       | 一个字符串，或者是一组 `CodeBlockLine` 的列表。        |
+| `wrap`        | `boolean`         | `false` | 使用长线条来表示滚动效果。                             |
+| `lineNumbers` | `boolean`         | `false` | 请为每一行编号。字符串“child”被拆分成多行。            |
+| `startLine`   | `number`          | `1`     | 当设置 `lineNumbers` 时，第一行的数字是多少。          |
+| `tabIndex`    | `number`          | `0`     | 使得内容可以集中显示，从而可以通过键盘来滚动查看内容。 |
+| `className`   | `string`          | -       | 还需要为内容添加一些额外的类别，比如 `max-h-72`。      |
+
+### CodeBlockLine
+
+一行代码而已。
+
+| 属性        | 类型                                                 | 默认        | 说明                     |
+| ----------- | ---------------------------------------------------- | ----------- | ------------------------ |
+| `variant`   | `"default" \| "added" \| "removed" \| "highlighted"` | `"default"` | 这条线的状态。           |
+| `className` | `string`                                             | -           | 添加到行元素的额外类名。 |
+
+### CodeBlockFooter
+
+在内容下方的一行中，例如用于显示更多按钮的位置。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 需要添加到页脚中的额外类。 |
+
+### useHighlightedCode
+
+```tsx
+const lines = useHighlightedCode(code, language)
+```
+
+每行返回一个 React 节点。在第一次遍历完成之前，会一直返回普通行数据。对于不在列表中的语言来说，这种方法也是适用的。
+
+| 论点/论据  | 类型     | 说明                                                      |
+| ---------- | -------- | --------------------------------------------------------- |
+| `code`     | `string` | 需要高亮显示的代码。末尾的换行符会被忽略。                |
+| `language` | `string` | 一种源自 `lib/highlighter.tsx` 或 `"ansi"` 的语言或别名。 |

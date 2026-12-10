@@ -1,10 +1,10 @@
 ---
 title: Data Table
-description: 使用 TanStack Table 构建的强大表格和数据网格。
+description: "使用 TanStack Table 构建的强大表格和数据网格。"
 base: radix
 component: true
 links:
-  doc: https://tanstack.com/table/v8/docs/introduction
+  doc: https://tanstack.com/table/latest/docs/overview
 ---
 
 <ComponentPreview
@@ -15,11 +15,11 @@ links:
   hideCode
 />
 
-## 简介
+## 简介 [#introduction]
 
 我创建过的每个数据表或数据网格都各不相同。它们的行为都不一样，有各自的排序和筛选需求，并且会连接不同的数据源。
 
-把这些变化全部塞进一个组件里没有意义。这样做会失去 [headless UI](https://tanstack.com/table/v8/docs/introduction#what-is-headless-ui) 提供的灵活性。
+将这些不同的变体合并成一个单一的组件是没有意义的。如果我们这样做的话，就会失去 [无头用户界面](https://tanstack.com/table/latest/docs/overview#what-is-headless-ui) 所提供的灵活性。
 
 因此，与其提供一个 data-table 组件，我认为提供一份如何自己构建的指南会更有帮助。
 
@@ -31,20 +31,21 @@ links:
 
 </Callout>
 
-## 目录
+## 目录 [#table-of-contents]
 
 本指南会展示如何使用 [TanStack Table](https://tanstack.com/table) 和 `<Table />` 组件来构建你自己的自定义数据表。我们会涵盖以下主题：
 
-- [基础表格](#基础表格)
-- [行操作](#行操作)
-- [分页](#分页)
-- [排序](#排序)
-- [筛选](#筛选)
-- [可见性](#可见性)
-- [行选择](#行选择)
-- [可复用组件](#可复用组件)
+- [设置表格功能](#set-up-table-features)
+- [基础表格](#basic-table)
+- [行操作](#row-actions)
+- [分页](#pagination)
+- [排序](#sorting)
+- [筛选](#filtering)
+- [可见性](#visibility)
+- [行选择](#row-selection)
+- [可复用组件](#reusable-components)
 
-## 安装
+## 安装 [#installation]
 
 1. 将 `<Table />` 组件添加到你的项目中：
 
@@ -52,13 +53,13 @@ links:
 npx shadcn@latest add table
 ```
 
-2. 添加 `tanstack/react-table` 依赖：
+2. 请添加 `@tanstack/react-table` 依赖项。本指南使用的是 **TanStack Table v9**。
 
 ```bash
 npm install @tanstack/react-table
 ```
 
-## 前置准备
+## 前置准备 [#prerequisites]
 
 我们将构建一个用于展示最近付款的表格。数据看起来如下：
 
@@ -87,7 +88,7 @@ export const payments: Payment[] = [
 ]
 ```
 
-## 项目结构
+## 项目结构 [#project-structure]
 
 先创建如下文件结构：
 
@@ -95,6 +96,7 @@ export const payments: Payment[] = [
 app
 └── payments
     ├── columns.tsx
+    ├── data-table-features.ts
     ├── data-table.tsx
     └── page.tsx
 ```
@@ -102,26 +104,75 @@ app
 这里我使用的是 Next.js 示例，但它也适用于其他任何 React 框架。
 
 - `columns.tsx`（客户端组件）将包含我们的列定义。
+- `data-table-features.ts`将包含那个共享的`features`对象，该对象用于指示TanStack表应该启用哪种行为。
 - `data-table.tsx`（客户端组件）将包含我们的 `<DataTable />` 组件。
 - `page.tsx`（服务端组件）将负责拉取数据并渲染表格。
 
-## 基础表格
+## 设置表格功能 [#set-up-table-features]
+
+TanStack Table v9是一种基于功能的表格处理工具。你可以通过使用`tableFeatures()`来指定自己希望实现的功能，比如排序、过滤、分页等。那些没有被明确指定的功能则会被排除在外。这包括内置的过滤和排序功能：如果你需要用到这些功能，那么就需要将它们注册到`filterFns`和`sortFns`中。例如，我们的电子邮件过滤功能使用的是`includesString`，而字符串列的排序则使用`text`和`alphanumeric`。
+
+```tsx showLineNumbers title="app/payments/data-table-features.ts"
+import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
+  tableFeatures,
+} from "@tanstack/react-table"
+
+// New in v9: declare the features this table uses — anything you don't
+// register is tree-shaken out of the bundle.
+export const features = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+})
+
+// Pass this as the first generic argument to `ColumnDef`, `Column`, `Table`,
+// and `Row` so each type knows which feature APIs are available.
+export type DataTableFeatures = typeof features
+```
+
+<Callout className="mt-4">
+
+注意：核心的行模型总是被包含在内的，因此您无需自行进行注册操作。那些为可选功能而创建的行模型，是通过 `create*RowModel()` 来创建的，并且会注册到相应的功能对象上——不再有 `get*RowModel` 这种表选项了。
+
+</Callout>
+
+## 基础表格 [#basic-table]
 
 我们先来构建一个基础表格。
 
 <Steps className="mb-0 pt-2">
 
-### 列定义
+### 列定义 [#column-definitions]
 
 首先，我们来定义列。
 
-```tsx showLineNumbers title="app/payments/columns.tsx" {3,14-27}
+```tsx showLineNumbers title="app/payments/columns.tsx" {3,5,16-17,19-29}
 "use client"
 
-import { ColumnDef } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 
-// 这个类型用于定义数据的形状。
-// 如果需要，你也可以在这里使用 Zod schema。
+import { type DataTableFeatures } from "./data-table-features"
+
+// This type is used to define the shape of our data.
+// You can use a Zod schema here if you want.
 export type Payment = {
   id: string
   amount: number
@@ -129,41 +180,36 @@ export type Payment = {
   email: string
 }
 
-export const columns: ColumnDef<Payment>[] = [
-  {
-    accessorKey: "status",
+// Use `accessor` for data columns and `display` for columns without one.
+const columnHelper = createColumnHelper<DataTableFeatures, Payment>()
+
+export const columns = columnHelper.columns([
+  columnHelper.accessor("status", {
     header: "Status",
-  },
-  {
-    accessorKey: "email",
+  }),
+  columnHelper.accessor("email", {
     header: "Email",
-  },
-  {
-    accessorKey: "amount",
+  }),
+  columnHelper.accessor("amount", {
     header: "Amount",
-  },
-]
+  }),
+])
 ```
 
 <Callout className="mt-4">
 
-**注意：** 列定义是你决定表格核心样貌的地方。它们定义了会展示哪些数据，以及这些数据如何被格式化、排序和筛选。
+注意：这些列是用来定义表格的基本结构的。它们决定了要显示的数据内容、数据的格式、排序方式以及筛选条件。
 
 </Callout>
 
-### `<DataTable />` 组件
+### `<DataTable />` 组件 [#datatable--component]
 
 接下来，我们将创建一个 `<DataTable />` 组件来渲染表格。
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx"
 "use client"
 
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table"
+import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table"
 
 import {
   Table,
@@ -174,19 +220,21 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
+import { features, type DataTableFeatures } from "./data-table-features"
+
+interface DataTableProps<TData extends RowData> {
+  columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
-  const table = useReactTable({
+}: DataTableProps<TData>) {
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
   })
 
   return (
@@ -198,12 +246,9 @@ export function DataTable<TData, TValue>({
               {headerGroup.headers.map((header) => {
                 return (
                   <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
+                    {header.isPlaceholder ? null : (
+                      <table.FlexRender header={header} />
+                    )}
                   </TableHead>
                 )
               })}
@@ -219,7 +264,7 @@ export function DataTable<TData, TValue>({
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    <table.FlexRender cell={cell} />
                   </TableCell>
                 ))}
               </TableRow>
@@ -246,7 +291,13 @@ export function DataTable<TData, TValue>({
 
 </Callout>
 
-### 渲染表格
+<Callout className="mt-4">
+
+`<table.FlexRender />`与`flexRender`：此指南使用的是v9版本的`<table.FlexRender header={header} />`和`<table.FlexRender cell={cell} />`组件，这些组件可以直接在表格实例中使用，无需进行额外的导入操作。如果你更喜欢使用函数形式来表示这些组件，那么v8版本的经典`flexRender(component, context)`组件仍然可以使用。此外，如果你需要在拥有`table`组件的外部环境中进行渲染，那么也可以导入独立的`<FlexRender />`组件。
+
+</Callout>
+
+### 渲染表格 [#render-the-table]
 
 最后，我们会在页面组件中渲染表格。
 
@@ -280,20 +331,19 @@ export default async function DemoPage() {
 
 </Steps>
 
-## 单元格格式化
+## 单元格格式化 [#cell-formatting]
 
 我们来格式化金额单元格，显示美元金额。同时还会将单元格右对齐。
 
 <Steps className="mb-0 pt-2">
 
-### 更新列定义
+### 更新列定义 [#update-columns-definition]
 
 将金额列的 `header` 和 `cell` 定义更新如下：
 
-```tsx showLineNumbers title="app/payments/columns.tsx" {4-15}
-export const columns: ColumnDef<Payment>[] = [
-  {
-    accessorKey: "amount",
+```tsx showLineNumbers title="app/payments/columns.tsx" {3-13}
+export const columns = columnHelper.columns([
+  columnHelper.accessor("amount", {
     header: () => <div className="text-right">Amount</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
@@ -304,28 +354,28 @@ export const columns: ColumnDef<Payment>[] = [
 
       return <div className="text-right font-medium">{formatted}</div>
     },
-  },
-]
+  }),
+])
 ```
 
 你也可以用同样的方法格式化其他单元格和表头。
 
 </Steps>
 
-## 行操作
+## 行操作 [#row-actions]
 
 我们来为表格添加行操作。这里会使用 `<DropdownMenu />` 组件。
 
 <Steps className="mb-0 pt-2">
 
-### 更新列定义
+### 更新列定义 [#update-columns-definition-1]
 
 更新列定义，添加一个新的 `actions` 列。`actions` 单元格会返回一个 `<DropdownMenu />` 组件。
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {4,6-14,18-45}
 "use client"
 
-import { ColumnDef } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 import { MoreHorizontal } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -338,9 +388,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export const columns: ColumnDef<Payment>[] = [
+export const columns = columnHelper.columns([
   // ...
-  {
+  columnHelper.display({
     id: "actions",
     cell: ({ row }) => {
       const payment = row.original
@@ -367,65 +417,40 @@ export const columns: ColumnDef<Payment>[] = [
         </DropdownMenu>
       )
     },
-  },
+  }),
   // ...
-]
+])
 ```
 
 你可以在 `cell` 函数中通过 `row.original` 访问行数据。可借此处理该行的操作，例如使用 `id` 向 API 发起 DELETE 请求。
 
 </Steps>
 
-## 分页
+## 分页 [#pagination]
 
 接下来，我们来为表格添加分页。
 
 <Steps className="mb-0 pt-2">
 
-### 更新 `<DataTable>`
+### 分页功能已经启用。 [#pagination-is-already-enabled]
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {5,17}
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
-} from "@tanstack/react-table"
+因为我们的特征对象包含 `rowPaginationFeature` 和 `createPaginatedRowModel()`，所以表格会自动将行划分为每页 10 行的格式。对于 `useTable` 来说，无需进行任何调整。有关如何自定义页面大小以及如何实现手动分页的更多信息，请参阅 [文档的页码标注](https://tanstack.com/table/latest/docs/framework/react/guide/pagination) 的相关内容。
 
-export function DataTable<TData, TValue>({
-  columns,
-  data,
-}: DataTableProps<TData, TValue>) {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-  })
-
-  // ...
-}
-```
-
-这会自动将行分页为每页 10 条。有关自定义页大小和实现手动分页的更多信息，请参见 [分页文档](https://tanstack.com/table/v8/docs/api/features/pagination)。
-
-### 添加分页控制
+### 添加分页控制 [#add-pagination-controls]
 
 我们可以使用 `<Button />` 组件以及 `table.previousPage()`、`table.nextPage()` API 方法为表格添加分页控制。
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {1,15,21-39}
+```tsx showLineNumbers title="app/payments/data-table.tsx" {1,20-37}
 import { Button } from "@/components/ui/button"
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
-  const table = useReactTable({
+}: DataTableProps<TData>) {
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   })
 
   return (
@@ -458,45 +483,42 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-如需更高级的分页组件，请参见 [可复用组件](#reusable-components) 部分。
+有关更高级的分页组件的信息，请参阅 [可复用组件](#reusable-components) 部分。
 
 </Steps>
 
-## 排序
+## 排序 [#sorting]
 
 我们来让邮箱列支持排序。
 
+`rowSortingFeature`以及排序行模型已经注册在我们的功能对象中了，所以接下来只需要将排序状态进行连接即可。
+
 <Steps className="mb-0 pt-2">
 
-### 更新 `<DataTable>`
+### 更新 `<DataTable>` [#update-datatable]
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {3,6,10,18,25-28}
+```tsx showLineNumbers title="app/payments/data-table.tsx" {3,8,15,21-24}
 "use client"
 
 import * as React from "react"
 import {
-  ColumnDef,
-  SortingState,
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
+  type ColumnDef,
+  type RowData,
+  type SortingState,
 } from "@tanstack/react-table"
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
-    getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
     },
@@ -512,19 +534,18 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-### 让表头单元格可排序
+### 让表头单元格可排序 [#make-header-cell-sortable]
 
 现在我们可以更新 `email` 表头单元格，加入排序控制。
 
-```tsx showLineNumbers title="app/payments/columns.tsx" {4,9-19}
+```tsx showLineNumbers title="app/payments/columns.tsx" {4,8-18}
 "use client"
 
-import { ColumnDef } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowUpDown } from "lucide-react"
 
-export const columns: ColumnDef<Payment>[] = [
-  {
-    accessorKey: "email",
+export const columns = columnHelper.columns([
+  columnHelper.accessor("email", {
     header: ({ column }) => {
       return (
         <Button
@@ -536,59 +557,54 @@ export const columns: ColumnDef<Payment>[] = [
         </Button>
       )
     },
-  },
-]
+  }),
+])
 ```
 
 当用户切换表头单元格时，表格会自动进行升序和降序排序。
 
 </Steps>
 
-## 筛选
+## 筛选 [#filtering]
 
 我们来添加一个搜索输入框，用于筛选表格中的邮箱。
 
+`columnFilteringFeature`和经过过滤的行模型已经属于我们的特征对象的一部分了，因此我们只需要将过滤状态与输入数据连接起来即可。
+
 <Steps className="mb-0 pt-2">
 
-### 更新 `<DataTable>`
+### 更新 `<DataTable>` [#update-datatable-1]
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {6,10,17,24-26,35-36,39,45-54}
+```tsx showLineNumbers title="app/payments/data-table.tsx" {7,13,20-22,29,32,38-46}
 "use client"
 
 import * as React from "react"
 import {
-  ColumnDef,
-  ColumnFiltersState,
-  SortingState,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type RowData,
+  type SortingState,
 } from "@tanstack/react-table"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   )
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     onColumnFiltersChange: setColumnFilters,
-    getFilteredRowModel: getFilteredRowModel(),
     state: {
       sorting,
       columnFilters,
@@ -615,33 +631,29 @@ export function DataTable<TData, TValue>({
 }
 ```
 
-现在已经为 `email` 列启用了筛选。你也可以为其他列添加筛选。有关自定义筛选的更多信息，请参见 [筛选文档](https://tanstack.com/table/v8/docs/guide/filters)。
+现在，`email`列已经启用了过滤功能。您也可以为其他列添加过滤器。有关自定义过滤器的更多信息，请参阅[过滤文档](https://tanstack.com/table/latest/docs/framework/react/guide/column-filtering)的相关内容。
 
 </Steps>
 
-## 可见性
+## 可见性 [#visibility]
 
 使用 `@tanstack/react-table` 的可见性 API 添加列可见性相当简单。
 
 <Steps className="mb-0 pt-2">
 
-### 更新 `<DataTable>`
+### 更新 `<DataTable>` [#update-datatable-2]
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {8,18-23,33-34,45,49,64-91}
+```tsx showLineNumbers title="app/payments/data-table.tsx" {8,14-19,29-30,38,42,57-84}
 "use client"
 
 import * as React from "react"
 import {
-  ColumnDef,
-  ColumnFiltersState,
-  SortingState,
-  VisibilityState,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type ColumnVisibilityState,
+  type RowData,
+  type SortingState,
 } from "@tanstack/react-table"
 
 import { Button } from "@/components/ui/button"
@@ -652,26 +664,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   )
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({})
+    React.useState<ColumnVisibilityState>({})
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     state: {
       sorting,
@@ -732,24 +741,24 @@ export function DataTable<TData, TValue>({
 
 </Steps>
 
-## 行选择
+## 行选择 [#row-selection]
 
 接下来，我们来为表格添加行选择。
 
 <Steps className="mb-0 pt-2">
 
-### 更新列定义
+### 更新列定义 [#update-column-definitions]
 
-```tsx showLineNumbers title="app/payments/columns.tsx" {6,9-27}
+```tsx showLineNumbers title="app/payments/columns.tsx" {6,9-30}
 "use client"
 
-import { ColumnDef } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 
 import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
 
-export const columns: ColumnDef<Payment>[] = [
-  {
+export const columns = columnHelper.columns([
+  columnHelper.display({
     id: "select",
     header: ({ table }) => (
       <Checkbox
@@ -770,34 +779,31 @@ export const columns: ColumnDef<Payment>[] = [
     ),
     enableSorting: false,
     enableHiding: false,
-  },
-]
+  }),
+])
 ```
 
-### 更新 `<DataTable>`
+### 更新 `<DataTable>` [#update-datatable-3]
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {11,23,28}
-export function DataTable<TData, TValue>({
+```tsx showLineNumbers title="app/payments/data-table.tsx" {11,20,25}
+export function DataTable<TData extends RowData>({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   )
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({})
+    React.useState<ColumnVisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState({})
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     state: {
@@ -820,7 +826,7 @@ export function DataTable<TData, TValue>({
 
 这会为每一行添加一个复选框，并在表头添加一个复选框用于全选。
 
-### 显示已选行
+### 显示已选行 [#show-selected-rows]
 
 你可以使用 `table.getFilteredSelectedRowModel()` API 显示已选行数量。
 
@@ -833,11 +839,11 @@ export function DataTable<TData, TValue>({
 
 </Steps>
 
-## 可复用组件
+## 可复用组件 [#reusable-components]
 
-下面是一些可用于构建数据表的组件。这些组件来自 [Tasks](/examples/tasks) 演示。
+以下是一些可以用来构建数据表的组件。这些组件来自 [任务](/examples/tasks) 演示程序。该程序通过 `data-table-features.ts` 模块将各个组件的共享功能以及相应的 `TasksTableFeatures` 类型进行整合——这种模式与我们在 [设置表格功能](#set-up-table-features) 中使用的模式相同。
 
-### 列标题
+### 列标题 [#column-header]
 
 让任意列标题都支持排序和隐藏。
 
@@ -846,18 +852,17 @@ export function DataTable<TData, TValue>({
   title="components/data-table-column-header.tsx"
 />
 
-```tsx showLineNumbers {5}
-export const columns = [
-  {
-    accessorKey: "email",
+```tsx showLineNumbers {4}
+export const columns = columnHelper.columns([
+  columnHelper.accessor("email", {
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Email" />
     ),
-  },
-]
+  }),
+])
 ```
 
-### 分页
+### 分页 [#pagination-1]
 
 为表格添加分页控制，包括页大小和选择数量。
 
@@ -870,7 +875,7 @@ export const columns = [
 <DataTablePagination table={table} />
 ```
 
-### 列切换
+### 列切换 [#column-toggle]
 
 用于切换列可见性的组件。
 
@@ -885,7 +890,7 @@ export const columns = [
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"

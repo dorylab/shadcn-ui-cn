@@ -1,6 +1,6 @@
 ---
 title: Item
-description: 一个用于展示媒体、标题、描述和操作的多功能组件。
+description: "一个用于展示媒体、标题、描述和操作的多功能组件。"
 base: radix
 component: true
 ---
@@ -9,7 +9,7 @@ component: true
 
 `Item` 组件是一个简单的 flex 容器，可以容纳几乎任何类型的内容。可用来显示标题、描述和操作。将它与 `ItemGroup` 组件组合，可以创建项目列表。
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -29,7 +29,7 @@ npx shadcn@latest add item
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="item"
@@ -37,7 +37,7 @@ npx shadcn@latest add item
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -45,7 +45,7 @@ npx shadcn@latest add item
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -73,13 +73,29 @@ import {
 </Item>
 ```
 
-## Item 与 Field
+## 组件结构 [#composition]
+
+按以下结构组合 `Item`：
+
+```text
+ItemGroup
+└── Item
+    ├── ItemHeader
+    ├── ItemMedia
+    ├── ItemContent
+    │   ├── ItemTitle
+    │   └── ItemDescription
+    ├── ItemActions
+    └── ItemFooter
+```
+
+## Item 与 Field [#item-vs-field]
 
 如果你需要显示复选框、输入框、单选按钮或选择框等表单输入，请使用 `Field`。
 
 如果你只需要显示标题、描述和操作等内容，请使用 `Item`。
 
-## 变体
+## 变体 [#variant]
 
 使用 `variant` 属性可以改变项目的视觉样式。
 
@@ -89,7 +105,7 @@ import {
   previewClassName="h-96"
 />
 
-## 尺寸
+## 尺寸 [#size]
 
 使用 `size` 属性可以改变项目大小。可选尺寸为 `default`、`sm` 和 `xs`。
 
@@ -99,27 +115,25 @@ import {
   previewClassName="h-96"
 />
 
-## 示例
-
-### 图标
+## 图标 [#icon]
 
 使用 `variant="icon"` 的 `ItemMedia` 可以显示图标。
 
 <ComponentPreview styleName="radix-nova" name="item-icon" />
 
-### 头像
+## 头像 [#avatar]
 
 你可以使用 `variant="avatar"` 的 `ItemMedia` 来显示头像。
 
 <ComponentPreview styleName="radix-nova" name="item-avatar" />
 
-### 图片
+## 图片 [#image]
 
 使用 `variant="image"` 的 `ItemMedia` 可以显示图片。
 
 <ComponentPreview styleName="radix-nova" name="item-image" />
 
-### 分组
+## 分组 [#group]
 
 使用 `ItemGroup` 可以将相关项目分组。
 
@@ -129,7 +143,7 @@ import {
   previewClassName="h-96"
 />
 
-### 标题栏
+## 标题栏 [#header]
 
 使用 `ItemHeader` 可在项目内容上方添加标题栏。
 
@@ -139,9 +153,9 @@ import {
   previewClassName="h-96"
 />
 
-### 链接
+## 链接 [#link]
 
-使用 `render` 属性可以将项目渲染为链接。悬停和聚焦状态会应用到 anchor 元素上。
+使用 `asChild` 属性使项目成为链接。 悬浮状态和焦点状态将应用到锚定元素上。
 
 <ComponentPreview styleName="radix-nova" name="item-link" />
 
@@ -159,27 +173,27 @@ import {
 </Item>
 ```
 
-### 下拉菜单
+## 下拉菜单 [#dropdown]
 
 <ComponentPreview styleName="radix-nova" name="item-dropdown" />
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="item-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Item
+### 条目 [#item]
 
 用于展示媒体、标题、描述和操作的主组件。
 
-| Prop      | Type                                | Default     |
+| 属性      | 类型                                | 默认        |
 | --------- | ----------------------------------- | ----------- |
 | `variant` | `"default" \| "outline" \| "muted"` | `"default"` |
 | `size`    | `"default" \| "sm" \| "xs"`         | `"default"` |
-| `render`  | `React.ReactElement`                |             |
+| `asChild` | `boolean`                           | `false`     |
 
 ### ItemGroup
 
@@ -208,7 +222,7 @@ import {
 
 使用 `ItemMedia` 可以显示图标、图片或头像等媒体内容。
 
-| Prop      | Type                             | Default     |
+| 属性      | 类型                             | 默认        |
 | --------- | -------------------------------- | ----------- |
 | `variant` | `"default" \| "icon" \| "image"` | `"default"` |
 
@@ -263,7 +277,7 @@ import {
 
 ### ItemHeader
 
-Displays a header above the item content.
+在项目内容上方显示标题。
 
 ```tsx
 <Item>
@@ -274,7 +288,7 @@ Displays a header above the item content.
 
 ### ItemFooter
 
-Displays a footer below the item content.
+在商品内容下方显示页脚信息。
 
 ```tsx
 <Item>

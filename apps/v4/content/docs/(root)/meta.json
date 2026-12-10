@@ -1,22 +1,24 @@
 {
-  "title": "Get Started",
+  "title": "快速开始",
   "pages": [
     "index",
-    "[Installation](/docs/installation)",
+    "[安装](/docs/installation)",
     "components-json",
+    "package-imports",
     "theming",
-    "[Dark Mode](/docs/dark-mode)",
+    "typeset",
+    "[深色模式](/docs/dark-mode)",
     "[RTL](/docs/rtl)",
     "[CLI](/docs/cli)",
     "monorepo",
     "skills",
-    "v0",
     "javascript",
     "blocks",
     "figma",
-    "[Changelog](/docs/changelog)",
+    "[更新日志](/docs/changelog)",
     "[llms.txt](/llms.txt)",
     "legacy",
+    "!official",
     "!new"
   ]
 }

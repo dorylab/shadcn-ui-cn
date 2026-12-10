@@ -1,4 +1,11 @@
 {
-  "title": "Dark mode",
-  "pages": ["index", "next", "vite", "astro", "remix"]
+  "title": "深色模式",
+  "pages": [
+    "index",
+    "next",
+    "vite",
+    "astro",
+    "remix",
+    "tanstack-start"
+  ]
 }

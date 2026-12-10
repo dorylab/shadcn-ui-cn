@@ -1,0 +1,142 @@
+---
+title: Collapsible
+description: "一个可展开和折叠面板的交互式组件。"
+base: aria
+component: true
+featured: true
+links:
+  doc: https://react-aria.adobe.com/Disclosure
+  api: https://react-aria.adobe.com/Disclosure#api
+---
+
+<ComponentPreview styleName="aria-nova" name="collapsible-demo" align="start" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add collapsible
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="collapsible"
+  title="components/ui/collapsible.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+```
+
+```tsx showLineNumbers
+<Collapsible>
+  <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+  <CollapsibleContent>
+    Yes. Free to use for personal and commercial projects. No attribution
+    required.
+  </CollapsibleContent>
+</Collapsible>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Collapsible`：
+
+```text
+Collapsible
+├── CollapsibleTrigger
+└── CollapsibleContent
+```
+
+## 受控状态 [#controlled-state]
+
+使用 `isExpanded` 和 `onExpandedChange` 这两种参数来控制系统状态。
+
+```tsx showLineNumbers
+import * as React from "react"
+
+export function Example() {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <Collapsible isExpanded={open} onExpandedChange={setOpen}>
+      <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+      <CollapsibleContent>Content</CollapsibleContent>
+    </Collapsible>
+  )
+}
+```
+
+## 基础用法 [#basic]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="collapsible-basic"
+  align="start"
+/>
+
+## 设置面板 [#settings-panel]
+
+使用触发按钮显示更多设置。
+
+<ComponentPreview styleName="aria-nova" name="collapsible-settings" />
+
+## 文件树 [#file-tree]
+
+使用嵌套的可折叠元素来构建文件树结构。在对话中，这种结构表现为 [文件树](/docs/ai-elements/aria/file-tree) 的模式。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="collapsible-file-tree"
+  previewClassName="h-[36rem]"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="collapsible-rtl"
+  direction="rtl"
+  align="start"
+/>
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/Disclosure#api) 文档。

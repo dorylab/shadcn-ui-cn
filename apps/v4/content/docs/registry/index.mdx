@@ -1,12 +1,12 @@
 ---
-title: 介绍
-description: 运行你自己的代码注册库。
+title: "简介"
+description: "运行你自己的代码注册库。"
 ---
 
 你可以使用 `shadcn` CLI 运行自己的代码注册库。运行自有注册库后，你就可以把自定义组件、Hooks、页面、配置、规则以及其他文件分发到任何项目中。
 
 <Callout>
-  **注意：** 该注册库适用于任何项目类型和任何框架，并不局限于 React。
+  注意：该注册表适用于任何类型的项目以及任何框架，并不局限于 React 这一框架。
 </Callout>
 
 <figure className="flex flex-col gap-4">
@@ -14,15 +14,15 @@ description: 运行你自己的代码注册库。
     src="/images/registry-light.png"
     width="1432"
     height="960"
-    alt="Registry"
-    className="mt-6 w-full overflow-hidden rounded-lg border dark:hidden"
+    alt="注册表"
+    className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
   />
   <Image
     src="/images/registry-dark.png"
     width="1432"
     height="960"
-    alt="Registry"
-    className="mt-6 hidden w-full overflow-hidden rounded-lg border shadow-sm dark:block"
+    alt="注册表"
+    className="mt-6 hidden w-full overflow-hidden rounded-2xl border shadow-sm dark:block"
   />
   <figcaption className="text-center text-sm text-gray-500">
     一个用于分发代码的系统
@@ -32,12 +32,32 @@ description: 运行你自己的代码注册库。
 准备创建你自己的注册库了吗？在下一节中，我们会一步一步带你完成自定义注册库的设置，从创建第一个组件到发布给其他人使用。
 
 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-  <LinkedCard href="/docs/registry/getting-started" className="items-start text-sm md:p-6">
-    <div className="font-medium">入门</div>
-    <div className="text-muted-foreground">
-      设置并构建你自己的注册库
-    </div>
-  </LinkedCard>
+<LinkedCard
+  href="/docs/registry/getting-started"
+  className="items-start text-sm md:p-6"
+>
+  <div className="font-medium">快速开始</div>
+  <div className="text-muted-foreground">
+    设置并构建你自己的注册库
+  </div>
+</LinkedCard>
+
+<LinkedCard href="/docs/registry/github" className="items-start text-sm md:p-6">
+  <div className="font-medium">GitHub</div>
+  <div className="text-muted-foreground">
+    将 GitHub 仓库转换为注册表
+  </div>
+</LinkedCard>
+
+<LinkedCard
+  href="/docs/registry/namespace"
+  className="items-start text-sm md:p-6"
+>
+  <div className="font-medium">命名空间</div>
+  <div className="text-muted-foreground">
+    使用命名空间配置注册库
+  </div>
+</LinkedCard>
 
 <LinkedCard
   href="/docs/registry/authentication"
@@ -48,31 +68,22 @@ description: 运行你自己的代码注册库。
     使用身份验证保护你的注册库
   </div>
 </LinkedCard>
-<LinkedCard
-  href="/docs/registry/namespace"
-  className="items-start text-sm md:p-6"
->
-  <div className="font-medium">命名空间</div>
-  <div className="text-muted-foreground">
-    使用命名空间配置注册库
-  </div>
-</LinkedCard>
+
 <LinkedCard
   href="/docs/registry/examples"
   className="items-start text-sm md:p-6"
 >
   <div className="font-medium">示例</div>
+  <div className="text-muted-foreground">浏览示例注册表项</div>
+</LinkedCard>
+
+<LinkedCard
+  href="/docs/registry/registry-json"
+  className="items-start text-sm md:p-6"
+>
+  <div className="font-medium">Schema 规范</div>
   <div className="text-muted-foreground">
-    注册项示例与配置
+    registry.json 的 schema 规范
   </div>
 </LinkedCard>
-  <LinkedCard
-    href="/docs/registry/registry-json"
-    className="items-start text-sm md:p-6"
-  >
-    <div className="font-medium">Schema</div>
-    <div className="text-muted-foreground">
-      registry.json 的 schema 规范
-    </div>
-  </LinkedCard>
 </div>

@@ -1,19 +1,19 @@
 ---
-title: Monorepo
-description: 在 monorepo 中使用 shadcn/ui 组件和 CLI。
+title: "单一存储库"
+description: "在 monorepo 中使用 shadcn/ui 组件和 CLI。"
 ---
 
-到目前为止，在 monorepo 中使用 shadcn/ui 多少有点麻烦。你可以通过 CLI 添加组件，但需要自己管理组件的安装位置，并手动修正导入路径。
+到目前为止，在单一代码仓库中使用 shadcn/ui 还是有点麻烦的。虽然可以通过命令行工具来添加组件，但还需要手动管理组件的安装位置，并手动处理导入路径的问题。
 
-借助 CLI 新增的 monorepo 支持，在 monorepo 中使用 shadcn/ui 已经容易很多了。
+随着 CLI 中对新单一存储库的支持，我们使得在单一存储库中使用 shadcn/ui 变得更加容易了。
 
-CLI 现在能够理解 monorepo 结构，并把组件、依赖和注册库依赖安装到正确路径，同时替你处理导入。
+现在，CLI能够理解单仓库的结构，并会将各个组件、依赖项以及注册表中的依赖项安装到正确的路径上。同时，它还能处理相关的导入操作。
 
-## 开始使用
+## 开始使用 [#getting-started]
 
 <Steps>
 
-### 创建新的 monorepo 项目
+### 创建新的 monorepo 项目 [#create-a-new-monorepo-project]
 
 要创建新的 monorepo 项目，请在 `init` 命令中使用 `--monorepo` 标志。
 
@@ -32,11 +32,11 @@ npx shadcn@latest init --monorepo
     Astro
 ```
 
-这会创建一个带有两个工作区：`web` 和 `ui` 的新 monorepo 项目，并使用 [Turborepo](https://turbo.build/repo/docs) 作为构建系统。
+这将创建一个新的单仓库项目，其中包含两个工作区：`web`和`ui`。而[涡轮泵](https://turbo.build/repo/docs)则被用作构建系统。
 
 一切都会为你配置好，因此你可以直接开始向项目中添加组件。
 
-### 向项目添加组件
+### 向项目添加组件 [#add-components-to-your-project]
 
 要向项目添加组件，请在**你的应用路径中**运行 `add` 命令。
 
@@ -48,21 +48,21 @@ cd apps/web
 npx shadcn@latest add [COMPONENT]
 ```
 
-CLI 会判断你正在添加什么类型的组件，并把正确的文件安装到正确的路径中。
+CLI会自行判断你正在添加的是哪种类型的组件，并会将正确的文件安装到正确的路径上。
 
 例如，如果你运行 `npx shadcn@latest add button`，CLI 会把按钮组件安装到 `packages/ui` 下，并更新 `apps/web` 中组件的导入路径。
 
 如果你运行 `npx shadcn@latest add login-01`，CLI 会把 `button`、`label`、`input` 和 `card` 组件安装到 `packages/ui` 下，并把 `login-form` 组件安装到 `apps/web/components` 下。
 
-### 导入组件
+### 导入组件 [#importing-components]
 
-You can import components from the `@workspace/ui` package as follows:
+您可以按照以下方式从 `@workspace/ui` 包中导入组件：
 
 ```tsx
 import { Button } from "@workspace/ui/components/button"
 ```
 
-You can also import hooks and utilities from the `@workspace/ui` package.
+您还可以从 `@workspace/ui` 包中导入各种钩子和工具。
 
 ```tsx
 import { useTheme } from "@workspace/ui/hooks/use-theme"
@@ -71,36 +71,36 @@ import { cn } from "@workspace/ui/lib/utils"
 
 </Steps>
 
-## 文件结构
+## 文件结构 [#file-structure]
 
 当你创建一个新的 monorepo 项目时，CLI 会创建如下文件结构：
 
 ```txt
 apps
-└── web         # 你的应用放在这里。
-  ├── app
-  │   └── page.tsx
-  ├── components
-  │   └── login-form.tsx
-  ├── components.json
-  └── package.json
+└── web         # Your app goes here.
+    ├── app
+    │   └── page.tsx
+    ├── components
+    │   └── login-form.tsx
+    ├── components.json
+    └── package.json
 packages
-└── ui          # 你的组件和依赖会安装在这里。
-  ├── src
-  │   ├── components
-  │   │   └── button.tsx
-  │   ├── hooks
-  │   ├── lib
-  │   │   └── utils.ts
-  │   └── styles
-  │       └── globals.css
-  ├── components.json
-  └── package.json
+└── ui          # Your components and dependencies are installed here.
+    ├── src
+    │   ├── components
+    │   │   └── button.tsx
+    │   ├── hooks
+    │   ├── lib
+    │   │   └── utils.ts
+    │   └── styles
+    │       └── globals.css
+    ├── components.json
+    └── package.json
 package.json
 turbo.json
 ```
 
-## 要求
+## 要求 [#requirements]
 
 1. 每个工作区都必须有一个 `components.json` 文件。`package.json` 文件告诉 npm 如何安装依赖，`components.json` 文件告诉 CLI 如何以及安装到哪里。
 
@@ -109,7 +109,7 @@ turbo.json
 ```json showLineNumbers title="apps/web/components.json"
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-nova",
+  "style": "base-nova",
   "rsc": true,
   "tsx": true,
   "tailwind": {
@@ -132,7 +132,7 @@ turbo.json
 ```json showLineNumbers title="packages/ui/components.json"
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-nova",
+  "style": "base-nova",
   "rsc": true,
   "tsx": true,
   "tailwind": {
@@ -157,3 +157,88 @@ turbo.json
 4. **对于 Tailwind CSS v4，请在 `components.json` 文件中保持 `tailwind` 配置为空。**
 
 遵循这些要求后，CLI 就能把 ui 组件、blocks、libs 和 hooks 安装到正确路径，并替你处理导入。
+
+<Callout className="mt-6">
+  `package.json#imports`在工作空间内部，例如`packages/ui`内部，对于共享工作空间的进口，如`@workspace/ui/components`,在`components.json`中保留明确的化名。 CLI使用这些化名来路由文件跨越工作空间边界。
+</Callout>
+
+## 使用 `package.json#imports` [#using-packagejsonimports]
+
+对于那些使用包导入方式，且并不依赖于单一存储库的解决方案来说……
+`tsconfig.json` `paths`，使用：
+
+- 每个工作区中文件的本地别名：`#...`
+- 工作区包 `exports`，适用于诸如共享导入之类的场景。
+  `@workspace/ui/components`
+
+例如，一个应用程序的工作区可以使用本地包导入功能。
+
+```json showLineNumbers title="apps/web/package.json"
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "dependencies": {
+    "@workspace/ui": "workspace:*"
+  }
+}
+```
+
+```json showLineNumbers title="apps/web/components.json"
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "@workspace/ui/components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "@workspace/ui/lib/utils"
+  }
+}
+```
+
+而那个共享的UI包则可以通过`exports`来展示其安装目标。
+
+```json showLineNumbers title="packages/ui/package.json"
+{
+  "name": "@workspace/ui",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "exports": {
+    "./globals.css": "./src/styles/globals.css",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+```json showLineNumbers title="packages/ui/components.json"
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+在这种设置中：
+
+- 从应用程序中添加的文件，会被引导到共享的UI包中。
+  `@workspace/ui/...`
+- 在 `packages/ui` 内部添加的文件，使用的是包级别别名 `#...`。
+- 这个共享包必须导出另一个工作区所引用的任何路径。
+
+关于特定框架的包导入设置，请参阅 [包导入指南](/docs/package-imports) 文档。

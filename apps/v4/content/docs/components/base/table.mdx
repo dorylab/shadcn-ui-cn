@@ -1,6 +1,6 @@
 ---
 title: Table
-description: 一个响应式表格组件。
+description: "一个响应式表格组件。"
 base: base
 component: true
 ---
@@ -8,10 +8,10 @@ component: true
 <ComponentPreview
   styleName="base-nova"
   name="table-demo"
-  previewClassName="h-120"
+  previewClassName="h-[30rem]"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add table
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="table"
@@ -39,7 +39,7 @@ npx shadcn@latest add table
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add table
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -63,43 +63,68 @@ import {
 
 ```tsx showLineNumbers
 <Table>
-  <TableCaption>你最近发票的列表。</TableCaption>
+  <TableCaption>A list of your recent invoices.</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead className="w-25">发票</TableHead>
-      <TableHead>状态</TableHead>
-      <TableHead>方式</TableHead>
-      <TableHead className="text-right">金额</TableHead>
+      <TableHead className="w-[100px]">Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
       <TableCell className="font-medium">INV001</TableCell>
-      <TableCell>已支付</TableCell>
-      <TableCell>信用卡</TableCell>
+      <TableCell>Paid</TableCell>
+      <TableCell>Credit Card</TableCell>
       <TableCell className="text-right">$250.00</TableCell>
     </TableRow>
   </TableBody>
 </Table>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 页脚
+按以下结构组合 `Table`：
+
+```text
+Table
+├── TableCaption
+├── TableHeader
+│   └── TableRow
+│       ├── TableHead
+│       ├── TableHead
+│       ├── TableHead
+│       └── TableHead
+├── TableBody
+│   ├── TableRow
+│   │   ├── TableCell
+│   │   ├── TableCell
+│   │   ├── TableCell
+│   │   └── TableCell
+│   └── TableRow
+│       ├── TableCell
+│       ├── TableCell
+│       ├── TableCell
+│       └── TableCell
+└── TableFooter
+```
+
+## 页脚 [#footer]
 
 使用 `<TableFooter />` 组件可以为表格添加页脚。
 
 <ComponentPreview styleName="base-nova" name="table-footer" />
 
-### 操作
+## 操作 [#actions]
 
 使用 `<DropdownMenu />` 组件为每一行显示操作的表格。
 
 <ComponentPreview styleName="base-nova" name="table-actions" />
 
-## 数据表格
+## 数据表格 [#data-table]
 
-你可以使用 `<Table />` 组件构建更复杂的数据表格。将它与 [@tanstack/react-table](https://tanstack.com/table/v8) 结合，可以创建带排序、筛选和分页的表格。
+你可以使用 `<Table />` 组件来构建更复杂的数据表。将其与 [@tanstack/react-table](https://tanstack.com/table/latest) 结合使用，就可以创建出具有排序、过滤和分页功能的表格了。
 
 更多信息请参见 [Data Table](/docs/components/data-table) 文档。
 
@@ -107,7 +132,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"

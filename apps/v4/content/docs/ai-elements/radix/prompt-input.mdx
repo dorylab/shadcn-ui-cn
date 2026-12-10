@@ -1,0 +1,156 @@
+---
+title: "提示词输入"
+description: "一个包含附件的消息字段，以及一个发送按钮。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="prompt-input-demo"
+  previewClassName="h-auto"
+/>
+
+即时输入是发送代理信件的人物类型所在的字段。它是一个[输入组](/docs/components/radix/input-group),带有文本区域、附件按钮、[模型选择器](/docs/ai-elements/radix/model-selector)菜单和一个发送按钮。附件文件显示为文本上方的[附件](/docs/components/radix/attachment)芯片。
+
+## 安装 [#installation]
+
+Prompt Input是由 [输入组](/docs/components/radix/input-group)、[附件](/docs/components/radix/attachment) 和 [下拉菜单](/docs/components/radix/dropdown-menu) 这三个组件构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input-group attachment dropdown-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add input-group attachment dropdown-menu
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="input-group"
+  title="components/ui/input-group.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+```tsx showLineNumbers
+<form ref={formRef} onSubmit={onSubmit}>
+  <InputGroup>
+    <InputGroupTextarea
+      value={text}
+      onChange={(event) => setText(event.target.value)}
+      placeholder="Ask the agent to change your code..."
+      className="p-3"
+    />
+    <InputGroupAddon align="block-end">
+      <InputGroupButton
+        size="icon-sm"
+        variant="outline"
+        className="rounded-full"
+        aria-label="Attach files"
+        onClick={() => inputRef.current?.click()}
+      >
+        <PlusIcon />
+      </InputGroupButton>
+      <InputGroupButton
+        type="submit"
+        size="icon-sm"
+        variant="default"
+        className="ml-auto rounded-full"
+        disabled={!canSend}
+        aria-label="Send"
+      >
+        <ArrowUpIcon />
+      </InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
+</form>
+```
+
+## 附件 [#attachments]
+
+“Attach”按钮会打开一个用于输入隐藏文件的窗口。每个文件都会被显示为 [附件](/docs/components/radix/attachment) 格式，并存储在名为 `align="block-start"` 的扩展文件中。此外，还有一个按钮可以用来删除这些文件。
+
+## 模型与努力 [#model-and-effort]
+
+请将两个 [模型选择器](/docs/ai-elements/radix/model-selector) 菜单放入 `block-end` 插件中，把它们放在 “附加” 和 “发送” 按钮之间。将 `ml-auto` 从 “发送” 按钮移动到第一个菜单触发点处，这样两个菜单就都位于 “发送” 按钮的旁边了。
+
+## 键盘操作 [#keyboard]
+
+按下 Enter 键可以发送消息。同时按下 Shift+Enter 键则可以添加新的一行内容。
+
+```tsx showLineNumbers
+onKeyDown={(event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault()
+    formRef.current?.requestSubmit()
+  }
+}}
+```
+
+## AI SDK
+
+请发送文件中的文本以及 `FileList` 内容。
+
+```tsx showLineNumbers
+sendMessage({ text, files })
+```
+
+该路线以 `result.toUIMessageStreamResponse()` 作为回复内容进行传输。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果你添加了 [AI SDK Elements](https://elements.ai-sdk.dev) 的提示输入功能，那么你的项目就会有一个 `components/ai-elements/prompt-input.tsx` 的封装层。请将这个提示信息粘贴到你的编码工具中，以便在 “Input Group” 和 “Attachment” 部分重新生成相应的功能。每个导出文件都会保留其名称和属性，因此使用这些功能的代码仍然可以继续运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/prompt-input.tsx from AI SDK Elements to the shadcn/ui Input Group and Attachment components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add input-group attachment
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/prompt-input.md and build Prompt Input the same way.
+3. Rebuild each part:
+   - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
+   - PromptInputTextarea renders an InputGroupTextarea with className="p-3".
+   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and rounded-full, with a PlusIcon.
+   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and rounded-full, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
+   - PromptInputHeader shows each attachment as an Attachment with size="sm" and a button to remove it.
+   - Keep PromptInputSelect, PromptInputHoverCard and the tab parts as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

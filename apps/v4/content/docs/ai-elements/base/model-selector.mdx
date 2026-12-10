@@ -1,0 +1,192 @@
+---
+title: "模型选择器"
+description: "有两个菜单。一个用于选择代理所运行的模型，另一个则决定了该模型运行时的强度。"
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="model-selector-demo"
+  previewClassName="h-auto"
+/>
+
+## 安装 [#installation]
+
+模型选择器是由 [下拉菜单](/docs/components/base/dropdown-menu) 和 [输入组](/docs/components/base/input-group) 这两种组件构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add dropdown-menu input-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add dropdown-menu input-group
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="dropdown-menu"
+  title="components/ui/dropdown-menu.tsx"
+  styleName="base-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { ArrowUpIcon, ChevronDownIcon } from "lucide-react"
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+```tsx showLineNumbers
+<InputGroup>
+  <InputGroupTextarea placeholder="Ask the agent to change your code..." />
+  <InputGroupAddon align="block-end">
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        GPT-5
+        <ChevronDownIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>OpenAI</DropdownMenuLabel>
+            <DropdownMenuRadioItem value="gpt-5" closeOnClick>
+              GPT-5
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="gpt-5-mini" closeOnClick>
+              GPT-5 mini
+            </DropdownMenuRadioItem>
+          </DropdownMenuGroup>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        Medium
+        <ChevronDownIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuRadioGroup value={effort} onValueChange={setEffort}>
+          <DropdownMenuRadioItem value="low" closeOnClick>
+            Low
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="medium" closeOnClick>
+            Medium
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="high" closeOnClick>
+            High
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <InputGroupButton type="submit" variant="default" className="ml-auto">
+      <ArrowUpIcon />
+    </InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## AI SDK
+
+将模型以及相关的努力成果一起发送出去。同时，将这些信息与路线中的模型与提供者选项进行关联起来。
+
+```tsx showLineNumbers
+sendMessage({ text }, { body: { model, effort } })
+```
+
+```ts showLineNumbers title="app/api/chat/route.ts"
+import { anthropic } from "@ai-sdk/anthropic"
+import { openai } from "@ai-sdk/openai"
+import { convertToModelMessages, streamText, type UIMessage } from "ai"
+
+const models = {
+  "gpt-5": openai("gpt-5"),
+  "gpt-5-mini": openai("gpt-5-mini"),
+  "claude-sonnet-4-5": anthropic("claude-sonnet-4-5"),
+  "claude-haiku-4-5": anthropic("claude-haiku-4-5"),
+}
+
+export async function POST(req: Request) {
+  const { messages, model, effort } = (await req.json()) as {
+    messages: UIMessage[]
+    model: keyof typeof models
+    effort: "low" | "medium" | "high"
+  }
+
+  const result = streamText({
+    model: models[model] ?? models["gpt-5"],
+    messages: await convertToModelMessages(messages),
+    providerOptions: {
+      openai: { reasoningEffort: effort },
+      anthropic: { effort },
+    },
+  })
+
+  return result.toUIMessageStreamResponse()
+}
+```
+
+每个提供者在`providerOptions`中读取自己的密钥，而忽略其他的。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的 Model Selector，那么您的项目就会拥有一个名为 `components/ai-elements/model-selector.tsx` 的包装层。请将此提示语粘贴到您的编码工具中，以便在下拉菜单上重新生成该包装层。每个导出文件都会保留其名称和属性，因此使用这些文件的代码仍然可以正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/model-selector.tsx from AI SDK Elements to the shadcn/ui Dropdown Menu component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Dropdown Menu: npx shadcn@latest add dropdown-menu
+2. Read https://ui.shadcn.com/docs/ai-elements/base/model-selector.md and build Model Selector the same way.
+3. Rebuild each part:
+   - ModelSelector renders a DropdownMenu, instead of a Dialog. ModelSelectorTrigger renders a DropdownMenuTrigger.
+   - ModelSelectorContent renders a DropdownMenuContent, and ModelSelectorList a DropdownMenuRadioGroup with the selected model as its value.
+   - ModelSelectorGroup renders a DropdownMenuGroup with a DropdownMenuLabel for its heading.
+   - ModelSelectorItem renders a DropdownMenuRadioItem with closeOnClick, so picking a model closes the menu.
+   - ModelSelectorSeparator renders a DropdownMenuSeparator, and ModelSelectorShortcut a DropdownMenuShortcut.
+   - A menu has no search field. Keep ModelSelectorInput, ModelSelectorEmpty and ModelSelectorDialog on Command if you use search, or remove them if nothing imports them.
+   - Keep ModelSelectorLogo, ModelSelectorLogoGroup and ModelSelectorName as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

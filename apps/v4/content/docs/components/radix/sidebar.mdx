@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: 一个可组合、可主题化且可定制的侧边栏组件。
+description: "一个可组合、可主题化且可定制的侧边栏组件。"
 base: radix
 component: true
 ---
@@ -19,14 +19,14 @@ import { ExternalLinkIcon } from "lucide-react"
   </figcaption>
 </figure>
 
-侧边栏是最复杂的组件之一。它们是任何应用的核心，通常包含许多相互关联的部分。
+侧边栏是构建起来最复杂的组件之一。它们对于任何应用程序来说都非常重要，而且通常包含许多需要动态处理的部件。
 
 现在我们已经有了一个扎实的基础可以在其上继续构建。可组合。可主题化。
 可定制。
 
-[浏览 Blocks 库](/blocks)。
+[浏览模块库](/blocks).
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -54,33 +54,7 @@ npx shadcn@latest add sidebar
 
 </CodeTabs>
 
-## 结构
-
-`Sidebar` 组件由以下部分组成：
-
-- `SidebarProvider` - 处理可折叠状态。
-- `Sidebar` - 侧边栏容器。
-- `SidebarHeader` 和 `SidebarFooter` - 固定在侧边栏顶部和底部。
-- `SidebarContent` - 可滚动内容。
-- `SidebarGroup` - `SidebarContent` 内的分区。
-- `SidebarTrigger` - `Sidebar` 的触发器。
-
-<Image
-  src="/images/sidebar-structure.png"
-  width="716"
-  height="420"
-  alt="侧边栏结构"
-  className="mt-6 w-full overflow-hidden rounded-lg border dark:hidden"
-/>
-<Image
-  src="/images/sidebar-structure-dark.png"
-  width="716"
-  height="420"
-  alt="侧边栏结构"
-  className="mt-6 hidden w-full overflow-hidden rounded-lg border dark:block"
-/>
-
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers title="app/layout.tsx"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
@@ -122,19 +96,80 @@ export function AppSidebar() {
 }
 ```
 
+## 组件结构 [#composition]
+
+请使用以下布局来构建 `Sidebar` 的布局：
+
+```text
+SidebarProvider
+├── Sidebar
+│   ├── SidebarHeader
+│   ├── SidebarContent
+│   │   ├── SidebarGroup
+│   │   │   ├── SidebarGroupLabel
+│   │   │   ├── SidebarGroupAction
+│   │   │   ├── SidebarGroupContent
+│   │   │   └── SidebarMenu
+│   │   │       ├── SidebarMenuItem
+│   │   │       │   ├── SidebarMenuButton
+│   │   │       │   ├── SidebarMenuAction
+│   │   │       │   └── SidebarMenuBadge
+│   │   │       └── SidebarMenuItem
+│   │   │           ├── SidebarMenuButton
+│   │   │           └── SidebarMenuSub
+│   │   │               ├── SidebarMenuSubItem
+│   │   │               └── SidebarMenuSubItem
+│   │   └── SidebarGroup
+│   │       └── SidebarMenu
+│   │           ├── SidebarMenuItem
+│   │           └── SidebarMenuItem
+│   ├── SidebarFooter
+│   └── SidebarRail
+├── SidebarInset
+└── SidebarTrigger
+```
+
+## 结构 [#structure]
+
+- **SidebarProvider**——负责处理可折叠状态，并为子组件提供侧边栏的相关信息。
+- **侧边栏**——主要的可折叠侧边栏面板。
+- **侧边栏标题**——固定在页面顶部位置；可用于显示品牌信息、标题或工作区切换提示。
+- **侧边栏/底部导航栏**——固定在页面底部位置；可用于显示用户菜单、设置或相关操作选项。
+- **侧边栏内容**——位于标题和页脚之间的可滚动区域。
+- **侧边栏组**——包含相关导航项的组，具有可选的标签、操作以及内容区域。
+- **侧边栏菜单** / **侧边栏菜单项**——用于链接、徽章、操作以及嵌套子菜单的菜单结构。
+- **侧边栏**——在适用的情况下，可用于调整侧边栏的宽度。
+- **侧边栏**——在使用 `inset` 版本时，用于包裹主要内容。
+- **侧边栏开关** — 用于控制侧边栏的开启或折叠状态。
+
+<Image
+  src="/images/sidebar-structure.png"
+  width="716"
+  height="420"
+  alt="侧边栏结构"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
+/>
+<Image
+  src="/images/sidebar-structure-dark.png"
+  width="716"
+  height="420"
+  alt="侧边栏结构"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border dark:block"
+/>
+
 ## SidebarProvider
 
 `SidebarProvider` 组件用于为 `Sidebar` 组件提供侧边栏上下文。你应该始终用 `SidebarProvider` 组件包裹应用。
 
-### 属性
+### 属性 [#props]
 
-| 名称           | 类型                      | 描述                                         |
-| -------------- | ------------------------- | -------------------------------------------- |
-| `defaultOpen`  | `boolean`                 | 侧边栏的默认展开状态。                       |
-| `open`         | `boolean`                 | 侧边栏的展开状态（受控）。                   |
-| `onOpenChange` | `(open: boolean) => void` | 设置侧边栏的展开状态（受控）。              |
+| 名称           | 类型                      | 说明                                 |
+| -------------- | ------------------------- | ------------------------------------ |
+| `defaultOpen`  | `boolean`                 | 侧边栏的默认打开状态。               |
+| `open`         | `boolean`                 | 侧边栏处于打开状态（可控制）。       |
+| `onOpenChange` | `(open: boolean) => void` | 打开侧边的状态栏（由用户自行控制）。 |
 
-### 宽度
+### 宽度 [#width]
 
 如果你的应用只有一个侧边栏，可以在 `sidebar.tsx` 中使用 `SIDEBAR_WIDTH` 和 `SIDEBAR_WIDTH_MOBILE` 变量来设置侧边栏宽度。
 
@@ -158,7 +193,7 @@ const SIDEBAR_WIDTH_MOBILE = "18rem"
 </SidebarProvider>
 ```
 
-### 键盘快捷键
+### 键盘快捷键 [#keyboard-shortcut]
 
 要触发侧边栏，在 Mac 上使用 `cmd+b` 快捷键，在 Windows 上使用 `ctrl+b`。
 
@@ -166,26 +201,26 @@ const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 ```
 
-## Sidebar
+## 侧边栏 [#sidebar]
 
 用于渲染可折叠侧边栏的主 `Sidebar` 组件。
 
-### 属性
+### 属性 [#props-1]
 
-| 属性          | 类型                              | 描述                              |
-| ------------- | --------------------------------- | --------------------------------- |
-| `side`        | `left` or `right`                 | 侧边栏所在的一侧。               |
-| `variant`     | `sidebar`, `floating`, or `inset` | 侧边栏的变体。                   |
-| `collapsible` | `offcanvas`, `icon`, or `none`    | 侧边栏的可折叠状态。             |
+| 属性          | 类型                             | 说明                     |
+| ------------- | -------------------------------- | ------------------------ |
+| `side`        | `left` 或 `right`                | 侧边栏的那一侧。         |
+| `variant`     | `sidebar`，`floating`，或`inset` | 侧边栏的另一种表现形式。 |
+| `collapsible` | `offcanvas`，`icon`，或`none`    | 侧边栏处于可折叠状态。   |
 
-| Prop        | Description                                                  |
-| ----------- | ------------------------------------------------------------ |
-| `offcanvas` | 从左侧或右侧滑入的可折叠侧边栏。 |
-| `icon`      | 折叠为图标的侧边栏。             |
-| `none`      | 不可折叠的侧边栏。               |
+| 属性        | 说明                                           |
+| ----------- | ---------------------------------------------- |
+| `offcanvas` | 一种可折叠的侧边栏，可以从左侧或右侧滑动进来。 |
+| `icon`      | 一个可以折叠为图标的侧边栏。                   |
+| `none`      | 不可折叠的侧边栏。                             |
 
 <Callout>
-  **注意：** 如果你使用 `inset` 变体，请记得将主内容包裹在 `SidebarInset` 组件中。
+  注意：如果您使用 `inset` 这个变体，请记得将主要内容包裹在 `SidebarInset` 组件中。
 </Callout>
 
 ```tsx showLineNumbers
@@ -217,15 +252,15 @@ export function AppSidebar() {
 }
 ```
 
-| 属性            | 类型                      | 描述                                      |
-| --------------- | ------------------------- | ----------------------------------------- |
-| `state`         | `expanded` or `collapsed` | 侧边栏当前状态。                          |
-| `open`          | `boolean`                 | 侧边栏是否展开。                          |
-| `setOpen`       | `(open: boolean) => void` | 设置侧边栏展开状态。                      |
-| `openMobile`    | `boolean`                 | 侧边栏在移动端是否展开。                  |
-| `setOpenMobile` | `(open: boolean) => void` | 设置侧边栏在移动端的展开状态。            |
-| `isMobile`      | `boolean`                 | 侧边栏是否处于移动端。                    |
-| `toggleSidebar` | `() => void`              | 切换侧边栏。适用于桌面端和移动端。        |
+| 属性            | 类型                      | 说明                                             |
+| --------------- | ------------------------- | ------------------------------------------------ |
+| `state`         | `expanded` 或 `collapsed` | 当前侧边栏的状态。                               |
+| `open`          | `boolean`                 | 侧边栏是打开还是关闭的状态。                     |
+| `setOpen`       | `(open: boolean) => void` | 设置侧边栏的开启状态。                           |
+| `openMobile`    | `boolean`                 | 在移动设备上，侧边栏是处于打开状态还是关闭状态。 |
+| `setOpenMobile` | `(open: boolean) => void` | 设置移动设备上的侧边栏处于打开状态。             |
+| `isMobile`      | `boolean`                 | 侧边栏在移动设备上的显示情况如何。               |
+| `toggleSidebar` | `() => void`              | 切换侧边栏的显示状态。适用于桌面和移动设备。     |
 
 ## SidebarHeader
 
@@ -290,7 +325,7 @@ export function AppSidebar() {
 
 使用 `SidebarGroup` 组件在侧边栏中创建一个分区。
 
-A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optional `SidebarGroupAction`.
+`SidebarGroup`具有`SidebarGroupLabel`、`SidebarGroupContent`，以及可选的`SidebarGroupAction`。
 
 ```tsx showLineNumbers
 <SidebarGroup>
@@ -302,7 +337,7 @@ A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optio
 </SidebarGroup>
 ```
 
-To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
+要使 `SidebarGroup` 可折叠，需要将其包裹在 `Collapsible` 中。
 
 ```tsx showLineNumbers
 <Collapsible defaultOpen className="group/collapsible">
@@ -329,14 +364,14 @@ To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
   width="716"
   height="420"
   alt="侧边栏菜单"
-  className="mt-6 w-full overflow-hidden rounded-lg border dark:hidden"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
 />
 <Image
   src="/images/sidebar-menu-dark.png"
   width="716"
   height="420"
   alt="侧边栏菜单"
-  className="mt-6 hidden w-full overflow-hidden rounded-lg border dark:block"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border dark:block"
 />
 
 ```tsx showLineNumbers
@@ -455,7 +490,7 @@ export function CustomTrigger() {
 </Sidebar>
 ```
 
-## 受控侧边栏
+## 受控侧边栏 [#controlled-sidebar]
 
 使用 `open` 和 `onOpenChange` 属性来控制侧边栏。
 
@@ -471,37 +506,35 @@ export function AppSidebar() {
 }
 ```
 
-## 主题
+## 主题配置 [#theming]
 
 我们使用以下 CSS 变量为侧边栏设置主题。
 
 ```css
-@layer base {
-  :root {
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+:root {
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
 
-  .dark {
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 240 5.9% 10%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+.dark {
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.439 0 0);
 }
 ```
 
-## 样式
+## 样式 [#styling]
 
 以下是根据不同状态为侧边栏设置样式的一些建议。
 
@@ -522,16 +555,16 @@ export function AppSidebar() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 {/* prettier-ignore */}
 <Button asChild size="sm" className="mt-6">
-  <a href="/view/base-nova/sidebar-rtl" target="_blank">查看 RTL 侧边栏 <ExternalLinkIcon /></a>
+  <a href="/view/radix-nova/sidebar-rtl" target="_blank"> 视图 RTL 侧边栏 <ExternalLinkIcon /> </a>
 </Button>
 
-## 更新日志
+## 更新日志 [#changelog]
 
-### RTL 支持
+### RTL 支持 [#rtl-support]
 
 如果你正在从旧版本的 `Sidebar` 组件升级，则需要应用以下更新来添加 RTL 支持：
 
@@ -539,7 +572,7 @@ export function AppSidebar() {
 
 <Step>为 Sidebar 组件添加 `dir` 属性。</Step>
 
-Add `dir` to the destructured props and pass it to `SheetContent` for mobile:
+将 `dir` 添加到那些已经发生破裂的属性中，然后将其传递给 `SheetContent`，以用于移动设备。
 
 ```diff
   function Sidebar({
@@ -557,7 +590,7 @@ Add `dir` to the destructured props and pass it to `SheetContent` for mobile:
   }) {
 ```
 
-Then pass it to `SheetContent` in the mobile view:
+然后将其传递给移动端的 `SheetContent`。
 
 ```diff
   <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
@@ -570,7 +603,7 @@ Then pass it to `SheetContent` in the mobile view:
 
 <Step>为侧边栏容器添加 `data-side` 属性。</Step>
 
-Add `data-side={side}` to the sidebar container element:
+将 `data-side={side}` 添加到侧边栏容器元素中：
 
 ```diff
   <div
@@ -581,7 +614,7 @@ Add `data-side={side}` to the sidebar container element:
 
 <Step>更新侧边栏容器的定位类。</Step>
 
-Replace JavaScript ternary conditional classes with CSS data attribute selectors:
+将使用 JavaScript 三元条件语句来定义条件类的方式，替换为使用 CSS 的 data 属性选择器来实现。
 
 ```diff
   className={cn(
@@ -594,7 +627,7 @@ Replace JavaScript ternary conditional classes with CSS data attribute selectors
 
 <Step>更新 SidebarRail 的定位类。</Step>
 
-Update the `SidebarRail` component to use physical positioning for the rail:
+请将 `SidebarRail` 组件更新为使用物理定位方式来确定轨道的位置。
 
 ```diff
   className={cn(
@@ -604,7 +637,7 @@ Update the `SidebarRail` component to use physical positioning for the rail:
 
 <Step>为 SidebarTrigger 图标添加 RTL 翻转。</Step>
 
-Add `className="rtl:rotate-180"` to the icon in `SidebarTrigger` to flip it in RTL mode:
+在 `SidebarTrigger` 中的图标上添加 `className="rtl:rotate-180"`，以将其切换到 RTL 模式。
 
 ```diff
   <Button ...>
@@ -616,7 +649,7 @@ Add `className="rtl:rotate-180"` to the icon in `SidebarTrigger` to flip it in R
 
 </Steps>
 
-After applying these changes, you can use the `dir` prop to set the direction:
+在应用了这些更改之后，你可以使用 `dir` 这个属性来设定方向。
 
 ```tsx
 <Sidebar dir="rtl" side="right">

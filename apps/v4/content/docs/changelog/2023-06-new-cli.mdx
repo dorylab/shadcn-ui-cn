@@ -1,23 +1,23 @@
 ---
-title: 2023 年 6 月 - 新 CLI、样式等更新
-description: 完整重写的 CLI，带来新样式、主题选项等功能。
+title: "2023 年 6 月 - 新 CLI、样式等更新"
+description: "完整重写的 CLI，带来新样式、主题选项等功能。"
 date: 2023-06-22
 ---
 
 今天我有很多更新要和你分享：
 
-- [**新 CLI**](#new-cli) - 从零重写 CLI。现在可以添加组件、依赖并配置导入路径。
-- [**主题**](#theming-with-css-variables-or-tailwind-colors) - 在使用 CSS 变量或 Tailwind CSS 工具类之间选择主题方案。
-- [**基础色**](#base-color) - 为项目配置基础色。它会用于生成组件的默认调色板。
+- [新的CLI界面](#new-cli) – 从零开始重新编写了CLI接口。现在，你可以添加组件、依赖项，并配置导入路径了。
+- [主题设定](#theming-with-css-variables-or-tailwind-colors) – 可以选择使用 CSS 变量或 Tailwind CSS 实用类来进行主题设置。
+- [基础颜色](#base-color) – 配置项目的默认颜色。该颜色将用于生成组件所使用的默认配色方案。
 - [**React Server Components**](#react-server-components) - 可选择不使用 React Server Components。CLI 会自动添加或移除 `use client` 指令。
-- [**样式**](#styles) - 引入一个名为 _Style_ 的新概念。样式会自带一套组件、动画、图标等内容。
-- [**退出动画**](#exit-animations) - 为所有组件添加了退出动画。
-- [**其他更新**](#other-updates) - 新的 `icon` 按钮尺寸、更新后的 `sheet` 组件等。
-- [**更新你的项目**](#updating-your-project) - 如何更新项目以获取最新变更。
+- [风格/类型](#styles)——引入了一个名为“Style”的新概念。每种风格都包含一系列相关的组件、动画效果以及图标等元素。
+- [退出动画效果](#exit-animations) – 为所有组件添加了退出动画效果。
+- [其他更新内容](#other-updates) – 新的`icon`按钮尺寸，更新的`sheet`组件等等。
+- [更新您的项目](#updating-your-project) – 如何更新您的项目以获取最新的更改。
 
 ---
 
-### 新 CLI
+### 新 CLI [#new-cli]
 
 过去几周我一直在开发一个新的 CLI。它是一次彻底重写，带来了很多新功能和改进。
 
@@ -73,7 +73,7 @@ npx shadcn@latest add
 
 CLI 会自动解析所有组件和依赖，依据你的自定义配置进行格式化，并把它们添加到项目中。
 
-### `diff`（实验性）
+### `diff`（实验性） [#diff-experimental]
 
 ```bash
 npx shadcn diff
@@ -83,14 +83,14 @@ npx shadcn diff
 
 你可以使用这个命令查看上游仓库发生了什么变化，并据此更新你的项目。
 
-Run the `diff` command to get a list of components that have updates available:
+运行 `diff` 命令，以获取具有更新版本的组件列表：
 
 ```bash
 npx shadcn diff
 ```
 
 ```txt
-以下组件有可用更新：
+The following components have updates available:
 - button
   - /path/to/my-app/components/ui/button.tsx
 - toast
@@ -113,13 +113,13 @@ const alertVariants = cva(
 
 ---
 
-### 使用 CSS 变量或 Tailwind 颜色进行主题化
+### 使用 CSS 变量或 Tailwind 颜色进行主题化 [#theming-with-css-variables-or-tailwind-colors]
 
 你可以在使用 CSS 变量或 Tailwind CSS 工具类之间选择主题方案。
 
 当你添加新组件时，CLI 会根据你的 `components.json` 配置自动使用正确的主题方式。
 
-#### Utility classes
+#### 实用类 [#utility-classes]
 
 ```tsx /bg-zinc-950/ /text-zinc-50/ /dark:bg-white/ /dark:text-zinc-950/
 <div className="bg-zinc-950 dark:bg-white" />
@@ -138,7 +138,7 @@ const alertVariants = cva(
 }
 ```
 
-#### CSS Variables
+#### CSS 变量 [#css-variables]
 
 ```tsx /bg-background/ /text-foreground/
 <div className="bg-background text-foreground" />
@@ -159,7 +159,7 @@ const alertVariants = cva(
 
 ---
 
-### 基础色
+### 基础色 [#base-color]
 
 你现在可以为项目配置基础色。它会用于生成组件的默认调色板。
 
@@ -180,7 +180,7 @@ const alertVariants = cva(
 
 ---
 
-### React Server Components
+### React服务器组件 [#react-server-components]
 
 如果你使用的框架不支持 React Server Components，现在可以通过把 `rsc` 设为 `false` 来退出。添加组件时，我们会自动添加或移除 `use client` 指令。
 
@@ -192,7 +192,7 @@ const alertVariants = cva(
 
 ---
 
-### 样式
+### 样式 [#styles]
 
 我们正在引入一个名为 _Style_ 的新概念。
 
@@ -204,8 +204,8 @@ _你可以把 style 理解为视觉基础：形状、图标、动画和排版。
   src="/images/style.jpg"
   width="716"
   height="402"
-  alt="Default vs New York style"
-  className="mt-6 overflow-hidden rounded-lg border"
+  alt="默认模式与纽约风格"
+  className="mt-6 overflow-hidden rounded-2xl border"
 />
 
 `default` 样式就是你熟悉的那个样式。从项目开始我们一直在使用它。它使用 `lucide-react` 作为图标，并使用 `tailwindcss-animate` 作为动画。
@@ -220,7 +220,7 @@ _你可以把 style 理解为视觉基础：形状、图标、动画和排版。
 }
 ```
 
-### 主题化
+### 主题配置 [#theming]
 
 先以某种样式作为基础，然后通过 CSS 变量或 Tailwind CSS 工具类进行主题化，就可以完全改变组件的外观。
 
@@ -228,51 +228,55 @@ _你可以把 style 理解为视觉基础：形状、图标、动画和排版。
   src="/images/style-with-theming.jpg"
   width="716"
   height="402"
-  alt="Style with theming"
-  className="mt-6 overflow-hidden rounded-lg border"
+  alt="带有主题设计的风格"
+  className="mt-6 overflow-hidden rounded-2xl border"
 />
 
 ---
 
-### 退出动画
+### 退出动画 [#exit-animations]
 
 我为所有组件都添加了退出动画。点击下面的 combobox 可以看到细微的退出动画。
 
-<ComponentPreview name="combobox-demo" className="[&_.preview]:items-start" />
+<ComponentPreview
+  styleName="new-york-v4"
+  name="combobox-demo"
+  className="[&_.preview]:items-start"
+/>
 
 这些动画可以通过工具类自定义。
 
 ---
 
-### 其他更新
+### 其他更新 [#other-updates]
 
-### Button
+### 按钮 [#button]
 
 - 新增了一个 `icon` 按钮尺寸：
 
-<ComponentPreview name="button-icon" />
+<ComponentPreview styleName="new-york-v4" name="button-icon" />
 
-### Sheet
+### 侧边面板 [#sheet]
 
 - 将 `position` 重命名为 `side`，以与其他元素保持一致。
 
-<ComponentPreview name="sheet-side" />
+<ComponentPreview styleName="new-york-v4" name="sheet-side" />
 
 - 移除了 `size` 属性。请使用 `className="w-[200px] md:w-[450px]"` 来实现响应式尺寸。
 
 ---
 
-### 更新你的项目
+### 更新你的项目 [#updating-your-project]
 
 由于我们采用复制粘贴的方式，你需要手动更新项目才能获得最新变更。
 
 <Callout className="mt-4">
-  注意：我们正在开发一个 [`diff`](#diff-experimental) 命令，帮助你跟踪上游更新。
+  注意：我们正在开发一种名为 [`diff`](#diff-experimental) 的指令，以帮助您跟踪上游的更新情况。
 </Callout>
 
 <Steps>
 
-### 添加 `components.json`
+### 添加 `components.json` [#add-componentsjson]
 
 在根目录创建一个 `components.json` 文件：
 
@@ -295,7 +299,7 @@ _你可以把 style 理解为视觉基础：形状、图标、动画和排版。
 
 请更新 `tailwind.css` 和 `aliases` 的值，以匹配你的项目结构。
 
-### Button
+### 按钮 [#button-1]
 
 在 `buttonVariants` 中添加 `icon` 尺寸：
 
@@ -312,7 +316,7 @@ const buttonVariants = cva({
 })
 ```
 
-### Sheet
+### 侧边面板 [#sheet-1]
 
 1. 将 `sheet.tsx` 的内容替换为以下内容：
 
@@ -463,7 +467,7 @@ export {
 }
 ```
 
-2. Rename `position` to `side`
+2. 将 `position` 改名为 `side`
 
 ```diff /position/ /side/
 - <Sheet position="right" />
@@ -472,6 +476,6 @@ export {
 
 </Steps>
 
-### 感谢
+### 感谢 [#thank-you]
 
 我要感谢一直在使用这个项目、提供反馈并参与贡献的每一个人。我非常感激。谢谢你们。

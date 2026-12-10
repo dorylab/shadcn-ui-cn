@@ -1,0 +1,169 @@
+---
+title: Native Select
+description: "一个带有统一设计系统集成的样式化原生 HTML select 元素。"
+base: aria
+component: true
+---
+
+import { InfoIcon } from "lucide-react"
+
+<Callout variant="info" icon={<InfoIcon className="translate-y-[3px]!" />}>
+  对于具有特定样式的选择组件，请参阅 [选择器](/docs/components/aria/select) 组件。
+</Callout>
+
+<ComponentPreview styleName="aria-nova" name="native-select-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add native-select
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="native-select"
+  title="components/ui/native-select.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@/components/ui/native-select"
+```
+
+```tsx showLineNumbers
+<NativeSelect>
+  <NativeSelectOption value="">Select a fruit</NativeSelectOption>
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+  <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
+</NativeSelect>
+```
+
+## 组件结构 [#composition]
+
+### 简洁 [#simple]
+
+那些位于 `NativeSelect` 下方的选项（没有 `NativeSelectOptGroup`）。
+
+```text
+NativeSelect
+├── NativeSelectOption
+├── NativeSelectOption
+├── NativeSelectOption
+└── NativeSelectOption
+```
+
+### 与团队一起 [#with-groups]
+
+使用 `NativeSelectOptGroup` 可将选项组织成分类。
+
+```text
+NativeSelect
+├── NativeSelectOptGroup
+│   ├── NativeSelectOption
+│   └── NativeSelectOption
+└── NativeSelectOptGroup
+    ├── NativeSelectOption
+    └── NativeSelectOption
+```
+
+## 分组 [#groups]
+
+使用 `NativeSelectOptGroup` 可将选项组织成分类。
+
+<ComponentPreview styleName="aria-nova" name="native-select-groups" />
+
+## 禁用 [#disabled]
+
+给 `NativeSelect` 组件添加 `disabled` 属性即可禁用 select。
+
+<ComponentPreview styleName="aria-nova" name="native-select-disabled" />
+
+## 无效 [#invalid]
+
+使用 `aria-invalid` 显示校验错误，并给 `Field` 组件添加 `data-invalid` 属性以应用样式。
+
+<ComponentPreview styleName="aria-nova" name="native-select-invalid" />
+
+## Native Select 与 Select [#native-select-vs-select]
+
+- 在需要原生浏览器行为、更好性能或面向移动端优化的下拉框时，使用 `NativeSelect`。
+- 在需要自定义样式、动画或复杂交互时，使用 `Select`。
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="native-select-rtl"
+  direction="rtl"
+/>
+
+## API 参考 [#api-reference]
+
+### NativeSelect
+
+用于包裹原生 HTML select 元素的主 select 组件。
+
+```tsx
+<NativeSelect>
+  <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+  <NativeSelectOption value="option2">Option 2</NativeSelectOption>
+</NativeSelect>
+```
+
+### NativeSelectOption
+
+表示 select 中的单个选项。
+
+| 属性       | 类型      | 默认    |
+| ---------- | --------- | ------- |
+| `value`    | `string`  |         |
+| `disabled` | `boolean` | `false` |
+
+### NativeSelectOptGroup
+
+将相关选项分组，以便更好地组织。
+
+| 属性       | 类型      | 默认    |
+| ---------- | --------- | ------- |
+| `label`    | `string`  |         |
+| `disabled` | `boolean` | `false` |
+
+```tsx
+<NativeSelectOptGroup label="Fruits">
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+</NativeSelectOptGroup>
+```

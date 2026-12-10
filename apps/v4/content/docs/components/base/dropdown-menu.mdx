@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: 通过按钮触发，向用户显示一个菜单，例如一组操作或功能。
+description: "通过按钮触发，向用户显示一个菜单，例如一组操作或功能。"
 featured: true
 base: base
 component: true
@@ -15,7 +15,7 @@ links:
   description="一个包含图标、快捷键和子菜单项的下拉菜单。"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -41,7 +41,7 @@ npx shadcn@latest add dropdown-menu
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="dropdown-menu"
@@ -49,7 +49,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { Button } from "@/components/ui/button"
@@ -75,86 +75,116 @@ import {
 ```tsx showLineNumbers
 <DropdownMenu>
   <DropdownMenuTrigger render={<Button variant="outline" />}>
-  打开
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuGroup>
-      <DropdownMenuLabel>我的账户</DropdownMenuLabel>
-      <DropdownMenuItem>个人资料</DropdownMenuItem>
-      <DropdownMenuItem>账单</DropdownMenuItem>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
     </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
-      <DropdownMenuItem>团队</DropdownMenuItem>
-      <DropdownMenuItem>订阅</DropdownMenuItem>
+      <DropdownMenuItem>Team</DropdownMenuItem>
+      <DropdownMenuItem>Subscription</DropdownMenuItem>
     </DropdownMenuGroup>
   </DropdownMenuContent>
 </DropdownMenu>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `DropdownMenu`：
+
+```text
+DropdownMenu
+├── DropdownMenuTrigger
+└── DropdownMenuContent
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuItem
+    │   └── DropdownMenuItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuCheckboxItem
+    │   └── DropdownMenuCheckboxItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   └── DropdownMenuRadioGroup
+    │       ├── DropdownMenuRadioItem
+    │       └── DropdownMenuRadioItem
+    └── DropdownMenuSub
+        ├── DropdownMenuSubTrigger
+        └── DropdownMenuSubContent
+            └── DropdownMenuGroup
+                ├── DropdownMenuLabel
+                ├── DropdownMenuItem
+                └── DropdownMenuItem
+```
+
+## 基础用法 [#basic]
 
 一个带有标签和分隔符的基础下拉菜单。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-basic" />
 
-### 子菜单
+## 子菜单 [#submenu]
 
 使用 `DropdownMenuSub` 可以嵌套次级操作。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-submenu" />
 
-### 快捷键
+## 快捷键 [#shortcuts]
 
 添加 `DropdownMenuShortcut` 可以显示键盘提示。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-shortcuts" />
 
-### 图标
+## 图标 [#icons]
 
 将图标与标签结合，便于快速浏览。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-icons" />
 
-### 复选项
+## 复选项 [#checkboxes]
 
 使用 `DropdownMenuCheckboxItem` 可实现切换项。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-checkboxes" />
 
-### 带图标的复选项
+## 带图标的复选项 [#checkboxes-icons]
 
 为复选项添加图标。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-checkboxes-icons" />
 
-### 单选组
+## 单选组 [#radio-group]
 
 使用 `DropdownMenuRadioGroup` 可创建互斥选项。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-radio-group" />
 
-### 带图标的单选项
+## 带图标的单选项 [#radio-icons]
 
 显示带图标的单选项。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-radio-icons" />
 
-### 危险操作
+## 危险操作 [#destructive]
 
 使用 `variant="destructive"` 适用于不可逆操作。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-destructive" />
 
-### 头像
+## 头像 [#avatar]
 
 一个由头像触发的账户切换下拉菜单。
 
 <ComponentPreview styleName="base-nova" name="dropdown-menu-avatar" />
 
-### 复杂示例
+## 复杂示例 [#complex]
 
 一个结合分组、图标和子菜单的更丰富示例。
 
@@ -162,7 +192,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -170,6 +200,6 @@ import {
   direction="rtl"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-请参见 [Base UI 文档](https://base-ui.com/react/components/menu) 获取完整 API 参考。
+有关完整的 API 参考信息，请参阅 [基础用户界面文档](https://base-ui.com/react/components/menu) 文档。

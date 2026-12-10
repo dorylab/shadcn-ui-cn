@@ -1,0 +1,196 @@
+---
+title: "测试结果"
+description: "显示代理程序的测试运行情况，包括其各个阶段的执行情况以及出现的失败情况。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="test-results-demo"
+  previewClassName="h-auto"
+/>
+
+“测试结果”是由代理程序进行的测试。该表格会列出哪些测试通过了，哪些测试失败了。您可以打开该表格，查看每个测试套件、相关的测试内容，以及每次测试失败时的错误信息。
+
+测试结果的生成使用的是 `Trace` 模型，而每个测试套件的运行则使用的是 `TraceCollapsible` 模型。
+
+## 安装 [#installation]
+
+测试结果是由 [轨迹](/docs/components/radix/trace) 和 [代码块](/docs/components/radix/code-block) 这两个组件共同构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible code-block
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine status="error">
+        <TraceIcon>
+          <FlaskConicalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran 2 tests, 1 failed</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <Trace>
+        <TraceLine>
+          <TraceIcon>
+            <CheckIcon />
+          </TraceIcon>
+          <TraceTitle>creates a user</TraceTitle>
+        </TraceLine>
+        <TraceCollapsible>
+          <TraceCollapsibleTrigger>
+            <TraceLine status="error">
+              <TraceIcon>
+                <XIcon />
+              </TraceIcon>
+              <TraceTitle>updates a user profile</TraceTitle>
+            </TraceLine>
+          </TraceCollapsibleTrigger>
+          <TraceCollapsibleContent>
+            <CodeBlock size="sm">
+              <CodeBlockContent wrap className="max-h-64">
+                Expected status 200, received 500
+              </CodeBlockContent>
+            </CodeBlock>
+          </TraceCollapsibleContent>
+        </TraceCollapsible>
+      </Trace>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## 套房 [#suites]
+
+按文件进行分组测试。 每个套房都是一条与`Trace`测试相撞的线条。 打开失败的套房。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="test-results-suites"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+<TraceCollapsible defaultOpen={failed > 0}>
+  <TraceCollapsibleTrigger>
+    <TraceLine status={failed > 0 ? "error" : undefined}>
+      <TraceIcon>
+        <FileCodeIcon />
+      </TraceIcon>
+      <TraceTitle>user-api.test.ts, 14 tests, 2 failed</TraceTitle>
+    </TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>
+    <Trace>…</Trace>
+  </TraceCollapsibleContent>
+</TraceCollapsible>
+```
+
+## AI SDK
+
+以工具的形式运行这些测试，并生成相应的输出结果。该工具的运作方式与 [工具](/docs/ai-elements/radix/tool#states) 中的方式相同。
+
+```tsx showLineNumbers
+const tests = part.output.suites.flatMap((suite) => suite.tests)
+const failed = tests.filter((test) => test.status === "failed").length
+
+return (
+  <TraceCollapsible defaultOpen={failed > 0}>
+    <TraceCollapsibleTrigger>
+      <TraceLine status={failed > 0 ? "error" : undefined}>
+        <TraceIcon>
+          <FlaskConicalIcon />
+        </TraceIcon>
+        <TraceTitle>
+          Ran {tests.length} tests{failed > 0 && `, ${failed} failed`}
+        </TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>…</TraceCollapsibleContent>
+  </TraceCollapsible>
+)
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的测试结果，那么您的项目就会拥有一个名为 `components/ai-elements/test-results.tsx` 的包装器。请将此提示语粘贴到您的编码工具中，以便在 Trace 和 Code Block 上重新生成该包装器。每个导出结果都会保留其名称和相关属性，因此使用这些结果的代码仍然可以继续正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/test-results.tsx from AI SDK Elements to the shadcn/ui Trace and Code Block components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add trace code-block
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/test-results.md and build Test Results the same way.
+3. Rebuild each part:
+   - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
+   - TestResults renders a Trace with a TraceCollapsible. Keep summary.
+   - TestResultsHeader renders a TraceCollapsibleTrigger with a TraceLine, and TestResultsSummary a TraceTitle with the counts, like "Ran 42 tests, 2 failed". Set status="error" when a test failed.
+   - TestResultsContent renders a TraceCollapsibleContent with a Trace for the suites.
+   - TestSuite renders a TraceCollapsible, open when it has a failure. TestSuiteName renders a TraceCollapsibleTrigger with a TraceLine, and TestSuiteContent a TraceCollapsibleContent with a Trace for the tests.
+   - Test renders a TraceLine with a TraceTitle for its name. Set status="error" when it failed.
+   - TestError renders a CodeBlock with size="sm", with TestErrorMessage and TestErrorStack in a CodeBlockContent.
+   - Keep TestResultsDuration, TestResultsProgress, TestSuiteStats, TestName, TestDuration and TestStatus as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/radix/trace#api-reference)。

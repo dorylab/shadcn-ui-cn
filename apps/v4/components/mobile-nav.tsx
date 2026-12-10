@@ -3,12 +3,12 @@
 import * as React from "react"
 import Link, { type LinkProps } from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { cn } from "cn"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { showMcpDocs } from "@/lib/flags"
 import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
 import { type source } from "@/lib/source"
-import { cn } from "@/lib/utils"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Popover,
@@ -17,17 +17,21 @@ import {
 } from "@/registry/new-york-v4/ui/popover"
 
 const TOP_LEVEL_SECTIONS = [
-  { name: "介绍", href: "/docs" },
+  { name: "简介", href: "/docs" },
   {
     name: "组件",
     href: "/docs/components",
+  },
+  {
+    name: "AI Elements",
+    href: "/docs/ai-elements",
   },
   {
     name: "安装",
     href: "/docs/installation",
   },
   {
-    name: "主题",
+    name: "主题定制",
     href: "/docs/theming",
   },
   {
@@ -43,7 +47,7 @@ const TOP_LEVEL_SECTIONS = [
     href: "/docs/skills",
   },
   {
-    name: "MCP 服务",
+    name: "MCP 服务器",
     href: "/docs/mcp",
   },
   {
@@ -101,7 +105,7 @@ export function MobileNav({
             <span className="sr-only">切换菜单</span>
           </div>
           <span className="flex h-8 items-center text-lg leading-none font-medium">
-            菜单
+            Menu
           </span>
         </Button>
       </PopoverTrigger>
@@ -115,12 +119,9 @@ export function MobileNav({
         <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
           <div className="flex flex-col gap-4">
             <div className="text-sm font-medium text-muted-foreground">
-              菜单
+              Menu
             </div>
             <div className="flex flex-col gap-3">
-              <MobileLink href="/" onOpenChange={setOpen}>
-                首页
-              </MobileLink>
               {items.map((item, index) => (
                 <MobileLink key={index} href={item.href} onOpenChange={setOpen}>
                   {item.label}

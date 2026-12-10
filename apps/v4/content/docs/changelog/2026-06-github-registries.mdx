@@ -1,0 +1,89 @@
+---
+title: "2026 年 6 月 - GitHub 注册表"
+description: "将任何公开的 GitHub 仓库转换为 Shadcn 注册表。"
+date: 2026-06-01
+---
+
+现在，你可以将任何公开的 GitHub 仓库转换为注册表。
+
+在仓库的根目录下添加一个名为 `registry.json` 的文件。同时，定义你想要分发的项目。用户可以通过 GitHub 直接安装这些项目。
+`shadcn` CLI。
+
+```bash
+npx shadcn@latest add <username>/<repo>/<item>
+```
+
+例如，要从 `acme/toolkit` 存储库安装 `project-conventions` 组件：
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions
+```
+
+GitHub注册表实际上是一种源注册表。您无需运行 `shadcn build` 程序，也不需要发布生成的 JSON 文件或设置注册服务器。命令行工具会读取根级别的 `registry.json` 数据，解析 `include` 中的各项信息，找到所需的文件，然后安装由这些文件所表示的各个组件。
+
+## 分发任何东西 [#distribute-anything]
+
+注册表中的项目并不仅限于组件而已。GitHub的注册表可以分发各种组件、工具、设计模板、功能包、项目规范、代理指令、测试设置、持续集成工作流程、发布流程、模板、代码修改方案、迁移方案以及其他项目文件。
+
+例如，一个存储库可以提供一个名为 `project-conventions` 的组件，该组件用于安装共享文档、编辑器设置以及代理程序的相关指令。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "project-conventions",
+      "type": "registry:item",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.md"
+        },
+        {
+          "path": ".editorconfig",
+          "type": "registry:file",
+          "target": "~/.editorconfig"
+        },
+        {
+          "path": "docs/conventions.md",
+          "type": "registry:file",
+          "target": "~/docs/conventions.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 命令 [#commands]
+
+GitHub注册表中的地址，可以使用与其他注册表地址相同的命令来操作。
+
+从 GitHub 注册表中列出项目列表：
+
+```bash
+npx shadcn@latest list acme/toolkit
+```
+
+搜索项目：
+
+```bash
+npx shadcn@latest search acme/toolkit --query conventions
+```
+
+查看商品：
+
+```bash
+npx shadcn@latest view acme/toolkit/project-conventions
+```
+
+安装某个项目/物品：
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions
+```
+
+有关完整的指南内容，请参阅 [GitHub 注册表](/docs/registry/github) 的相关文档。

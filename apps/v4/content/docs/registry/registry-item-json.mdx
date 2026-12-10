@@ -1,6 +1,6 @@
 ---
-title: registry-item.json
-description: 注册表 item 的规范。
+title: "registry-item.json"
+description: "注册表 item 的规范。"
 ---
 
 `registry-item.json` schema 用于定义你自己的自定义注册表 item。
@@ -47,9 +47,9 @@ description: 注册表 item 的规范。
   <Link href="/docs/registry/examples">查看更多示例</Link>
 </div>
 
-## 定义
+## 定义 [#definitions]
 
-你可以在[这里](https://ui.shadcn.com/schema/registry-item.json)查看 `registry-item.json` 的 JSON Schema。
+您可以查看关于 `registry-item.json` 和 [这里](https://ui.shadcn.com/schema/registry-item.json) 的 JSON 模式信息。
 
 ### $schema
 
@@ -61,7 +61,7 @@ description: 注册表 item 的规范。
 }
 ```
 
-### name
+### 名字 [#name]
 
 item 的名称。它用于在注册表中标识该 item。对于你的注册表来说，它应该是唯一的。
 
@@ -71,7 +71,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### title
+### 标题 [#title]
 
 你的注册表 item 的可读标题。保持简短且有描述性。
 
@@ -81,7 +81,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### description
+### 描述/说明 [#description]
 
 你的注册表 item 的描述。它可以比 `title` 更长、更详细。
 
@@ -91,7 +91,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### type
+### 类型 [#type]
 
 `type` 属性用于指定你的注册表 item 类型。项目解析该 item 时，会根据它来确定 item 的类型和目标路径。
 
@@ -103,22 +103,22 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 
 支持以下类型：
 
-| 类型                 | 描述                                               |
-| -------------------- | -------------------------------------------------- |
-| `registry:base`      | 用于整个设计系统。                                 |
-| `registry:block`     | 用于包含多个文件的复杂组件。                       |
-| `registry:component` | 用于简单组件。                                     |
-| `registry:font`      | 用于字体。                                         |
-| `registry:lib`       | 用于库和工具函数。                                 |
-| `registry:hook`      | 用于 hooks。                                       |
-| `registry:ui`        | 用于 UI 组件和单文件原语。                         |
-| `registry:page`      | 用于页面或基于文件的路由。                         |
-| `registry:file`      | 用于其他杂项文件。                                 |
-| `registry:style`     | 用于注册表样式，例如 `new-york`。                  |
-| `registry:theme`     | 用于主题。                                         |
-| `registry:item`      | 用于通用注册表 item。                              |
+| 类型                 | 说明                               |
+| -------------------- | ---------------------------------- |
+| `registry:base`      | 适用于整个设计系统。               |
+| `registry:block`     | 适用于包含多个文件的复杂组件。     |
+| `registry:component` | 用于简单的组件。                   |
+| `registry:font`      | 用于字体设计。                     |
+| `registry:lib`       | 用于库和工具类。                   |
+| `registry:hook`      | 用于挂钩使用。                     |
+| `registry:ui`        | 用于UI组件和单文件基础结构。       |
+| `registry:page`      | 用于基于页面或文件的路由。         |
+| `registry:file`      | 用于各种文件的存储。               |
+| `registry:style`     | 用于注册表样式。例如：`new-york`。 |
+| `registry:theme`     | 用于主题设计。                     |
+| `registry:item`      | 用于通用注册表项。                 |
 
-### author
+### 作者 [#author]
 
 `author` 属性用于指定注册表 item 的作者。
 
@@ -130,7 +130,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### dependencies
+### 依赖关系 [#dependencies]
 
 `dependencies` 属性用于指定注册表 item 的依赖。这是给 `npm` 包用的。
 
@@ -161,25 +161,33 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 
 ### registryDependencies
 
-用于注册表依赖。可以是名称、命名空间名称或 URL。
+用于注册依赖项。每个条目都对应一个项目地址。
 
 - 对于 `shadcn/ui` 注册表 item，例如 `button`、`input`、`select` 等，直接使用名称，例如 `['button', 'input', 'select']`。
-- 对于命名空间注册表 item，例如 `@acme`，直接使用名称，例如 `['@acme/input-form']`。
+- 对于带有命名注册表的项，应使用 `@namespace/item-name` 这样的格式来表示。例如：`['@acme/input-form']`。
+- 对于 GitHub 登记项目，请使用 `owner/repo/item-name` eg. `['acme/ui/button']`。对于已公布的登记，请使用标签或完全承诺 SHA eg. `['acme/ui/button#v1.2.0']`。
 - 对于自定义注册表 item，使用注册表 item 的 URL，例如 `['https://example.com/r/hello-world.json']`。
+- 对于本地注册表项文件，请使用特定的文件路径，例如：`['./hello-world.json']`。
 
 ```json title="registry-item.json" showLineNumbers
 {
   "registryDependencies": [
     "button",
     "@acme/input-form",
-    "https://example.com/r/editor.json"
+    "acme/ui/button#v1.2.0",
+    "https://example.com/r/editor.json",
+    "./editor.json"
   ]
 }
 ```
 
-注意：CLI 会自动解析远程注册表依赖。
+注意：裸体名称保留其现有行为。 `button` 表示内置的shadcn `button`项，而不是来自同一 GitHub 寄存器的项目。 对于同一存储器的 GitHub 依赖性，请使用完整的 GitHub 项地址。
 
-### files
+如果 GitHub 的依赖性应该可以复制，则该依赖性应该归根结底，或者完全承诺 SHA。
+
+如需了解更多详细信息，请参阅 [GitHub注册表](/docs/registry/github) 的相关文档。
+
+### 文件 [#files]
 
 `files` 属性用于指定注册表 item 的文件。每个文件都有 `path`、`type` 和（可选的）`target` 属性。
 
@@ -210,15 +218,15 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-#### path
+#### 路径 [#path]
 
 `path` 属性用于指定注册表中文件的路径。构建脚本会使用该路径来解析、转换并构建注册表 JSON payload。
 
-#### type
+#### 类型 [#type-1]
 
 `type` 属性用于指定文件类型。更多信息请参见 [type](#type) 小节。
 
-#### target
+#### 目标 [#target]
 
 `target` 属性用于指示文件在项目中应该放置的位置。它是可选的，只有 `registry:page` 和 `registry:file` 类型才需要。
 
@@ -226,7 +234,73 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 
 使用 `~` 表示项目根目录，例如 `~/foo.config.js`。
 
-### tailwind
+您也可以使用注册目标占位符将文件放置在用户的 `components.json` 配置的目录下。这些占位符仅在 `target` 开始时得到支持，并且独立于项目的导入前缀。例如，`@ui/button.tsx` 无论是项目导入的包含 `@/` , `#` , 包导入或工作空间输出的组件，都有效。
+
+| 暂定方案/备选方案 | 决心要               |
+| ----------------- | -------------------- |
+| `@components/`    | `aliases.components` |
+| `@ui/`            | `aliases.ui`         |
+| `@lib/`           | `aliases.lib`        |
+| `@hooks/`         | `aliases.hooks`      |
+
+如果您想要将一个注册项目安装到项目配置的阴影目录中，而不使用硬编码 `components`, `src` 或工作空间包路径，请使用这些占位符。 在占位符保存后，任何内容都会被保存，所以
+`@ui/ai/prompt-input.tsx`被安装在用户的`ui`目录下，具体位置为`ai/prompt-input.tsx`。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/new-york/example/button.tsx",
+      "type": "registry:ui",
+      "target": "@ui/button.tsx"
+    },
+    {
+      "path": "registry/new-york/example/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx"
+    },
+    {
+      "path": "registry/new-york/example/card.tsx",
+      "type": "registry:component",
+      "target": "@components/card.tsx"
+    },
+    {
+      "path": "registry/new-york/example/helper.ts",
+      "type": "registry:lib",
+      "target": "@lib/helper.ts"
+    },
+    {
+      "path": "registry/new-york/example/use-demo.ts",
+      "type": "registry:hook",
+      "target": "@hooks/use-demo.ts"
+    }
+  ]
+}
+```
+
+`target` 属性决定文件写在何处。它可以指向一个与文件 `type` 不同的阴影目录。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/new-york/example/format-date.ts",
+      "type": "registry:ui",
+      "target": "@lib/format-date.ts"
+    }
+  ]
+}
+```
+
+那些未知的占位符会被视为普通的目标路径。例如，
+`@foo/bar.ts`被写为`foo/bar.ts`. 嵌入式占位符，如
+`components/@ui/button.tsx`也被视为普通路径。
+
+<Callout>
+  `@utils/`不支持，因为`utils`指向一个文件，而不是目录。
+</Callout>
+
+### 尾风 [#tailwind]
 
 **已弃用：** 对于 Tailwind v4 项目，请改用 `cssVars.theme`。
 
@@ -339,7 +413,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 
 </Callout>
 
-### font
+### 字体 [#font]
 
 `font` 属性对 `registry:font` item 是必需的。它会配置字体族、提供方、导入名、CSS 变量，以及在非 Next.js 项目中需要安装的 npm 包。
 
@@ -356,18 +430,18 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-| 属性         | 类型       | 必需 | 描述                                                                                      |
-| ------------ | ---------- | ---- | ----------------------------------------------------------------------------------------- |
-| `family`     | `string`   | 是   | CSS `font-family` 值。                                                                    |
-| `provider`   | `string`   | 是   | 字体提供方。目前只支持 `google`。                                                         |
-| `import`     | `string`   | 是   | 来自 `next/font/google` 的字体导入名。                                                    |
-| `variable`   | `string`   | 是   | 字体对应的 CSS 变量名（例如 `--font-sans`、`--font-mono`）。                              |
-| `weight`     | `string[]` | 否   | 要包含的字体字重数组。                                                                    |
-| `subsets`    | `string[]` | 否   | 要包含的字体子集数组。                                                                    |
-| `selector`   | `string`   | 否   | 要应用字体的 CSS 选择器。默认是 `html`。                                                  |
-| `dependency` | `string`   | 否   | 非 Next.js 项目需要安装的 npm 包（例如 `@fontsource-variable/inter`）。                  |
+| 属性         | 类型       | 必填 | 说明                                                            |
+| ------------ | ---------- | ---- | --------------------------------------------------------------- |
+| `family`     | `string`   | 是   | CSS中的字体家族值。                                             |
+| `provider`   | `string`   | 是   | 字体提供者。 目前只支持 `google`。                              |
+| `import`     | `string`   | 是   | 从 `next/font/google` 导入字体的名称。                          |
+| `variable`   | `string`   | 是   | 字体的CSS变量名称(如`--font-sans`,`--font-mono`).               |
+| `weight`     | `string[]` | 否   | 需要包含的字体粗细数组。                                        |
+| `subsets`    | `string[]` | 否   | 要包含的字体子集的组合。                                        |
+| `selector`   | `string`   | 否   | CSS 选择器将字体应用到。默认为 `html`。                         |
+| `dependency` | `string`   | 否   | 为非Next.js项目安装的npm软件包(如`@fontsource-variable/inter`). |
 
-### docs
+### 文档/资料 [#docs]
 
 使用 `docs` 在通过 CLI 安装你的注册表 item 时展示自定义文档或消息。
 
@@ -377,7 +451,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### categories
+### 类别 [#categories]
 
 使用 `categories` 来组织你的注册表 item。
 
@@ -387,7 +461,7 @@ item 的名称。它用于在注册表中标识该 item。对于你的注册表�
 }
 ```
 
-### meta
+### 元数据a [#meta]
 
 使用 `meta` 为注册表 item 添加额外元数据。你可以添加任何希望对该 item 可用的键值对。
 

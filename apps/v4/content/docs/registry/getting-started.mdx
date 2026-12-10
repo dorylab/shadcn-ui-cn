@@ -1,15 +1,20 @@
 ---
-title: Getting Started
-description: 学习如何搭建并运行你自己的组件注册库。
+title: "快速开始"
+description: "学习如何搭建并运行你自己的组件注册库。"
 ---
 
-本指南将带你完成搭建自己的组件注册库的过程。它默认你已经有一个包含组件的项目，并希望把它变成一个注册库。
+本指南将指导您如何自行设置自己的注册表。假设您已经有一个包含各种组件、工具或文件的项目，这些文件是您希望进行分发的。
+
+如果你已经有一个公开的 GitHub 仓库，那么你可以通过在仓库的根目录下添加一个名为 `registry.json` 的文件来将其转换为注册表。详情请参阅……
+如需了解更多信息，请查看 [GitHub 注册表](/docs/registry/github) 的相关资料。
 
 如果你要从头开始一个新的注册库项目，可以把 [registry template](https://github.com/shadcn-ui/registry-template) 作为起点。我们已经为你预先配置好了它。
 
-## 要求
+## 要求 [#requirements]
 
-你可以自由设计和托管你的自定义注册库。唯一的要求是，注册库条目必须是符合 [registry-item schema 规范](/docs/registry/registry-item-json) 的有效 JSON 文件。
+您可以自由地设计和发布自己的自定义注册表。唯一的要求是，您的注册表目录和注册表项必须符合 [注册表模式规范](/docs/registry/registry-json) 和 [注册项模式规范](/docs/registry/registry-item-json) 的格式要求。
+
+您的注册表可以是一个 Next.js、Vite、Vue、Svelte、PHP 或其他任何支持通过 HTTP 传输 JSON 的框架。它也可以是一个公开的 GitHub 仓库，其根目录下的文件名为 `registry.json`。
 
 如果你想查看注册库示例，我们提供了一个可供你使用的 [template project](https://github.com/shadcn-ui/registry-template) 作为起点。
 
@@ -19,11 +24,7 @@ description: 学习如何搭建并运行你自己的组件注册库。
 
 你的注册库必须在注册库端点的根目录下提供这个文件（或 JSON 载荷）。注册库端点就是你的注册库托管地址。
 
-当你运行 `build` 命令时，`shadcn` CLI 会自动为你生成这个文件。
-
-## 添加 registry.json 文件
-
-在项目根目录创建一个 `registry.json` 文件。你的项目可以是 Next.js、Vite、Vue、Svelte、PHP 或任何其他支持通过 HTTP 提供 JSON 的框架。
+这是一个 `registry.json` 文件的示例：
 
 ```json title="registry.json" showLineNumbers
 {
@@ -31,41 +32,195 @@ description: 学习如何搭建并运行你自己的组件注册库。
   "name": "acme",
   "homepage": "https://acme.com",
   "items": [
-    // ...
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
   ]
 }
 ```
 
-这个 `registry.json` 文件必须符合 [registry schema 规范](/docs/registry/registry-json)。
+## 请规划好你的注册仪式安排。 [#structure-your-registry]
 
-## 添加注册项
+你可以以两种方式之一来构建你的源注册表。
 
-### 创建你的组件
+- 在单一的 root `registry.json` 中定义所有项目。
+- 使用带有 `include` 的 `registry.json` 来组合多个 `registry.json` 文件。
 
-添加你的第一个组件。下面是一个简单 `<HelloWorld />` 组件的示例：
+### 选项A：单个 registry.json 文件 [#option-a-single-registryjson]
 
-```tsx title="registry/new-york/hello-world/hello-world.tsx" showLineNumbers
-import { Button } from "@/components/ui/button"
+在项目的根目录下创建一个名为 `registry.json` 的文件。将所有需要添加到注册表的项都添加到 `items` 数组中。这是定义注册表的最简单方法。
 
-export function HelloWorld() {
-  return <Button>Hello World</Button>
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hello-world",
+      "type": "registry:block",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/default/hello-world/hello-world.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
+```
+
+这个 `registry.json` 文件必须符合 [注册表模式规范](/docs/registry/registry-json)。
+
+### 选项B：使用“include”指令 [#option-b-using-include]
+
+对于规模较大的注册表来说，可以使用 `include` 来从多个 `registry.json` 文件中组合出所需的源注册表信息。
+
+```txt
+registry.json
+components
+└── ui
+    ├── button.tsx
+    ├── input.tsx
+    └── registry.json
+hooks
+├── registry.json
+├── use-media-query.ts
+└── use-toggle.ts
+```
+
+根目录 `registry.json` 定义了注册表元数据，同时包含了相关的嵌套注册表文件。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+所包含的 `registry.json` 文件都是有效的注册表文件，可以用于组成整个系统。不过，`name` 和 `homepage` 文件则可能被忽略。只有根目录级别的 `registry.json` 文件才需要定义注册表元数据。
+
+```json title="components/ui/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+```json title="hooks/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "use-toggle",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "use-toggle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}
+```
+
+在使用 `include` 时，文件路径是相对于声明该项的 `registry.json` 文件而言的。
+
+## 添加一项物品 [#add-an-item]
+
+### 创建一个用户界面组件 [#create-a-ui-component]
+
+请添加你的第一个项目吧。以下是一个简单的 `<Button />` 组件的示例：
+
+```tsx title="components/ui/button.tsx" showLineNumbers
+import * as React from "react"
+
+export function Button(props: React.ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white"
+    />
+  )
 }
 ```
 
 <Callout className="mt-6">
-  **注意：** 这个示例把组件放在 `registry/new-york` 目录中。只要你在 `registry.json` 文件中设置正确的路径，并遵循 `registry/[NAME]` 的目录结构，就可以把它放在项目中的任意位置。
+  注意：此示例将组件放置在 `components/ui` 目录下。您可以将该组件放置在项目的任何位置，只要在 `registry.json` 文件中设置了正确的路径即可。
 </Callout>
 
 ```txt
-registry
-└── new-york
-    └── hello-world
-        └── hello-world.tsx
+components
+└── ui
+    └── button.tsx
 ```
 
-### 将组件添加到注册库
+### 将该项目添加到注册表中。 [#add-the-item-to-the-registry]
 
-要把组件添加到注册库，你需要将组件定义添加到 `registry.json`。
+要将您的组件添加到注册表中，请将项目定义添加到 `registry.json`。 如果您正在使用 `include` , 请将项目添加到包含的拥有组件的 `registry.json` 文件。 例如，将一个 UI 组件添加到
+`components/ui/registry.json`.
 
 ```json title="registry.json" showLineNumbers {6-17}
 {
@@ -74,14 +229,14 @@ registry
   "homepage": "https://acme.com",
   "items": [
     {
-      "name": "hello-world",
-      "type": "registry:block",
-      "title": "Hello World",
-      "description": "A simple hello world component.",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
       "files": [
         {
-          "path": "registry/new-york/hello-world/hello-world.tsx",
-          "type": "registry:component"
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
         }
       ]
     }
@@ -91,76 +246,371 @@ registry
 
 你需要通过添加 `name`、`type`、`title`、`description` 和 `files` 来定义你的注册项。
 
-对于你添加的每个文件，都必须指定该文件的 `path` 和 `type`。`path` 是相对于项目根目录的文件路径，`type` 是该文件的类型。
+对于您所添加的每一个文件，都必须指定该文件的`path`和`type`值。在单文件注册表中，`path`相对于项目的根目录而言。而当使用`include`时，`path`则相对于声明该项的`registry.json`文件而言。而`type`则代表了该文件的类型。
 
-你可以在 [registry item schema 文档](/docs/registry/registry-item-json) 中阅读有关注册项 schema 和文件类型的更多信息。
+关于注册项 Schema 和文件类型，请参阅 [注册项 Schema 文档](/docs/registry/registry-item-json)。
 
-## 构建你的注册库
+## 提供你的注册库 [#serve-your-registry]
 
-### 安装 shadcn CLI
+您可以将注册信息以静态 JSON 文件的形式提供，或者通过动态路由处理器来传递。
 
-```bash
-npm install shadcn@latest
-```
+### 选项A：静态JSON文件 [#option-a-static-json-files]
 
-### 添加构建脚本
-
-在你的 `package.json` 文件中添加 `registry:build` 脚本。
-
-```json title="package.json" showLineNumbers
-{
-  "scripts": {
-    "registry:build": "shadcn build"
-  }
-}
-```
-
-### 运行构建脚本
-
-运行构建脚本以生成注册库 JSON 文件。
+运行 `build` 命令以生成静态注册表 JSON 文件。
 
 ```bash
-npm run registry:build
+npx shadcn@latest build
 ```
+
+如果您的源注册表使用的是 `include`，那么 `shadcn build` 会处理这些已包含的注册表信息，并将生成的扁平化注册表文件写入到您的输出目录中。而生成的 `registry.json` 则不包含 `include` 的内容。
 
 <Callout className="mt-6">
-  **注意：** 默认情况下，构建脚本会把注册库 JSON 文件生成到 `public/r` 中，例如 `public/r/hello-world.json`。
+  注意：默认情况下，构建命令会生成以 `public/r` 为后缀名的注册表 JSON 文件，例如 `public/r/button.json`。您可以通过传递 `--output` 选项来更改输出目录。有关更多信息，请参阅 [shadcn build 命令](/docs/cli#build) 的相关说明。
 
-  你可以通过传入 `--output` 选项来更改输出目录。更多信息请参见 [shadcn build 命令](/docs/cli#build)。
 </Callout>
 
-## 提供你的注册库
-
-如果你的注册库运行在 Next.js 上，现在你可以通过运行 `next` 服务来提供它。其他框架的命令可能会不同。
+如果你使用的是 Next.js 来运行注册表，那么可以通过运行 `next` 服务器来提供这些文件。对于其他框架来说，命令可能会有所不同。
 
 ```bash
 npm run dev
 ```
 
-你的文件现在会通过 `http://localhost:3000/r/[NAME].json` 提供，例如 `http://localhost:3000/r/hello-world.json`。
+现在可以通过 `http://localhost:3000/r/[NAME].json` 访问文件，例如 `http://localhost:3000/r/button.json`。
 
-## 发布你的注册库
+### 选项B：动态路由处理程序 [#option-b-dynamic-route-handlers]
 
-要让其他开发者可以使用你的注册库，你可以把项目部署到一个公开 URL 上进行发布。
+如果您希望在请求时从源 `registry.json` 中传递注册表 JSON 数据，可以使用 `shadcn/registry` 提供的生产者端加载器 API。
 
-## 指南
+请将 `shadcn` 安装为运行时依赖项。
+
+```bash
+npm install shadcn
+```
+
+使用 `loadRegistry` 来提供注册表目录服务。
+
+```ts title="app/r/registry.json/route.ts" showLineNumbers
+import { loadRegistry } from "shadcn/registry"
+
+export async function GET() {
+  try {
+    const registry = await loadRegistry()
+
+    return Response.json(registry)
+  } catch (error) {
+    console.error(error)
+
+    return Response.json({ error: "Failed to load registry." }, { status: 500 })
+  }
+}
+```
+
+使用 `loadRegistryItem` 来处理各个注册表项。
+
+```ts title="app/r/[name].json/route.ts" showLineNumbers
+import { loadRegistryItem, RegistryItemNotFoundError } from "shadcn/registry"
+
+export async function GET(
+  _request: Request,
+  context: {
+    params: Promise<{
+      name: string
+    }>
+  }
+) {
+  const { name } = await context.params
+
+  try {
+    const item = await loadRegistryItem(name)
+
+    return Response.json(item)
+  } catch (error) {
+    if (error instanceof RegistryItemNotFoundError) {
+      return Response.json(
+        { error: `Registry item "${name}" was not found.` },
+        { status: 404 }
+      )
+    }
+
+    console.error(error)
+
+    return Response.json(
+      { error: "Failed to load registry item." },
+      { status: 500 }
+    )
+  }
+}
+```
+
+这两种加载器在返回 JSON 之前都会先处理 `include` 数据。因此，路由处理器可以使用相同的 `registry.json` 数据源，而无需再处理 `shadcn build` 数据。
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="content-negotiation">
+    <AccordionTrigger>内容协商</AccordionTrigger>
+    <AccordionContent>
+
+`shadcn` CLI支持**HTTP内容协商**。这意味着，你可以将注册表托管在任意端点上——包括域的根节点。这样一来，根据请求者的身份，就可以提供不同的内容。
+
+通过单一的 URL，你可以提供以下服务：
+
+<ul>
+  <li>
+    <strong>HTML</strong> to browsers — a landing page, documentation, or
+    营销网站。
+  </li>
+  <li>
+    <strong>JSON</strong> to the <code>沙德肯</code> CLI — an installable
+    注册项。
+  </li>
+  <li>
+    <strong>Markdown</strong> to AI agents and LLMs — a machine-readable version
+    关于你的内容。
+  </li>
+</ul>
+
+客户端通过 `Accept` 请求头来表明其偏好，而服务器则负责决定返回什么内容。
+
+#### 请求头信息 [#request-headers]
+
+当 CLI 向注册表发送请求时，它会发送以下头部信息：
+
+- **用户代理**：`shadcn`
+- 接受：`application/vnd.shadcn.v1+json, application/json;q=0.9`
+
+#### 根托管 [#root-hosting]
+
+通过检查服务器上的这些头部信息，你可以将 CLI 流量引导到可安装的注册表中，同时让浏览器产生的流量继续流向你的文档或主页。
+
+以下示例假设您所构建的注册表项位于 `/r/index.json` 路径上。请调整该路径以使其与您的输出结果相匹配。
+
+在 Next.js 中，这种处理方式被表示为 `next.config.ts` 类型的重写操作。这种方式使得协商过程仍然发生在路由层，从而避免了需要调用 Proxy 函数来执行这种静态重写操作的情况。
+
+```typescript title="next.config.ts" showLineNumbers
+import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [
+            {
+              type: "header",
+              key: "accept",
+              value: "(.*)application/vnd\\.shadcn\\.v1\\+json(.*)",
+            },
+          ],
+          destination: "/r/index.json",
+        },
+        {
+          source: "/",
+          has: [
+            {
+              type: "header",
+              key: "user-agent",
+              value: "shadcn",
+            },
+          ],
+          destination: "/r/index.json",
+        },
+      ],
+    }
+  },
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [{ key: "Vary", value: "Accept, User-Agent" }],
+      },
+    ]
+  },
+}
+
+export default nextConfig
+```
+
+或者，在 Express.js 服务器中：
+
+```javascript title="server.js" showLineNumbers
+app.get("/", (req, res) => {
+  res.vary("Accept")
+  res.vary("User-Agent")
+
+  // Check if the client prefers the shadcn vendor type.
+  if (req.accepts("application/vnd.shadcn.v1+json")) {
+    return res.json(registryData)
+  }
+
+  // Optional: Secondary check for the User-Agent.
+  if (req.get("User-Agent") === "shadcn") {
+    return res.json(registryData)
+  }
+
+  // Otherwise, serve your documentation or homepage.
+  res.send(htmlContent)
+})
+```
+
+这能够实现：
+
+<ul>
+  <li>
+    <strong>被恶意攻击的注册网址</strong>:{" "}
+    <code>shadcn 添加 https://ui.example.com</code>
+  </li>
+  <li>
+    <strong>更短的 URL</strong>: Users type your domain root, not{" "}
+    <code>/r/</code> or <code>/注册表/</code> sub-paths.
+  </li>
+  <li>
+    <strong>易于记忆的口诀/方法</strong>: Easier for users to remember and share your
+    注册表。
+  </li>
+</ul>
+
+      </AccordionContent>
+
+    </AccordionItem>
+
+</Accordion>
+
+## 测试你的注册表吧。 [#test-your-registry]
+
+在注册表信息被发送之后，可以使用与其他开发者相同的命令行工具来对其进行测试。
+
+### 使用 URL [#using-url]
+
+对于用于查找项目的命令，应使用相应的目录URL，例如 `list` 和 `search`。而对于用于读取或安装特定项目的命令，则应使用相应的项目URL，例如 `view`。
+`add`.
+
+#### 列出项目/清单 [#list-items]
+
+首先，需要确认是否能够找到该注册表目录。
+
+```bash
+npx shadcn@latest list http://localhost:3000/r/registry.json
+```
+
+#### 搜索物品 [#search-items]
+
+通过查询来搜索注册表信息。
+
+```bash
+npx shadcn@latest search http://localhost:3000/r/registry.json --query button
+```
+
+#### 查看商品信息 [#view-an-item]
+
+然后，按名称查看一个注册表项。
+
+```bash
+npx shadcn@latest view http://localhost:3000/r/button.json
+```
+
+#### 添加一项物品 [#add-an-item-1]
+
+为了测试安装流程，请从您希望安装该项目的项目中运行 `add` 程序。
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/button.json
+```
+
+### 使用命名空间 [#using-namespace]
+
+#### 添加注册表项 [#add-the-registry]
+
+你还可以使用命名空间来测试你的注册表功能。从一个包含…的项目开始吧。
+`components.json`文件，在工程中添加您的注册 URL 模板。
+
+```bash
+npx shadcn@latest registry add @acme=http://localhost:3000/r/{name}.json
+```
+
+`{name}`这个占位符必须指向一个包含JSON数据的文件。例如：
+`@acme/button` 被转换为 `http://localhost:3000/r/button.json`。该目录仍然以 `http://localhost:3000/r/registry.json` 的形式进行服务。
+
+#### 列出项目/清单 [#list-items-1]
+
+然后，列出注册表中的各项内容。
+
+```bash
+npx shadcn@latest list @acme
+```
+
+#### 搜索物品 [#search-items-1]
+
+通过查询来搜索注册表信息。
+
+```bash
+npx shadcn@latest search @acme --query button
+```
+
+#### 查看商品信息 [#view-an-item-1]
+
+按名称查看一个注册表项。
+
+```bash
+npx shadcn@latest view @acme/button
+```
+
+#### 添加一项物品 [#add-an-item-2]
+
+为了测试安装流程，请从您希望安装该项目的项目中运行 `add` 程序。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+如需了解更多详细信息，请参阅 [命名空间 Registries](/docs/registry/namespace) 的相关文档。
+
+## 发布你的注册库 [#publish-your-registry]
+
+为了让其他开发者也能使用你的注册表，请将你的项目发布到公开的URL上。一旦部署完成，用户就可以直接从这些URL来安装相关组件，或者将你的注册表作为命名空间添加到他们的项目中。
+
+### 共享命名空间设置说明 [#share-namespace-setup-instructions]
+
+如果您希望用户能够安装带有命名空间的文件，比如 `@acme/button` 这样的格式，那么请让他们在项目中添加您的注册表 URL 模板。当 CLI 解析出相应的注册表项时，`{name}` 这个占位符会被实际的文件名称所替代。
+
+该模板必须指向相应的 JSON 文件。例如，`@acme/button` 实际上指的是 `https://acme.com/r/button.json`。而您的注册表目录则应该单独以 `https://acme.com/r/registry.json` 的形式进行服务。
+
+他们可以使用命令行界面来添加该命名空间。
+
+```bash
+npx shadcn@latest registry add @acme=https://acme.com/r/{name}.json
+```
+
+或者，他们可以在“`registries`”字段中手动添加该内容。
+`components.json`文件。
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@acme": "https://acme.com/r/{name}.json"
+  }
+}
+```
+
+用户可以通过命名空间来使用你注册表中的各种元素。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+### 请将您的命名空间添加到注册索引中。 [#add-your-namespace-to-the-registry-index]
+
+如果您的注册表是开源的，并且可以公开访问的话，那么您可以将自己的命名空间提交到官方注册表索引中。这样一来，用户就可以按照名称来添加您的命名空间，而无需使用完整的 URL 模板。
+
+有关提交要求的详细信息，请参阅 [注册表索引](/docs/registry/registry-index) 的相关文档。
+
+## 贡献指南 [#guidelines]
 
 下面是构建注册库组件时应遵循的一些指南。
 
-- 将你的注册项放在 `registry/[STYLE]/[NAME]` 目录下。这里以 `new-york` 为例。只要它位于 `registry` 目录下，名称可以是你想要的任何内容。
-- 注册项定义需要以下属性：`name`、`description`、`type` 和 `files`。
+- 请将您要登记的物品放入 `registry/[STYLE]/[NAME]` 目录下。我以 `default` 为例进行说明。只要该物品位于 `registry` 目录下即可，其他目录也可以作为存放物品的地点。
+- 对于这些块来说，需要以下属性：`name`、`description`、`type`以及`files`。
 - 建议为你的注册项添加合适的名称和描述。这有助于 LLM 理解组件及其用途。
-- 确保在 `registryDependencies` 中列出所有注册依赖项。注册依赖项可以是注册库中的组件名称，例如 `input`、`button`、`card` 等，也可以是注册项 URL，例如 `http://localhost:3000/r/editor.json`。
+- 请确保将所有的注册表依赖项都列在 `registryDependencies` 中。所谓注册表依赖项，指的是像 `button`、`@acme/input-form`、`acme/ui/button` 或 `http://localhost:3000/r/editor.json` 这样的地址。
 - 确保在 `dependencies` 中列出所有依赖项。依赖项可以是注册库中的包名称，例如 `zod`、`sonner` 等。要设置版本，可以使用 `name@version` 格式，例如 `zod@^3.20.0`。
-- **导入应始终使用 `@/registry` 路径。** 例如：`import { HelloWorld } from "@/registry/new-york/hello-world/hello-world"`
+- 所有导入的内容都应使用 `@/registry` 路径。例如：`import { HelloWorld } from "@/registry/default/hello-world/hello-world"`
 - 理想情况下，把文件放在注册项中的 `components`、`hooks`、`lib` 目录下。
-
-## 使用 CLI 安装
-
-要使用 `shadcn` CLI 安装注册项，请使用 `add` 命令并跟上注册项的 URL。
-
-```bash
-npx shadcn@latest add http://localhost:3000/r/hello-world.json
-```
-
-有关如何从命名空间注册库安装注册项的更多信息，请参阅 [Namespaced Registries](/docs/registry/namespace) 文档。

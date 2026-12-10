@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: 一个允许用户在选中和未选中之间切换的控件。
+description: "一个允许用户在选中和未选中之间切换的控件。"
 base: radix
 component: true
 links:
@@ -14,7 +14,7 @@ links:
   previewClassName="h-80"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -40,7 +40,7 @@ npx shadcn@latest add checkbox
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="checkbox"
@@ -48,7 +48,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
@@ -66,7 +66,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 <Checkbox />
 ```
 
-## 选中状态
+## 选中状态 [#checked-state]
 
 对于非受控复选框，使用 `defaultChecked`；或者使用 `checked` 和
 `onCheckedChange` 来控制状态。
@@ -81,40 +81,38 @@ export function Example() {
 }
 ```
 
-## 无效状态
+## 无效状态 [#invalid-state]
 
 在复选框上设置 `aria-invalid`，并在字段包装器上设置 `data-invalid`，
 即可显示无效样式。
 
 <ComponentPreview styleName="radix-nova" name="checkbox-invalid" />
 
-## 示例
-
-### 基础
+## 基础用法 [#basic]
 
 将复选框与 `Field` 和 `FieldLabel` 搭配使用，可以获得正确的布局和标签。
 
 <ComponentPreview styleName="radix-nova" name="checkbox-basic" />
 
-### 描述
+## 说明 [#description]
 
 使用 `FieldContent` 和 `FieldDescription` 来显示辅助文本。
 
 <ComponentPreview styleName="radix-nova" name="checkbox-description" />
 
-### 禁用
+## 禁用 [#disabled]
 
 使用 `disabled` 属性可以阻止交互，并给 `<Field>` 组件添加 `data-disabled` 属性以应用禁用样式。
 
 <ComponentPreview styleName="radix-nova" name="checkbox-disabled" />
 
-### 分组
+## 分组 [#group]
 
 使用多个字段可以创建复选框列表。
 
 <ComponentPreview styleName="radix-nova" name="checkbox-group" />
 
-### 表格
+## 表格 [#table]
 
 <ComponentPreview
   styleName="radix-nova"
@@ -124,7 +122,7 @@ export function Example() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -133,6 +131,6 @@ export function Example() {
   previewClassName="h-80"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI](https://www.radix-ui.com/docs/primitives/components/checkbox#api-reference) 文档。

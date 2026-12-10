@@ -1,0 +1,86 @@
+---
+title: "2026 年 6 月 - 聊天界面组件"
+description: "MessageScroller、Message、Bubble、Attachment以及Marker。这些都是用于构建聊天界面的组件。"
+date: 2026-06-26
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-demo"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+今天，我们正在发布一套用于构建聊天界面的新组件：[**新闻滚动器**](/docs/components/message-scroller),[**新闻**](/docs/components/message),[**泡泡语**](/docs/components/bubble),[**随附**](/docs/components/attachment),和[**马克**](/docs/components/marker).
+
+这是聊天组件工作的第一阶段。我们一次拿一个部件，重新想象每个部分背后的抽象，把它们当作阴影/ ui 组件，你可以复制、 编曲和适应您的产品。
+
+我们从对话的层次开始：滚动、信息行、泡沫、附件和标记。
+
+我们问自己：什么是伟大的流畅聊天经验?然后我们把核心规则抽象成一组原始规则：`MessageScroller`。
+
+```bash
+npx shadcn@latest add message-scroller message bubble attachment marker
+```
+
+## MessageScroller
+
+`MessageScroller` 是对话的滚动容器。 它处理容易出错的部件：锁定转弯、 流回、 保存的线程恢复、 预设历史、 跳转到消息、 滚动控制、 和可见度跟踪。
+
+`MessageScroller` 拥有此行为而不拥有您的信件、 AI 状态、 传输状态、 持久性或模式状态。 您带来了内容渲染器。
+
+`MessageScroller`在`@shadcn/react`中也作为无型号的无头组件可用。
+
+## 消息、气泡、附件和标记 [#message-bubble-attachment-and-marker]
+
+其余的组件覆盖了您需要的日常片段在卷轴机周围。
+
+- `Message`在与avatar的对话中排出一行，对齐，头，内容，脚，以及分组消息。
+- `Bubble`使消息表面，带有变体，对齐，反应，链接，按钮，以及可折叠的内容。
+- `Attachment` 使文件和图像与媒体，元数据，上传状态，动作，以及一个全卡触发器一起，使动作可以单独点击。
+- `Marker` 使状态更新，系统注释，边框行，以及标注的分隔符用于流状态，工具活动，以及日期中断等事项。
+
+它们是有意的较小的。 将它们拼凑在一起，用于 AI 聊天、 支持收件箱、 团队线索、 分组聊天和产品专用的对话。
+
+## 滚动淡入，闪烁效果 [#scroll-fade-and-shimmer]
+
+我们还增加了两个新的CSS公用设施，用于让聊天界面感觉更好的细节。
+
+[`scroll-fade`](/docs/utils/scroll-fade) 在滚动容器中添加了滚动-感知边缘的淡色。在 `MessageScroller`, `ScrollArea` ,附件行，以及任何长列表中，您想要提示更多内容，而不添加覆盖或滚动听众。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="scroll-fade-demo"
+  previewClassName="h-auto"
+/>
+
+[`shimmer`](/docs/utils/shimmer) 添加了文本闪烁状态，用于诸如“ 思考... ”、 “ 激发响应... ”、 运行工具、 和流纹标记等。
+
+<ComponentPreview styleName="radix-rhea" name="shimmer-demo" />
+
+这两种工具都附带了 `shadcn/tailwind.css` 这个参数，因此，那些以该参数作为初始值的项目……
+`npx shadcn@latest init`已经拥有它们了。
+
+## @shadcn/react
+
+我们还创建了一个名为 `@shadcn/react` 的新工具包，它适用于那些没有样式定义、无头部信息的 React 组件。
+
+第一个原始值是 `@shadcn/react/message-scroller`。注册表组件以 shadcn/ui 样式来包装它，不过，滚动行为其实是由这些属性来控制的：锚定、自动跟随、前置保留、滚动命令以及可见性。
+
+这样，我们就可以在不将其行为锁定在某种视觉样式的情况下进行组件部署。你仍然可以使用复制粘贴的方式来创建与项目相匹配的组件，而复杂的交互逻辑则可以在一个固定的地方得到测试。
+
+现已在 Radix 和 Base 界面中可用。
+
+□ AI 元素 [#-ai-elements]
+
+这并不能替代 [AI Elements](https://ai-sdk.dev/elements/overview)。您仍然可以继续使用 AI Elements 来开发 AI 接口组件和模式。这次的更新主要是将聊天系统的核心功能逐步引入到 Shadcn/ui 中，一次只引入一个组件。
+
+如果您已经在使用 AI Elements 中的某个组件，那么您无需重新编写应用程序。可以继续使用现有的功能。当您需要更先进的抽象化设计、更完善的样式，或者希望在 Radix 和 Base UI 之间实现兼容性时，可以尝试使用 shadcn/ui 版本。
+
+我们的目标是让这些组件能够独立地被使用。只需替换其中的某个部件，然后将其与现有的部件结合起来，如此反复操作下去，就能继续构建下去了。
+
+<Button asChild size="sm">
+  <Link href="/docs/components" className="mt-6 no-underline!">
+    查看组件
+  </Link>
+</Button>

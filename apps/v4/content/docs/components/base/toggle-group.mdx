@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: 一组可开启或关闭的双状态按钮。
+description: "一组可开启或关闭的双状态按钮。"
 base: base
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="base-nova" name="toggle-group-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add toggle-group
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="toggle-group"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -66,37 +66,45 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 </ToggleGroup>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 描边
+按以下结构组合 `ToggleGroup`：
+
+```text
+ToggleGroup
+├── ToggleGroupItem
+└── ToggleGroupItem
+```
+
+## 描边 [#outline]
 
 使用 `variant="outline"` 可获得描边样式。
 
 <ComponentPreview styleName="base-nova" name="toggle-group-outline" />
 
-### 尺寸
+## 尺寸 [#size]
 
 使用 `size` 属性可以改变切换组的大小。
 
 <ComponentPreview styleName="base-nova" name="toggle-group-sizes" />
 
-### 间距
+## 间距 [#spacing]
 
 使用 `spacing` 可以增加切换组项目之间的间距。
 
 <ComponentPreview styleName="base-nova" name="toggle-group-spacing" />
 
-### 垂直
+## 垂直 [#vertical]
 
 使用 `orientation="vertical"` 可创建垂直切换组。
 
 <ComponentPreview styleName="base-nova" name="toggle-group-vertical" />
 
-### 禁用
+## 禁用 [#disabled]
 
 <ComponentPreview styleName="base-nova" name="toggle-group-disabled" />
 
-### 自定义
+## 自定义 [#custom]
 
 一个自定义切换组示例。
 
@@ -108,7 +116,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -116,6 +124,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
   direction="rtl"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group#api-reference) 文档。
+
+## 更新日志 [#changelog]
+
+### 2026-05-17 默认间距 [#2026-05-17-default-spacing]
+
+将默认的 `spacing` 从 `0` 更改为 `2` , 从而将组在项目间默认的间距中切换成空格。 在连接的项目中使用 `spacing={0}`。

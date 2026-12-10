@@ -1,28 +1,28 @@
 ---
-title: 2025 年 8 月 - shadcn CLI 3.0 与 MCP Server
-description: 命名空间 registry、高级认证、新命令以及完全重写的 registry 引擎。
+title: "2025 年 8 月 - shadcn CLI 3.0 与 MCP Server"
+description: "命名空间 registry、高级认证、新命令以及完全重写的 registry 引擎。"
 date: 2025-08-27
 ---
 
 我们刚刚发布了 shadcn CLI 3.0，支持命名空间 registry、高级认证、新命令以及完全重写的 registry 引擎。
 
-### 新内容
+### 新内容 [#whats-new]
 
-- [命名空间 Registries](#namespaced-registries) - 使用 `@registry/name` 格式安装组件。
-- [私有 Registries](#private-registries) - 使用高级认证保护你的 registry。
-- [搜索与发现](#search--discovery) - 提供在安装前查找和查看代码的新命令。
+- [命名空间 Registries](#namespaced-registries) – 使用 `@registry/name` 格式来安装组件。
+- [私有 Registries](#private-registries) – 通过先进的身份验证技术来保护你的注册表安全。
+- [搜索与发现](#search--discovery) – 新的命令，用于在安装之前查找和查看代码。
 - [MCP Server](#mcp-server) - 面向所有 registries 的 MCP server。
-- [全方位加速](#faster-everything) - 完全重写的 registry 解析。
-- [更好的错误处理](#improved-error-handling) - 为用户和 LLM 提供更清晰的错误信息。
-- [升级指南](#upgrade-guide) - 面向现有用户的迁移说明。
+- [全方位加速](#faster-everything) – 完全重新编写了注册表的解析方式。
+- [更好的错误处理](#improved-error-handling)——为用户和大型语言模型提供更好的错误信息提示。
+- [升级指南](#upgrade-guide) – 针对现有用户的迁移说明。
 
-### 命名空间 Registries
+### 命名空间 Registries [#namespaced-registries]
 
 3.0 最大的变化是命名空间 registry。现在你可以使用 `@registry/name` 格式，从社区 registry、公司私有 registry 或内部 registry 安装组件。
 
 这让跨团队和跨项目分发代码变得更容易。
 
-Configure registries in your `components.json`:
+在您的 `components.json` 中配置注册表。
 
 ```json title="components.json"
 {
@@ -72,7 +72,7 @@ npx shadcn add @acme/button @internal/auth-system
 }
 ```
 
-### 私有 Registries
+### 私有 Registries [#private-registries]
 
 需要让组件保持私有吗？我们已经支持。你可以使用 token、API key 或自定义请求头配置认证：
 
@@ -93,9 +93,9 @@ npx shadcn add @acme/button @internal/auth-system
 
 我们支持所有主流认证方式：basic auth、bearer token、API key 查询参数以及自定义请求头。
 
-更多细节请查看 [认证文档](/docs/registry/authentication)。
+如需了解更多详情，请参见 [认证文档](/docs/registry/authentication)。
 
-### 搜索与发现
+### 搜索与发现 [#search--discovery]
 
 三个新命令可以帮助你轻松找到所需内容：
 
@@ -119,17 +119,17 @@ npx shadcn list @acme
 
 在安装前预览组件。在多个 registry 中搜索。提前查看代码和所有依赖。
 
-### MCP Server
+### MCP 服务器 [#mcp-server]
 
 <Image
   src="/images/mcp.jpeg"
   width="1432"
   height="1050"
-  alt="MCP Server"
-  className="mt-6 w-full overflow-hidden rounded-lg border"
+  alt="MCP 服务器"
+  className="mt-6 w-full overflow-hidden rounded-2xl border"
 />
 
-早在 4 月，我们就 [发布了](https://x.com/shadcn/status/1917597228513853603) MCP server 的第一个版本。此后，我们吸收了所有经验，构建了一个更好的 MCP server。
+回到4月份，我们[介绍](https://x.com/shadcn/status/1917597228513853603)是MCP服务器的第一版本，从那时起，我们把所有学到的东西都拿走，并建造了更好的MCP服务器。
 
 新内容如下：
 
@@ -145,9 +145,9 @@ npx shadcn list @acme
 npx shadcn@latest mcp init
 ```
 
-更多细节请查看 [文档](/docs/mcp)。
+如需了解更多详情，请参见 [文档/资料](/docs/mcp)。
 
-### 全方位加速
+### 全方位加速 [#faster-everything]
 
 我们从头完全重写了 registry 解析引擎。它更快、更智能，甚至能处理最复杂的依赖树。
 
@@ -156,7 +156,7 @@ npx shadcn@latest mcp init
 - 开箱即用的更好 monorepo 支持
 - 为 registry 作者更新了 `build` 命令
 
-### 更好的错误处理
+### 更好的错误处理 [#improved-error-handling]
 
 registry 开发者现在可以提供自定义错误信息，在出问题时帮助用户（以及 LLM）进行引导。CLI 会为常见问题展示有帮助、可执行的错误信息：
 
@@ -188,7 +188,7 @@ Message:
 [Unauthorized] Your API key has expired. Renew it at https://example.com/api/renew-key.
 ```
 
-### 升级指南
+### 升级指南 [#upgrade-guide]
 
 最棒的是：对用户没有破坏性变更。你现有的 `components.json` 仍然完全可用，所有已安装的组件也完全一样。
 
@@ -196,11 +196,10 @@ Message:
 
 - `fetchRegistry` → `getRegistry`
 - `resolveRegistryTree` → `resolveRegistryItems`
-- Schema moved from `shadcn/registry` to `shadcn/schema` package
+- Schema 从 `shadcn/registry` 移动到 `shadcn/schema` 包
 
 ```diff
-# 从 "shadcn/registry" 导入 registryItemSchema
-# import { registryItemSchema } from "shadcn/registry"
+- import { registryItemSchema } from "shadcn/registry"
 + import { registryItemSchema } from "shadcn/schema"
 ```
 

@@ -1,26 +1,26 @@
 ---
-title: October 2025 - New Components
-description: Spinner, Kbd, Button Group, Input Group, Field, Item, and Empty components.
+title: "2025年10月 – 新组件"
+description: "Spinner、Kbd、ButtonGroup、InputGroup、Field、Item以及Empty组件。"
 date: 2025-10-03
 ---
 
-For this round of components, I looked at what we build every day, the boring stuff we rebuild over and over, and made reusable abstractions you can actually use.
+对于这一轮开发的组件来说，我关注的是我们每天都在使用的那些东西——那些需要不断重复构建的、看似单调乏味的东西。我试图创造出一些可以重复使用的抽象概念，这些概念其实是可以被实际应用的。
 
-**These components work with every component library, Radix, Base UI, React Aria, you name it. Copy and paste to your projects.**
+这些组件可以与所有的组件库、Radix、Base UI、React Aria等工具一起使用。你可以将它们复制并粘贴到你的项目中去。
 
-- [Spinner](#spinner): An indicator to show a loading state.
-- [Kbd](#kbd): Display a keyboard key or group of keys.
-- [Button Group](#button-group): A group of buttons for actions and split buttons.
-- [Input Group](#input-group): Input with icons, buttons, labels and more.
-- [Field](#field): One component. All your forms.
-- [Item](#item): Display lists of items, cards, and more.
-- [Empty](#empty): Use this one for empty states.
+- [加载状态](#spinner)：表示加载状态的指示器。
+- [Kbd](#kbd)：显示某个键盘键或一组键盘键。
+- [按钮组](#button-group)：一组用于执行特定操作的按钮，以及用于分割功能的按钮。
+- [输入组](#input-group)：支持使用图标、按钮、标签等元素进行输入操作。
+- [字段](#field)：一个组件。所有相关的表单都包含在这个组件中。
+- [条目](#item)：显示各种项目、卡片等信息的列表。
+- [空无一人](#empty)：适用于处于空白状态的情况。
 
-### Spinner
+### 加载状态 [#spinner]
 
-Okay let's start with the easiest ones: **Spinner** and **Kbd**. Pretty basic. We all know what they do.
+好吧，我们先从最简单的开始吧：**Spinner**和**Kbd**。其实很简单而已。我们都清楚它们的作用是什么。
 
-Here's how you render a spinner:
+以下是如何渲染一个旋转器的方法：
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
@@ -30,30 +30,30 @@ import { Spinner } from "@/components/ui/spinner"
 <Spinner />
 ```
 
-Here's what it looks like:
+这就是它的样子：
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="spinner-basic"
 
 />
 
-Here's what it looks like in a button:
+钮扣里是这样的：
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="spinner-button"
 
 />
 
-You can edit the code and replace it with your own spinner.
+你可以编辑代码，用你自己的旋转器替换。
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="spinner-custom"
 
 />
 
 ### Kbd
 
-Kbd is a component that renders a keyboard key.
+Kbd 是使键盘键成为键的组件。
 
 ```tsx
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -63,7 +63,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 <Kbd>Ctrl</Kbd>
 ```
 
-Use `KbdGroup` to group keyboard keys together.
+使用`KbdGroup`将键盘键组合在一起。
 
 ```tsx showLineNumbers
 <KbdGroup>
@@ -72,23 +72,23 @@ Use `KbdGroup` to group keyboard keys together.
 </KbdGroup>
 ```
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="kbd-demo"
 
 />
 
-You can add it to buttons, tooltips, input groups, and more.
+您可以将其添加到按钮，工具提示，输入组，以及更多。
 
-### Button Group
+### 按钮组 [#button-group]
 
-I got a lot of requests for this one: Button Group. It's a container that groups related buttons together with consistent styling. Great for action groups, split buttons, and more.
+我收到了很多关于按钮组的请求。它是一个容器，将按钮与一致的样式组合在一起。对于动作组，拆分按钮，以及更多。
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="button-group-demo"
 
 />
 
-Here's the code:
+密码是：
 
 ```tsx
 import { ButtonGroup } from "@/components/ui/button-group"
@@ -101,7 +101,7 @@ import { ButtonGroup } from "@/components/ui/button-group"
 </ButtonGroup>
 ```
 
-You can nest button groups to create more complex layouts with spacing.
+可以筑巢按键组，以创造更复杂的布局，并带有间隔。
 
 ```tsx showLineNumbers
 <ButtonGroup>
@@ -116,16 +116,16 @@ You can nest button groups to create more complex layouts with spacing.
 </ButtonGroup>
 ```
 
-Use `ButtonGroupSeparator` to create split buttons. Classic dropdown pattern.
+使用 `ButtonGroupSeparator` 来创建拆分按钮。 经典的下拉模式。
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="button-group-dropdown"
 
 />
 
-You can also use it to add prefix or suffix buttons and text to inputs.
+也可以用它来在输入中添加前缀或后缀按钮和文本。
 
-<ComponentPreview
+<ComponentPreview styleName="new-york-v4"
   name="button-group-select"
 
 />
@@ -138,9 +138,9 @@ You can also use it to add prefix or suffix buttons and text to inputs.
 </ButtonGroup>
 ```
 
-### Input Group
+### 输入组 [#input-group]
 
-Input Group lets you add icons, buttons, and more to your inputs. You know, all those little bits you always need around your inputs.
+输入组允许您在输入中添加图标、按钮和更多内容。你知道，所有你总是需要的小部分都围绕您的输入。
 
 ```tsx
 import {
@@ -159,46 +159,51 @@ import {
 </InputGroup>
 ```
 
-Here's a preview with icons:
+以下是带有图标的预览 :
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="input-group-icon"
   className="[&_.preview]:h-[300px] [&_pre]:h-[300px]!"
 />
 
-You can also add buttons to the input group.
+也可以在输入组中添加按钮。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="input-group-button"
   className="[&_.preview]:h-[300px] [&_pre]:h-[300px]!"
 />
 
-Or text, labels, tooltips, ...
+或文字，标签，工具提示，......
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="input-group-text"
   className="[&_.preview]:h-[350px] [&_pre]:h-[350px]!"
 />
 
-It also works with textareas so you can build really complex components with lots of knobs and dials or yet another prompt form.
+也可以用文字区域来工作，这样你就可以用很多的按键和拨号来构建非常复杂的组件，或者另一种即时形式。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="input-group-textarea"
   className="[&_.preview]:h-[450px] [&_pre]:h-[450px]!"
 />
 
-Oh here are some cool ones with spinners:
+哦，这里有一些很酷的 与旋转器：
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="input-group-spinner"
   className="[&_.preview]:h-[350px] [&_pre]:h-[350px]!"
 />
 
-### Field
+### 字段 [#field]
 
-Introducing **Field**, a component for building really complex forms. The abstraction here is beautiful.
+介绍 **Field**, 一个构建非常复杂的形式的组成部分。 这里的抽象是美丽的。
 
-It took me a long time to get it right but I made it work with all your form libraries: Server Actions, React Hook Form, TanStack Form, Bring Your Own Form.
+我花了很长的时间才弄对 但我让它和所有你的形式库一起工作：服务器动作，回击钩形，TanStack形，带上你自己的形体。
 
 ```tsx
 import {
@@ -209,7 +214,7 @@ import {
 } from "@/components/ui/field"
 ```
 
-Here's a basic field with an input:
+以下是一个基本的字段，其中包含一个输入：
 
 ```tsx showLineNumbers
 <Field>
@@ -222,26 +227,28 @@ Here's a basic field with an input:
 ```
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-input"
   className="[&_.preview]:h-[350px] [&_pre]:h-[350px]!"
 />
 
-It works with all form controls. Inputs, textareas, selects, checkboxes, radios, switches, sliders, you name it. Here's a full example:
+它与所有窗体控件一起工作。 输入、 文本区域、 选择、 复选框、 收音机、 开关、 滑动器，您给它取名。 这里有一个完整的例子 :
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-demo"
   className="[&_.preview]:h-[850px] [&_pre]:h-[850px]!"
 />
 
-Here are some checkbox fields:
+以下是一些复选框字段 :
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-checkbox"
   className="[&_.preview]:h-[500px] [&_pre]:h-[500px]!"
 />
 
-You can group fields together using `FieldGroup` and `FieldSet`. Perfect for
-multi-section forms.
+您可以使用 `FieldGroup` 和 `FieldSet` 组合字段。 完美地用于多段形式。
 
 ```tsx showLineNumbers
 <FieldSet>
@@ -254,30 +261,32 @@ multi-section forms.
 ```
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-fieldset"
   className="[&_.preview]:h-[500px] [&_pre]:h-[500px]!"
 />
 
-Making it responsive is easy. Use `orientation="responsive"` and it switches
-between vertical and horizontal layouts based on container width. Done.
+使其反应简单。 使用 `orientation="responsive"` 并基于容器宽度在纵向和横向布局之间切换。 完成。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-responsive"
   className="[&_.preview]:h-[600px] [&_pre]:h-[600px]!"
 />
 
-Wait, here's more. Wrap your fields in `FieldLabel` to create a selectable field group. Really easy. And it looks great.
+等等，这里还有更多。用 `FieldLabel` 将您的字段包成一个可选择的字段组。非常容易。看起来很好。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="field-choice-card"
   className="[&_.preview]:h-[600px] [&_pre]:h-[600px]!"
 />
 
-### Item
+### 条目 [#item]
 
-This one is a straightforward flex container that can house nearly any type of content.
+这个是直截了当的弹性容器，几乎可以容纳任何种类的内容。
 
-I've built this so many times that I decided to create a component for it. Now I use it all the time. I use it to display lists of items, cards, and more.
+我建了这么多次，所以我决定为它创建一个组件。现在我一直用它，我用它来显示各种物品，卡片等列表。
 
 ```tsx
 import {
@@ -289,7 +298,7 @@ import {
 } from "@/components/ui/item"
 ```
 
-Here's a basic item:
+以下是一个基本项目：
 
 ```tsx showLineNumbers
 <Item>
@@ -304,30 +313,34 @@ Here's a basic item:
 ```
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="item-demo"
   className="[&_.preview]:h-[300px] [&_.preview]:p-4 [&_pre]:h-[300px]!"
 />
 
-You can add icons, avatars, or images to the item.
+您可以在项目中添加图标、 异形或图像。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="item-icon"
   className="[&_.preview]:h-[300px] [&_.preview]:p-4 [&_pre]:h-[300px]!"
 />
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="item-avatar"
   className="[&_.preview]:h-[300px] [&_.preview]:p-4 [&_pre]:h-[300px]!"
 />
 
-And here's what a list of items looks like with `ItemGroup`:
+以下是`ItemGroup`的条目列表：
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="item-group"
   className="[&_.preview]:h-[500px] [&_.preview]:p-4 [&_pre]:h-[500px]!"
 />
 
-Need it as a link? Use the `asChild` prop:
+需要它作为链接吗?使用 `asChild` 属性：
 
 ```tsx showLineNumbers
 <Item asChild>
@@ -344,13 +357,14 @@ Need it as a link? Use the `asChild` prop:
 ```
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="item-link"
   className="[&_.preview]:h-[400px] [&_.preview]:p-4 [&_pre]:h-[400px]!"
 />
 
-### Empty
+### 空无一人 [#empty]
 
-Okay last one: **Empty**. Use this to display empty states in your app.
+上一个：**Empty**。 使用此选项在您的应用程序中显示空状态。
 
 ```tsx
 import {
@@ -362,7 +376,7 @@ import {
 } from "@/components/ui/empty"
 ```
 
-Here's how you use it:
+这是你如何使用它：
 
 ```tsx showLineNumbers
 <Empty>
@@ -378,22 +392,25 @@ Here's how you use it:
 ```
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="empty-demo"
   className="[&_.preview]:h-[400px] [&_.preview]:p-4 [&_pre]:h-[400px]!"
 />
 
-You can use it with avatars:
+你可以用它与阿凡达：
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="empty-avatar"
   className="[&_.preview]:h-[400px] [&_pre]:h-[400px]!"
 />
 
-Or with input groups for things like search results or email subscriptions:
+或是输入组，用于搜索结果或电子邮件订阅 :
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="empty-input-group"
   className="[&_.preview]:h-[450px] [&_pre]:h-[450px]!"
 />
 
-That's it. Seven new components. Works with all your libraries. Ready for your projects.
+7个新的组件 和你的图书馆一起工作 准备你的项目

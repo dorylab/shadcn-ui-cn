@@ -1,13 +1,13 @@
 ---
 title: Spinner
-description: 可用于显示加载状态的指示器。
+description: "可用于显示加载状态的指示器。"
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="spinner-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -27,7 +27,7 @@ npx shadcn@latest add spinner
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="spinner"
@@ -35,7 +35,7 @@ npx shadcn@latest add spinner
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add spinner
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
@@ -53,16 +53,15 @@ import { Spinner } from "@/components/ui/spinner"
 <Spinner />
 ```
 
-## 自定义
+## 自定义 [#customization]
 
 你可以通过编辑 `Spinner` 组件，把默认 spinner 图标替换成任意其他图标。
 
 <ComponentPreview styleName="radix-nova" name="spinner-custom" />
 
 ```tsx showLineNumbers title="components/ui/spinner.tsx"
+import { cn } from "cn"
 import { LoaderIcon } from "lucide-react"
-
-import { cn } from "@/lib/utils"
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
@@ -78,36 +77,34 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
 export { Spinner }
 ```
 
-## 示例
-
-### 尺寸
+## 尺寸 [#size]
 
 使用 `size-*` 工具类改变 spinner 的大小。
 
 <ComponentPreview styleName="radix-nova" name="spinner-size" />
 
-### 按钮
+## 按钮 [#button]
 
 在按钮中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
 
 <ComponentPreview styleName="radix-nova" name="spinner-button" />
 
-### 徽标
+## 徽标 [#badge]
 
 在徽标中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
 
 <ComponentPreview styleName="radix-nova" name="spinner-badge" />
 
-### Input Group
+## 输入组 [#input-group]
 
 <ComponentPreview styleName="radix-nova" name="spinner-input-group" />
 
-### Empty
+## 空无一人 [#empty]
 
 <ComponentPreview styleName="radix-nova" name="spinner-empty" />
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="spinner-rtl" direction="rtl" />

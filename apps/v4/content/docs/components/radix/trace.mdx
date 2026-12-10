@@ -1,0 +1,454 @@
+---
+title: Trace
+description: "推理的基石，各种工具、来源等等。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-demo"
+  previewClassName="h-auto"
+/>
+
+`Trace` 是一系列行项的列表。每行项都包含一个图标、一个标题，以及可选的说明和状态信息。某一行项可以展开以显示更多详细信息，或者链接到某个页面，或者打开一个对话框或表单。
+
+每一行数据都具有相同的结构。因此，基于 `Trace` 构建的推理、工具、数据源以及计划，在外观和性能上都是相同的。
+
+使用 `Trace` 来表示代理所执行的步骤，比如调用工具、运行子代理或编辑文件。使用 [消息](/docs/components/radix/message) 来表示代理的回复，而 [标记](/docs/components/radix/marker) 则用于记录笔记以及分隔不同回合之间的内容。
+
+## 以“Trace”方式构建而成 [#built-with-trace]
+
+以下每个模式都是由 `Trace` 个部分构成的。有关示例和代码，请参阅 [AI Elements](/docs/ai-elements)。
+
+| 模式                                               | 表演/演出                                                            |
+| -------------------------------------------------- | -------------------------------------------------------------------- |
+| [思维链](/docs/ai-elements/radix/chain-of-thought) | 一个能够详细阐述其背后步骤的总结。                                   |
+| [计划](/docs/ai-elements/radix/plan)               | 该代理人计划采取的步骤，以及其已经取得的进展程度。                   |
+| [队列](/docs/ai-elements/radix/queue)              | 该代理人的待办事项清单，分为已完成的和尚未完成的事项。               |
+| [推理过程](/docs/ai-elements/radix/reasoning)      | 代理人在思考的过程中所产生的一些想法。                               |
+| [来源](/docs/ai-elements/radix/sources)            | 代理人用于回复的链接。                                               |
+| [堆栈跟踪](/docs/ai-elements/radix/stack-trace)    | 一次失败的工具调用及其相关的堆栈帧。                                 |
+| [子代理](/docs/ai-elements/radix/subagent)         | 一个子代理的运行过程，包括其工具调用以及产生的结果。                 |
+| [任务](/docs/ai-elements/radix/task)               | 代理人所采取的步骤，就是他们必须遵循的步骤。                         |
+| [终端](/docs/ai-elements/radix/terminal)           | 这是一个命令，该命令会触发代理程序的执行，其输出结果会实时显示出来。 |
+| [测试结果](/docs/ai-elements/radix/test-results)   | 该代理的试运行，包括其各个组件以及出现的各种故障情况。               |
+| [工具](/docs/ai-elements/radix/tool)               | 一种工具，它负责从输入到输出的处理过程。                             |
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+使用 `TraceLine` 进行单步操作。
+
+```tsx showLineNumbers
+import { Trace, TraceIcon, TraceLine, TraceTitle } from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceLine>
+    <TraceIcon>
+      <SearchIcon />
+    </TraceIcon>
+    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+  </TraceLine>
+</Trace>
+```
+
+将这条线包裹在 `TraceCollapsible` 中，这样在它展开时就能显示出更多的细节了。
+
+```tsx showLineNumbers
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran node --version</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## 组件结构 [#composition]
+
+请使用以下结构来构建一条线：
+
+```text
+Trace
+└── TraceLine
+    ├── TraceIcon
+    ├── TraceTitle
+    ├── TraceDescription
+    └── TraceIcon
+```
+
+将这条线包裹在 `TraceCollapsible` 中，这样在它展开时就能显示出更多的细节了。
+
+```text
+Trace
+└── TraceCollapsible
+    ├── TraceCollapsibleTrigger
+    │   └── TraceLine
+    └── TraceCollapsibleContent
+```
+
+`TraceLine`始终是一条线。要让一条线能够执行某种操作，就需要将其包裹在那个对象的触发器中。
+
+## 功能 [#features]
+
+- 一行用于记录推理过程、工具调用、来源信息、计划以及任务等内容。
+- 那些会展开、链接出去或打开对话框、表格、抽屉或弹出窗口的行。
+- `running`、`error`和`pending`状态，在运行时会有闪烁现象。
+- 嵌套的行结构，因此，摘要会被分解成多个步骤，而每个步骤又可以进一步细分为具体的输出内容。
+- 能够结合 AI SDK 中的推理功能、工具以及数据源来协同工作。
+- 支持通过键盘和屏幕阅读器来操作每一行数据。
+- 可通过各部分的 `className` 属性自定义样式
+
+## 痕迹线 [#trace-line]
+
+单独使用 `TraceLine` 时，所显示的步骤会非常简略，几乎看不到任何细节。它显示的内容都是纯文本形式。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-static"
+  previewClassName="h-auto"
+/>
+
+## 状态 [#status]
+
+当某个步骤正在运行、已经失败或者尚未开始运行时，请将 `status` 设置为 `TraceLine`。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-status"
+  previewClassName="h-auto"
+/>
+
+| 状态        | 用于                                                             |
+| ----------- | ---------------------------------------------------------------- |
+| 无          | 已执行的命令：“ran pnpm install”。                               |
+| `"error"`   | 这项工作失败了。在标题中注明这一点：“无法运行 pnpm lint”。       |
+| `"running"` | 正在进行的操作。请以现在时态来编写标题：“Running pnpm build”。   |
+| `"pending"` | 那些尚未开始执行的工作，比如某个计划中的步骤：“运行 pnpm test”。 |
+
+## 说明 [#description]
+
+在 `TraceTitle` 之后，在 `TraceDescription` 中加一个二次文本，如 diff stat、 持续时间或计数。 它不调值。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-description"
+  previewClassName="h-auto"
+/>
+
+## 可折叠的 [#collapsible]
+
+将“`TraceCollapsible`”包裹起来，这样在展开时就能显示出更多的细节。再把“`TraceLine`”放入“`TraceCollapsibleTrigger`”中，而“`TraceCollapsibleContent`”则用于显示那些更详细的细节。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-collapsible"
+  previewClassName="h-auto"
+/>
+
+## 打开状态 [#open-state]
+
+行开始时处于关闭状态。可以使用 `defaultOpen` 来启动 `TraceCollapsible`，或者使用 `open` 与 `onOpenChange` 来控制某一行的状态。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-open"
+  previewClassName="h-auto"
+/>
+
+在数据正在传输时打开某行内容，这样就能吸引读者的点击。输入 `open ?? running` 即可实现这一操作。
+
+```tsx showLineNumbers
+const [open, setOpen] = React.useState<boolean>()
+
+<TraceCollapsible
+  open={open ?? running}
+  onOpenChange={setOpen}
+>
+  <TraceCollapsibleTrigger>
+    <TraceLine status={running ? "running" : undefined}>…</TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>{text}</TraceCollapsibleContent>
+</TraceCollapsible>
+```
+
+## 链接 [#link]
+
+将 `TraceLine` 包裹在锚点上。对于新的标签页，可以使用向上的箭头图标，以及仅适用于 sr 的 “(在新标签页中打开)” 标签。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-link"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+<a href="https://docs.astro.build" target="_blank" rel="noreferrer">
+  <TraceLine>
+    <TraceTitle>
+      Install Astro
+      <span className="sr-only"> (opens in a new tab)</span>
+    </TraceTitle>
+    <TraceIcon>
+      <ArrowUpRightIcon />
+    </TraceIcon>
+  </TraceLine>
+</a>
+```
+
+## 对话 [#dialog]
+
+将 `TraceLine` 包含在对话的触发条件中。该对话框负责控制其打开状态，而 “Escape” 和 “Focus” 则用于返回到原来的状态。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-dialog"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+<Dialog>
+  <DialogTrigger>
+    <TraceLine>
+      <TraceTitle>Searched the web for cache keys</TraceTitle>
+      <TraceIcon>
+        <ChevronRightIcon />
+      </TraceIcon>
+    </TraceLine>
+  </DialogTrigger>
+  <DialogContent>…</DialogContent>
+</Dialog>
+```
+
+## 侧边面板 [#sheet]
+
+与对话框的形状相同，Drawer 和 Popover 工作方式相同。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-sheet"
+  previewClassName="h-auto"
+/>
+
+## 分组 [#group]
+
+将那些相邻排列的行放入 `Trace` 中。同时，也会对任何连接或链接进行样式设置，这些连接或链接都包含在 `TraceLine` 的范围内。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-group"
+  previewClassName="h-auto"
+/>
+
+## 来源 [#sources]
+
+这是一行可折叠的单元格，其具体结构为 `Trace` 格式的链接行。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-sources"
+  previewClassName="h-auto"
+/>
+
+更多示例请参阅 [来源](/docs/ai-elements/radix/sources)。
+
+## 思维链 [#chain-of-thought]
+
+所谓“思维链”，其实是一种可以折叠的排列结构，其中包含了一系列的层级。需要根据子节点来设定父节点的状态和标题。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-steps"
+  previewClassName="h-auto"
+/>
+
+如需更多示例，请参阅 [思维链](/docs/ai-elements/radix/chain-of-thought) 和 [任务](/docs/ai-elements/radix/task)。
+
+## 承诺/保证 [#commit]
+
+“提交”指的是一个可折叠的表格，其中每個被修改的文件都会有一行记录。在标题中注明该文件的修改内容，例如“添加”、“编辑”或“删除”。同时，在描述栏中记录每行对应的修改次数。每个文件都会以 [侧边面板](#sheet) 格式显示其差异信息。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-commit"
+  previewClassName="h-auto"
+/>
+
+## 完整循环 [#whole-turn]
+
+分为三个层次：步骤、摘要以及行信息。各步骤之间的文本则位于两个 `Trace` 列表之间。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-turn"
+  previewClassName="h-auto"
+/>
+
+## 推理过程 [#reasoning]
+
+从 AI SDK 中渲染出 `reasoning` 部分的内容。在第一个文本到达之前，这一行仍然是 `TraceLine`。请参阅 [打开状态](#open-state)。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-thinking"
+  previewClassName="h-auto"
+/>
+
+更多示例请参阅 [推理过程](/docs/ai-elements/radix/reasoning)。
+
+## 工具 [#tool]
+
+从 AI SDK 中渲染工具部件。按照 [工具](/docs/ai-elements/radix/tool#states) 的方式来映射这些工具部件。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="trace-tool-calls"
+  previewClassName="h-auto"
+/>
+
+更多示例请参阅 [工具](/docs/ai-elements/radix/tool)。
+
+## 无障碍访问 [#accessibility]
+
+`Trace`本身并不具有任何独立的角色或功能。每一行代码的含义都取决于其所属的元素。
+
+- 单独的“`TraceLine`”实际上是一个“`span`”。它被视为文本，并不遵循制表符的排列规则。
+- 将其包裹在 `TraceCollapsibleTrigger` 中，那么它就会变成带有 `aria-expanded` 属性的按钮。如果将其包裹在链接中，或者作为某个对话框或表单的触发器，那么它就会拥有该元素的键盘操作以及焦点控制功能。
+- `TraceIcon`是隐藏的，无法被辅助技术识别。因此，`TraceTitle`才是可以被识别的名称。请把这个名称写成一句话来描述所发生的事情，比如“编辑了trace.tsx文件”，而不是简单的“trace.tsx”。
+- 当链接打开一个新的标签页时，请在标题中添加“(在新标签页中打开)”这样的描述，格式为 `sr-only`。
+- 状态信息可以通过颜色和动画来表示，因此也应该在标题中显示出来。当命令执行成功时，记录为“正在运行 pnpm build”；如果出现错误，则记录为“运行 pnpm build 失败”。
+- 当读者希望减少标题的动态效果时，标题的闪烁效果就会停止。不过，标题仍然能够传达出正在发生的事情。
+- 在 [消息滚动区](/docs/components/radix/message-scroller) 中，每一条记录在添加时都会被显示一次。
+- `TraceCollapsibleContent`会使其文本处于静默状态。如果你在其中包含一个背景颜色为静默状态的块，那么给这个块设置`text-foreground`颜色吧，这样就能保持其对比度了。而`CodeBlock`则负责设定其自身的文本颜色。
+
+## API 参考 [#api-reference]
+
+### 轨迹 [#trace]
+
+这是一行行的列表。同时，它还会为那些以 `TraceLine` 结尾的触发点或链接添加相应的样式设置。
+
+| 属性        | 类型     | 默认 | 说明                         |
+| ----------- | -------- | ---- | ---------------------------- |
+| `className` | `string` | -    | 需要添加到列表中的其他课程。 |
+
+### TraceLine
+
+一行文字：一个图标和一个标题。由于这是一段文本，因此它并不是按钮或标签的占位符。应该将其包裹在一个触发器或链接中，这样它才能发挥某种作用。
+
+| 属性        | 类型                                | 默认 | 说明                     |
+| ----------- | ----------------------------------- | ---- | ------------------------ |
+| `status`    | `"running" \| "error" \| "pending"` | -    | 这条线所报告的工作状态。 |
+| `className` | `string`                            | -    | 添加到行元素的额外类名。 |
+
+### TraceIcon
+
+这是一个用于装饰的图标插槽，它被隐藏了起来，无法被辅助技术识别。在标题之前，它表示的是该动作的名称；而在标题之后，它则起到了指示作用。
+
+| 属性        | 类型     | 默认 | 说明                           |
+| ----------- | -------- | ---- | ------------------------------ |
+| `className` | `string` | -    | 需要应用到图标槽位中的其他类。 |
+
+### TraceTitle
+
+每行只写一句话。当文字在屏幕上滚动时，句子会被截断，同时还会产生闪烁的效果。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到标题的额外类名。 |
+
+### TraceDescription
+
+标题之后的次要文本，比如数量或持续时间等。这部分内容不会被截断。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到描述的额外类名。 |
+
+### TraceCollapsible
+
+扩展的行，它接受[`Collapsible`](/docs/components/radix/collapsible)的属性，但`asChild`除外。
+
+| 属性           | 类型                      | 默认    | 说明                                               |
+| -------------- | ------------------------- | ------- | -------------------------------------------------- |
+| `open`         | `boolean`                 | -       | 处于受控的开启状态。使用 `onOpenChange` 来操作它。 |
+| `defaultOpen`  | `boolean`                 | `false` | 这一行是否以开放状态开始。                         |
+| `onOpenChange` | `(open: boolean) => void` | -       | 当状态从“打开”变为“关闭”时，会触发此调用。         |
+| `className`    | `string`                  | -       | 需要应用到这一行的其他类别。                       |
+
+### TraceCollapsibleTrigger
+
+那个用于打开或关闭行的按钮。在按钮内输入 “`TraceLine`”。这样，线条后面就会多出一条斜线。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 需要应用于触发器的额外类。 |
+
+### TraceCollapsibleContent
+
+那一行文字的内容被展开了。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 需要应用于内容的其他类别。 |

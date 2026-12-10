@@ -1,0 +1,135 @@
+---
+title: Checkbox
+description: "一个允许用户在选中和未选中之间切换的控件。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Checkbox
+  api: https://react-aria.adobe.com/Checkbox#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="checkbox-demo"
+  previewClassName="h-80"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add checkbox
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="checkbox"
+  title="components/ui/checkbox.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+```
+
+```tsx
+<Checkbox />
+```
+
+## 选中状态 [#checked-state]
+
+对于未受控制的复选框，可以使用 `defaultSelected`；而对于其他情况，则可以使用 `isSelected`。
+`onChange`用于控制状态。
+
+```tsx showLineNumbers
+import * as React from "react"
+
+export function Example() {
+  const [checked, setChecked] = React.useState(false)
+
+  return <Checkbox isSelected={checked} onChange={setChecked} />
+}
+```
+
+## 无效状态 [#invalid-state]
+
+将 `isInvalid` 选项勾选上，同时将 `data-invalid` 选项也勾选上，这样就能显示那些无效的样式了。
+
+<ComponentPreview styleName="aria-nova" name="checkbox-invalid" />
+
+## 基础用法 [#basic]
+
+将复选框与 `Field` 和 `FieldLabel` 搭配使用，可以获得正确的布局和标签。
+
+<ComponentPreview styleName="aria-nova" name="checkbox-basic" />
+
+## 说明 [#description]
+
+使用 `FieldContent` 和 `FieldDescription` 来显示辅助文本。
+
+<ComponentPreview styleName="aria-nova" name="checkbox-description" />
+
+## 禁用 [#disabled]
+
+使用 `isDisabled` 属性来避免交互行为，同时给 `<Field>` 组件添加 `data-disabled` 属性，以实现禁用样式的效果。
+
+<ComponentPreview styleName="aria-nova" name="checkbox-disabled" />
+
+## 分组 [#group]
+
+使用多个字段可以创建复选框列表。
+
+<ComponentPreview styleName="aria-nova" name="checkbox-group" />
+
+## 表格 [#table]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="checkbox-table"
+  previewClassName="p-4 md:p-8"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="checkbox-rtl"
+  direction="rtl"
+  previewClassName="h-80"
+/>
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/Checkbox#api) 文档。

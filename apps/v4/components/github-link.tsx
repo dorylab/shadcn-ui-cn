@@ -22,13 +22,19 @@ export function GitHubLink() {
 export async function StarsCount() {
   const data = await fetch("https://api.github.com/repos/shadcn-ui/ui", {
     next: { revalidate: 86400 },
-  })
-  const json = await data.json()
+  }).catch(() => null)
+  if (!data?.ok) {
+    return null
+  }
+  const json = await data.json().catch(() => null)
+  if (typeof json?.stargazers_count !== "number") {
+    return null
+  }
 
   const formattedCount =
     json.stargazers_count >= 1000
       ? `${Math.round(json.stargazers_count / 1000)}k`
-      : json.stargazers_count?.toLocaleString()
+      : json.stargazers_count.toLocaleString()
 
   return (
     <span className="w-fit text-xs text-muted-foreground tabular-nums">

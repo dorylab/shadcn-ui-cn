@@ -63,30 +63,30 @@ Tailwind 会把这些 token 映射到诸如 `bg-background`、`text-foreground`�
 
 这些 token 位于 CSS 文件中的 `:root` 和 `.dark` 下。
 
-| Token                                            | 控制内容                                               | 用于                                                                         |
-| ------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `background` / `foreground`                      | 应用默认背景色和文本颜色。                             | 页面壳层、页面区块和默认文本。                                               |
-| `card` / `card-foreground`                       | 提升层级的表面及其内部内容。                           | `Card`、仪表盘面板、设置面板。                                               |
-| `popover` / `popover-foreground`                 | 浮层表面及其内部内容。                                 | `Popover`、`DropdownMenu`、`ContextMenu` 以及其他覆盖层。                   |
-| `primary` / `primary-foreground`                 | 高强调度操作和品牌表面。                               | 默认 `Button`、选中状态、徽章和激活高亮。                                    |
-| `secondary` / `secondary-foreground`             | 低强调度的填充操作和辅助表面。                         | 次级按钮、次级徽章和辅助 UI。                                               |
-| `muted` / `muted-foreground`                     | 柔和表面和低强调度内容。                               | 描述、占位符、空状态、辅助文本以及低对比度表面。                             |
-| `accent` / `accent-foreground`                   | 交互性的悬停、聚焦和激活表面。                         | Ghost 按钮、菜单高亮状态、悬停行和选中项。                                   |
-| `destructive`                                    | 破坏性操作和错误强调。                                 | 破坏性按钮、无效状态和破坏性菜单项。                                         |
-| `border`                                         | 默认边框和分隔线。                                     | 卡片、菜单、表格、分隔线和布局分割。                                         |
-| `input`                                          | 表单控件边框和输入表面样式。                           | `Input`、`Textarea`、`Select` 以及描边风格控件。                             |
-| `ring`                                           | 焦点环和轮廓。                                         | 按钮、输入框、复选框、菜单和其他可聚焦控件。                                 |
-| `chart-1` ... `chart-5`                          | 默认图表调色板。                                       | 图表和由图表驱动的仪表盘块。                                                 |
-| `sidebar` / `sidebar-foreground`                 | 侧边栏基础表面和默认文字。                             | `Sidebar` 容器及其默认内容。                                                 |
-| `sidebar-primary` / `sidebar-primary-foreground` | 侧边栏中的高强调度操作。                               | 激活项、图标块、徽章和侧边栏 CTA。                                           |
-| `sidebar-accent` / `sidebar-accent-foreground`   | 侧边栏中的悬停和选中状态。                             | 侧边栏菜单悬停状态、展开项和交互行。                                         |
-| `sidebar-border`                                 | 侧边栏专用边框和分隔线。                               | 侧边栏标题、分组和内部分隔线。                                               |
-| `sidebar-ring`                                   | 侧边栏专用焦点环。                                     | 侧边栏内的聚焦控件。                                                         |
-| `radius`                                         | 基础圆角尺度。                                         | 卡片、输入框、按钮、弹出层以及派生的 `radius-*` token。                      |
+| Token                                            | 控制内容                       | 用于                                                      |
+| ------------------------------------------------ | ------------------------------ | --------------------------------------------------------- |
+| `background` / `foreground`                      | 应用默认背景色和文本颜色。     | 页面壳层、页面区块和默认文本。                            |
+| `card` / `card-foreground`                       | 提升层级的表面及其内部内容。   | `Card`、仪表盘面板、设置面板。                            |
+| `popover` / `popover-foreground`                 | 浮层表面及其内部内容。         | `Popover`、`DropdownMenu`、`ContextMenu` 以及其他覆盖层。 |
+| `primary` / `primary-foreground`                 | 高强调度操作和品牌表面。       | 默认 `Button`、选中状态、徽章和激活高亮。                 |
+| `secondary` / `secondary-foreground`             | 低强调度的填充操作和辅助表面。 | 次级按钮、次级徽章和辅助 UI。                             |
+| `muted` / `muted-foreground`                     | 柔和表面和低强调度内容。       | 描述、占位符、空状态、辅助文本以及低对比度表面。          |
+| `accent` / `accent-foreground`                   | 交互性的悬停、聚焦和激活表面。 | Ghost 按钮、菜单高亮状态、悬停行和选中项。                |
+| `destructive`                                    | 破坏性操作和错误强调。         | 破坏性按钮、无效状态和破坏性菜单项。                      |
+| `border`                                         | 默认边框和分隔线。             | 卡片、菜单、表格、分隔线和布局分割。                      |
+| `input`                                          | 表单控件边框和输入表面样式。   | `Input`、`Textarea`、`Select` 以及描边风格控件。          |
+| `ring`                                           | 焦点环和轮廓。                 | 按钮、输入框、复选框、菜单和其他可聚焦控件。              |
+| `chart-1` ... `chart-5`                          | 默认图表调色板。               | 图表和由图表驱动的仪表盘块。                              |
+| `sidebar` / `sidebar-foreground`                 | 侧边栏基础表面和默认文字。     | `Sidebar` 容器及其默认内容。                              |
+| `sidebar-primary` / `sidebar-primary-foreground` | 侧边栏中的高强调度操作。       | 激活项、图标块、徽章和侧边栏 CTA。                        |
+| `sidebar-accent` / `sidebar-accent-foreground`   | 侧边栏中的悬停和选中状态。     | 侧边栏菜单悬停状态、展开项和交互行。                      |
+| `sidebar-border`                                 | 侧边栏专用边框和分隔线。       | 侧边栏标题、分组和内部分隔线。                            |
+| `sidebar-ring`                                   | 侧边栏专用焦点环。             | 侧边栏内的聚焦控件。                                      |
+| `radius`                                         | 基础圆角尺度。                 | 卡片、输入框、按钮、弹出层以及派生的 `radius-*` token。   |
 
 <Callout className="mt-4">
 
-图表 token 的更多细节请参阅 [图表主题文档](/docs/components/chart#theming)。
+图表 token 的更多细节请参阅 [图表主题文档](/docs/components/chart#主题化)。
 
 </Callout>
 

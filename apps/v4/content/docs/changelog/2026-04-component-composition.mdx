@@ -1,0 +1,31 @@
+---
+title: "2026 年 4 月 - 组件结构"
+description: "组件页面上的组件结构——这些结构化的树状结构有助于你和你的开发人员构建出正确的用户界面。"
+date: 2026-04-06
+---
+
+我们在各个组件的文档中添加了“结构”部分，这样你就可以一目了然地了解正确的结构：什么部件与什么部件组合在一起，哪些子组件应该一起使用，以及如何避免无效的嵌套情况。
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   ├── CardDescription
+│   └── CardAction
+├── CardContent
+└── CardFooter
+```
+
+## 我们为什么要添加这个呢？ [#why-we-added-this]
+
+我们发现，当 LLM 和编码代理能够看到完整的结构时，它们能够更可靠地组合各个元素。这样，缺失的包装层就会减少，错误的层次结构也会减少，而与示例的匹配度则会提高。
+
+### 将相关文件提交给您的代理人处理。 [#bring-docs-into-your-agent]
+
+您或您的 LLM 都可以从 CLI 中提取相同的组件文档，包括该组件结构、使用方式以及相关示例。
+
+```bash
+npx shadcn@latest docs card
+```
+
+如果你使用的是 [shadcn/skills](/docs/skills)，那么这些操作会自动为你完成。

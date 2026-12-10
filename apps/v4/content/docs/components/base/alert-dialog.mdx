@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: 一个模态对话框，会用重要内容打断用户并要求回应。
+description: "一个模态对话框，会用重要内容打断用户并要求回应。"
 featured: true
 base: base
 component: true
@@ -15,7 +15,7 @@ links:
   previewClassName="h-56"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -41,7 +41,7 @@ npx shadcn@latest add alert-dialog
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="alert-dialog"
@@ -49,7 +49,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -76,26 +76,42 @@ import {
 ```tsx showLineNumbers
 <AlertDialog>
   <AlertDialogTrigger render={<Button variant="outline" />}>
-    显示对话框
+    Show Dialog
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>你确定吗？</AlertDialogTitle>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
       <AlertDialogDescription>
-        此操作无法撤销。这会永久删除你在我们服务器上的账户。
+        This action cannot be undone. This will permanently delete your account
+        from our servers.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
-      <AlertDialogCancel>取消</AlertDialogCancel>
-      <AlertDialogAction>继续</AlertDialogAction>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `AlertDialog`：
+
+```text
+AlertDialog
+├── AlertDialogTrigger
+└── AlertDialogContent
+    ├── AlertDialogHeader
+    │   ├── AlertDialogMedia
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── AlertDialogAction
+```
+
+## 基础用法 [#basic]
 
 一个包含标题、描述以及取消和继续按钮的基础警示对话框。
 
@@ -105,7 +121,7 @@ import {
   previewClassName="h-56"
 />
 
-### 小尺寸
+## 小尺寸 [#small]
 
 使用 `size="sm"` 属性让警示对话框更小。
 
@@ -115,7 +131,7 @@ import {
   previewClassName="h-56"
 />
 
-### 媒体
+## 媒体 [#media]
 
 使用 `AlertDialogMedia` 组件为警示对话框添加图标或图片等媒体元素。
 
@@ -125,7 +141,7 @@ import {
   previewClassName="h-56"
 />
 
-### 带媒体的小尺寸
+## 带媒体的小尺寸 [#small-with-media]
 
 使用 `size="sm"` 属性让警示对话框更小，再使用 `AlertDialogMedia` 组件添加图标或图片等媒体元素。
 
@@ -135,7 +151,7 @@ import {
   previewClassName="h-56"
 />
 
-### 危险操作
+## 危险操作 [#destructive]
 
 使用 `AlertDialogAction` 组件为警示对话框添加危险操作按钮。
 
@@ -147,7 +163,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -156,14 +172,14 @@ import {
   previewClassName="h-56"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### size
+### 大小 [#size]
 
 在 `AlertDialogContent` 组件上使用 `size` 属性来控制警示对话框的大小。可接受以下值：
 
-| Prop   | Type                | Default     |
+| 属性   | 类型                | 默认        |
 | ------ | ------------------- | ----------- |
 | `size` | `"default" \| "sm"` | `"default"` |
 
-关于其他组件及其属性的更多信息，请参见 [Base UI 文档](https://base-ui.com/react/components/alert-dialog#api-reference)。
+关于其他组件及其属性的更多信息，请参见[基础用户界面文档](https://base-ui.com/react/components/alert-dialog#api-reference) .

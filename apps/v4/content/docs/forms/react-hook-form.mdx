@@ -1,6 +1,6 @@
 ---
-title: React Hook Form
-description: 使用 React Hook Form 和 Zod 在 React 中构建表单。
+title: "React Hook Form"
+description: "使用 React Hook Form 和 Zod 在 React 中构建表单。"
 links:
   doc: https://react-hook-form.com
 ---
@@ -9,21 +9,22 @@ import { InfoIcon } from "lucide-react"
 
 本指南将介绍如何使用 React Hook Form 构建表单。我们会讲到如何使用 `<Field />` 组件构建表单、如何使用 Zod 添加 schema 校验、错误处理、可访问性等内容。
 
-## 演示
+## 演示 [#demo]
 
 我们将构建下面这个表单。它包含一个简单的文本输入框和一个文本域。提交时，我们会校验表单数据并显示任何错误。
 
 <Callout icon={<InfoIcon />}>
-  **注意：** 为了演示效果，我们故意禁用了浏览器校验，以展示在 React Hook Form 中 schema 校验和表单错误是如何工作的。建议你在生产代码中添加基础的浏览器校验。
+  注意：为了演示的目的，我们故意禁用了浏览器的验证功能，以便能够清楚地看到在 React Hook Form 中模式验证和表单错误是如何处理的。建议在实际的代码中添加基本的浏览器验证功能。
 </Callout>
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-demo"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
-## 思路
+## 思路 [#approach]
 
 这个表单利用 React Hook Form 提供高性能且灵活的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它让你对 **标记和样式拥有完全的灵活性**。
 
@@ -32,7 +33,7 @@ import { InfoIcon } from "lucide-react"
 - 使用 `<Field />` 组件构建可访问的表单。
 - 使用 Zod 和 `zodResolver` 进行客户端校验。
 
-## 结构
+## 组件结构 [#anatomy]
 
 下面是一个使用 React Hook Form 的 `<Controller />` 组件和 `<Field />` 组件的基础表单示例。
 
@@ -59,14 +60,14 @@ import { InfoIcon } from "lucide-react"
 />
 ```
 
-## 表单
+## 表单 [#form]
 
-### 创建表单 schema
+### 创建表单 schema [#create-a-form-schema]
 
 首先，我们使用 Zod schema 来定义表单的结构。
 
 <Callout icon={<InfoIcon />}>
-  **注意：** 这个示例使用 `zod v3` 做 schema 校验，不过你也可以把它替换成 React Hook Form 支持的其他 Standard Schema 校验库。
+  注意：此示例中使用的是 `zod v3` 作为模式验证工具，但您可以使用 React Hook Form 所支持的任何其他标准模式验证库来替代它。
 </Callout>
 
 ```tsx showLineNumbers title="form.tsx"
@@ -84,7 +85,7 @@ const formSchema = z.object({
 })
 ```
 
-### 配置表单
+### 配置表单 [#set-up-the-form]
 
 接下来，我们使用 React Hook Form 的 `useForm` hook 创建表单实例。同时加入 Zod resolver 来校验表单数据。
 
@@ -114,21 +115,21 @@ export function BugReportForm() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    // 对表单值做一些处理。
+    // Do something with the form values.
     console.log(data)
   }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       {/* ... */}
-      {/* 在这里构建表单 */}
+      {/* Build the form here */}
       {/* ... */}
     </form>
   )
 }
 ```
 
-### 构建表单
+### 构建表单 [#build-the-form]
 
 现在我们可以使用 React Hook Form 的 `<Controller />` 组件和 `<Field />` 组件来构建表单。
 
@@ -137,15 +138,15 @@ export function BugReportForm() {
   title="form.tsx"
 />
 
-### 完成
+### 完成 [#done]
 
 就这样。现在你已经有了一个带客户端校验、完全可访问的表单。
 
 提交表单时，`onSubmit` 函数会接收到已校验的表单数据。如果表单数据无效，React Hook Form 会在每个字段旁边显示错误。
 
-## 校验
+## 校验 [#validation]
 
-### 客户端校验
+### 客户端校验 [#client-side-validation]
 
 React Hook Form 会使用 Zod schema 校验你的表单数据。定义一个 schema，并把它传给 `useForm` hook 的 `resolver` 选项。
 
@@ -170,9 +171,9 @@ export function ExampleForm() {
 }
 ```
 
-### Validation Modes
+### 校验模式 [#validation-modes]
 
-React Hook Form supports different validation modes.
+反应Hook Form支持不同的验证模式。
 
 ```tsx showLineNumbers title="form.tsx" {3}
 const form = useForm<z.infer<typeof formSchema>>({
@@ -181,20 +182,20 @@ const form = useForm<z.infer<typeof formSchema>>({
 })
 ```
 
-| Mode          | Description                                              |
-| ------------- | -------------------------------------------------------- |
-| `"onChange"`  | Validation triggers on every change.                     |
-| `"onBlur"`    | Validation triggers on blur.                             |
-| `"onSubmit"`  | Validation triggers on submit (default).                 |
-| `"onTouched"` | Validation triggers on first blur, then on every change. |
-| `"all"`       | Validation triggers on blur and change.                  |
+| 模式          | 说明                                                   |
+| ------------- | ------------------------------------------------------ |
+| `"onChange"`  | 每次发生变化时，都会触发验证机制。                     |
+| `"onBlur"`    | 验证触发条件与模糊现象有关。                           |
+| `"onSubmit"`  | 验证在提交时触发（默认设置）。                         |
+| `"onTouched"` | 验证会在第一次模糊时触发，而在每次发生变化时也会触发。 |
+| `"all"`       | 验证触发条件与模糊和变化有关。                         |
 
-## Displaying Errors
+## 显示错误 [#displaying-errors]
 
-Display errors next to the field using `<FieldError />`. For styling and accessibility:
+使用 `<FieldError />` 在字段旁边显示错误。为了样式和可访问性：
 
-- Add the `data-invalid` prop to the `<Field />` component.
-- Add the `aria-invalid` prop to the form control such as `<Input />`, `<SelectTrigger />`, `<Checkbox />`, etc.
+- 给 `<Field />` 组件添加 `data-invalid` 属性。
+- 给表单控件添加 `aria-invalid` 属性，例如 `<Input />`、`<SelectTrigger />`、`<Checkbox />` 等。
 
 ```tsx showLineNumbers title="form.tsx" {5,11,13}
 <Controller
@@ -215,20 +216,21 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 />
 ```
 
-## Working with Different Field Types
+## 处理不同字段类型 [#working-with-different-field-types]
 
-### Input
+### 输入框 [#input]
 
-- For input fields, spread the `field` object onto the `<Input />` component.
-- To show errors, add the `aria-invalid` prop to the `<Input />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于输入字段，将 `field` 对象分散到 `<Input />` 组件上。
+- 要显示错误，请给 `<Input />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-input"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
-For simple text inputs, spread the `field` object onto the input.
+对于简单的文本输入，将 `field` 对象扩展到输入上。
 
 ```tsx showLineNumbers title="form.tsx" {5,7,8}
 <Controller
@@ -244,18 +246,19 @@ For simple text inputs, spread the `field` object onto the input.
 />
 ```
 
-### Textarea
+### 文本域 [#textarea]
 
-- For textarea fields, spread the `field` object onto the `<Textarea />` component.
-- To show errors, add the `aria-invalid` prop to the `<Textarea />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于文本区域字段，将 `field` 对象扩展到 `<Textarea />` 组件上。
+- 要显示错误，请给 `<Textarea />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-textarea"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
-For textarea fields, spread the `field` object onto the textarea.
+对于文本区域字段，将 `field` 对象扩展至文本区域。
 
 ```tsx showLineNumbers title="form.tsx" {5,10,18}
 <Controller
@@ -269,7 +272,7 @@ For textarea fields, spread the `field` object onto the textarea.
         id="form-rhf-textarea-about"
         aria-invalid={fieldState.invalid}
         placeholder="I'm a software engineer..."
-        className="min-h-30"
+        className="min-h-[120px]"
       />
       <FieldDescription>
         Tell us more about yourself. This will be used to help us personalize
@@ -281,14 +284,15 @@ For textarea fields, spread the `field` object onto the textarea.
 />
 ```
 
-### Select
+### 选择器 [#select]
 
-- For select components, use `field.value` and `field.onChange` on the `<Select />` component.
-- To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于选定的组件，在`<Select />`组件上使用`field.value`和`field.onChange`.
+- 要显示错误，请给 `<SelectTrigger />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-select"
-  className="sm:[&_.preview]:h-125"
+  className="sm:[&_.preview]:h-[500px]"
   chromeLessOnMobile
 />
 
@@ -315,7 +319,7 @@ For textarea fields, spread the `field` object onto the textarea.
         <SelectTrigger
           id="form-rhf-select-language"
           aria-invalid={fieldState.invalid}
-          className="min-w-30"
+          className="min-w-[120px]"
         >
           <SelectValue placeholder="Select" />
         </SelectTrigger>
@@ -329,15 +333,16 @@ For textarea fields, spread the `field` object onto the textarea.
 />
 ```
 
-### Checkbox
+### 复选框 [#checkbox]
 
-- For checkbox arrays, use `field.value` and `field.onChange` with array manipulation.
-- To show errors, add the `aria-invalid` prop to the `<Checkbox />` component and the `data-invalid` prop to the `<Field />` component.
-- Remember to add `data-slot="checkbox-group"` to the `<FieldGroup />` component for proper styling and spacing.
+- 对于复选框阵列，使用`field.value`和`field.onChange`进行阵列操纵。
+- 要显示错误，请给 `<Checkbox />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
+- 记得给 `<FieldGroup />` 组件添加 `data-slot="checkbox-group"`，以便获得正确的样式和间距。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-checkbox"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -385,14 +390,15 @@ For textarea fields, spread the `field` object onto the textarea.
 />
 ```
 
-### Radio Group
+### 单选组 [#radio-group]
 
-- For radio groups, use `field.value` and `field.onChange` on the `<RadioGroup />` component.
-- To show errors, add the `aria-invalid` prop to the `<RadioGroupItem />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于无线电组，在`<RadioGroup />`组件上使用`field.value`和`field.onChange`.
+- 要显示错误，请给 `<RadioGroupItem />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-radiogroup"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -433,14 +439,15 @@ For textarea fields, spread the `field` object onto the textarea.
 />
 ```
 
-### Switch
+### 开关 [#switch]
 
-- For switches, use `field.value` and `field.onChange` on the `<Switch />` component.
-- To show errors, add the `aria-invalid` prop to the `<Switch />` component and the `data-invalid` prop to the `<Field />` component.
+- 对于开关，在`<Switch />`组件上使用`field.value`和`field.onChange`.
+- 要显示错误，请给 `<Switch />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-switch"
-  className="sm:[&_.preview]:h-125"
+  className="sm:[&_.preview]:h-[500px]"
   chromeLessOnMobile
 />
 
@@ -471,19 +478,20 @@ For textarea fields, spread the `field` object onto the textarea.
 />
 ```
 
-### Complex Forms
+### 复杂表单 [#complex-forms]
 
-Here is an example of a more complex form with multiple fields and validation.
+下面是一个包含多个字段和校验的更复杂表单示例。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-complex"
-  className="sm:[&_.preview]:h-325"
+  className="sm:[&_.preview]:h-[1300px]"
   chromeLessOnMobile
 />
 
-## Resetting the Form
+## 重置表单 [#resetting-the-form]
 
-Use `form.reset()` to reset the form to its default values.
+使用 `form.reset()` 将表单重置为默认值。
 
 ```tsx showLineNumbers
 <Button type="button" variant="outline" onClick={() => form.reset()}>
@@ -491,19 +499,20 @@ Use `form.reset()` to reset the form to its default values.
 </Button>
 ```
 
-## Array Fields
+## 数组字段 [#array-fields]
 
-React Hook Form provides a `useFieldArray` hook for managing dynamic array fields. This is useful when you need to add or remove fields dynamically.
+React Hook Form 提供了用于管理动态数组字段的 `useFieldArray` 钩子。当您需要动态添加或删除字段时，此选项是有用的。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-rhf-array"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
-### Using useFieldArray
+### 使用 useFieldArray [#using-usefieldarray]
 
-Use the `useFieldArray` hook to manage array fields. It provides `fields`, `append`, and `remove` methods.
+使用 `useFieldArray` 钩子来管理阵列字段，它提供了 `fields`, `append`,和 `remove` 方法。
 
 ```tsx showLineNumbers title="form.tsx" {8-11}
 import { useFieldArray, useForm } from "react-hook-form"
@@ -520,9 +529,9 @@ export function ExampleForm() {
 }
 ```
 
-### Array Field Structure
+### 数组字段结构 [#array-field-structure]
 
-Wrap your array fields in a `<FieldSet />` with a `<FieldLegend />` and `<FieldDescription />`.
+用 `<FieldLegend />` 和 `<FieldDescription />` 将您的阵列字段包入 `<FieldSet />`。
 
 ```tsx showLineNumbers title="form.tsx"
 <FieldSet className="gap-4">
@@ -534,9 +543,9 @@ Wrap your array fields in a `<FieldSet />` with a `<FieldLegend />` and `<FieldD
 </FieldSet>
 ```
 
-### Controller Pattern for Array Items
+### 适用于数组元素的控制器模式 [#controller-pattern-for-array-items]
 
-Map over the `fields` array and use `<Controller />` for each item. **Make sure to use `field.id` as the key**.
+在 `fields` 阵列上映射并使用 `<Controller />` 每个项目。 **请确定使用 `field.id` 作为键**。
 
 ```tsx showLineNumbers title="form.tsx"
 {
@@ -568,10 +577,10 @@ Map over the `fields` array and use `<Controller />` for each item. **Make sure 
 }
 ```
 
-### Adding Items
-### 校验模式
-Use the `append` method to add new items to the array.
-React Hook Form 支持不同的校验模式。
+### 添加项目 [#adding-items]
+
+使用 `append` 方法在阵列中添加新项目。
+
 ```tsx showLineNumbers title="form.tsx"
 <Button
   type="button"
@@ -580,21 +589,14 @@ React Hook Form 支持不同的校验模式。
   onClick={() => append({ address: "" })}
   disabled={fields.length >= 5}
 >
-| 模式          | 描述                                                     |
-| ------------- | -------------------------------------------------------- |
-| `"onChange"`  | 每次变化时触发校验。                                     |
-| `"onBlur"`    | 失焦时触发校验。                                         |
-| `"onSubmit"`  | 提交时触发校验（默认）。                                 |
-| `"onTouched"` | 第一次失焦后触发，之后每次变化都触发。                   |
-| `"all"`       | 失焦和变化时都触发校验。                                 |
   Add Email Address
 </Button>
 ```
 
-使用 `<FieldError />` 在字段旁边显示错误。为了样式和可访问性：
+### 删除项目 [#removing-items]
 
-- 给 `<Field />` 组件添加 `data-invalid` 属性。
-- 给表单控件添加 `aria-invalid` 属性，例如 `<Input />`、`<SelectTrigger />`、`<Checkbox />` 等。
+使用 `remove` 方法从阵列中删除项目。有条件地添加删除按钮。
+
 ```tsx showLineNumbers title="form.tsx"
 {
   fields.length > 1 && (
@@ -602,20 +604,20 @@ React Hook Form 支持不同的校验模式。
       <InputGroupButton
         type="button"
         variant="ghost"
-- 对于输入框字段，把 `field` 对象展开到 `<Input />` 组件上。
-- 要显示错误，请给 `<Input />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
+        size="icon-xs"
+        onClick={() => remove(index)}
         aria-label={`Remove email ${index + 1}`}
-对于简单文本输入框，把 `field` 对象展开到输入框上。
+      >
         <XIcon />
       </InputGroupButton>
     </InputGroupAddon>
   )
-- 对于文本域字段，把 `field` 对象展开到 `<Textarea />` 组件上。
-- 要显示错误，请给 `<Textarea />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
+}
+```
 
-### Array Validation
+### 数组校验 [#array-validation]
 
-Use Zod's `array` method to validate array fields.
+使用Zod的`array`方法验证阵列字段。
 
 ```tsx showLineNumbers title="form.tsx"
 const formSchema = z.object({

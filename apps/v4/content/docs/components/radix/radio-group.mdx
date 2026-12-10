@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: 一组可选按钮，也就是单选按钮，同一时间最多只能选中其中一个。
+description: "一组可选按钮，也就是单选按钮，同一时间最多只能选中其中一个。"
 base: radix
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="radio-group-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add radio-group
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="radio-group"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { Label } from "@/components/ui/label"
@@ -72,33 +72,41 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 </RadioGroup>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 描述
+按以下结构组合 `RadioGroup`：
+
+```text
+RadioGroup
+├── RadioGroupItem
+└── RadioGroupItem
+```
+
+## 说明 [#description]
 
 使用 `Field` 组件为单选组项添加描述。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-description" />
 
-### 选择卡片
+## 选择卡片 [#choice-card]
 
 使用 `FieldLabel` 包裹整个 `Field`，可以创建可点击的卡片式选择。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-choice-card" />
 
-### 字段集
+## 字段集 [#fieldset]
 
 使用 `FieldSet` 和 `FieldLegend` 将单选项按标签和描述分组。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-fieldset" />
 
-### 禁用
+## 禁用 [#disabled]
 
-在 `RadioGroup` 上使用 `disabled` 属性来禁用所有选项。
+在 `RadioGroupItem` 上使用 `disabled` 属性来禁用各个项目。
 
 <ComponentPreview styleName="radix-nova" name="radio-group-disabled" />
 
-### 无效
+## 无效 [#invalid]
 
 在 `RadioGroupItem` 上使用 `aria-invalid`，并在 `Field` 上使用 `data-invalid`，即可显示校验错误。
 
@@ -106,7 +114,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -114,6 +122,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   direction="rtl"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI Radio Group](https://www.radix-ui.com/docs/primitives/components/radio-group#api-reference) 文档。

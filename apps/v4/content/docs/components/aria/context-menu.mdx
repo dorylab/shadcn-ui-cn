@@ -1,0 +1,192 @@
+---
+title: Context Menu
+description: "通过右键点击触发，显示一个操作菜单。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Menu
+  api: https://react-aria.adobe.com/Menu#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="context-menu-demo"
+  description="一个包含子菜单项的上下文菜单。"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add context-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="context-menu"
+  title="components/ui/context-menu.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { Pressable } from "react-aria-components"
+
+import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+```
+
+```tsx showLineNumbers
+<ContextMenuTrigger>
+  <Pressable>
+    <div role="button">Right click here</div>
+  </Pressable>
+  <ContextMenu>
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+    <ContextMenuItem>Subscription</ContextMenuItem>
+  </ContextMenu>
+</ContextMenuTrigger>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `ContextMenu`：
+
+```text
+ContextMenuTrigger
+├── Pressable
+└── ContextMenuContent
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuItem
+    │   └── ContextMenuItem
+    ├── ContextMenuSeparator
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuItem
+    │   └── ContextMenuItem
+    └── ContextMenuSub
+        ├── ContextMenuSubTrigger
+        └── ContextMenuSubContent
+            └── ContextMenuGroup
+                ├── ContextMenuItem
+                └── ContextMenuItem
+```
+
+## 基础用法 [#basic]
+
+一个包含少量操作的简单上下文菜单。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-basic" />
+
+## 子菜单 [#submenu]
+
+使用 `ContextMenuSub` 可嵌套次级操作。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-submenu" />
+
+## 快捷键 [#shortcuts]
+
+添加 `ContextMenuShortcut` 可以显示键盘提示。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-shortcuts" />
+
+## 分组 [#groups]
+
+将相关操作分组，并用分隔线分开。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-groups" />
+
+## 图标 [#icons]
+
+将图标与标签结合，便于快速浏览。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-icons" />
+
+## 复选项 [#checkboxes]
+
+使用 `selectionMode="multiple"` 来进行切换操作。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-checkboxes" />
+
+## 单选 [#radio]
+
+请使用 `selectionMode="single"` 来进行专属选择。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-radio" />
+
+## 危险操作 [#destructive]
+
+使用 `variant="destructive"` 可以将菜单项样式设置为危险操作。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-destructive" />
+
+## 安置 [#placement]
+
+使用 `placement` 属性来控制子菜单的布局。
+
+<ComponentPreview styleName="aria-nova" name="context-menu-sides" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="context-menu-rtl"
+  direction="rtl"
+/>
+
+使用`placement="end"`将菜单放置在触发器的逻辑端侧。
+
+```tsx showLineNumbers
+<ContextMenuTrigger>
+  <Pressable>
+    <div role="button">Right click here</div>
+  </Pressable>
+  <ContextMenu placement="end">
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+    <ContextMenuItem>Subscription</ContextMenuItem>
+  </ContextMenu>
+</ContextMenuTrigger>
+```
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/Menu#api) 文档。

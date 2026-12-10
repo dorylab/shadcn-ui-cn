@@ -1,0 +1,130 @@
+---
+title: Kbd
+description: "用于显示键盘输入的文本样式。"
+base: aria
+component: true
+---
+
+<ComponentPreview styleName="aria-nova" name="kbd-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add kbd
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="kbd"
+  title="components/ui/kbd.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Kbd } from "@/components/ui/kbd"
+```
+
+```tsx
+<Kbd>Ctrl</Kbd>
+```
+
+## 组件结构 [#composition]
+
+请使用以下组成方式来构建 `Kbd` 和 `KbdGroup`：
+
+```text
+Kbd
+KbdGroup
+├── Kbd
+└── Kbd
+```
+
+## 分组 [#group]
+
+使用 `KbdGroup` 组件将多个按键组合在一起。
+
+<ComponentPreview styleName="aria-nova" name="kbd-group" />
+
+## 按钮 [#button]
+
+在 `Button` 组件内部使用 `Kbd` 组件，可以在按钮中显示键盘按键。
+
+<ComponentPreview styleName="aria-nova" name="kbd-button" />
+
+## 提示 [#tooltip]
+
+你可以在 `Tooltip` 组件内使用 `Kbd` 组件，在提示中显示按键。
+
+<ComponentPreview styleName="aria-nova" name="kbd-tooltip" />
+
+## 输入组 [#input-group]
+
+你可以在 `InputGroupAddon` 组件内使用 `Kbd` 组件，在输入组中显示按键。
+
+<ComponentPreview styleName="aria-nova" name="kbd-input-group" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="kbd-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+### Kbd
+
+使用 `Kbd` 组件显示一个键盘按键。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | ``   |
+
+```tsx
+<Kbd>Ctrl</Kbd>
+```
+
+### KbdGroup
+
+使用 `KbdGroup` 组件将多个 `Kbd` 组件组合在一起。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | ``   |
+
+```tsx
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>B</Kbd>
+</KbdGroup>
+```

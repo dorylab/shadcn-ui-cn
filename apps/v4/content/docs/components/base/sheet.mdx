@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: 扩展 Dialog 组件，用于显示与屏幕主内容互补的内容。
+description: "扩展 Dialog 组件，用于显示与屏幕主内容互补的内容。"
 base: base
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="base-nova" name="sheet-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add sheet
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="sheet"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -69,25 +69,37 @@ import {
 
 ```tsx showLineNumbers
 <Sheet>
-  <SheetTrigger>打开</SheetTrigger>
+  <SheetTrigger>Open</SheetTrigger>
   <SheetContent>
     <SheetHeader>
-      <SheetTitle>你确定吗？</SheetTitle>
-      <SheetDescription>此操作无法撤销。</SheetDescription>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
     </SheetHeader>
   </SheetContent>
 </Sheet>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 方向
+按以下结构组合 `Sheet`：
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+```
+
+## 方向 [#side]
 
 使用 `SheetContent` 上的 `side` 属性可以设置 sheet 出现的屏幕边缘。可选值为 `top`、`right`、`bottom` 或 `left`。
 
 <ComponentPreview styleName="base-nova" name="sheet-side" />
 
-### 无关闭按钮
+## 无关闭按钮 [#no-close-button]
 
 在 `SheetContent` 上使用 `showCloseButton={false}` 可隐藏关闭按钮。
 
@@ -95,10 +107,10 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="sheet-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [Base UI Dialog](https://base-ui.com/react/components/dialog#api-reference) 文档。

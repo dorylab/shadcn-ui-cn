@@ -1,0 +1,161 @@
+---
+title: "来源"
+description: "显示代理用于回复的链接。"
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="sources-demo"
+  previewClassName="h-auto"
+/>
+
+“来源”这一行列出了代理用于回复的链接。它显示了这些链接的数量，例如“使用了3个来源”。每行链接都对应一个具体的链接地址。
+
+该数据源是通过 `Trace` 构建的，其中列表对应的数据则使用 `TraceCollapsible` 来表示。
+
+## 安装 [#installation]
+
+“Sources”这个组件是通过 [轨迹](/docs/components/aria/trace) 组件构建而成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <GlobeIcon />
+        </TraceIcon>
+        <TraceTitle>Used {sources.length} sources</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <Trace>
+        {sources.map((source) => (
+          <a
+            key={source.url}
+            href={source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <TraceLine>
+              <TraceIcon>
+                <GlobeIcon />
+              </TraceIcon>
+              <TraceTitle>
+                {source.title ?? new URL(source.url).hostname}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </TraceTitle>
+              <TraceIcon>
+                <ArrowUpRightIcon />
+              </TraceIcon>
+            </TraceLine>
+          </a>
+        ))}
+      </Trace>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## AI SDK
+
+收集出消息中的 `source-url` 这些部分，并在文本之后将它们呈现出来。该代理可以多次引用同一页面内容，因此需要通过 `url` 来去除重复的内容。
+
+```tsx showLineNumbers
+const sources = message.parts
+  .filter((part) => part.type === "source-url")
+  .filter(
+    (part, index, all) =>
+      all.findIndex((other) => other.url === part.url) === index
+  )
+```
+
+在 `source-url` 部件中，`title` 是可选的。此时，应使用 URL 中的主机名作为替代值。
+
+## 无障碍访问 [#accessibility]
+
+每个来源都作为列表中的一个普通链接来呈现。
+
+- 链接在新标签中打开。 添加 `sr-only` 文本，如"(在新标签中打开)",所以屏幕阅读器宣布。
+- 箭头图标只是用来装饰的而已。而标题则代表了链接的名称。
+- 触发器的计数，比如“使用了3个资源”，会告诉用户，在用户打开该资源之前，应该先执行什么操作。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了 “Sources from [AI SDK Elements](https://elements.ai-sdk.dev)”，那么您的项目就会拥有一个名为 `components/ai-elements/sources.tsx` 的封装层。请将此命令粘贴到您的编码工具中，以便在 Trace 上重新构建该封装层。每个导出文件都保留着其原有的名称和属性，因此使用这些文件的代码仍然可以正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/sources.tsx from AI SDK Elements to the shadcn/ui Trace component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Trace: npx shadcn@latest add trace
+2. Read https://ui.shadcn.com/docs/ai-elements/aria/sources.md and build Sources the same way.
+3. Rebuild each part:
+   - Sources renders a Trace with a TraceCollapsible.
+   - SourcesTrigger renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle that uses count, like "Used 3 sources".
+   - SourcesContent renders a TraceCollapsibleContent with a Trace for the links.
+   - Source renders a link that wraps a TraceLine, with a TraceIcon and a TraceTitle for its title. Add "(opens in a new tab)" in an sr-only span.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/aria/trace#api-reference)。

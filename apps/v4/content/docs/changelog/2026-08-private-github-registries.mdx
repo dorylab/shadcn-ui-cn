@@ -1,0 +1,77 @@
+---
+title: "2026 年 8 月 - 私有 GitHub 注册表"
+description: "可以使用 GitHub CLI 或令牌，从私人的 GitHub 仓库中安装注册表项。"
+date: 2026-08-24
+---
+
+现在，GitHub的注册表可以与私有仓库协同工作。
+
+在六月，我们实现了将任何公开的 GitHub 仓库转换为注册表的功能。团队也希望对自己的内部代码实现类似的功能：设计系统、功能模块、代理规则以及那些不应当公开的规则和约定。
+
+现在，你可以从私有仓库中安装软件了。如果你能够读取该仓库的内容，那么命令行工具就可以从该仓库中安装软件了。
+
+```bash
+npx shadcn@latest add acme/internal-toolkit/auth-kit
+```
+
+## 零配置 [#zero-configuration]
+
+如果您已经登录到 GitHub CLI，那么无需进行任何设置。
+
+```bash
+gh auth login
+```
+
+当某个仓库不是公开可访问的时，CLI会通过`gh`来读取该仓库的内容，而此时使用的是用户已存储的凭据。这个令牌会保留在GitHub CLI中，它永远不会进入shadcn流程中。
+
+```txt
+✔ Using gh credentials.
+✔ Checking registry.
+✔ Created 1 file:
+  - lib/auth.ts
+```
+
+## CI支持 [#ci-support]
+
+如果尚未安装 GitHub CLI，请设置 `GH_TOKEN` 或 `GITHUB_TOKEN`。
+
+```bash
+GH_TOKEN=github_pat_xxx npx shadcn@latest add acme/internal-toolkit/auth-kit
+```
+
+我们建议使用细粒度的个人访问令牌，该令牌的权限范围仅限于该仓库。
+内容：仅限只读访问。
+
+## 与所有命令都能协同工作。 [#works-with-every-command]
+
+私有仓库使用与公共的 GitHub 仓库相同的命令来操作。
+
+```bash
+npx shadcn@latest list acme/internal-toolkit
+```
+
+```bash
+npx shadcn@latest search acme/internal-toolkit --query auth
+```
+
+```bash
+npx shadcn@latest view acme/internal-toolkit/auth-kit
+```
+
+```bash
+npx shadcn@latest registry validate acme/internal-toolkit
+```
+
+## 它是如何工作的 [#how-it-works]
+
+- 公共存储库中的内容都是匿名阅读的，和以前一样。不需要提供任何身份验证信息。
+  这些工具被使用，而 GitHub CLI则从未被调用过。
+- CLI 会先尝试进行匿名访问，只有在无法成功进行匿名访问的情况下，才会使用您的凭据。
+  该存储库的内容并非公开可阅读。
+- 私有文件是通过 GitHub 的 Contents API 来读取的，这些文件会被固定在相应的位置。
+  执行 SHA 算法。
+- `GH_TOKEN`发送过来的令牌，只能被发送到`api.github.com`。该令牌会存储在GitHub上。
+  `gh` 会读取 CLI 的凭据，而不是 CLI 本身来读取。
+
+请参阅相关内容。
+如需完整的指南内容，请参阅 [私有存储库](/docs/registry/github#private-repositories) 文档。

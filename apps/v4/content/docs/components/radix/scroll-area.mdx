@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: 增强原生滚动功能，并提供自定义、跨浏览器的样式。
+description: "增强原生滚动功能，并提供自定义、跨浏览器的样式。"
 base: radix
 component: true
 links:
@@ -14,7 +14,7 @@ links:
   previewClassName="h-96"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -40,7 +40,7 @@ npx shadcn@latest add scroll-area
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="scroll-area"
@@ -48,7 +48,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -68,9 +68,16 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 </ScrollArea>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 水平滚动
+按以下结构组合 `ScrollArea`：
+
+```text
+ScrollArea
+└── ScrollBar
+```
+
+## 水平滚动 [#horizontal]
 
 使用带有 `orientation="horizontal"` 的 `ScrollBar` 可实现水平滚动。
 
@@ -78,7 +85,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -87,6 +94,6 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
   previewClassName="h-auto"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [Radix UI Scroll Area](https://www.radix-ui.com/docs/primitives/components/scroll-area#api-reference) 文档。

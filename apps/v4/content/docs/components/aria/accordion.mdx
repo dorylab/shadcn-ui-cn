@@ -1,0 +1,165 @@
+---
+title: Accordion
+description: "一组垂直排列的可交互标题，每个标题都会展开一段内容。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/DisclosureGroup
+  api: https://react-aria.adobe.com/DisclosureGroup#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-demo"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add accordion
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="accordion"
+  title="components/ui/accordion.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+```
+
+```tsx showLineNumbers
+<Accordion defaultExpandedKeys={["item-1"]}>
+  <AccordionItem id="item-1">
+    <AccordionTrigger>Is it accessible?</AccordionTrigger>
+    <AccordionContent>
+      Yes. It adheres to the WAI-ARIA design pattern.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Accordion`：
+
+```text
+Accordion
+├── AccordionItem
+│   ├── AccordionTrigger
+│   └── AccordionContent
+└── AccordionItem
+    ├── AccordionTrigger
+    └── AccordionContent
+```
+
+## 基础用法 [#basic]
+
+一个一次只显示一项的基础手风琴。第一项默认展开。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-basic"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
+/>
+
+## 多选 [#multiple]
+
+使用`allowsMultipleExpanded`属性允许多个项目同时打开。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-multiple"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[450px]"
+/>
+
+## 禁用 [#disabled]
+
+在 `AccordionItem` 上使用 `isDisabled` 属性来禁用各个项目。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-disabled"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
+/>
+
+## 边框 [#borders]
+
+给 `Accordion` 添加 `border`，再给 `AccordionItem` 添加 `border-b last:border-b-0`，即可为项目添加边框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-borders"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
+/>
+
+## 卡片 [#card]
+
+将 `Accordion` 包裹在 `Card` 组件中。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-card"
+  align="start"
+  previewClassName="*:data-[slot=accordion]:max-w-sm h-[435px]"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="accordion-rtl"
+  align="start"
+  direction="rtl"
+/>
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/DisclosureGroup#api) 文档。

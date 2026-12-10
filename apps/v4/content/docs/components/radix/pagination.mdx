@@ -1,13 +1,13 @@
 ---
 title: Pagination
-description: 带有页码导航、上一页和下一页链接的分页组件。
+description: "带有页码导航、上一页和下一页链接的分页组件。"
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="pagination-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -27,7 +27,7 @@ npx shadcn@latest add pagination
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="pagination"
@@ -35,7 +35,7 @@ npx shadcn@latest add pagination
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -43,7 +43,7 @@ npx shadcn@latest add pagination
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -84,15 +84,30 @@ import {
 </Pagination>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 简洁
+按以下结构组合 `Pagination`：
+
+```text
+Pagination
+└── PaginationContent
+    ├── PaginationItem
+    │   └── PaginationPrevious
+    ├── PaginationItem
+    │   └── PaginationLink
+    ├── PaginationItem
+    │   └── PaginationEllipsis
+    └── PaginationItem
+        └── PaginationNext
+```
+
+## 简洁 [#simple]
 
 一个只显示页码的简洁分页。
 
 <ComponentPreview styleName="radix-nova" name="pagination-simple" />
 
-### 仅图标
+## 仅图标 [#icons-only]
 
 只使用上一页和下一页按钮，不显示页码。它适合带有每页行数选择器的数据表。
 
@@ -130,7 +145,7 @@ const PaginationLink = ({...props }: ) => (
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -138,9 +153,9 @@ const PaginationLink = ({...props }: ) => (
   direction="rtl"
 />
 
-## 变更日志
+## 更新日志 [#changelog]
 
-### RTL 支持
+### RTL 支持 [#rtl-support]
 
 如果你是从旧版 `Pagination` 组件升级，则需要应用以下更新来添加 `text` 属性：
 

@@ -1,0 +1,124 @@
+---
+title: Sonner
+description: "一个面向 React 的约定式 toast 组件。"
+base: aria
+component: true
+links:
+  doc: https://sonner.emilkowal.ski
+---
+
+<ComponentPreview styleName="aria-nova" name="sonner-demo" />
+
+## 关于 [#about]
+
+Sonner 由 [emilkowalski](https://twitter.com/emilkowalski) 构建并维护。
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+<Steps className="mb-0 pt-2">
+
+<Step>运行以下命令：</Step>
+
+```bash
+npx shadcn@latest add sonner
+```
+
+<Step>添加 Toaster 组件。</Step>
+
+```tsx title="app/layout.tsx" {1,9} showLineNumbers
+import { Toaster } from "@/components/ui/sonner"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <head />
+      <body>
+        <main>{children}</main>
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
+
+</Steps>
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install sonner next-themes
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="sonner"
+  title="components/ui/sonner.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>添加 Toaster 组件。</Step>
+
+```tsx showLineNumbers title="app/layout.tsx" {1,8}
+import { Toaster } from "@/components/ui/sonner"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <head />
+      <body>
+        <Toaster />
+        <main>{children}</main>
+      </body>
+    </html>
+  )
+}
+```
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { toast } from "sonner"
+```
+
+```tsx
+toast("Event has been created.")
+```
+
+## 类型 [#types]
+
+<ComponentPreview styleName="aria-nova" name="sonner-types" />
+
+## 说明 [#description]
+
+<ComponentPreview styleName="aria-nova" name="sonner-description" />
+
+## 位置 [#position]
+
+使用 `position` 属性可以更改 toast 的位置。
+
+<ComponentPreview styleName="aria-nova" name="sonner-position" />
+
+## API 参考 [#api-reference]
+
+如需更多信息，请参阅 [Sonner API参考文档](https://sonner.emilkowal.ski/getting-started)。

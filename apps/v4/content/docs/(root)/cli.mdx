@@ -1,11 +1,13 @@
 ---
-title: shadcn
-description: 使用 shadcn CLI 向项目添加组件。
+title: "沙德肯"
+description: "使用 shadcn CLI 向项目添加组件。"
 ---
 
-## init
+import { TriangleAlertIcon } from "lucide-react"
 
-使用 `init` 命令为新项目初始化配置和依赖。
+## `init` 初始化项目 [#init]
+
+使用 `init` 命令来初始化现有项目的配置和依赖关系，或者使用 `--name` 命令来创建一个新的项目。
 
 `init` 命令会安装依赖、添加 `cn` 工具函数，并为项目配置 CSS 变量。
 
@@ -18,30 +20,32 @@ npx shadcn@latest init
 ```bash
 Usage: shadcn init [options] [components...]
 
-初始化你的项目并安装依赖
+initialize your project and install dependencies
 
 Arguments:
-  components              组件的名称、URL 或本地路径
+  components                 names, url or local path to component
 
 Options:
-  -t, --template <template>  要使用的模板。（next、vite、start、react-router、laravel、astro）
-  -b, --base <base>          要使用的组件库。（radix、base）
-  -p, --preset [name]        使用预设配置。（名称、URL 或预设代码）
-  -n, --name <name>          新项目的名称。
-  -d, --defaults             使用默认配置。（默认：false）
-  -y, --yes                  跳过确认提示。（默认：true）
-  -f, --force                强制覆盖现有配置。（默认：false）
-  -c, --cwd <cwd>            工作目录。默认是当前目录。
-  -s, --silent               静默输出。（默认：false）
-  --monorepo                 生成 monorepo 项目骨架。
-  --no-monorepo              跳过 monorepo 提示。
-  --reinstall                重新安装已有的 UI 组件。
-  --no-reinstall             不重新安装已有的 UI 组件。
-  --rtl                      启用 RTL 支持。
-  --no-rtl                   禁用 RTL 支持。
-  --css-variables            使用 CSS 变量进行主题设置。（默认：true）
-  --no-css-variables         不使用 CSS 变量进行主题设置。
-  -h, --help                 显示命令帮助
+  -t, --template <template>  the template to use. (next, vite, start, react-router, laravel, astro)
+  -b, --base <base>          the component library to use. (base, radix, aria)
+  -p, --preset [name]        use a preset configuration
+  -y, --yes                  skip confirmation prompt. (default: true)
+  -d, --defaults             use default configuration: --template=next --preset=nova (default: false)
+  -f, --force                force overwrite of existing configuration. (default: false)
+  -c, --cwd <cwd>            the working directory. defaults to the current directory.
+  -n, --name <name>          the name for the new project.
+  -s, --silent               mute output. (default: false)
+  --css-variables            use css variables for theming. (default: true)
+  --no-css-variables         do not use css variables for theming.
+  --monorepo                 scaffold a monorepo project.
+  --no-monorepo              skip the monorepo prompt.
+  --rtl                      enable RTL support.
+  --no-rtl                   disable RTL support.
+  --pointer                  enable pointer cursor for buttons.
+  --no-pointer               disable pointer cursor for buttons.
+  --reinstall                re-install existing UI components.
+  --no-reinstall             do not re-install existing UI components.
+  -h, --help                 display help for command
 ```
 
 `create` 命令是 `init` 的别名：
@@ -52,7 +56,7 @@ npx shadcn@latest create
 
 ---
 
-## add
+## `add` 添加组件 [#add]
 
 使用 `add` 命令向项目添加组件和依赖。
 
@@ -65,27 +69,168 @@ npx shadcn@latest add [component]
 ```bash
 Usage: shadcn add [options] [components...]
 
-向你的项目添加一个组件
+add a component to your project
 
 Arguments:
-  components           组件的名称、URL 或本地路径
+  components           name, url or local path to component
 
 Options:
-  -y, --yes            跳过确认提示。（默认：false）
-  -o, --overwrite      覆盖已有文件。（默认：false）
-  -c, --cwd <cwd>      工作目录。默认是当前目录。
-  -a, --all            添加所有可用组件。（默认：false）
-  -p, --path <path>    组件要添加到的路径。
-  -s, --silent         静默输出。（默认：false）
-  --dry-run            在不写入文件的情况下预览更改。（默认：false）
-  --diff [path]        显示文件差异。
-  --view [path]        显示文件内容。
-  -h, --help           显示命令帮助
+  -y, --yes            skip confirmation prompt. (default: false)
+  -o, --overwrite      overwrite existing files. (default: false)
+  -c, --cwd <cwd>      the working directory. defaults to the current directory.
+  -a, --all            add all available components (default: false)
+  -p, --path <path>    the path to add the component to.
+  -s, --silent         mute output. (default: false)
+  --dry-run            preview changes without writing files. (default: false)
+  --diff [path]        show diff for a file.
+  --view [path]        show file contents.
+  -h, --help           display help for command
 ```
 
 ---
 
-## view
+## `apply` 应用预设 [#apply]
+
+使用 `apply` 命令来为现有的项目应用预设设置。
+
+```bash
+npx shadcn@latest apply a2r6bw
+```
+
+您可以仅使用预设中的主题或字体，而无需重新安装用户界面组件。
+
+```bash
+npx shadcn@latest apply a2r6bw --only theme
+```
+
+`--only`所支持的数值为`theme`和`font`。
+
+**选项**
+
+```bash
+Usage: shadcn apply [options] [preset]
+
+apply a preset to an existing project
+
+Arguments:
+  preset             the preset to apply
+
+Options:
+  --preset <preset>  preset configuration to apply
+  --only [parts]     apply only parts of a preset: theme, font
+  -y, --yes          skip confirmation prompt. (default: false)
+  -c, --cwd <cwd>    the working directory. defaults to the current directory.
+  -s, --silent       mute output. (default: false)
+  -h, --help         display help for command
+```
+
+---
+
+## `preset` 管理预设 [#preset]
+
+使用 `preset` 命令来检查预设的代码，并解决现有项目中存在的预设问题。
+
+```bash
+npx shadcn@latest preset decode a2r6bw
+```
+
+### 预设解码 [#preset-decode]
+
+使用 `preset decode` 来解码预设代码。
+
+```bash
+npx shadcn@latest preset decode a2r6bw
+```
+
+**选项**
+
+```bash
+Usage: shadcn preset decode [options] <code>
+
+decode a preset code
+
+Arguments:
+  code        the preset code to decode
+
+Options:
+  --json      output as JSON. (default: false)
+  -h, --help  display help for command
+```
+
+### 预设解决方案 [#preset-resolve]
+
+使用 `preset resolve` 来从当前项目中解压出预设文件。
+
+```bash
+npx shadcn@latest preset resolve
+```
+
+`preset info`命令实际上是`preset resolve`的别名而已。
+
+```bash
+npx shadcn@latest preset info
+```
+
+**选项**
+
+```bash
+Usage: shadcn preset resolve|info [options]
+
+resolve a preset from your project
+
+Options:
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  --json            output as JSON. (default: false)
+  -h, --help        display help for command
+```
+
+### 预设的 URL 地址 [#preset-url]
+
+使用 `preset url` 来打印预设代码的创建 URL。
+
+```bash
+npx shadcn@latest preset url a2r6bw
+```
+
+**选项**
+
+```bash
+Usage: shadcn preset url [options] <code>
+
+get the create URL for a preset code
+
+Arguments:
+  code        the preset code
+
+Options:
+  -h, --help  display help for command
+```
+
+### 预设打开状态 [#preset-open]
+
+使用 `preset open` 可以在浏览器中打开预设代码。
+
+```bash
+npx shadcn@latest preset open a2r6bw
+```
+
+**选项**
+
+```bash
+Usage: shadcn preset open [options] <code>
+
+open a preset code in the browser
+
+Arguments:
+  code        the preset code
+
+Options:
+  -h, --help  display help for command
+```
+
+---
+
+## `view` 查看注册项 [#view]
 
 使用 `view` 命令在安装前查看 registry 中的项目。
 
@@ -105,24 +250,24 @@ npx shadcn@latest view button card dialog
 npx shadcn@latest view @acme/auth @v0/dashboard
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn view [options] <items...>
 
-查看 registry 中的项目
+view items from the registry
 
 Arguments:
-  items            要查看的项目名称或 URL
+  items            the item names or URLs to view
 
 Options:
-  -c, --cwd <cwd>  工作目录。默认是当前目录。
-  -h, --help       显示命令帮助
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  -h, --help       display help for command
 ```
 
 ---
 
-## search
+## `search` 搜索注册项 [#search]
 
 使用 `search` 命令在 registry 中搜索项目。
 
@@ -148,28 +293,28 @@ npx shadcn@latest search @shadcn @v0 @acme
 npx shadcn@latest list @acme
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn search|list [options] <registries...>
 
-在多个 registry 中搜索项目
+search items from registries
 
 Arguments:
-  registries             用于搜索项目的 registry 名称或 URL。名称
-                         必须以 @ 开头。
+  registries             the registry names or urls to search items from. Names
+                         must be prefixed with @.
 
 Options:
-  -c, --cwd <cwd>        工作目录。默认是当前目录。
-  -q, --query <query>    查询字符串
-  -l, --limit <number>   每个 registry 显示的项目最大数量（默认："100"）
-  -o, --offset <number>  要跳过的项目数量（默认："0"）
-  -h, --help             显示命令帮助
+  -c, --cwd <cwd>        the working directory. defaults to the current directory.
+  -q, --query <query>    query string
+  -l, --limit <number>   maximum number of items to display per registry (default: "100")
+  -o, --offset <number>  number of items to skip (default: "0")
+  -h, --help             display help for command
 ```
 
 ---
 
-## build
+## `build` 构建注册表 [#build]
 
 使用 `build` 命令生成 registry JSON 文件。
 
@@ -179,20 +324,20 @@ npx shadcn@latest build
 
 该命令会读取 `registry.json` 文件，并在 `public/r` 目录中生成 registry JSON 文件。
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn build [options] [registry]
 
-为 shadcn registry 构建组件
+build components for a shadcn registry
 
 Arguments:
-  registry             registry.json 文件路径（默认："./registry.json"）
+  registry             path to registry.json file (default: "./registry.json")
 
 Options:
-  -o, --output <path>  JSON 文件输出目录（默认："./public/r")
-  -c, --cwd <cwd>      工作目录。默认是当前目录。
-  -h, --help           显示命令帮助
+  -o, --output <path>  destination directory for json files (default: "./public/r")
+  -c, --cwd <cwd>      the working directory. defaults to the current directory.
+  -h, --help           display help for command
 ```
 
 如需自定义输出目录，请使用 `--output` 选项。
@@ -203,7 +348,7 @@ npx shadcn@latest build --output ./public/registry
 
 ---
 
-## docs
+## `docs` 查看文档 [#docs]
 
 使用 `docs` 命令获取组件的文档和 API 参考。
 
@@ -211,26 +356,26 @@ npx shadcn@latest build --output ./public/registry
 npx shadcn@latest docs [component]
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn docs [options] [component]
 
-获取组件的文档和 API 参考
+fetch documentation and API references for components
 
 Arguments:
-  component          要获取文档的组件
+  component          the component to get docs for
 
 Options:
-  -c, --cwd <cwd>    工作目录。默认是当前目录。
-  -b, --base <base>  要使用的 base，可选 'base' 或 'radix'。默认使用项目 base。
-  --json             以 JSON 输出。（默认：false）
-  -h, --help         显示命令帮助
+  -c, --cwd <cwd>    the working directory. defaults to the current directory.
+  -b, --base <base>  the base to use: base, radix, or aria. defaults to project base.
+  --json             output as JSON. (default: false)
+  -h, --help         display help for command
 ```
 
 ---
 
-## info
+## `info` 查看项目信息 [#info]
 
 使用 `info` 命令获取项目信息。
 
@@ -238,22 +383,22 @@ Options:
 npx shadcn@latest info
 ```
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn info [options]
 
-获取项目信息
+get information about your project
 
 Options:
-  -c, --cwd <cwd>  工作目录。默认是当前目录。
-  --json            以 JSON 输出。（默认：false）
-  -h, --help        显示命令帮助
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  --json            output as JSON. (default: false)
+  -h, --help        display help for command
 ```
 
 ---
 
-## migrate
+## `migrate` 迁移 [#migrate]
 
 使用 `migrate` 命令对项目运行迁移。
 
@@ -261,15 +406,17 @@ Options:
 npx shadcn@latest migrate [migration]
 ```
 
-**Available Migrations**
+可用的迁移操作
 
-| Migration | Description                                             |
-| --------- | ------------------------------------------------------- |
-  | `icons`   | 将你的 UI 组件迁移到其他图标库。 |
-  | `radix`   | 迁移到 radix-ui。 |
-  | `rtl`     | 迁移你的组件以支持 RTL（从右到左）。 |
+| 迁移         | 说明                                        |
+| ------------ | ------------------------------------------- |
+| `cn`         | 将 `clsx` 和 `tailwind-merge` 迁移到 `cn`。 |
+| `icons`      | 将您的用户界面组件迁移到不同的图标库中。    |
+| `base-color` | 将你的主题颜色更改为另一种基础颜色。        |
+| `radix`      | 迁移到 radix-ui。                           |
+| `rtl`        | 将您的组件迁移为支持从右向左的显示方式。    |
 
-**Options**
+**选项**
 
 ```bash
 Usage: shadcn migrate [options] [migration] [path]
@@ -277,19 +424,163 @@ Usage: shadcn migrate [options] [migration] [path]
 run a migration.
 
 Arguments:
-  migration        the migration to run.
-  path             optional path or glob pattern to migrate.
+  migration          the migration to run.
+  path               optional path or glob pattern to migrate.
 
 Options:
-  -c, --cwd <cwd>  the working directory. defaults to the current directory.
-  -l, --list       list all migrations. (default: false)
-  -y, --yes        skip confirmation prompt. (default: false)
-  -h, --help       display help for command
+  -c, --cwd <cwd>    the working directory. defaults to the current directory.
+  -l, --list         list all migrations. (default: false)
+  -y, --yes          skip confirmation prompt. (default: false)
+  -f, --from <name>  the base color or icon library to migrate from.
+  -t, --to <name>    the base color or icon library to migrate to.
+  -h, --help         display help for command
 ```
 
 ---
 
-### migrate rtl
+### 迁移到 `cn` [#migrate-cn]
+
+`cn`迁移将`clsx`、`tailwind-merge`和`cnfast`替换为[`cn`](https://github.com/shadcn-ui/cn)。
+
+```bash
+npx shadcn@latest migrate cn
+```
+
+与其他迁移方式不同，`migrate cn`并不需要`components.json`文件。你可以将其运行在任何使用Tailwind CSS v4的JavaScript或TypeScript项目中。
+
+这会：
+
+1. 重新从 `clsx`、`clsx/lite`、`tailwind-merge` 和 `cnfast` 中导入数据。
+2. 请将 `twMerge(clsx(...))` 组合替换为直接的 `cn(...)` 调用。
+3. 用直接重新导出方式来替代标准的 shadcn 工具。
+4. 安装 `cn`，并在没有引用时删除旧的软件包。
+
+**迁移前**
+
+```tsx
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+```
+
+**迁移后**
+
+```tsx
+export { cn } from "cn"
+```
+
+这种迁移方式还保留了各个API的独立性，使得它们可以独立使用。
+
+```diff
+- import { clsx } from "clsx"
+- import { twMerge } from "tailwind-merge"
++ import { clsx, twMerge } from "cn"
+```
+
+因为 `cnfast` 具有相同的根 API，所以它的模块标识符会被直接替换。
+
+```diff
+- import { cn } from "cnfast"
++ import { cn } from "cn"
+```
+
+自定义配置相关的 API 被迁移到了 `cn/config` 中。当某个本地名称被重新命名时，该名称仍然会被保留下来。
+
+```diff
+- import { createTailwindMerge, getDefaultConfig } from "tailwind-merge"
++ import {
++   createTwMerge as createTailwindMerge,
++   defaultConfig as getDefaultConfig,
++ } from "cn/config"
+```
+
+<Callout icon={<TriangleAlertIcon />}>
+  `cn`合并引擎支持Tailwind CSS v4版本，而`tailwind-merge`则支持v3版本。那些使用Tailwind CSS v3版本的项目仍然可以继续使用`tailwind-merge` v2版本。
+  在使用 Tailwind CSS v3 构建的项目中，仅使用 `clsx` 进行迁移是安全的做法。
+</Callout>
+
+**迁移特定文件**
+
+您可以迁移文件、目录或模式匹配项。
+
+```bash
+# Migrate a specific file.
+npx shadcn@latest migrate cn src/lib/utils.ts
+
+# Migrate files matching a glob pattern.
+npx shadcn@latest migrate cn "src/**/*.{ts,tsx}"
+```
+
+在范围迁移过程中，会安装 `cn`，同时保留 `clsx`、`tailwind-merge` 和 `cnfast` 在 `package.json` 中。因为，那些位于所选路径之外的文件仍然可以使用这些文件。
+
+命令不保留不支持的导入，并报告它们进行手工审查。 其中包括 `experimentalParseClassName`、 命名空间导入、 动态导入形状、 直接呼叫 `validators` 和 Variadic `createTailwindMerge` 无法安全迁移的调用。 只要其参考文献之一仍然存在，就会保留旧的依赖性。
+
+---
+
+### 迁移图标库 [#migrate-icons]
+
+`icons`迁移操作会将您的组件从一个图标库移动到另一个图标库中。
+
+```bash
+npx shadcn@latest migrate icons
+```
+
+这将提示您使用源代码和目标库，重写您的 `ui` 目录中的图标导入和 JSX 使用，安装目标库，并更新您的 `components.json` 中的 `iconLibrary`, 因此未来的 `npx shadcn add` 安装使用新的库。
+
+以下这些库得到了支持：`lucide`、`tabler`、`hugeicons`、`phosphor`、`remixicon`以及`radix`（这些是旧版库）。
+
+非交互式
+
+使用 `--from` 和 `--to` 来跳过这些提示信息。
+
+```bash
+npx shadcn@latest migrate icons --from lucide --to phosphor --yes
+```
+
+**迁移特定文件**
+
+你可以选择迁移特定的文件，或者使用通配符来匹配多个文件。范围化的运行不会更新 `components.json` 这个文件。
+
+```bash
+# Migrate a specific file.
+npx shadcn@latest migrate icons src/components/ui/button.tsx --from lucide --to tabler
+
+# Migrate files matching a glob pattern.
+npx shadcn@latest migrate icons "src/components/**" --from lucide --to tabler
+```
+
+在目标库中不存在对应图标的元素，则保持原样，并在迁移结束后进行报告。
+
+---
+
+### 迁移基础色 [#migrate-base-color]
+
+`base-color`迁移功能可以将你的主题颜色从一种基础颜色更改为另一种基础颜色。
+
+```bash
+npx shadcn@latest migrate base-color
+```
+
+这将提示您输入源颜色和目标颜色。请重新设置主题相关的CSS变量（由`tailwind.css`在您的`components.json`中配置的CSS文件）。同时，请更新`baseColor`，这样在未来安装`npx shadcn add`时，就能使用新的基础颜色了。
+
+以下为支持的基色：`neutral`、`zinc`、`stone`、`mauve`、`olive`、`mist`以及`taupe`。
+
+非交互式
+
+使用 `--to` 来迁移当前处于 `components.json` 状态的 `baseColor`，或者同时明确指定 `--from` 和 `--to`。
+
+```bash
+npx shadcn@latest migrate base-color --to zinc --yes
+```
+
+那些不再与源颜色匹配的标记，则会被保留下来，并在迁移过程结束时被报告出来。
+
+---
+
+### 迁移到 RTL [#migrate-rtl]
 
 `rtl` 迁移会将你的组件转换为支持 RTL（从右到左）语言。
 
@@ -299,7 +590,7 @@ npx shadcn@latest migrate rtl
 
 这会：
 
-1. 更新 `components.json`，将 `rtl` 设为 `true`
+1. 将 `components.json` 更新为 `rtl: true`。
 2. 将物理 CSS 属性转换为逻辑属性等价项（例如 `ml-4` → `ms-4`，`text-left` → `text-start`）
 3. 在需要的地方添加 `rtl:` 变体（例如 `space-x-4` → `space-x-4 rtl:space-x-reverse`）
 
@@ -308,10 +599,10 @@ npx shadcn@latest migrate rtl
 你可以迁移特定文件，也可以使用 glob 模式：
 
 ```bash
-# 迁移单个文件
+# Migrate a specific file
 npx shadcn@latest migrate rtl src/components/ui/button.tsx
 
-# 迁移匹配 glob 模式的文件
+# Migrate files matching a glob pattern
 npx shadcn@latest migrate rtl "src/components/ui/**"
 ```
 
@@ -319,7 +610,7 @@ npx shadcn@latest migrate rtl "src/components/ui/**"
 
 ---
 
-### migrate radix
+### 迁移到 Radix UI [#migrate-radix]
 
 `radix` 迁移会将你从单独的 `@radix-ui/react-*` 包导入，更新为统一的 `radix-ui` 包导入。
 
@@ -350,13 +641,96 @@ import { Dialog as DialogPrimitive, Select as SelectPrimitive } from "radix-ui"
 你可以迁移特定文件，也可以使用 glob 模式：
 
 ```bash
-# 迁移单个文件。
+# Migrate a specific file.
 npx shadcn@latest migrate radix src/components/ui/dialog.tsx
 
-# 迁移匹配 glob 模式的文件。
+# Migrate files matching a glob pattern.
 npx shadcn@latest migrate radix "src/components/ui/**"
 ```
 
 如果未提供路径，迁移会转换你 `ui` 目录中的所有文件（来自 `components.json`）。
 
 完成后，你可以从 `package.json` 中移除任何未使用的 `@radix-ui/react-*` 包。
+
+---
+
+## `eject` 内联样式 [#eject]
+
+当你运行 `init` 时，shadcn 会将 `@import "shadcn/tailwind.css"` 添加到你的全局 CSS 文件中。这种导入方式可以引入一些共享的 Tailwind v4 工具类，比如各种自定义变体（如 `data-open:`、`data-closed:` 等），以及相关的动画效果。
+
+使用 `eject` 命令，将 `shadcn/tailwind.css` 直接嵌入到你的全局 CSS 文件中，同时消除项目中与 `shadcn` 相关的依赖关系。
+
+<Callout icon={<TriangleAlertIcon />}>
+  注意：此操作是不可逆的。在执行该操作后，未来对 `shadcn/tailwind.css` 的任何 shadcn CLI 更新都将无法自动生效。
+</Callout>
+
+```bash
+npx shadcn@latest eject
+```
+
+**迁移前**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+```
+
+**迁移后**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+/* ejected from shadcn@4.8.3 */
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+}
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+```
+
+单一存储库
+
+在单一存储库中，从包含您的 `components.json` 和全局 CSS 文件的工作区中运行该命令。
+
+```bash
+npx shadcn@latest eject -c packages/ui
+```
+
+**选项**
+
+```bash
+Usage: shadcn eject [options]
+
+inline shadcn/tailwind.css and remove the shadcn dependency
+
+Options:
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  -y, --yes        skip confirmation prompt. (default: false)
+  -s, --silent     mute output. (default: false)
+  -h, --help       display help for command
+```

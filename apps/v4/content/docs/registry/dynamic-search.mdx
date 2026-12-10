@@ -1,0 +1,174 @@
+---
+title: "动态搜索"
+description: "实现针对大型注册表的服务器端搜索功能。"
+---
+
+默认情况下，`shadcn search`会获取整个`registry.json`数据，并在本地对数据进行过滤处理。这种方法适用于大多数注册表情况，而且只需要一个静态文件即可实现。
+
+对于包含数千条记录的大型注册表，您可以直接在注册表服务器上进行搜索。命令行工具会将搜索参数传递给您的注册表服务器，而服务器则只返回与搜索条件相匹配的条目。
+
+动态搜索是一种自愿参与的方式，而且与旧版本完全兼容。静态注册表则可以继续使用，无需进行任何修改。
+
+## 工作原理 [#how-it-works]
+
+当您运行 `shadcn search` 时，CLI 会将搜索参数附加到目录请求中。
+
+```bash
+npx shadcn@latest search @acme --query button --limit 50
+```
+
+```txt
+GET https://acme.com/r/registry.json?q=button&limit=50&offset=0
+```
+
+接下来会发生什么，取决于你的注册情况。
+
+- 静态注册表会忽略查询参数，直接返回完整的信息。
+  `registry.json`。CLI会本地过滤这些项目。这是默认的行为，无需进行任何修改。
+- 动态注册表会在服务器端对各项数据进行筛选，然后返回那些符合要求的项。
+  返回注册项时附上一个 `pagination` 对象。CLI 在响应中检测到 `pagination` 后，会将结果视为已筛选并跳过本地筛选。
+
+在响应中包含 `pagination` 这一信息，就表明 CLI 知道该注册表负责处理搜索相关的工作。此时，无需进行任何配置或能力协商。
+
+## 查询参数 [#query-parameters]
+
+每次进行搜索请求时，CLI都会发送以下查询参数：
+
+| 参数     | 说明                                                       |
+| -------- | ---------------------------------------------------------- |
+| `q`      | 搜索查询字符串。                                           |
+| `type`   | 以逗号分隔的项目类型，例如：`registry:ui,registry:block`。 |
+| `limit`  | 需要返回的最大数量的项目数。                               |
+| `offset` | 需要跳过的项目数量。                                       |
+
+所有参数都是可选的。如果请求中不包含 `q` 或 `type` 这些参数，那么应该返回所有项目，并且以分页形式呈现。
+
+## 回复格式 [#response-format]
+
+用另一个 `pagination` 对象来替换你原本的 `registry.json` 形状吧。
+
+```json title="registry.json?q=button&limit=2"
+{
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "description": "A button component."
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "description": "A button component with an icon."
+    }
+  ],
+  "pagination": {
+    "total": 12,
+    "offset": 0,
+    "limit": 2,
+    "hasMore": true
+  }
+}
+```
+
+搜索结果只需要包含 `name`、`type` 和 `description` 这些属性。不需要包含 `files`、`dependencies` 或其他属性。当用户执行 `shadcn add` 操作时，CLI 会获取完整的项目定义信息。
+
+### 页码 [#pagination]
+
+| 属性      | 类型      | 说明                           |
+| --------- | --------- | ------------------------------ |
+| `total`   | `number`  | 与查询条件相匹配的项目总数。   |
+| `offset`  | `number`  | 被跳过的事项数量。             |
+| `limit`   | `number`  | 此回复中允许的最大项目数量。   |
+| `hasMore` | `boolean` | 是否还有更多的物品可供选择呢？ |
+
+## 服务器实施 [#server-implementation]
+
+以下是一个使用 Next.js 路由处理器的示例：
+
+```typescript title="app/r/registry.json/route.ts"
+import { NextRequest, NextResponse } from "next/server"
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = request.nextUrl
+
+  const query = searchParams.get("q")
+  const types = searchParams.get("type")?.split(",")
+  const limit = Number(searchParams.get("limit") ?? 100)
+  const offset = Number(searchParams.get("offset") ?? 0)
+
+  // Filter items using your database or search index.
+  const { items, total } = await searchItems({ query, types, limit, offset })
+
+  return NextResponse.json({
+    name: "acme",
+    homepage: "https://acme.com",
+    items,
+    pagination: {
+      total,
+      offset,
+      limit,
+      hasMore: offset + limit < total,
+    },
+  })
+}
+```
+
+你可以用任何方式来支持 `searchItems`：可以是数据库查询、全文搜索索引，或者外部搜索服务。
+
+## 多个注册表 [#multiple-registries]
+
+在搜索单个注册表时，CLI会将所有参数都转发过去，同时以原始形式接收你的`pagination`响应。
+
+同时搜索多个注册表时，例如 `shadcn search @acme @lib`，全局的 `offset` 无法分配到各个注册表。CLI 会转发 `q` 和
+将 `type` 与足够大的 `limit` 一起发送到各个注册表，以便填充所需的页面（`offset + limit`）。然后，将合并后的结果进行分页处理。服务器端过滤功能仍然适用，因此每个注册表只会返回与之匹配的项。
+
+如果您的注册表限制了每次响应中可以提交的物品数量低于所要求的数值，那么……
+`limit`，CLI将其视为已用尽资源，无法继续处理更多页面。请遵守这一要求。
+在可能的情况下，尽量使用 `limit` 这个参数，这样所有的匹配对象都能保持可访问状态。
+
+## 身份验证 [#authentication]
+
+动态搜索适用于所有 [认证](/docs/registry/authentication) 模式。CLI 会发送已配置的头部信息和参数给搜索引擎，这样就能将搜索结果限制在为认证用户所看到的范围内。
+
+```typescript title="app/r/registry.json/route.ts"
+export async function GET(request: NextRequest) {
+  const token = request.headers.get("authorization")?.replace("Bearer ", "")
+  const team = await getTeamFromToken(token)
+
+  // Only search items this team can access.
+  const { items, total } = await searchItems({
+    query: request.nextUrl.searchParams.get("q"),
+    team,
+  })
+
+  // ...
+}
+```
+
+## 反向兼容性 [#backwards-compatibility]
+
+- 静态注册表不需要进行任何修改。对于静态文件来说，查询参数也是无需调整的。
+  这些请求被文件服务器忽略，此时命令行界面则转而采用本地过滤方式来处理这些请求。
+- 较旧的 CLI 版本在不需要查询参数的情况下就能获取目录信息。
+  忽略 `pagination` 字段。对于没有参数的请求，你的注册表应该返回一个合理的默认响应，比如，返回第一页的条目信息。
+- 排名取决于你的服务器。当你的注册表返回了经过预过滤的数据时……
+  根据结果来看，CLI会保留原有的排序顺序，而不会在本地重新进行排序。
+
+## 测试 [#testing]
+
+请用 `curl` 来测试你的动态注册表功能吧。
+
+```bash
+curl "https://acme.com/r/registry.json?q=button&limit=10"
+```
+
+然后，请通过命令行界面进行验证。
+
+```bash
+npx shadcn@latest search @acme --query button
+```
+
+为了确认服务器端搜索功能处于激活状态，请检查响应中是否包含相关信息。
+仅选择与 `pagination` 对象相匹配的项目。

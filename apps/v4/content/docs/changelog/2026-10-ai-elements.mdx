@@ -1,0 +1,95 @@
+---
+title: "2026 年 10 月 - Trace、Code Block 和 AI Elements"
+description: "这两个新组件分别用于描述智能体所采取的步骤以及它编写的代码。此外，还有“AI元素”这一概念，它指的是由Shadcn/UI组件构建而成的智能体接口模式。"
+date: 2026-10-14
+---
+
+今天，我们发布了两个新的组件：[痕迹/迹象](/docs/components/base/trace)、[**代码块**](/docs/components/base/code-block)以及[**AI元素**](/docs/ai-elements)。这些组件都是基于 Shadcn/ui 组件构建的，用于创建代理式界面的模式。
+
+“Trace”和“Code Block”这些元素在所有八种样式中都可以使用，适用于Base UI、React Aria以及Radix等框架。
+
+## 轨迹 [#trace]
+
+`Trace` 是一份关于代理所执行的步骤的列表。我们通过研究数百个代理接口中的各个组件，然后提取出它们共有的特性，从而将其整合成一个可以重复使用的组合体。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="trace-demo"
+  previewClassName="h-auto"
+/>
+
+理性、工具调用、来源、计划和子代理运行的形状都是一样的：代理机构所做的，以及发生的事情。在 Trace 中，每个都有一个带有图标、标题和可选描述和状态的直线。一行可以扩展以显示更多细节、链接到一个页面，或者打开一个对话框或工作表，因此，每个步骤在界面中看起来和行为都是一样的。
+
+- `running` , `error` 和 `pending` 的状态，在步跑时有闪光。
+- 扩展、链接或打开对话框、工作表、抽屉或弹出式的行。
+- 嵌入线条，所以一个摘要扩展成步骤，并进入其输出的一个步骤。
+- 与AI SDK的推理，工具和源部件一起工作。
+- 键盘和屏幕读取器支持从将每行包起来的触发器。
+
+```bash
+npx shadcn@latest add trace
+```
+
+## 代码块 [#code-block]
+
+`CodeBlock` 显示代码，终端输出，日志和 diffs。它有一个标题和动作，行号，包装，diff 和高亮线条，以及一个 Trace 中工具输出的小尺寸。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="code-block-demo"
+  previewClassName="h-auto"
+/>
+
+```bash
+npx shadcn@latest add code-block
+```
+
+## 构建基于代理的接口 [#building-agentic-interfaces]
+
+Trace and Code Block 加入我们在6月份发布的 [聊天接口组件](/docs/changelog/2026-06-chat-components)。它们共同覆盖了代理界面的每个部分：
+
+- [消息滚动区](/docs/components/base/message-scroller) 握住线程。 它锁定每个转弯，在不跳跃的情况下顺着回覆并加载历史。
+- [消息](/docs/components/base/message)是一个转弯，有一个变形符，一个头和一个脚步动作。
+- [消息气泡](/docs/components/base/bubble) 持有人发送的东西。
+- [轨迹](/docs/components/base/trace)显示代理商在转弯内采取的步骤。
+- [代码块](/docs/components/base/code-block)显示这些步骤产生的代码，命令和输出。
+- [标记](/docs/components/base/marker)在转弯之间增加了音符和划分符。
+- [附件](/docs/components/base/attachment) 显示带消息的文件。
+- [问卷](/docs/components/base/questionnaire)要求当事人在代理继续前澄清。
+
+□ AI 元素 [#-ai-elements]
+
+[AI Elements](/docs/ai-elements) 是这些组件构建的代理界面的图案。 没有软件包可以安装。 每个图案都是您复制到您的工程中的成分，代码是您的。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="chat-demo"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:pt-16 sm:pb-8"
+/>
+
+共有21种模式，从[聊天](/docs/ai-elements/base/chat)和[提示词输入](/docs/ai-elements/base/prompt-input)到[推理过程](/docs/ai-elements/base/reasoning),[工具](/docs/ai-elements/base/tool),[计划](/docs/ai-elements/base/plan)和[子代理](/docs/ai-elements/base/subagent). 每页都显示如何从AI SDK消息部件中渲染出模式。
+
+每个页面也可以作为Markdown提供，这样你就可以将你的编码代理指向它：
+
+```txt title="Prompt" prompt
+Add the Reasoning pattern from https://ui.shadcn.com/docs/ai-elements/base/reasoning.md to my chat.
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+AI Elements取代[AI SDK Elements](https://elements.ai-sdk.dev),我们要对AI SDK Elements进行贬值。
+
+您不需要马上迁移。 您从 AI SDK Elements 安装的组件被复制到您的工程中，因此它们会继续工作。
+
+当您准备好时，每个图案页都会有一个迁移提示。 将其粘贴到您的编码代理中，它会重建 Trace, Code Block 和其他 shadcn/ ui 组件上的 `components/ai-elements` 包装。 每个导出都会保留它的名称和属性，所以使用它的代码不会改变。
+
+替换每个文件的元素请参见 [从 AI SDK Elements 迁移](/docs/ai-elements#migrating-from-ai-sdk-elements), 以及我们没有重建的元素。 如果您还需要其中之一，请参见 [打开一个问题/议题](https://github.com/shadcn-ui/ui/issues/new?template=feature_request.yml), 我们将帮助您构建它。
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link href="/docs/ai-elements" className="mt-6 no-underline!">
+      阅读相关文档/资料
+    </Link>
+  </Button>
+</div>

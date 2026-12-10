@@ -1,0 +1,325 @@
+---
+title: Input Group
+description: "为输入框添加附加内容、按钮和辅助内容。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Group
+  api: https://react-aria.adobe.com/Group#api
+---
+
+import { IconInfoCircle } from "@tabler/icons-react"
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-demo"
+  previewClassName="h-[26rem]"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="input-group"
+  title="components/ui/input-group.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+```tsx showLineNumbers
+<InputGroup>
+  <InputGroupInput placeholder="Search..." />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `InputGroup`：
+
+```text
+InputGroup
+├── InputGroupInput or InputGroupTextarea
+├── InputGroupAddon
+├── InputGroupButton
+└── InputGroupText
+```
+
+## 对齐 [#align]
+
+使用 `InputGroupAddon` 上的 `align` 属性可以相对于输入框定位附加内容。
+
+<Callout>
+  为了正确管理焦点，`InputGroupAddon` 应始终在 DOM 中位于
+  `InputGroupInput` 或 `InputGroupTextarea` 之后。使用 `align` 属性
+  可以在视觉上定位附加内容。
+</Callout>
+
+### 内联启动 [#inline-start]
+
+使用 `align="inline-start"` 可将附加内容定位在输入框起始侧。这是默认值。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-inline-start"
+  previewClassName="h-48"
+/>
+
+### 内联结束 [#inline-end]
+
+使用 `align="inline-end"` 可将附加内容定位在输入框末尾。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-inline-end"
+  previewClassName="h-48"
+/>
+
+### 强制开始 [#block-start]
+
+使用 `align="block-start"` 可将附加内容定位在输入框上方。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-block-start"
+  previewClassName="h-96"
+/>
+
+### 块状末端 [#block-end]
+
+使用 `align="block-end"` 可将附加内容定位在输入框下方。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-block-end"
+  previewClassName="h-[26rem]"
+/>
+
+## 图标 [#icon]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-icon"
+  previewClassName="h-80"
+/>
+
+## 文本 [#text]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-text"
+  previewClassName="h-80"
+/>
+
+## 按钮 [#button]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-button"
+  previewClassName="h-72"
+/>
+
+## Kbd
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-kbd"
+  previewClassName="h-40"
+/>
+
+## 下拉菜单 [#dropdown]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-dropdown"
+  previewClassName="h-56"
+/>
+
+## 加载状态 [#spinner]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-spinner"
+  previewClassName="h-80"
+/>
+
+## 文本域 [#textarea]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-textarea"
+  previewClassName="h-96"
+/>
+
+## 自定义输入 [#custom-input]
+
+为你的自定义输入添加 `data-slot="input-group-control"` 属性，即可自动处理焦点状态。
+
+下面是一个来自第三方库的可调整大小文本域示例。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-custom"
+  previewClassName="h-56"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-group-rtl"
+  direction="rtl"
+  previewClassName="h-[30rem]"
+/>
+
+## API 参考 [#api-reference]
+
+### 输入组 [#inputgroup]
+
+用于包裹输入框和附加内容的主组件。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
+
+```tsx
+<InputGroup>
+  <InputGroupInput />
+  <InputGroupAddon />
+</InputGroup>
+```
+
+### InputGroupAddon
+
+在输入框旁显示图标、文本、按钮或其他内容。
+
+<Callout icon={<IconInfoCircle />} title="专注导航">
+  为了正确进行焦点导航，`InputGroupAddon` 组件应放在输入框之后。
+  通过 `align` 属性来定位附加内容。
+</Callout>
+
+| 属性        | 类型                                                             | 默认             |
+| ----------- | ---------------------------------------------------------------- | ---------------- |
+| `align`     | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` |
+| `className` | `string`                                                         |                  |
+
+```tsx
+<InputGroupAddon align="inline-end">
+  <SearchIcon />
+</InputGroupAddon>
+```
+
+对于 `<InputGroupInput />`，应使用 `inline-start` 或 `inline-end` 对齐方式。而对于 `<InputGroupTextarea />`，则应使用 `block-start` 或 `block-end` 对齐方式。
+
+`InputGroupAddon`组件可以包含多个`InputGroupButton`组件以及相应的图标。
+
+```tsx
+<InputGroupAddon>
+  <InputGroupButton>Button</InputGroupButton>
+  <InputGroupButton>Button</InputGroupButton>
+</InputGroupAddon>
+```
+
+### InputGroupButton
+
+在输入组中显示按钮。
+
+| 属性        | 类型                                                                          | 默认      |
+| ----------- | ----------------------------------------------------------------------------- | --------- |
+| `size`      | `"xs" \| "icon-xs" \| "sm" \| "icon-sm"`                                      | `"xs"`    |
+| `variant`   | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` |
+| `className` | `string`                                                                      |           |
+
+```tsx
+<InputGroupButton>Button</InputGroupButton>
+<InputGroupButton size="icon-xs" aria-label="Copy">
+  <CopyIcon />
+</InputGroupButton>
+```
+
+### InputGroupInput
+
+在构建输入组时，它可以替代 `<Input />`。该组件已经预先应用了相应的输入组样式，并且使用统一的 `data-slot="input-group-control"` 来处理焦点状态的处理。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
+
+所有其他属性都会被传递给底层的 `<Input />` 组件。
+
+```tsx
+<InputGroup>
+  <InputGroupInput placeholder="Enter text..." />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+### InputGroupTextarea
+
+在构建输入组时，它作为 `<Textarea />` 的替代品使用。该组件已经预先应用了文本区域相关的样式设置，并且使用统一的 `data-slot="input-group-control"` 来处理焦点状态的处理。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
+
+所有其他属性都会被传递给底层的 `<Textarea />` 组件。
+
+```tsx
+<InputGroup>
+  <InputGroupTextarea placeholder="Enter message..." />
+  <InputGroupAddon align="block-end">
+    <InputGroupButton>Send</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```

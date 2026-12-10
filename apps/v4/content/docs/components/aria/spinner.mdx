@@ -1,0 +1,110 @@
+---
+title: Spinner
+description: "可用于显示加载状态的指示器。"
+base: aria
+component: true
+---
+
+<ComponentPreview styleName="aria-nova" name="spinner-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add spinner
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="spinner"
+  title="components/ui/spinner.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+```
+
+```tsx
+<Spinner />
+```
+
+## 自定义 [#customization]
+
+你可以通过编辑 `Spinner` 组件，把默认 spinner 图标替换成任意其他图标。
+
+<ComponentPreview styleName="aria-nova" name="spinner-custom" />
+
+```tsx showLineNumbers title="components/ui/spinner.tsx"
+import { cn } from "cn"
+import { LoaderIcon } from "lucide-react"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return (
+    <LoaderIcon
+      role="status"
+      aria-label="Loading"
+      className={cn("size-4 animate-spin", className)}
+      {...props}
+    />
+  )
+}
+
+export { Spinner }
+```
+
+## 尺寸 [#size]
+
+使用 `size-*` 工具类改变 spinner 的大小。
+
+<ComponentPreview styleName="aria-nova" name="spinner-size" />
+
+## 按钮 [#button]
+
+在按钮中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
+
+<ComponentPreview styleName="aria-nova" name="spinner-button" />
+
+## 徽标 [#badge]
+
+在徽标中添加 spinner 可以表示加载状态。将 `<Spinner />` 放在标签前面并使用 `data-icon="inline-start"` 表示起始位置，或者放在标签后面并使用 `data-icon="inline-end"` 表示结束位置。
+
+<ComponentPreview styleName="aria-nova" name="spinner-badge" />
+
+## 输入组 [#input-group]
+
+<ComponentPreview styleName="aria-nova" name="spinner-input-group" />
+
+## 空无一人 [#empty]
+
+<ComponentPreview styleName="aria-nova" name="spinner-empty" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="spinner-rtl" direction="rtl" />

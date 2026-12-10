@@ -10,11 +10,11 @@ import {
   PageHeaderHeading,
 } from "@/components/page-header"
 import { PageNav } from "@/components/page-nav"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "面向 Web 的构建块"
+const title = "Building Blocks for the Web"
 const description =
-  "简洁、现代的构建块。可复制到你的应用中。兼容所有 React 框架。开源，永久免费。"
+  "Clean, modern building blocks. Copy and paste into your apps. Works with all React frameworks. Open Source. Free forever."
 
 export const metadata: Metadata = {
   title,
@@ -52,11 +52,11 @@ export default function BlocksLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild size="sm">
-            <a href="#blocks">浏览区块</a>
+          <Button asChild className="h-[35px]">
+            <a href="#blocks">Browse Blocks</a>
           </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/docs/components">查看组件</Link>
+          <Button asChild variant="secondary">
+            <Link href="/docs/components">View Components</Link>
           </Button>
         </PageActions>
       </PageHeader>
@@ -68,7 +68,7 @@ export default function BlocksLayout({
           size="sm"
           className="mr-7 hidden shadow-none lg:flex"
         >
-          <Link href="/blocks/sidebar">浏览全部区块</Link>
+          <Link href="/blocks/sidebar">Browse all blocks</Link>
         </Button>
       </PageNav>
       <div className="container-wrapper flex-1 section-soft md:py-12">

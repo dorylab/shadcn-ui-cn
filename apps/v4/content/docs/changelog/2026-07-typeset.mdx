@@ -1,0 +1,52 @@
+---
+title: "2026 年 7 月 - 新增 shadcn/typeset"
+description: "一套完整的HTML排版系统，适用于从博客文章到在线聊天等各种场景。只需使用一个CSS文件即可实现所有排版需求。"
+date: 2026-07-10
+---
+
+今天，我们发布了 **shadcn/typeset**：这是一种用于 HTML 和渲染后的 Markdown 的样式系统，它整合在了一个 CSS 文件中。
+
+你的应用程序会在所有地方使用相同的 HTML 元素：标题、段落、列表、表格以及代码。你可以为博客、文档以及聊天界面分别设置不同的样式。而“Typeset”功能则允许你一次性设置好这些元素的样式，然后再根据每个上下文来调整其样式。
+
+```tsx
+<div className="typeset">{content}</div>
+```
+
+添加了一个类之后，该类中所有元素的样式都会随之改变。排版方式会根据容器的尺寸来自动调整，同时会遵循你的主题设置。此外，还会提供三个控制选项：大小、对齐方式以及流动效果。
+
+你可以创建任意数量的字体类型。对于聊天内容，可以使用更紧凑的排版方式；而对于文档类内容，则可以使用更宽松的排版方式。
+
+```css
+.typeset-chat {
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+
+.typeset-docs {
+  --typeset-size: 15px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.5em;
+}
+```
+
+```tsx
+<div className="typeset typeset-chat">{message}</div>
+<article className="typeset typeset-docs">{page}</article>
+```
+
+它也是为流式传输而设计的，因此新的区块不会提前重新布局之前的那些区块。该文件存在于你的项目中。不需要使用任何包或配置层来处理这个问题。
+
+打开 [排版构建工具](/typeset) 来创建属于你自己的作品吧，或者阅读 [排版后的文档](/docs/typeset) 以获取完整的指南。
+
+<div className="flex gap-2">
+  <Button asChild size="sm">
+    <Link href="/typeset" className="mt-6 no-underline!">
+      构建你的排版方式吧。
+    </Link>
+  </Button>
+  <Button asChild size="sm" variant="outline">
+    <Link href="/docs/typeset" className="mt-6 no-underline!">
+      请仔细阅读相关文档内容。
+    </Link>
+  </Button>
+</div>

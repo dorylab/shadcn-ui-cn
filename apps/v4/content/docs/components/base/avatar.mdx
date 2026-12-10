@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: 一个带有回退内容的图片元素，用于表示用户。
+description: "一个带有回退内容的图片元素，用于表示用户。"
 base: base
 component: true
 links:
@@ -14,7 +14,7 @@ links:
   previewClassName="h-72"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -40,7 +40,7 @@ npx shadcn@latest add avatar
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="avatar"
@@ -48,7 +48,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -56,7 +56,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -69,15 +69,39 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 </Avatar>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `Avatar`：
+
+```text
+Avatar
+├── AvatarImage
+├── AvatarFallback
+└── AvatarBadge
+```
+
+按以下结构组合 `AvatarGroup`：
+
+```text
+AvatarGroup
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+└── AvatarGroupCount
+```
+
+## 基础用法 [#basic]
 
 一个带有图片和回退内容的基础头像组件。
 
 <ComponentPreview styleName="base-nova" name="avatar-basic" />
 
-### 徽标
+## 徽标 [#badge]
 
 使用 `AvatarBadge` 组件可以为头像添加徽标。徽标会显示在头像右下角。
 
@@ -93,37 +117,37 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 </Avatar>
 ```
 
-### 带图标的徽标
+## 带图标的徽标 [#badge-with-icon]
 
 你也可以在 `<AvatarBadge>` 中使用图标。
 
 <ComponentPreview styleName="base-nova" name="avatar-badge-icon" />
 
-### 头像组
+## 头像组 [#avatar-group]
 
 使用 `AvatarGroup` 组件添加一个头像组。
 
 <ComponentPreview styleName="base-nova" name="avatar-group" />
 
-### 头像组计数
+## 头像组计数 [#avatar-group-count]
 
 使用 `<AvatarGroupCount>` 为头像组添加数量显示。
 
 <ComponentPreview styleName="base-nova" name="avatar-group-count" />
 
-### 带图标的头像组计数
+## 带图标的头像组计数 [#avatar-group-with-icon]
 
 你也可以在 `<AvatarGroupCount>` 中使用图标。
 
 <ComponentPreview styleName="base-nova" name="avatar-group-count-icon" />
 
-### 尺寸
+## 尺寸 [#sizes]
 
 使用 `size` 属性可以改变头像大小。
 
 <ComponentPreview styleName="base-nova" name="avatar-size" />
 
-### 下拉菜单
+## 下拉菜单 [#dropdown]
 
 你可以将 `Avatar` 组件用作下拉菜单的触发器。
 
@@ -131,7 +155,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -140,13 +164,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
   previewClassName="h-72"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Avatar
+### 头像 [#avatar]
 
 `Avatar` 组件是根组件，用于包裹头像图片和回退内容。
 
-| Prop        | Type                        | Default     |
+| 属性        | 类型                        | 默认        |
 | ----------- | --------------------------- | ----------- |
 | `size`      | `"default" \| "sm" \| "lg"` | `"default"` |
 | `className` | `string`                    | -           |
@@ -155,42 +179,42 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 `AvatarImage` 组件用于显示头像图片。它接受 Base UI Avatar Image 的所有属性。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `src`       | `string` | -       |
-| `alt`       | `string` | -       |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `src`       | `string` | -    |
+| `alt`       | `string` | -    |
+| `className` | `string` | -    |
 
 ### AvatarFallback
 
 `AvatarFallback` 组件会在图片加载失败时显示回退内容。它接受 Base UI Avatar Fallback 的所有属性。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### AvatarBadge
 
 `AvatarBadge` 组件会在头像上显示徽标指示器，通常位于右下角。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### AvatarGroup
 
 `AvatarGroup` 组件用于显示带有重叠样式的头像组。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### AvatarGroupCount
 
 `AvatarGroupCount` 组件会在头像组中显示数量指示器，通常表示额外头像的数量。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
-有关 Base UI Avatar 属性的更多信息，请参见 [Base UI 文档](https://base-ui.com/react/components/avatar#api-reference)。
+关于Base UI Avatar属性的更多信息，请参见[基础用户界面文档](https://base-ui.com/react/components/avatar#api-reference).

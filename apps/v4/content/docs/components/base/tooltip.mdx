@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: 当元素获得键盘焦点或鼠标悬停时显示相关信息的弹出层。
+description: "当元素获得键盘焦点或鼠标悬停时显示相关信息的弹出层。"
 base: base
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="base-nova" name="tooltip-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }) {
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="tooltip"
@@ -66,7 +66,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 <Step>将 `TooltipProvider` 添加到应用根部。</Step>
 
@@ -90,7 +90,7 @@ export default function RootLayout({ children }) {
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -102,26 +102,34 @@ import {
 
 ```tsx showLineNumbers
 <Tooltip>
-  <TooltipTrigger>悬停</TooltipTrigger>
+  <TooltipTrigger>Hover</TooltipTrigger>
   <TooltipContent>
-    <p>添加到库</p>
+    <p>Add to library</p>
   </TooltipContent>
 </Tooltip>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 侧边
+按以下结构组合 `Tooltip`：
+
+```text
+Tooltip
+├── TooltipTrigger
+└── TooltipContent
+```
+
+## 方向 [#side]
 
 使用 `side` 属性可以改变 tooltip 的位置。
 
 <ComponentPreview styleName="base-nova" name="tooltip-sides" />
 
-### 带键盘快捷键
+## 带键盘快捷键 [#with-keyboard-shortcut]
 
 <ComponentPreview styleName="base-nova" name="tooltip-keyboard" />
 
-### 禁用按钮
+## 禁用按钮 [#disabled-button]
 
 通过用 span 包裹禁用按钮，也可以显示 tooltip。
 
@@ -129,10 +137,10 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="tooltip-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Base UI Tooltip](https://base-ui.com/react/components/tooltip#api-reference) 文档。

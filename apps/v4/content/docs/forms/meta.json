@@ -1,3 +1,7 @@
 {
-  "pages": ["react-hook-form", "tanstack-form"]
+  "pages": [
+    "react-hook-form",
+    "tanstack-form",
+    "formisch"
+  ]
 }

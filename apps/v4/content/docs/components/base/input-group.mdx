@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: 为输入框添加附加内容、按钮和辅助内容。
+description: "为输入框添加附加内容、按钮和辅助内容。"
 base: base
 component: true
 ---
@@ -13,7 +13,7 @@ import { IconInfoCircle } from "@tabler/icons-react"
   previewClassName="h-[26rem]"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -33,7 +33,7 @@ npx shadcn@latest add input-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="input-group"
@@ -41,7 +41,7 @@ npx shadcn@latest add input-group
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -49,7 +49,7 @@ npx shadcn@latest add input-group
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -64,14 +64,26 @@ import {
 
 ```tsx showLineNumbers
 <InputGroup>
-  <InputGroupInput placeholder="搜索..." />
+  <InputGroupInput placeholder="Search..." />
   <InputGroupAddon>
     <SearchIcon />
   </InputGroupAddon>
 </InputGroup>
 ```
 
-## 对齐
+## 组件结构 [#composition]
+
+按以下结构组合 `InputGroup`：
+
+```text
+InputGroup
+├── InputGroupInput or InputGroupTextarea
+├── InputGroupAddon
+├── InputGroupButton
+└── InputGroupText
+```
+
+## 对齐 [#align]
 
 使用 `InputGroupAddon` 上的 `align` 属性可以相对于输入框定位附加内容。
 
@@ -81,7 +93,7 @@ import {
   可以在视觉上定位附加内容。
 </Callout>
 
-### inline-start
+### 内联启动 [#inline-start]
 
 使用 `align="inline-start"` 可将附加内容定位在输入框起始侧。这是默认值。
 
@@ -91,7 +103,7 @@ import {
   previewClassName="h-48"
 />
 
-### inline-end
+### 内联结束 [#inline-end]
 
 使用 `align="inline-end"` 可将附加内容定位在输入框末尾。
 
@@ -101,7 +113,7 @@ import {
   previewClassName="h-48"
 />
 
-### block-start
+### 强制开始 [#block-start]
 
 使用 `align="block-start"` 可将附加内容定位在输入框上方。
 
@@ -111,7 +123,7 @@ import {
   previewClassName="h-96"
 />
 
-### block-end
+### 块状末端 [#block-end]
 
 使用 `align="block-end"` 可将附加内容定位在输入框下方。
 
@@ -121,9 +133,7 @@ import {
   previewClassName="h-[26rem]"
 />
 
-## 示例
-
-### 图标
+## 图标 [#icon]
 
 <ComponentPreview
   styleName="base-nova"
@@ -131,7 +141,7 @@ import {
   previewClassName="h-80"
 />
 
-### 文本
+## 文本 [#text]
 
 <ComponentPreview
   styleName="base-nova"
@@ -139,7 +149,7 @@ import {
   previewClassName="h-80"
 />
 
-### 按钮
+## 按钮 [#button]
 
 <ComponentPreview
   styleName="base-nova"
@@ -147,7 +157,7 @@ import {
   previewClassName="h-72"
 />
 
-### Kbd
+## Kbd
 
 <ComponentPreview
   styleName="base-nova"
@@ -155,7 +165,7 @@ import {
   previewClassName="h-40"
 />
 
-### 下拉菜单
+## 下拉菜单 [#dropdown]
 
 <ComponentPreview
   styleName="base-nova"
@@ -163,7 +173,7 @@ import {
   previewClassName="h-56"
 />
 
-### 加载指示器
+## 加载状态 [#spinner]
 
 <ComponentPreview
   styleName="base-nova"
@@ -171,7 +181,7 @@ import {
   previewClassName="h-80"
 />
 
-### 文本域
+## 文本域 [#textarea]
 
 <ComponentPreview
   styleName="base-nova"
@@ -179,7 +189,7 @@ import {
   previewClassName="h-96"
 />
 
-### 自定义输入
+## 自定义输入 [#custom-input]
 
 为你的自定义输入添加 `data-slot="input-group-control"` 属性，即可自动处理焦点状态。
 
@@ -193,7 +203,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -202,15 +212,15 @@ import {
   previewClassName="h-[30rem]"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### InputGroup
+### 输入组 [#inputgroup]
 
 用于包裹输入框和附加内容的主组件。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <InputGroup>
@@ -223,12 +233,12 @@ import {
 
 在输入框旁显示图标、文本、按钮或其他内容。
 
-<Callout icon={<IconInfoCircle />} title="Focus Navigation">
+<Callout icon={<IconInfoCircle />} title="专注导航">
   为了正确进行焦点导航，`InputGroupAddon` 组件应放在输入框之后。
   通过 `align` 属性来定位附加内容。
 </Callout>
 
-| Prop        | Type                                                             | Default          |
+| 属性        | 类型                                                             | 默认             |
 | ----------- | ---------------------------------------------------------------- | ---------------- |
 | `align`     | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` |
 | `className` | `string`                                                         |                  |
@@ -239,9 +249,9 @@ import {
 </InputGroupAddon>
 ```
 
-**For `<InputGroupInput />`, use the `inline-start` or `inline-end` alignment. For `<InputGroupTextarea />`, use the `block-start` or `block-end` alignment.**
+对于 `<InputGroupInput />`，应使用 `inline-start` 或 `inline-end` 对齐方式。而对于 `<InputGroupTextarea />`，则应使用 `block-start` 或 `block-end` 对齐方式。
 
-The `InputGroupAddon` component can have multiple `InputGroupButton` components and icons.
+`InputGroupAddon`组件可以包含多个`InputGroupButton`组件以及相应的图标。
 
 ```tsx
 <InputGroupAddon>
@@ -254,7 +264,7 @@ The `InputGroupAddon` component can have multiple `InputGroupButton` components 
 
 在输入组中显示按钮。
 
-| Prop        | Type                                                                          | Default   |
+| 属性        | 类型                                                                          | 默认      |
 | ----------- | ----------------------------------------------------------------------------- | --------- |
 | `size`      | `"xs" \| "icon-xs" \| "sm" \| "icon-sm"`                                      | `"xs"`    |
 | `variant`   | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` |
@@ -269,13 +279,13 @@ The `InputGroupAddon` component can have multiple `InputGroupButton` components 
 
 ### InputGroupInput
 
-Replacement for `<Input />` when building input groups. This component has the input group styles pre-applied and uses the unified `data-slot="input-group-control"` for focus state handling.
+在构建输入组时，它可以替代 `<Input />`。该组件已经预先应用了相应的输入组样式，并且使用统一的 `data-slot="input-group-control"` 来处理焦点状态的处理。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
-All other props are passed through to the underlying `<Input />` component.
+所有其他属性都会被传递给底层的 `<Input />` 组件。
 
 ```tsx
 <InputGroup>
@@ -288,13 +298,13 @@ All other props are passed through to the underlying `<Input />` component.
 
 ### InputGroupTextarea
 
-Replacement for `<Textarea />` when building input groups. This component has the textarea group styles pre-applied and uses the unified `data-slot="input-group-control"` for focus state handling.
+在构建输入组时，它作为 `<Textarea />` 的替代品使用。该组件已经预先应用了文本区域相关的样式设置，并且使用统一的 `data-slot="input-group-control"` 来处理焦点状态的处理。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
-All other props are passed through to the underlying `<Textarea />` component.
+所有其他属性都会被传递给底层的 `<Textarea />` 组件。
 
 ```tsx
 <InputGroup>

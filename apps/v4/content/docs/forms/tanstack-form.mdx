@@ -1,6 +1,6 @@
 ---
-title: TanStack Form
-description: 使用 TanStack Form 和 Zod 在 React 中构建表单。
+title: "TanStack Form"
+description: "使用 TanStack Form 和 Zod 在 React 中构建表单。"
 links:
   doc: https://tanstack.com/form
 ---
@@ -9,21 +9,22 @@ import { InfoIcon } from "lucide-react"
 
 本指南将介绍如何使用 TanStack Form 构建表单。你将学习如何使用 `<Field />` 组件创建表单、如何使用 Zod 实现 schema 校验、如何处理错误，以及如何确保可访问性。
 
-## 演示
+## 演示 [#demo]
 
 我们会从下面这个表单开始。它包含一个简单的文本输入框和一个文本域。提交时，我们会校验表单数据并显示任何错误。
 
 <Callout icon={<InfoIcon />}>
-  **注意：** 为了演示效果，我们故意禁用了浏览器校验，以展示 TanStack Form 中的 schema 校验和表单错误是如何工作的。建议你在生产代码中添加基础的浏览器校验。
+  注意：为了演示的目的，我们故意禁用了浏览器的验证功能，以便了解在 TanStack 表单中，模式验证和表单错误是如何处理的。建议在生产代码中添加基本的浏览器验证功能。
 </Callout>
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-demo"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
-## 思路
+## 思路 [#approach]
 
 这个表单利用 TanStack Form 提供强大且无头的表单处理能力。我们会使用 `<Field />` 组件来构建表单，它让你对 **标记和样式拥有完全的灵活性**。
 
@@ -33,7 +34,7 @@ import { InfoIcon } from "lucide-react"
 - 使用 Zod 进行客户端校验。
 - 提供实时校验反馈。
 
-## 结构
+## 组件结构 [#anatomy]
 
 下面是一个使用 TanStack Form 和 `<Field />` 组件的基础表单示例。
 
@@ -76,14 +77,14 @@ import { InfoIcon } from "lucide-react"
 </form>
 ```
 
-## 表单
+## 表单 [#form]
 
-### 创建 schema
+### 创建 schema [#create-a-schema]
 
-首先，我们使用 Zod schema 定义表单的结构。
+首先，我们使用 Zod schema 来定义表单的结构。
 
 <Callout icon={<InfoIcon />}>
-  **注意：** 这个示例使用 `zod v3` 做 schema 校验。TanStack Form 通过其 validators API 可以无缝集成 Zod 和其他 Standard Schema 校验库。
+  注意：此示例使用 `zod v3` 来进行模式验证。TanStack Form 通过其验证器 API，可以无缝地与 Zod 以及其他标准模式验证库进行集成。
 </Callout>
 
 ```tsx showLineNumbers title="form.tsx"
@@ -101,7 +102,7 @@ const formSchema = z.object({
 })
 ```
 
-### 配置表单
+### 配置表单 [#set-up-the-form]
 
 使用 TanStack Form 的 `useForm` hook 创建表单实例，并启用 Zod 校验。
 
@@ -124,7 +125,7 @@ export function BugReportForm() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast.success("表单提交成功")
+      toast.success("Form submitted successfully")
     },
   })
 
@@ -141,9 +142,9 @@ export function BugReportForm() {
 }
 ```
 
-这里我们使用 `onSubmit` 来校验表单数据。TanStack Form 还支持其他校验模式，你可以在[文档](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation)中了解更多。
+我们在这里使用的是 `onSubmit` 来验证表单数据。TanStack Form 还支持其他验证方式，您可以在 [文档资料](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation) 文档中了解更多信息。
 
-### 构建表单
+### 构建表单 [#build-the-form]
 
 现在我们可以使用 TanStack Form 的 `form.Field` 组件和 `<Field />` 组件来构建表单。
 
@@ -152,15 +153,15 @@ export function BugReportForm() {
   title="form.tsx"
 />
 
-### 完成
+### 完成 [#done]
 
 就这样。现在你已经有了一个带客户端校验、完全可访问的表单。
 
 提交表单时，`onSubmit` 函数会接收到已校验的表单数据。如果表单数据无效，TanStack Form 会在每个字段旁边显示错误。
 
-## 校验
+## 校验 [#validation]
 
-### 客户端校验
+### 客户端校验 [#client-side-validation]
 
 TanStack Form 会使用 Zod schema 校验你的表单数据。校验会在用户输入时实时发生。
 
@@ -189,15 +190,15 @@ export function BugReportForm() {
 }
 ```
 
-### 校验模式
+### 校验模式 [#validation-modes]
 
 TanStack Form 通过 `validators` 选项支持不同的校验策略：
 
-| 模式         | 描述                                 |
-| ------------ | ------------------------------------ |
-| `"onChange"` | 每次变化时触发校验。                 |
-| `"onBlur"`   | 失焦时触发校验。                     |
-| `"onSubmit"` | 提交时触发校验。                     |
+| 模式         | 说明                               |
+| ------------ | ---------------------------------- |
+| `"onChange"` | 每次发生变化时，都会触发验证机制。 |
+| `"onBlur"`   | 验证触发条件与模糊现象有关。       |
+| `"onSubmit"` | 验证操作在提交时触发。             |
 
 ```tsx showLineNumbers title="form.tsx" {6-9}
 const form = useForm({
@@ -213,7 +214,7 @@ const form = useForm({
 })
 ```
 
-## 显示错误
+## 显示错误 [#displaying-errors]
 
 使用 `<FieldError />` 在字段旁边显示错误。为了样式和可访问性：
 
@@ -245,16 +246,17 @@ const form = useForm({
 />
 ```
 
-## 处理不同字段类型
+## 处理不同字段类型 [#working-with-different-field-types]
 
-### 输入框
+### 输入框 [#input]
 
 - 对于输入框字段，在 `<Input />` 组件上使用 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<Input />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-input"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -287,14 +289,15 @@ const form = useForm({
 />
 ```
 
-### 文本域
+### 文本域 [#textarea]
 
 - 对于文本域字段，在 `<Textarea />` 组件上使用 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<Textarea />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-textarea"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -316,7 +319,7 @@ const form = useForm({
           onChange={(e) => field.handleChange(e.target.value)}
           aria-invalid={isInvalid}
           placeholder="I'm a software engineer..."
-          className="min-h-30"
+          className="min-h-[120px]"
         />
         <FieldDescription>
           Tell us more about yourself. This will be used to help us personalize
@@ -329,14 +332,15 @@ const form = useForm({
 />
 ```
 
-### 选择器
+### 选择器 [#select]
 
 - 对于选择器组件，在 `<Select />` 组件上使用 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<SelectTrigger />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-select"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -364,7 +368,7 @@ const form = useForm({
           <SelectTrigger
             id="form-tanstack-select-language"
             aria-invalid={isInvalid}
-            className="min-w-30"
+            className="min-w-[120px]"
           >
             <SelectValue placeholder="Select" />
           </SelectTrigger>
@@ -379,7 +383,7 @@ const form = useForm({
 />
 ```
 
-### 复选框
+### 复选框 [#checkbox]
 
 - 对于复选框，使用 `<Checkbox />` 组件上的 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<Checkbox />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
@@ -387,8 +391,9 @@ const form = useForm({
 - 记得给 `<FieldGroup />` 组件添加 `data-slot="checkbox-group"`，以便获得正确的样式和间距。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-checkbox"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
@@ -443,12 +448,13 @@ const form = useForm({
 />
 ```
 
-### 单选组
+### 单选组 [#radio-group]
 
 - 对于单选组，使用 `<RadioGroup />` 组件上的 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<RadioGroupItem />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-radiogroup"
   className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
@@ -496,14 +502,15 @@ const form = useForm({
 />
 ```
 
-### 开关
+### 开关 [#switch]
 
 - 对于开关，使用 `<Switch />` 组件上的 `field.state.value` 和 `field.handleChange`。
 - 要显示错误，请给 `<Switch />` 组件添加 `aria-invalid` 属性，并给 `<Field />` 组件添加 `data-invalid` 属性。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-switch"
-  className="sm:[&_.preview]:h-125"
+  className="sm:[&_.preview]:h-[500px]"
   chromeLessOnMobile
 />
 
@@ -536,17 +543,18 @@ const form = useForm({
 />
 ```
 
-### 复杂表单
+### 复杂表单 [#complex-forms]
 
 下面是一个包含多个字段和校验的更复杂表单示例。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-complex"
-  className="sm:[&_.preview]:h-275"
+  className="sm:[&_.preview]:h-[1100px]"
   chromeLessOnMobile
 />
 
-## 重置表单
+## 重置表单 [#resetting-the-form]
 
 使用 `form.reset()` 将表单重置为默认值。
 
@@ -556,19 +564,20 @@ const form = useForm({
 </Button>
 ```
 
-## 数组字段
+## 数组字段 [#array-fields]
 
 TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。它支持在完整校验的前提下动态添加、删除和更新数组项。
 
 <ComponentPreview
+  styleName="new-york-v4"
   name="form-tanstack-array"
-  className="sm:[&_.preview]:h-175"
+  className="sm:[&_.preview]:h-[700px]"
   chromeLessOnMobile
 />
 
 这个示例演示了如何使用数组字段管理多个邮箱地址。用户最多可以添加 5 个邮箱地址，可以删除单个地址，并且每个地址都会独立校验。
 
-### 数组字段结构
+### 数组字段结构 [#array-field-structure]
 
 在父字段上使用 `mode="array"` 以启用数组字段管理。
 
@@ -594,7 +603,7 @@ TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。�
 />
 ```
 
-### 嵌套字段
+### 嵌套字段 [#nested-fields]
 
 使用方括号语法访问单个数组项：`fieldName[index].propertyName`。这个示例使用 `InputGroup` 将删除按钮与输入框并排显示。
 
@@ -642,7 +651,7 @@ TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。�
 />
 ```
 
-### 添加项目
+### 添加项目 [#adding-items]
 
 使用 `field.pushValue(item)` 向数组字段添加项目。当数组达到最大长度时，你可以禁用按钮。
 
@@ -654,11 +663,11 @@ TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。�
   onClick={() => field.pushValue({ address: "" })}
   disabled={field.state.value.length >= 5}
 >
-  添加邮箱地址
+  Add Email Address
 </Button>
 ```
 
-### 删除项目
+### 删除项目 [#removing-items]
 
 使用 `field.removeValue(index)` 从数组字段中删除项目。你也可以只在项目多于一个时显示删除按钮。
 
@@ -675,7 +684,7 @@ TanStack Form 通过 `mode="array"` 提供强大的数组字段管理能力。�
 }
 ```
 
-### 数组校验
+### 数组校验 [#array-validation]
 
 使用 Zod 的 array 方法校验数组字段。
 

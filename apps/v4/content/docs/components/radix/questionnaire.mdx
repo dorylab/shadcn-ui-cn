@@ -1,0 +1,349 @@
+---
+title: Questionnaire
+description: "这是一个包含多步骤的问卷，其中包含了单选题、多选题、自由题以及可以跳过的题目。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-demo"
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add questionnaire
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>请安装以下依赖项：</Step>
+
+```bash
+npm install @shadcn/react
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="questionnaire"
+  title="components/ui/questionnaire.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireDescription,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from "@/components/ui/questionnaire"
+```
+
+```tsx
+const items = [
+  {
+    name: "direction",
+    required: true,
+    prompt: "What should we prototype next?",
+    description: "Choose a direction or write your own.",
+    choices: [
+      {
+        value: "delegation",
+        label: "Delegation",
+        description: "Show how work moves to a specialist.",
+      },
+      {
+        value: "questions",
+        label: "Question prompts",
+        description: "Show choices while the interface waits.",
+      },
+      { value: "both", label: "Both together" },
+    ],
+    input: { label: "Another answer", placeholder: "Type another answer…" },
+  },
+  {
+    name: "detail",
+    required: false,
+    prompt: "How much detail should it include?",
+    description: "Skip this if you are not sure yet.",
+    choices: [
+      { value: "focused", label: "Focused" },
+      { value: "complete", label: "Complete flow" },
+    ],
+  },
+] as const
+```
+
+请先定义一次该集合的样式：将其传递给 `Questionnaire`，以便服务器能够渲染出相关的进度信息、操作提示以及快捷方式。之后，再将该样式映射到各个部件上。
+
+```tsx
+<Questionnaire items={items} onSubmit={handleSubmit}>
+  <QuestionnaireProgress />
+  {items.map((question) => (
+    <QuestionnaireItem
+      key={question.name}
+      name={question.name}
+      required={question.required}
+    >
+      <QuestionnaireTitle>{question.prompt}</QuestionnaireTitle>
+      <QuestionnaireDescription>
+        {question.description}
+      </QuestionnaireDescription>
+      <QuestionnaireChoices>
+        {question.choices.map((choice) => (
+          <QuestionnaireChoice key={choice.value} value={choice.value}>
+            <span className="font-medium">{choice.label}</span>
+            {"description" in choice ? (
+              <span className="text-muted-foreground">
+                {choice.description}
+              </span>
+            ) : null}
+          </QuestionnaireChoice>
+        ))}
+        {"input" in question ? (
+          <QuestionnaireInput
+            aria-label={question.input.label}
+            placeholder={question.input.placeholder}
+          />
+        ) : null}
+      </QuestionnaireChoices>
+      <QuestionnaireError />
+    </QuestionnaireItem>
+  ))}
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireSkip />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+```tsx
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault()
+  const answers = new FormData(event.currentTarget)
+  // answers.get("direction"), answers.getAll(...) for multiple items.
+}
+```
+
+## 组件结构 [#composition]
+
+```text
+Questionnaire
+├── QuestionnaireProgress
+├── QuestionnaireItem
+│   ├── QuestionnaireTitle
+│   ├── QuestionnaireDescription
+│   ├── QuestionnaireChoices
+│   │   ├── QuestionnaireChoice
+│   │   └── QuestionnaireInput
+│   └── QuestionnaireError
+└── QuestionnaireActions
+    ├── QuestionnairePrevious
+    ├── QuestionnaireSkip
+    ├── QuestionnaireNext
+    └── QuestionnaireSubmit
+```
+
+问卷包含多个有序的条目、活动项、回答状态、验证功能、进度信息以及导航功能。而包含这些内容的页面、卡片、对话框或抽屉则具有关闭和取消的功能，同时还有持久性、传输方式以及分支处理等功能。
+
+## 服务端渲染 [#server-rendering]
+
+将 `items` 传递给服务器，以渲染当前项、进度、操作以及答案的快捷方式。详情请参阅…
+[无标题的问卷](/docs/react/questionnaire)，用于表示完整的行为表现。
+
+## 多选 [#multiple-selection]
+
+对于需要多个固定答案的试题，可以使用 `multiple`。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-multiple"
+  previewClassName="min-h-[420px] p-4 sm:p-8"
+/>
+
+## 自由回答 [#freeform-answer]
+
+在用户能够提供其他答案的情况下，请使用固定的选项来组合出 `QuestionnaireInput`。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-freeform"
+  previewClassName="min-h-[420px] p-4 sm:p-8"
+/>
+
+## 显式跳过 [#explicit-skip]
+
+在存在可选选项的情况下，可以加上 `QuestionnaireSkip`，这样这些选项就可以被故意忽略不处理。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-skip"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 快捷键 [#shortcuts]
+
+请为每一个答案分配一个字母或数字作为标识，形式为 `shortcuts`。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-shortcuts"
+  previewClassName="min-h-[480px] p-4 sm:p-8"
+/>
+
+## 自定义验证 [#custom-validation]
+
+将受控导航与外部模式（如 Zod）结合起来，以返回到无效的项，并显示出相应的错误信息。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-validation"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 受控 [#controlled]
+
+控制处于活动状态的项目，使其恢复到无效的状态。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-controlled"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 摘要 [#resume]
+
+恢复已保存的活跃项目和默认答案，然后将所有更改恢复到该保存的状态。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-resume"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 条件性项目 [#conditional-items]
+
+禁用那些与用户之前的回答无关的选项。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-conditional"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 导航状态 [#navigation-state]
+
+阅读项目状态，以选择是否禁用导航功能以及自定义操作样式。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-navigation-state"
+  previewClassName="min-h-[480px] p-4 sm:p-8"
+/>
+
+## 自定义进度 [#custom-progress]
+
+使用 Progress 渲染状态来构建自定义的进度指示器。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-progress"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 动画物品 [#animated-items]
+
+在保持进度和导航稳定的情况下，让当前处于活动状态的项目进行动画效果处理。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-animated"
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+## 卡片 [#card]
+
+在创建包含卡片字段的问卷时，要确保问题的标题和描述具有明确的语义含义。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-card"
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+## 对话 [#dialog]
+
+在对话中创建问卷，同时保留取消和终止的功能。
+
+<ComponentPreview
+  align="end"
+  styleName="radix-nova"
+  name="questionnaire-dialog"
+  previewClassName="min-h-[320px] p-4 sm:p-8"
+/>
+
+## 无障碍访问 [#accessibility]
+
+`QuestionnaireItem`使一个`fieldset`,而`QuestionnaireTitle`使它的`legend`. 描述和活动错误与当前项目相关，无效的项目和答录控制会曝光`aria-invalid`.
+
+固定的选择方式保留了原生无线电和复选框的功能特性。进度信息以名为“progressbar”的元素来表示；导航操作则使用真实的按钮进行实现。不活动的项目和操作会被隐藏，处于无效状态。如果操作成功，则当前激活的项目会得到焦点处理；如果验证失败，则会让可选择的答案得到焦点处理。
+
+总是给 `QuestionnaireInput` 以可见标签，`aria-label`, 或 `aria-labelledby` 的无障碍名称。 占位符不是标签。 请参见 [问卷可访问性指南](/docs/react/questionnaire#accessibility) 用于标签自定义组成和完整的键盘行为。
+
+## 未格式化 [#unstyled]
+
+`Questionnaire`中的行为来自`@shadcn/react`包，要直接使用自己的标记和样式，请参见 @shadcn/react下的[问卷](/docs/react/questionnaire).
+
+## API 参考 [#api-reference]
+
+[@shadcn/react 问卷](/docs/react/questionnaire#api-reference)页面记录了每个部分的属性，数据属性，以及渲染状态。 样式组件继承了相应的无样式属性。 导航组件还接受按钮`size`和`variant`属性，而`QuestionnaireActions`是一个只有样式的排版帮助器。

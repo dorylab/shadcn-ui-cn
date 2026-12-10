@@ -1,0 +1,202 @@
+---
+title: Calendar
+description: "一个允许用户选择单个日期或日期范围的日历组件。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Calendar
+  api: https://react-aria.adobe.com/Calendar#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-demo"
+  previewClassName="h-96"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add calendar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components @internationalized/date
+```
+
+<Step>将 `Button` 组件添加到你的项目中。</Step>
+
+`Calendar` 组件会使用 `Button` 组件。请确保你的项目中已经安装了它。
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="calendar"
+  title="components/ui/calendar.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  getLocalTimeZone,
+  today,
+  type CalendarDate,
+} from "@internationalized/date"
+
+import { Calendar } from "@/components/ui/calendar"
+```
+
+```tsx showLineNumbers
+const [date, setDate] = React.useState<CalendarDate | null>(
+  today(getLocalTimeZone())
+)
+
+return (
+  <Calendar value={date} onChange={setDate} className="rounded-lg border" />
+)
+```
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/Calendar) 文档。
+
+## 日期选择器 [#date-picker]
+
+你可以使用 `<Calendar>` 组件来构建日期选择器。更多相关信息，请参见 [日期选择器](/docs/components/aria/date-picker) 页面。
+
+## 国际日历 [#international-calendars]
+
+要使用诸如波斯历、伊斯兰历或佛教历这样的国际日历系统，可以使用 React Aria 的 `I18nProvider` 来设置地区设置。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-hijri"
+  title="波斯 / 伊斯兰 / Jalali 日历"
+  description="一个波斯日历。"
+  previewClassName="h-[400px]"
+/>
+
+## 基础用法 [#basic]
+
+一个基础日历组件。我们使用 `className="rounded-lg border"` 来设置日历样式。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-basic"
+  previewClassName="h-96"
+/>
+
+## 范围选择日历 [#range-calendar]
+
+使用 `RangeCalendar` 组件来允许范围选择。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-range"
+  previewClassName="h-[36rem] md:h-96"
+/>
+
+## 月份和年份选择器 [#month-and-year-selector]
+
+使用 `captionLayout="dropdown"` 显示月份和年份下拉框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-caption"
+  previewClassName="h-96"
+/>
+
+## 预设 [#presets]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-presets"
+  previewClassName="h-[650px]"
+/>
+
+## 日期和时间选择器 [#date-and-time-picker]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-time"
+  previewClassName="h-[600px]"
+/>
+
+## 已预订日期 [#booked-dates]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-booked-dates"
+  previewClassName="h-96"
+/>
+
+## 自定义单元格大小 [#custom-cell-size]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-custom-days"
+  title="自定义单元格大小"
+  description="一个支持响应式自定义单元格大小的日历。"
+  className="**:[.preview]:h-[560px]"
+/>
+
+你可以使用 `--cell-size` CSS 变量来自定义日历单元格大小。也可以使用特定断点值让它响应式变化：
+
+```tsx showLineNumbers
+<Calendar
+  value={date}
+  onChange={setDate}
+  className="rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]"
+/>
+```
+
+或者使用固定值：
+
+```tsx showLineNumbers
+<Calendar
+  value={date}
+  onChange={setDate}
+  className="rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]"
+/>
+```
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+又见[国际日历指南](#international-calendars), 用于使波斯/希格里/贾拉利等国际历法成为可能。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="calendar-rtl"
+  direction="rtl"
+  previewClassName="h-96"
+/>
+
+## API 参考 [#api-reference]
+
+关于`Calendar`组件的更多信息，请参见[React Aria](https://react-aria.adobe.com/Calendar)文档。

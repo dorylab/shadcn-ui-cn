@@ -1,0 +1,49 @@
+---
+title: "2026 年 7 月 - React Aria"
+description: "现在，React Aria已经可以作为组件的基础来使用，在shadcn/ui中得到了实现。"
+date: 2026-07-17
+---
+
+React Aria现在已成为shadcn/ui中的一流组件基础。
+
+可以使用 React Aria 组件来构建应用程序，同时结合基础 UI 和 Radix 组件。可以通过 `shadcn/create` 命令来创建项目，或者使用 `--base aria` 来初始化项目。该命令行工具会负责处理依赖项的下载、注册表的解析、样式的配置以及组件的安装工作。
+
+<div className="mt-6 flex w-full items-center justify-center rounded-2xl bg-muted/50 py-32 text-foreground ring ring-border dark:bg-muted">
+  <svg viewBox="200 206 800 790" fill="none" className="size-16">
+    <path
+      fill="currentColor"
+      d="M720.67 205.995C867.583 205.995 986.679 325.091 986.68 472.003C986.68 590.753 908.865 691.325 801.446 725.521L979.312 948.055C994.438 966.98 980.963 995 956.736 995H795.612C778.743 995 762.715 987.629 751.734 974.823L697.365 911.421L493.126 653.39C457.134 607.918 489.518 540.979 547.511 540.977L720.67 540.971C758.758 540.971 789.635 510.091 789.635 472.003C789.634 433.915 758.758 403.038 720.67 403.038H429.939C404.955 403.038 388.623 391.886 373.994 373.623L277.349 252.966C262.194 234.045 275.664 205.996 299.905 205.995H720.67Z M396.605 720.706C407.798 705.406 430.443 704.843 442.381 719.568L503.816 797.018H502.786L535.569 838.934C548.074 854.358 549.943 877.191 538.047 893.09L476.638 972.545C465.692 986.707 448.803 995 430.903 995H242.276C218.18 995 204.665 967.248 219.523 948.278L337.992 797.018H337.923L396.605 720.706Z"
+    />
+  </svg>
+</div>
+
+## 新内容 [#whats-new]
+
+- 一流的 React Aria 基础框架——无论在什么情况下，都可以选择使用 React Aria。
+  Base UI或Radix，包括CLI、预设以及shadcn/create功能。
+- 完整的组件文档——React Aria组件拥有专门的文档说明。
+  安装、使用、组成、示例以及 API 参考部分。
+- 所有八种风格——都可以使用 React Aria 与 Vega、Nova、Maia、Lyra、Mira、Luma 来结合使用。
+  瑞亚，或者叫塞拉。
+- 特定于基体的输出——React Aria状态选择器和依赖项都是如此。
+  该组件被迁移到了 Aria 注册表中。现有的 Base UI 和 Radix 组件保持不变。
+
+## 从 React Aria 开始吧。 [#start-with-react-aria]
+
+在初始化项目时，请使用 `aria` 作为基础。
+
+```bash
+npx shadcn@latest init --base aria
+```
+
+或者在 [shadcn/create](/create?base=aria) 中选择 **React Aria**. 工程初始化后，`shadcn add` 为每个组件安装 React Aria 执行。
+
+Base UI仍然是默认的界面风格，而Radix则仍然得到全面支持。现有的项目仍然使用当前的界面风格进行开发。
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link href="/create?base=aria" className="mt-6 no-underline!">
+      创建一个 React Aria 项目
+    </Link>
+  </Button>
+</div>

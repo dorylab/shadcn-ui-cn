@@ -1,6 +1,6 @@
 ---
 title: Field
-description: 结合标签、控件和帮助文本，以构建可访问的表单字段和分组输入。
+description: "结合标签、控件和帮助文本，以构建可访问的表单字段和分组输入。"
 base: radix
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="h-[800px] p-6 md:h-[850px]"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add field
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="field"
@@ -39,7 +39,7 @@ npx shadcn@latest add field
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add field
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -87,7 +87,57 @@ import {
 </FieldSet>
 ```
 
-## 结构
+## 组件结构 [#composition]
+
+### 字段 [#field]
+
+只有一个带有标签、辅助文本以及验证功能的控件。
+
+```text
+Field
+├── FieldLabel
+├── Input / Textarea / Switch / Select
+├── FieldDescription
+└── FieldError
+```
+
+### FieldGroup
+
+同一组中的相关字段。在需要的情况下，可以在各段之间使用 `FieldSeparator` 来表示分隔符。
+
+```text
+FieldGroup
+├── Field
+│   ├── FieldLabel
+│   ├── Input / Textarea / Switch / Select
+│   ├── FieldDescription
+│   └── FieldError
+├── FieldSeparator
+└── Field
+    ├── FieldLabel
+    └── Input / Textarea / Switch / Select
+```
+
+### FieldSet
+
+带有图例和描述的语义分组，通常包含 `FieldGroup` 这个元素。
+
+```text
+FieldSet
+├── FieldLegend
+├── FieldDescription
+└── FieldGroup
+    ├── Field
+    │   ├── FieldLabel
+    │   ├── Input / Textarea / Switch / Select
+    │   ├── FieldDescription
+    │   └── FieldError
+    └── Field
+        ├── FieldLabel
+        └── Input / Textarea / Switch / Select
+```
+
+## 组件结构 [#anatomy]
 
 `Field` 系列旨在帮助你组合出可访问的表单。一个典型的字段结构如下：
 
@@ -104,33 +154,31 @@ import {
 - `FieldContent` 是一个 flex 列容器，用于组合标签和描述。如果没有描述，则不是必需的。
 - 使用 `FieldGroup` 包裹相关字段，使用 `FieldSet` 搭配 `FieldLegend` 做语义分组。
 
-## 表单
+## 表单 [#form]
 
-请参见 [Form](/docs/forms) 文档，了解如何使用 `Field` 组件结合 [React Hook Form](/docs/forms/react-hook-form) 或 [Tanstack Form](/docs/forms/tanstack-form) 构建表单。
+有关如何使用 `Field`、[React Hook Form](/docs/forms/react-hook-form)、[Tanstack 表格](/docs/forms/tanstack-form) 或 [Formisch](/docs/forms/formisch) 组件来构建表单的详细信息，请参阅 [表单](/docs/forms) 文档。
 
-## 示例
-
-### 输入框
+## 输入框 [#input]
 
 <ComponentPreview styleName="radix-nova" name="field-input" />
 
-### 文本域
+## 文本域 [#textarea]
 
 <ComponentPreview styleName="radix-nova" name="field-textarea" />
 
-### 选择器
+## 选择器 [#select]
 
 <ComponentPreview styleName="radix-nova" name="field-select" />
 
-### 滑块
+## 滑块 [#slider]
 
 <ComponentPreview styleName="radix-nova" name="field-slider" />
 
-### 字段集
+## 字段集 [#fieldset-1]
 
 <ComponentPreview styleName="radix-nova" name="field-fieldset" />
 
-### 复选框
+## 复选框 [#checkbox]
 
 <ComponentPreview
   styleName="radix-nova"
@@ -138,21 +186,21 @@ import {
   previewClassName="h-[32rem]"
 />
 
-### 单选
+## 单选 [#radio]
 
 <ComponentPreview styleName="radix-nova" name="field-radio" />
 
-### 开关
+## 开关 [#switch]
 
 <ComponentPreview styleName="radix-nova" name="field-switch" />
 
-### 选择卡片
+## 选择卡片 [#choice-card]
 
 将 `Field` 组件包裹在 `FieldLabel` 中，可以创建可选择的字段组。这适用于 `RadioItem`、`Checkbox` 和 `Switch` 组件。
 
 <ComponentPreview styleName="radix-nova" name="field-choice-card" />
 
-### 字段组
+## 字段组 [#field-group]
 
 使用 `FieldGroup` 堆叠多个 `Field` 组件。添加 `FieldSeparator` 可以将它们分隔开。
 
@@ -164,7 +212,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -173,7 +221,7 @@ import {
   previewClassName="h-auto p-6"
 />
 
-## 响应式布局
+## 响应式布局 [#responsive-layout]
 
 - **垂直字段**：默认方向会将标签、控件和辅助文本堆叠起来，非常适合移动优先布局。
 - **水平字段**：在 `Field` 上设置 `orientation="horizontal"`，即可让标签和控件并排显示。配合 `FieldContent` 可以保持描述对齐。
@@ -185,7 +233,7 @@ import {
   previewClassName="h-[650px] p-6 md:h-[500px] md:p-10"
 />
 
-## 校验与错误
+## 校验与错误 [#validation-and-errors]
 
 - 给 `Field` 添加 `data-invalid` 可以让整个块切换到错误状态。
 - 在输入控件本身上添加 `aria-invalid`，方便辅助技术识别。
@@ -199,21 +247,21 @@ import {
 </Field>
 ```
 
-## 可访问性
+## 无障碍访问 [#accessibility]
 
 - `FieldSet` 和 `FieldLegend` 会把相关控件分组，方便键盘和辅助技术用户使用。
 - `Field` 会输出 `role="group"`，因此当和 `FieldLabel`、`FieldLegend` 组合时，嵌套控件可以继承标签语义。
 - 请谨慎使用 `FieldSeparator`，以确保屏幕阅读器能够清晰感知区段边界。
 
-## API 参考
+## API 参考 [#api-reference]
 
 ### FieldSet
 
 渲染语义化 `fieldset` 且带有间距预设的容器。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <FieldSet>
@@ -226,7 +274,7 @@ import {
 
 `FieldSet` 的 legend 元素。切换到 `label` 变体可以与标签尺寸对齐。
 
-| Prop        | Type                  | Default    |
+| 属性        | 类型                  | 默认       |
 | ----------- | --------------------- | ---------- |
 | `variant`   | `"legend" \| "label"` | `"legend"` |
 | `className` | `string`              |            |
@@ -241,9 +289,9 @@ import {
 
 一个布局包装器，用于堆叠 `Field` 组件，并为响应式方向启用容器查询。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <FieldGroup className="@container/field-group flex flex-col gap-6">
@@ -252,11 +300,11 @@ import {
 </FieldGroup>
 ```
 
-### Field
+### 字段 [#field-1]
 
 单个字段的核心包装器。提供方向控制、无效状态样式和间距。
 
-| Prop           | Type                                         | Default      |
+| 属性           | 类型                                         | 默认         |
 | -------------- | -------------------------------------------- | ------------ |
 | `orientation`  | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` |
 | `className`    | `string`                                     |              |
@@ -273,9 +321,9 @@ import {
 
 当标签位于控件旁边时，用于将控件和说明分组的 flex column。如果没有说明，这个组件不是必需的。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <Field>
@@ -289,9 +337,9 @@ import {
 
 ### FieldLabel
 
-Label styled for both direct inputs and nested `Field` children.
+该标签适用于直接输入以及嵌套的 `Field` 子元素。
 
-| Prop        | Type      | Default |
+| 属性        | 类型      | 默认    |
 | ----------- | --------- | ------- |
 | `className` | `string`  |         |
 | `asChild`   | `boolean` | `false` |
@@ -302,11 +350,11 @@ Label styled for both direct inputs and nested `Field` children.
 
 ### FieldTitle
 
-Renders a title with label styling inside `FieldContent`.
+在 `FieldContent` 内部，会显示带有标签样式的标题。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <FieldContent>
@@ -317,11 +365,11 @@ Renders a title with label styling inside `FieldContent`.
 
 ### FieldDescription
 
-Helper text slot that automatically balances long lines in horizontal layouts.
+这种辅助文本插槽能够自动平衡水平布局中的长行文本。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <FieldDescription>We never share your email with anyone.</FieldDescription>
@@ -329,11 +377,11 @@ Helper text slot that automatically balances long lines in horizontal layouts.
 
 ### FieldSeparator
 
-Visual divider to separate sections inside a `FieldGroup`. Accepts optional inline content.
+一种视觉分隔符，用于分隔 `FieldGroup` 内部的各个部分。可以包含可选的内联内容。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <FieldSeparator>Or continue with</FieldSeparator>
@@ -341,17 +389,17 @@ Visual divider to separate sections inside a `FieldGroup`. Accepts optional inli
 
 ### FieldError
 
-Accessible error container that accepts children or an `errors` array (e.g., from `react-hook-form`).
+一个可访问的错误容器，可以接受子元素或 `errors` 类型的数组（例如，来自 `react-hook-form`）。
 
-| Prop        | Type                                       | Default |
-| ----------- | ------------------------------------------ | ------- |
-| `errors`    | `Array<{ message?: string } \| undefined>` |         |
-| `className` | `string`                                   |         |
+| 属性        | 类型                                       | 默认 |
+| ----------- | ------------------------------------------ | ---- |
+| `errors`    | `Array<{ message?: string } \| undefined>` |      |
+| `className` | `string`                                   |      |
 
 ```tsx
 <FieldError errors={errors.username} />
 ```
 
-When the `errors` array contains multiple messages, the component renders a list automatically.
+当 `errors` 数组中包含多条消息时，该组件会自动显示列表。
 
-`FieldError` also accepts issues produced by any validator that implements [Standard Schema](https://standardschema.dev/), including Zod, Valibot, and ArkType. Pass the `issues` array from the schema result directly to render a unified error list across libraries.
+`FieldError`还接受由任何实现[标准模式](https://standardschema.dev/)的验证器所生成的错误信息，包括Zod、Valibot和ArkType。可以将`issues`数组直接从模式结果中传递给各个库，以生成统一的错误列表。

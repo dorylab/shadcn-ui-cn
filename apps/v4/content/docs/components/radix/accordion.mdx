@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: 一组垂直排列的可交互标题，每个标题都会展开一段内容。
+description: "一组垂直排列的可交互标题，每个标题都会展开一段内容。"
 base: radix
 component: true
 links:
@@ -15,7 +15,7 @@ links:
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -42,7 +42,7 @@ npx shadcn@latest add accordion
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="accordion"
@@ -50,7 +50,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -58,7 +58,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -80,9 +80,21 @@ import {
 </Accordion>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `Accordion`：
+
+```text
+Accordion
+├── AccordionItem
+│   ├── AccordionTrigger
+│   └── AccordionContent
+└── AccordionItem
+    ├── AccordionTrigger
+    └── AccordionContent
+```
+
+## 基础用法 [#basic]
 
 一个一次只显示一项的基础手风琴。第一项默认展开。
 
@@ -93,9 +105,9 @@ import {
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-### 多选
+## 多选 [#multiple]
 
-使用 `multiple` 属性可以让多个项目同时展开。
+使用`type="multiple"`允许多个项目同时打开。
 
 <ComponentPreview
   name="accordion-multiple"
@@ -104,7 +116,7 @@ import {
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[36rem] md:h-[30rem]"
 />
 
-### 禁用
+## 禁用 [#disabled]
 
 在 `AccordionItem` 上使用 `disabled` 属性即可禁用单个项目。
 
@@ -115,7 +127,7 @@ import {
   previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px]"
 />
 
-### 边框
+## 边框 [#borders]
 
 给 `Accordion` 添加 `border`，再给 `AccordionItem` 添加 `border-b last:border-b-0`，即可为项目添加边框。
 
@@ -126,7 +138,7 @@ import {
   previewClassName="*:data-[slot=accordion]:max-w-sm h-96 md:h-80"
 />
 
-### 卡片
+## 卡片 [#card]
 
 将 `Accordion` 包裹在 `Card` 组件中。
 
@@ -139,7 +151,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -148,6 +160,6 @@ import {
   direction="rtl"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-更多信息请参见 [Radix UI](https://www.radix-ui.com/docs/primitives/components/accordion#api-reference) 文档。
+详情请参阅 [Radix UI](https://www.radix-ui.com/primitives/docs/components/accordion#api-reference) 文档。

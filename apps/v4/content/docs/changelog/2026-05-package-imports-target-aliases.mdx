@@ -1,0 +1,59 @@
+---
+title: "2026 年 5 月 - 包导入与目标路径别名"
+description: "配置 shadcn/ui，使其包含 package.json 中的导入内容，并设置为可移植注册表目标别名。"
+date: 2026-05-05
+---
+
+在 `files.target` 和 `shadcn@4.7.0` 版本中，我们增加了对包导入以及别名的支持。
+
+## 包裹进口 [#package-imports]
+
+`shadcn` CLI现在支持`package.json#imports`功能，用于安装组件、重写导入语句以及处理第三方注册信息。您可以使用私有地址来进行操作。
+`#...` 从你的 `package.json` 中导入别名，而不是仅仅依赖它们。
+`compilerOptions.paths` 在 `tsconfig.json` 中。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+那么，在 `components.json` 中也可以使用相同的根。
+
+```json title="components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+这种方法也适用于单仓库的情况。在这种情况下，应用程序本地文件会使用包导入功能来加载相关资源，而共享的UI文件则可以从工作区的包导出中获取。
+
+有关设置的详细信息，请参阅 [包导入指南](/docs/package-imports) 文档。
+
+## 目标别名 [#target-aliases]
+
+现在，注册表项可以使用 `files[].target` 作为目标别名，从而在用户配置的 shadcn 目录下安装文件。例如，以下注册表项会将 `prompt-input.tsx` 文件安装在 `ui/ai` 目录下。
+
+```json title="example.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/default/ai/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx"
+    }
+  ]
+}
+```
+
+如需了解更多详情，请参见 [注册示例](/docs/registry/examples#target-placeholders)。

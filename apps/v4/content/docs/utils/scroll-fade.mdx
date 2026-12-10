@@ -1,0 +1,176 @@
+---
+title: "卷轴淡出"
+description: "用于在滚动容器边缘添加淡出效果的公用事业。"
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-demo"
+  previewClassName="h-auto"
+/>
+
+## 安装 [#installation]
+
+如果您的项目是用 `npx shadcn@latest init` 设置的，您已经拥有 `scroll-fade`。 它与 `shadcn` 套件一起运输，CLI 在您的全球 CSS 文件中导入了。
+
+否则，安装 `shadcn` 包：
+
+```bash
+npm install shadcn
+```
+
+然后导入您全球 CSS 文件中的共享工具 :
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+```
+
+## 用法 [#usage]
+
+| 班级                              | 样式                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `scroll-fade`                     | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-block));` <br /> `animation-timeline: scroll(self y);`       |
+| `scroll-fade-y`                   | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-block));` <br /> `animation-timeline: scroll(self y);`       |
+| `scroll-fade-x`                   | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-inline));` <br /> `animation-timeline: scroll(self inline);` |
+| `scroll-fade-t`                   | 顶端的淡面罩。 <br /> `animation-timeline: scroll(self y);`                                                         |
+| `scroll-fade-b`                   | 底边的淡面罩。 <br /> `animation-timeline: scroll(self y);`                                                         |
+| `scroll-fade-l`                   | 左边缘的淡面罩。 <br /> `animation-timeline: scroll(self x);`                                                       |
+| `scroll-fade-r`                   | 右边缘有遮盖。 <br /> `animation-timeline: scroll(self x);`                                                         |
+| `scroll-fade-s`                   | 开始边缘的淡面罩，镜像为RTL. <br /> `animation-timeline: scroll(self inline);`                                      |
+| `scroll-fade-e`                   | 末端边缘的淡面罩，镜像为RTL. <br /> `animation-timeline: scroll(self inline);`                                      |
+| `scroll-fade-<number>`            | `--scroll-fade-size: calc(var(--spacing) * <number>);`                                                              |
+| `scroll-fade-[<value>]`           | `--scroll-fade-size: <value>;`                                                                                      |
+| `scroll-fade-{t,b,s,e}-<number>`  | `--scroll-fade-{t,b,s,e}-size: calc(var(--spacing) * <number>);`                                                    |
+| `scroll-fade-{t,b,s,e}-[<value>]` | `--scroll-fade-{t,b,s,e}-size: <value>;`                                                                            |
+| `scroll-fade-none`                | `--scroll-fade-mask: none;`                                                                                         |
+
+在滚动容器中加入`scroll-fade`或`scroll-fade-y`,即具有`overflow-y-auto`的元素。
+
+```tsx
+<div className="scroll-fade overflow-y-auto">{/* ... */}</div>
+```
+
+淡色是具有卷轴意识的，并跟踪卷轴位置：
+
+- 休息时，顶端边缘是脆的，底端边缘会逐渐淡出，以提示更多的内容。
+- 当你滚动时，顶部出现一个淡出，两个边缘都保持中度淡出。
+- 结尾处，底边磨合以显示您已经到达最后一个项目。
+
+淡化与 `mask-image` 一起应用，所以它会溶解内容本身而不是覆盖一个颜色。 遮罩使用线性淡化从透明到黑色，因此它会适应任何背景而不配置。 如果您的滚动区域坐落在卡片内，则将背景和边框放在包装器上，将 `scroll-fade` 放在内卷轴上，所以淡化会溶解内容而不是卡片。
+
+[`ScrollArea`](/docs/components/scroll-area)和[`MessageScroller`](/docs/components/message-scroller)组件可以使用`scroll-fade`在其可滚动的视野上。
+
+## 无过量流量，无淡出 [#no-overflow-no-fade]
+
+如果内容没有溢出，则不显示淡出。您可以将 `scroll-fade` 应用到任意列表中，而不检查它是否滚动。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-overflow"
+  previewClassName="h-auto"
+/>
+
+## 水平滚动 [#horizontal-scrolling]
+
+在横向滚动的容器上使用`scroll-fade-x`,即具有`overflow-x-auto`的元素。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-horizontal"
+  previewClassName="h-64"
+/>
+
+```tsx
+<div className="flex scroll-fade-x overflow-x-auto">{/* ... */}</div>
+```
+
+水平淡化是方向感知。在RTL布局中，柔滑边和淡化沿读方向而不需要额外的类。 `scroll-fade-<number>`和`scroll-fade-none`对两个轴都一样工作。
+
+## 边缘外观 [#edge-fades]
+
+当只有一个边应该跟踪滚动位置时使用边缘工具。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-edge"
+  previewClassName="h-auto"
+/>
+
+```tsx
+<div className="scroll-fade-b overflow-y-auto">{/* ... */}</div>
+```
+
+边缘功能是滚动- 意识的。 滚动后，起始边缘会逐渐淡出，终点边缘会逐渐淡出。 使用 `scroll-fade-t`、 `scroll-fade-b`、 `scroll-fade-l` 和 `scroll-fade-r` 来进行物理边缘。 使用 `scroll-fade-s` 和 `scroll-fade-e` 来进行在 RTL 中镜像的逻辑内在边缘。
+
+## 淡出大小 [#fade-size]
+
+淡化深度默认为容器的`12%`,封顶在`40px`如此高的卷轴上保持微妙。 使用`scroll-fade-<number>`在间隔尺度上设定固定大小，与`scroll-mt-<number>`工作方式相同。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-size"
+  previewClassName="h-auto"
+/>
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-24">{/* ... */}</div>
+```
+
+对于一次性值，使用任意长度或百分比：
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-[15%]">{/* ... */}</div>
+```
+
+要以不同的量来淡出对面边缘，请使用尖端修饰符 `scroll-fade-t-<number>`, `scroll-fade-b-<number>`, `scroll-fade-s-<number>`, 和 `scroll-fade-e-<number>`。 它们会在其瞄准的边缘上覆盖`scroll-fade-<number>`, 并接受任意值。
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-b-8 scroll-fade-t-2">
+  {/* ... */}
+</div>
+```
+
+使用逻辑 `s` / `e` 修改器用于水平滚动器，从而在RTL中显示镜像大小。
+
+在固定的滚动距离上，淡出会变得容易，而不是立即出现。 这个距离是 `--scroll-fade-reveal` 变量，`96px` 默认且独立于淡出深度。 降低它以显示或提升它，使其更加渐进 :
+
+```tsx
+<div className="scroll-fade overflow-y-auto [--scroll-fade-reveal:64px]">
+  {/* ... */}
+</div>
+```
+
+## 解除窗帘 [#disabling-the-fade]
+
+使用 `scroll-fade-none` 来移除淡出。 它按任何类顺序工作，所以典型的用途是响应或状态 :
+
+```tsx
+<div className="scroll-fade overflow-y-auto md:scroll-fade-none">
+  {/* ... */}
+</div>
+```
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-none"
+  previewClassName="h-auto"
+/>
+
+## 备用方案/替代方案 [#fallback]
+
+卷轴感知行为与[CSS 卷轴驱动动画](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)一起执行，没有JavaScript和卷轴听器。 在不支持卷轴驱动动画的浏览器中，`scroll-fade`在两个边缘都回落到静态的淡出，边缘的公用功能在选定的边缘回落到静态的淡出。
+
+由于面具被应用于卷轴容器本身，一个可见的卷轴条随边缘的内容而消退。 Pair `scroll-fade`与`no-scrollbar`,该套装在同一包中，如果你想完全隐藏卷轴条的话。
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+`scroll-fade-x` 遵循读取方向。 休息时，起始边缘会变脆，结尾边缘会变淡。 在 RTL 布局中，表示右边缘变脆，左侧变淡，镜像来自 LTR。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="scroll-fade-rtl"
+  direction="rtl"
+/>

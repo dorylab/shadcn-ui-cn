@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: 显示一个用于吸引用户注意的提示块。
+description: "显示一个用于吸引用户注意的提示块。"
 base: base
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,11 +31,15 @@ npx shadcn@latest add alert
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
-<ComponentSource name="alert" title="components/ui/alert.tsx" />
+<ComponentSource
+  styleName="base-nova"
+  name="alert"
+  title="components/ui/alert.tsx"
+/>
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -43,7 +47,7 @@ npx shadcn@latest add alert
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -57,9 +61,9 @@ import {
 ```tsx showLineNumbers
 <Alert>
   <InfoIcon />
-  <AlertTitle>注意！</AlertTitle>
+  <AlertTitle>Heads up!</AlertTitle>
   <AlertDescription>
-    你可以使用 CLI 向应用中添加组件和依赖。
+    You can add components and dependencies to your app using the cli.
   </AlertDescription>
   <AlertAction>
     <Button variant="outline">Enable</Button>
@@ -67,9 +71,19 @@ import {
 </Alert>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `Alert`：
+
+```text
+Alert
+├── Icon
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+## 基础用法 [#basic]
 
 一个带图标、标题和描述的基础提示。
 
@@ -79,7 +93,7 @@ import {
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### 危险
+## 危险操作 [#destructive]
 
 使用 `variant="destructive"` 创建危险提示。
 
@@ -89,7 +103,7 @@ import {
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### 操作
+## 操作 [#action]
 
 使用 `AlertAction` 为提示添加按钮或其他操作元素。
 
@@ -99,7 +113,7 @@ import {
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### 自定义颜色
+## 自定义颜色 [#custom-colors]
 
 你可以通过给 `Alert` 组件添加自定义类，例如 `bg-amber-50 dark:bg-amber-950`，来定制提示颜色。
 
@@ -111,7 +125,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -120,13 +134,13 @@ import {
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Alert
+### 提醒/警告 [#alert]
 
 `Alert` 组件用于显示吸引用户注意的提示块。
 
-| Prop      | Type                         | Default     |
+| 属性      | 类型                         | 默认        |
 | --------- | ---------------------------- | ----------- |
 | `variant` | `"default" \| "destructive"` | `"default"` |
 
@@ -134,22 +148,22 @@ import {
 
 `AlertTitle` 组件用于显示提示的标题。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### AlertDescription
 
 `AlertDescription` 组件用于显示提示的描述或内容。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### AlertAction
 
 `AlertAction` 组件会显示一个操作元素（例如按钮），并绝对定位在提示框右上角。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |

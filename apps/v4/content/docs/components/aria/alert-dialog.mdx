@@ -1,0 +1,182 @@
+---
+title: Alert Dialog
+description: "一个模态对话框，会用重要内容打断用户并要求回应。"
+featured: true
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Modal
+  api: https://react-aria.adobe.com/Modal#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-demo"
+  previewClassName="h-56"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add alert-dialog
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="alert-dialog"
+  title="components/ui/alert-dialog.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+```
+
+```tsx showLineNumbers
+<AlertDialogTrigger>
+  <Button variant="outline">Show Dialog</Button>
+  <AlertDialog>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        from our servers.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialog>
+</AlertDialogTrigger>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `AlertDialog`：
+
+```text
+AlertDialogTrigger
+├── Button
+└── AlertDialog
+    ├── AlertDialogHeader
+    │   ├── AlertDialogMedia
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── AlertDialogAction
+```
+
+## 基础用法 [#basic]
+
+一个包含标题、描述以及取消和继续按钮的基础警示对话框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-basic"
+  previewClassName="h-56"
+/>
+
+## 小尺寸 [#small]
+
+使用 `size="sm"` 属性让警示对话框更小。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-small"
+  previewClassName="h-56"
+/>
+
+## 媒体 [#media]
+
+使用 `AlertDialogMedia` 组件为警示对话框添加图标或图片等媒体元素。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-media"
+  previewClassName="h-56"
+/>
+
+## 带媒体的小尺寸 [#small-with-media]
+
+使用 `size="sm"` 属性让警示对话框更小，再使用 `AlertDialogMedia` 组件添加图标或图片等媒体元素。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-small-media"
+  previewClassName="h-56"
+/>
+
+## 危险操作 [#destructive]
+
+使用 `AlertDialogAction` 组件为警示对话框添加危险操作按钮。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-destructive"
+  previewClassName="h-56"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-dialog-rtl"
+  direction="rtl"
+  previewClassName="h-56"
+/>
+
+## API 参考 [#api-reference]
+
+### 大小 [#size]
+
+使用 `AlertDialogContent` 组件上的 `size` 属性来控制提醒对话框的大小，它接受以下值：
+
+| 属性   | 类型                | 默认        |
+| ------ | ------------------- | ----------- |
+| `size` | `"default" \| "sm"` | `"default"` |
+
+关于其他组件及其属性的更多信息，请参见[React Aria文档](https://react-aria.adobe.com/Modal#api) .

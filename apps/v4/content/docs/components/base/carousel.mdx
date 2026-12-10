@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: 一个基于 Embla 构建、支持动效和滑动的轮播组件。
+description: "一个基于 Embla 构建、支持动效和滑动的轮播组件。"
 base: base
 component: true
 links:
@@ -11,14 +11,14 @@ links:
 <ComponentPreview
   styleName="base-nova"
   name="carousel-demo"
-  previewClassName="h-80 sm:h-128"
+  previewClassName="h-80 sm:h-[32rem]"
 />
 
-## 关于
+## 关于 [#about]
 
 Carousel 组件基于 [Embla Carousel](https://www.embla-carousel.com/) 库构建。
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -45,7 +45,7 @@ npx shadcn@latest add carousel
 npm install embla-carousel-react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="carousel"
@@ -53,7 +53,7 @@ npm install embla-carousel-react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -61,7 +61,7 @@ npm install embla-carousel-react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -85,16 +85,27 @@ import {
 </Carousel>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 尺寸
+按以下结构组合 `Carousel`：
+
+```text
+Carousel
+├── CarouselContent
+│   ├── CarouselItem
+│   └── CarouselItem
+├── CarouselPrevious
+└── CarouselNext
+```
+
+## 尺寸 [#sizes]
 
 要设置项目尺寸，可以在 `<CarouselItem />` 上使用 `basis` 工具类。
 
 <ComponentPreview styleName="base-nova" name="carousel-size" />
 
 ```tsx showLineNumbers {4-6}
-// 轮播宽度的 33%。
+// 33% of the carousel width.
 <Carousel>
   <CarouselContent>
     <CarouselItem className="basis-1/3">...</CarouselItem>
@@ -105,7 +116,7 @@ import {
 ```
 
 ```tsx showLineNumbers {4-6}
-// 小屏幕上占 50%，大屏幕上占 33%。
+// 50% on small screens and 33% on larger screens.
 <Carousel>
   <CarouselContent>
     <CarouselItem className="md:basis-1/2 lg:basis-1/3">...</CarouselItem>
@@ -115,7 +126,7 @@ import {
 </Carousel>
 ```
 
-### 间距
+## 间距 [#spacing]
 
 要设置项目之间的间距，可以在 `<CarouselItem />` 上使用 `pl-[VALUE]` 工具类，并在 `<CarouselContent />` 上使用负值 `-ml-[VALUE]`。
 
@@ -141,14 +152,14 @@ import {
 </Carousel>
 ```
 
-### 方向
+## 方向 [#orientation]
 
 使用 `orientation` 属性可以设置轮播方向。
 
 <ComponentPreview
   styleName="base-nova"
   name="carousel-orientation"
-  previewClassName="h-128"
+  previewClassName="h-[32rem]"
 />
 
 ```tsx showLineNumbers /vertical | horizontal/
@@ -161,9 +172,9 @@ import {
 </Carousel>
 ```
 
-## 选项
+## 选项 [#options]
 
-你可以使用 `opts` 属性向轮播传入选项。更多信息请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/options/)。
+您可以使用 `opts` 属性将选项传递给旋转木马。更多信息请参见 [埃姆布拉轮播系统文档](https://www.embla-carousel.com/api/options/)。
 
 ```tsx showLineNumbers {2-5}
 <Carousel
@@ -187,7 +198,7 @@ import {
 <ComponentPreview
   styleName="base-nova"
   name="carousel-api"
-  previewClassName="sm:h-128"
+  previewClassName="sm:h-[32rem]"
 />
 
 ```tsx showLineNumbers {1,4,22}
@@ -223,7 +234,7 @@ export function Example() {
 }
 ```
 
-## 事件
+## 事件 [#events]
 
 你可以使用 `setApi` 返回的 api 实例监听事件。
 
@@ -239,7 +250,7 @@ export function Example() {
     }
 
     api.on("select", () => {
-      // 在选择时执行操作。
+      // Do something on select.
     })
   }, [api])
 
@@ -255,9 +266,9 @@ export function Example() {
 }
 ```
 
-更多关于事件的用法，请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/events/)。
+关于事件使用情况的更多信息，请参见[埃姆布拉轮播系统文档](https://www.embla-carousel.com/api/events/).
 
-## 插件
+## 插件 [#plugins]
 
 你可以使用 `plugins` 属性为轮播添加插件。
 
@@ -287,13 +298,13 @@ export function Example() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
   name="carousel-rtl"
   direction="rtl"
-  previewClassName="h-80 sm:h-128"
+  previewClassName="h-80 sm:h-[32rem]"
 />
 
 在为 RTL 语言本地化轮播时，你需要在 `opts` 属性中设置 `direction` 选项，使其与文本方向一致。这样可以确保轮播按正确方向滚动。
@@ -317,6 +328,6 @@ export function Example() {
 
 `direction` 选项接受 `"ltr"` 或 `"rtl"`，并应与 `dir` 属性值一致。你也可以使用 `rtl:rotate-180` 类旋转导航按钮，以确保它们指向正确方向。
 
-## API 参考
+## API 参考 [#api-reference]
 
-有关属性和插件的更多信息，请参见 [Embla Carousel 文档](https://www.embla-carousel.com/api/)。
+关于属性和插件的更多信息，请参见[埃姆布拉轮播系统文档](https://www.embla-carousel.com/api/).

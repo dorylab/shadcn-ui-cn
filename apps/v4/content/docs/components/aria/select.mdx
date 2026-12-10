@@ -1,0 +1,155 @@
+---
+title: Select
+description: "通过按钮触发，为用户显示一个可选择的选项列表。"
+base: aria
+component: true
+featured: true
+links:
+  doc: https://react-aria.adobe.com/Select
+  api: https://react-aria.adobe.com/Select#api
+---
+
+<ComponentPreview styleName="aria-nova" name="select-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add select
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="select"
+  title="components/ui/select.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+```
+
+```tsx showLineNumbers
+const items = [
+  { label: "Light", value: "light" },
+  { label: "Dark", value: "dark" },
+  { label: "System", value: "system" },
+]
+
+<Select placeholder="Theme">
+  <SelectTrigger className="w-[180px]">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      {items.map((item) => (
+        <SelectItem key={item.value} id={item.value}>
+          {item.label}
+        </SelectItem>
+      ))}
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Select`：
+
+```text
+Select
+├── SelectTrigger
+│   └── SelectValue
+└── SelectContent
+    ├── SelectGroup
+    │   ├── SelectLabel
+    │   ├── SelectItem
+    │   └── SelectItem
+    ├── SelectSeparator
+    └── SelectGroup
+        ├── SelectLabel
+        ├── SelectItem
+        └── SelectItem
+```
+
+## 分组 [#groups]
+
+使用 `SelectGroup`、`SelectLabel` 和 `SelectSeparator` 来组织选项。
+
+<ComponentPreview styleName="aria-nova" name="select-groups" />
+
+## 可滚动 [#scrollable]
+
+一个包含很多选项并可滚动的选择器。
+
+<ComponentPreview styleName="aria-nova" name="select-scrollable" />
+
+## 禁用 [#disabled]
+
+<ComponentPreview styleName="aria-nova" name="select-disabled" />
+
+## 无效 [#invalid]
+
+在 `Field` 组件中添加 `data-invalid` 属性，同时在 `SelectTrigger` 组件中添加 `isInvalid` 属性，这样就能显示错误状态了。
+
+```tsx showLineNumbers /data-invalid/ /aria-invalid/
+<Field data-invalid>
+  <FieldLabel>Fruit</FieldLabel>
+  <Select isInvalid>{/* ... */}</Select>
+</Field>
+```
+
+<ComponentPreview styleName="aria-nova" name="select-invalid" />
+
+## 可搜索的 [#searchable]
+
+使用 React Aria 中的 [自动完成功能](https://react-aria.adobe.com/Autocomplete) 组件来实现搜索功能。
+
+<ComponentPreview styleName="aria-nova" name="select-autocomplete" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="select-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria 选择组件](https://react-aria.adobe.com/Select#api) 文档。

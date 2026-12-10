@@ -1,0 +1,244 @@
+---
+title: Message
+description: "在对话中显示一条消息，可以选择使用头像、标题、脚注以及对齐方式。"
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-demo"
+  previewClassName="h-auto theme-blue"
+/>
+
+`Message`组件在对话中只呈现一条消息。它负责处理与消息相关的各种元素，比如头像、对齐方式、标题以及页脚等内容。
+
+对于人工智能应用程序来说，你可以使用 `Message` 组件来渲染推理步骤、工具调用以及助手消息。
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add message
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="message"
+  title="components/ui/message.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+import { Message, MessageAvatar, MessageContent } from "@/components/ui/message"
+```
+
+```tsx showLineNumbers
+<Message>
+  <MessageAvatar>
+    <Avatar>
+      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+      <AvatarFallback>CN</AvatarFallback>
+    </Avatar>
+  </MessageAvatar>
+  <MessageContent>
+    <Bubble>
+      <BubbleContent>How can I help you today?</BubbleContent>
+    </Bubble>
+  </MessageContent>
+</Message>
+```
+
+注意：`Message`负责处理行布局的设定——包括头像、对齐方式、标题栏以及页脚等。请在其内部渲染出可见的消息内容。
+[`Bubble`](/docs/components/aria/bubble). 对于一个对话周围的滚动容器，使用[`MessageScroller`](/docs/components/aria/message-scroller).
+
+## 组件结构 [#composition]
+
+请使用以下结构来构建一条消息：
+
+```text
+Message
+├── MessageAvatar
+└── MessageContent
+    ├── MessageHeader
+    ├── Bubble
+    └── MessageFooter
+```
+
+使用 `MessageGroup` 可以堆叠来自同一发件人的连续消息。
+
+```text
+MessageGroup
+├── Message
+└── Message
+```
+
+## 功能 [#features]
+
+- 通过 `align` 属性来指定发送者和接收者行之间的起始和结束位置。
+- 位于消息底部的 Avatar 组件，应避免出现在页脚的下方。
+- 用于显示发送者姓名、状态以及消息操作信息的页眉和页脚区域。
+- 页脚部分位于消息的下方；而各种操作则保持与 `align="end"` 行对齐。
+- 用于将来自同一发件人的连续消息进行堆叠的组包装器
+- 可通过各部分的 `className` 属性自定义样式
+
+## 头像 [#avatar]
+
+使用 `MessageAvatar` 来在消息旁边渲染一个头像。将 `align="end"` 设置为在消息的末尾对齐头像的位置。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-avatar"
+  previewClassName="h-auto theme-blue"
+/>
+
+| 对齐    | 说明                         |
+| ------- | ---------------------------- |
+| `start` | 将信息与对话的开头部分对齐。 |
+| `end`   | 将消息调整到对话的末尾。     |
+
+## 分组 [#group]
+
+使用 `MessageGroup` 来堆叠来自同一发件人的连续消息。在之前的消息上显示空的 `MessageAvatar`，这样就能让这些消息与最后一个消息中的头像保持对齐。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-group"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 页眉和页脚 [#header-and-footer]
+
+使用 `MessageHeader` 作为发送者名称，而使用 `MessageFooter` 来表示元数据，比如传输或读取状态等信息。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-header-footer"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 操作 [#actions]
+
+将消息处理相关的操作放在 `MessageFooter` 中，例如复制、重试或反馈按钮等。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-actions"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 附件 [#attachment]
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="message-attachment"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 无障碍访问 [#accessibility]
+
+`Message`是一种用于呈现布局的容器。其可访问性取决于其中所包含的内容。
+
+### 为纯图标操作添加无障碍标签 [#label-icon-only-actions]
+
+在 `MessageFooter` 中，操作按钮通常只是图标而已。因此，给每个按钮都加上 `aria-label` 后缀吧。
+
+```tsx showLineNumbers
+<MessageFooter>
+  <Button variant="ghost" size="icon" aria-label="Copy">
+    <CopyIcon />
+  </Button>
+</MessageFooter>
+```
+
+### 状态更新 [#status-updates]
+
+对于正在进行的消息，可以使用 [`Marker`](/docs/components/aria/marker) 和 `role="status"` 来表示辅助技术会按照实际情况来通知这些更新信息。
+
+```tsx showLineNumbers
+<Message>
+  <Marker role="status">
+    <MarkerIcon>
+      <Spinner />
+    </MarkerIcon>
+    <MarkerContent>Checking the logs...</MarkerContent>
+  </Marker>
+</Message>
+```
+
+## API 参考 [#api-reference]
+
+### 消息 [#message]
+
+消息行包装器。
+
+| 属性        | 类型               | 默认      | 说明                         |
+| ----------- | ------------------ | --------- | ---------------------------- |
+| `align`     | `"start" \| "end"` | `"start"` | 在对话中，信息的排列方式。   |
+| `className` | `string`           | -         | 需要应用到这一行的其他类别。 |
+
+### MessageGroup
+
+连续发送来自同一发件人的消息。
+
+| 属性        | 类型     | 默认 | 说明                         |
+| ----------- | -------- | ---- | ---------------------------- |
+| `className` | `string` | -    | 添加到分组根元素的额外类名。 |
+
+### MessageAvatar
+
+头像位置与消息的下方对齐。当消息以 `MessageFooter` 格式表示时，头像会向上移动，从而与消息的表面保持对齐，而不是与页脚对齐。
+
+| 属性        | 类型     | 默认 | 说明                           |
+| ----------- | -------- | ---- | ------------------------------ |
+| `className` | `string` | -    | 需要添加到化身槽中的其他课程。 |
+
+### MessageContent
+
+将标题、消息内容以及页脚整合在一起。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 添加到内容插槽的额外类名。 |
+
+### MessageHeader
+
+在消息上方显示内容，例如发件人的姓名。无论是否使用 `align` 格式，该内容始终与消息的起始位置保持对齐。
+
+| 属性        | 类型     | 默认 | 说明                   |
+| ----------- | -------- | ---- | ---------------------- |
+| `className` | `string` | -    | 添加到头部的额外类名。 |
+
+### MessageFooter
+
+在消息下方显示相关内容，例如状态或操作信息。与消息保持对齐。
+
+| 属性        | 类型     | 默认 | 说明                       |
+| ----------- | -------- | ---- | -------------------------- |
+| `className` | `string` | -    | 需要添加到页脚中的额外类。 |

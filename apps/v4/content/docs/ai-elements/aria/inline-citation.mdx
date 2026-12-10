@@ -1,0 +1,117 @@
+---
+title: "行内引用"
+description: "在开头那句话中，有一个消息来源。"
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="inline-citation-demo"
+  previewClassName="h-auto"
+/>
+
+“Inline Citation”是一种位于句子中的引用方式。它属于[悬浮卡片](/docs/components/aria/hover-card)类型的引用方式，而[按钮](/docs/components/aria/button)则是一种更高级的引用方式。
+
+若希望在回复之后显示来源列表，可以使用 [来源](/docs/ai-elements/aria/sources)。
+
+## 安装 [#installation]
+
+在线引用功能是由 [悬浮卡片](/docs/components/aria/hover-card) 和 [按钮](/docs/components/aria/button) 这两个组件构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hover-card button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add hover-card button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="hover-card"
+  title="components/ui/hover-card.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+<HoverCardTrigger delay={10} closeDelay={100}>
+  <Button variant="secondary" size="xs">
+    {hostname}
+  </Button>
+  <HoverCard className="flex w-64 flex-col gap-1">
+    <div className="font-medium">{title}</div>
+    <a href={url} target="_blank" rel="noreferrer">
+      {hostname}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  </HoverCard>
+</HoverCardTrigger>
+```
+
+## AI SDK
+
+“`source-url`”这部分是引用内容。将“`sendSources: true`”设置为“`toUIMessageStreamResponse()`”，或者自己输入该部分的内容即可。
+
+```ts showLineNumbers title="app/api/chat/route.ts"
+writer.write({
+  type: "source-url",
+  sourceId: "shadcn",
+  url: "https://ui.shadcn.com",
+  title: "shadcn/ui",
+})
+```
+
+```tsx showLineNumbers
+const sources = message.parts.filter((part) => part.type === "source-url")
+```
+
+`title`是可选的。可以回退到URL中的主机名。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您使用了 [AI SDK Elements](https://elements.ai-sdk.dev) 中的内联引用功能，那么您的项目就会具有 `components/ai-elements/inline-citation.tsx` 的封装效果。请将此提示信息粘贴到您的编码工具中，以便在Hover Card和Button上重新生成相应的代码。每个导出文件都保留着其原有的名称和属性，因此使用这些代码的程序仍然可以正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/inline-citation.tsx from AI SDK Elements to the shadcn/ui Hover Card and Button components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add hover-card button
+2. Read https://ui.shadcn.com/docs/ai-elements/aria/inline-citation.md and build Inline Citation the same way.
+3. Rebuild each part:
+   - InlineCitationCard renders a HoverCardTrigger with delay and closeDelay.
+   - InlineCitationCardTrigger renders a Button with variant="secondary" and size="xs" instead of a Badge, so it can take keyboard focus.
+   - InlineCitationCardBody renders a HoverCard, next to the Button inside the HoverCardTrigger.
+   - InlineCitationSource renders the title and a link to the URL that opens in a new tab, with "(opens in a new tab)" in an sr-only span.
+   - Keep InlineCitation, InlineCitationText, InlineCitationQuote and the carousel parts as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

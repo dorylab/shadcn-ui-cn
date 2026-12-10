@@ -1,0 +1,135 @@
+---
+title: Hover Card
+description: "当鼠标悬停在链接上时，或者进行长按操作时，会弹出一个窗口来预览链接后面的内容。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/PreviewTrigger
+  api: https://react-aria.adobe.com/PreviewTrigger#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="hover-card-demo"
+  previewClassName="h-80"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hover-card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="hover-card"
+  title="components/ui/hover-card.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { HoverCard, HoverCardTrigger } from "@/components/ui/hover-card"
+```
+
+```tsx showLineNumbers
+<HoverCardTrigger>
+  <Button variant="link">Hover</Button>
+  <HoverCard>
+    The React Framework – created and maintained by @vercel.
+  </HoverCard>
+</HoverCardTrigger>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `HoverCard`：
+
+```text
+HoverCardTrigger
+├── Button
+└── HoverCard
+```
+
+## 触发延迟 [#trigger-delays]
+
+在 `HoverCardTrigger` 上使用 `delay` 和 `closeDelay`，可以控制卡片的开启与关闭时间。
+
+```tsx showLineNumbers
+<HoverCardTrigger delay={100} closeDelay={200}>
+  <Button variant="link">Hover</Button>
+  <HoverCard>Content</HoverCard>
+</HoverCardTrigger>
+```
+
+## 定位 [#positioning]
+
+使用 `placement` 属性来控制 `HoverCard` 的放置位置。
+
+```tsx showLineNumbers
+<HoverCardTrigger>
+  <Button variant="link">Hover</Button>
+  <HoverCard placement="top">Content</HoverCard>
+</HoverCardTrigger>
+```
+
+## 基础用法 [#basic]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="hover-card-demo"
+  previewClassName="h-80"
+/>
+
+## 方向 [#sides]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="hover-card-sides"
+  previewClassName="h-[22rem]"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="hover-card-rtl"
+  direction="rtl"
+  previewClassName="h-80"
+/>
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/PreviewTrigger#api) 文档。

@@ -1,6 +1,6 @@
 ---
-title: registry.json
-description: 用于运行你自己的组件注册库的 schema。
+title: "registry.json"
+description: "用于运行你自己的组件注册库的 schema。"
 ---
 
 `registry.json` schema 用于定义你的自定义注册库。
@@ -24,7 +24,7 @@ description: 用于运行你自己的组件注册库的 schema。
       "dependencies": ["is-even@3.0.0", "motion"],
       "files": [
         {
-          "path": "registry/new-york/hello-world/hello-world.tsx",
+          "path": "registry/default/hello-world/hello-world.tsx",
           "type": "registry:component"
         }
       ]
@@ -33,9 +33,26 @@ description: 用于运行你自己的组件注册库的 schema。
 }
 ```
 
-## 定义
+也可以使用 `include` 组织跨越多个 `registry.json` 文件的大型注册。
 
-你可以在 [这里](https://ui.shadcn.com/schema/registry.json) 查看 `registry.json` 的 JSON Schema。
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+公共 GitHub 寄存器使用相同的源注册格式。 CLI 读取根 `registry.json`, 解析 `include`, 并安装寄存器中的文件。 更多信息请参见 [GitHub注册表](/docs/registry/github) 文件。
+
+## 定义 [#definitions]
+
+您可以查看关于 `registry.json` 和 [这里](https://ui.shadcn.com/schema/registry.json) 的 JSON 模式信息。
 
 ### $schema
 
@@ -47,7 +64,7 @@ description: 用于运行你自己的组件注册库的 schema。
 }
 ```
 
-### name
+### 名字 [#name]
 
 `name` 属性用于指定你的注册库名称。它会用于数据属性和其他元数据。
 
@@ -57,7 +74,7 @@ description: 用于运行你自己的组件注册库的 schema。
 }
 ```
 
-### homepage
+### 主页 [#homepage]
 
 注册库的主页。它会用于数据属性和其他元数据。
 
@@ -67,9 +84,59 @@ description: 用于运行你自己的组件注册库的 schema。
 }
 ```
 
-### items
+### 包含 [#include]
 
-注册库中的 `items`。每个条目都必须实现 [registry-item schema 规范](https://ui.shadcn.com/schema/registry-item.json)。
+`include`属性用于从其他`registry.json`文件组成一个注册。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+每个包含路径必须是与一个明确的 `registry.json` 文件的相对路径。文件夹的快捷键不被支持。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "include": [
+    "components/ui/registry.json"
+  ]
+}
+```
+
+包含 `registry.json` 文件可能会省略 `name` 和 `homepage`。这些字段仅在根 `registry.json` 上需要。
+
+```json title="components/ui/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+当 `shadcn build` 解析包含时，将读取相对于
+宣告此项目的 `registry.json` 文件。 生成的注册输出被平整，不包含 `include`。
+
+注册表项目名称必须在整个已解决的注册表中具有独特性，包括所有包含的文件。
+
+### 项 目 [#items]
+
+注册表中的 `items`。每个注册项都必须符合 [注册项模式规范](https://ui.shadcn.com/schema/registry-item.json)。
 
 ```json title="registry.json" showLineNumbers
 {
@@ -87,7 +154,7 @@ description: 用于运行你自己的组件注册库的 schema。
       "dependencies": ["is-even@3.0.0", "motion"],
       "files": [
         {
-          "path": "registry/new-york/hello-world/hello-world.tsx",
+          "path": "registry/default/hello-world/hello-world.tsx",
           "type": "registry:component"
         }
       ]
@@ -96,4 +163,7 @@ description: 用于运行你自己的组件注册库的 schema。
 }
 ```
 
-更多信息请参阅 [registry-item schema 文档](/docs/registry/registry-item-json)。
+根 `registry.json`必须定义至少一个 `items` 或 `include`。如果
+`items`被省略，默认为空数组。
+
+如需更多信息，请参阅 [注册项 Schema 文档](/docs/registry/registry-item-json)。

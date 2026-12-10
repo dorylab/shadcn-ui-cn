@@ -1,0 +1,224 @@
+---
+title: "包导入"
+description: "通过 package.json 中的 imports 为 shadcn/ui 配置包导入别名。"
+---
+
+`shadcn` CLI 支持[包导入](https://nodejs.org/api/packages.html#imports)。从官方或第三方注册表安装组件时，CLI 会按你的包导入配置重写导入路径。
+
+你可以在 `package.json` 的 `imports` 字段中定义私有导入别名，例如 `#components/*`。项目也可以继续使用 `tsconfig.json` 的 `compilerOptions.paths`。
+
+## 示例 [#example]
+
+您可以在 `package.json` 中配置 `imports`。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+然后使用 `#...` 指定符来导入生成的组件：
+
+```tsx
+import { Button } from "#components/ui/button"
+import { cn } from "#lib/utils"
+```
+
+<Callout className="mt-6">
+  包导入别名必须以 `#` 开头。建议使用 TypeScript 5 或更高版本，并设置 `moduleResolution: "bundler"` 和 `resolvePackageJsonImports: true`。
+</Callout>
+
+## 应用程序 [#app]
+
+Next.js、Vite 和 TanStack Start 等应用可以把组件直接安装到应用所在的工作区。
+
+<Steps>
+
+### 配置 `package.json` [#configure-packagejson]
+
+为 shadcn/ui 安装目标添加导入内容。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+如果您的应用程序不使用 `src` 目录，那么请从目标列表中删除 `src/`。例如：
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./components/*.tsx",
+    "#lib/*": "./lib/*.ts",
+    "#hooks/*": "./hooks/*.ts"
+  }
+}
+```
+
+### 配置 TypeScript 的相关设置 [#configure-typescript]
+
+启用包导入功能。
+
+```json title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "resolvePackageJsonImports": true
+  }
+}
+```
+
+对于这些别名来说，你不需要使用 `compilerOptions.paths`。
+
+### 配置 `components.json` [#configure-componentsjson]
+
+在 `components.json` 中，使用与 `#...` 相同的根。
+
+```json title="components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+`ui`这个别名实际上指的是`#components/ui`。它仍然受到保护。
+`#components/*` 进口到 `package.json`。
+
+`utils`这个别名实际上使用的是`#lib/utils`。由于它已经被`#lib/*`所覆盖，因此不需要再单独使用`#utils`来进行导入操作了。
+
+</Steps>
+
+## 单一存储库 [#monorepo]
+
+在单一存储库中，使用包导入来处理每个包内的文件，而使用包导出来处理跨工作区共享的文件。
+
+对于应用程序工作区而言：
+
+```json title="apps/web/package.json" showLineNumbers
+{
+  "name": "web",
+  "private": true,
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "dependencies": {
+    "@workspace/ui": "workspace:*"
+  }
+}
+```
+
+```json title="apps/web/components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "@workspace/ui/components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "@workspace/ui/lib/utils"
+  }
+}
+```
+
+对于共享的UI包来说：
+
+```json title="packages/ui/package.json" showLineNumbers
+{
+  "name": "@workspace/ui",
+  "private": true,
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "exports": {
+    "./globals.css": "./src/styles/globals.css",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+```json title="packages/ui/components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+当您使用 `apps/web` 来运行 `add` 时，应用程序本地文件会使用 `#...` 中的导入功能来处理，而共享的 UI 文件则会从 `@workspace/ui` 中导入。
+
+```tsx
+import { Button } from "@workspace/ui/components/button"
+import { LoginForm } from "#components/login-form"
+```
+
+## 文件扩展名 [#file-extensions]
+
+在 `package.json#imports` 中，目标模式决定了生成的导入文件是否包含文件扩展名。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx"
+  }
+}
+```
+
+这就会导致没有扩展名的文件被导入。
+
+```tsx
+import { Button } from "#components/ui/button"
+```
+
+如果您使用的是没有扩展名的目标地址，那么……
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*"
+  }
+}
+```
+
+生成的导入文件仍然保留了源文件的扩展名。
+
+```tsx
+import { Button } from "#components/ui/button.tsx"
+```
+
+对于大多数应用程序来说，应使用目标模式中的扩展程序。
+
+## 故障排查 [#troubleshooting]
+
+如果 TypeScript 无法解析 `#...` 这个导入语句，请检查该情况。
+
+- 该标识符以 `#` 开头。
+- `imports`这个条目位于最近的`package.json`位置。
+- `moduleResolution`被设置为`bundler`。
+- `resolvePackageJsonImports` 已启用
+- 在添加组件之后，就会存在匹配的目标。
+
+如果某个组件已经安装好了，但导入的地址仍然指向 `@/...`，那么请检查一下这一点。
+`components.json`使用了与您的包导入相同的`#...`别名。

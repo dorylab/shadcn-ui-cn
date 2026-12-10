@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: 覆盖在主窗口或另一个对话框之上的窗口，会让下方内容失效。
+description: "覆盖在主窗口或另一个对话框之上的窗口，会让下方内容失效。"
 featured: true
 base: radix
 component: true
@@ -15,7 +15,7 @@ links:
   description="用于编辑个人资料详情的对话框。"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -41,7 +41,7 @@ npx shadcn@latest add dialog
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="dialog"
@@ -49,7 +49,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -85,27 +85,39 @@ import {
 </Dialog>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 自定义关闭按钮
+按以下结构组合 `Dialog`：
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## 自定义关闭按钮 [#custom-close-button]
 
 用你自己的按钮替换默认关闭控件。
 
 <ComponentPreview styleName="radix-nova" name="dialog-close-button" />
 
-### 无关闭按钮
+## 无关闭按钮 [#no-close-button]
 
 使用 `showCloseButton={false}` 隐藏关闭按钮。
 
 <ComponentPreview styleName="radix-nova" name="dialog-no-close-button" />
 
-### 固定页脚
+## 固定页脚 [#sticky-footer]
 
 在内容滚动时保持操作按钮可见。
 
 <ComponentPreview styleName="radix-nova" name="dialog-sticky-footer" />
 
-### 可滚动内容
+## 可滚动内容 [#scrollable-content]
 
 长内容可以滚动，而头部保持可见。
 
@@ -113,10 +125,10 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="dialog-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI](https://www.radix-ui.com/docs/primitives/components/dialog#api-reference) 文档。

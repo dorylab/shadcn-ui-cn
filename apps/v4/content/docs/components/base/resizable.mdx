@@ -1,6 +1,6 @@
 ---
 title: Resizable
-description: 支持键盘操作的无障碍可调整大小面板组和布局。
+description: "支持键盘操作的无障碍可调整大小面板组和布局。"
 base: base
 component: true
 links:
@@ -14,11 +14,11 @@ links:
   previewClassName="h-80"
 />
 
-## 关于
+## 关于 [#about]
 
 `Resizable` 组件基于 [bvaughn](https://github.com/bvaughn) 的 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) 构建。
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -44,7 +44,7 @@ npx shadcn@latest add resizable
 npm install react-resizable-panels
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="resizable"
@@ -52,7 +52,7 @@ npm install react-resizable-panels
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -60,7 +60,7 @@ npm install react-resizable-panels
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -72,21 +72,30 @@ import {
 
 ```tsx showLineNumbers
 <ResizablePanelGroup orientation="horizontal">
-  <ResizablePanel>一</ResizablePanel>
+  <ResizablePanel>One</ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel>二</ResizablePanel>
+  <ResizablePanel>Two</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 垂直
+按以下结构组合 `ResizablePanelGroup`：
+
+```text
+ResizablePanelGroup
+├── ResizablePanel
+├── ResizableHandle
+└── ResizablePanel
+```
+
+## 垂直 [#vertical]
 
 使用 `orientation="vertical"` 可实现垂直调整大小。
 
 <ComponentPreview styleName="base-nova" name="resizable-vertical" />
 
-### 把手
+## 把手 [#handle]
 
 在 `ResizableHandle` 上使用 `withHandle` 属性可以显示可见把手。
 
@@ -94,19 +103,19 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="resizable-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) 文档。
 
-## 变更日志
+## 更新日志 [#changelog]
 
 ### 2025-02-02 `react-resizable-panels` v4
 
-已更新到 `react-resizable-panels` v4。完整信息请参见 [v4.0.0 发布说明](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0)。
+已更新至 `react-resizable-panels` v4 版本。有关完整信息，请参阅 [v4.0.0版本说明](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0) 版本。
 
 如果你直接使用 `react-resizable-panels` 原语，请注意以下变更：
 
@@ -114,11 +123,11 @@ import {
 | ---------------------------- | ----------------------- |
 | `PanelGroup`                 | `Group`                 |
 | `PanelResizeHandle`          | `Separator`             |
-| `direction` prop             | `orientation` prop      |
+| `direction` 属性             | `orientation` 属性      |
 | `defaultSize={50}`           | `defaultSize="50%"`     |
 | `onLayout`                   | `onLayoutChange`        |
 | `ImperativePanelHandle`      | `PanelImperativeHandle` |
-| `ref` prop on Panel          | `panelRef` prop         |
+| `ref` 面板上的标识           | `panelRef` 属性         |
 | `data-panel-group-direction` | `aria-orientation`      |
 
 <Callout>

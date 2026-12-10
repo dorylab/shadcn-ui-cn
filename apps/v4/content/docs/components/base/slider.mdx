@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: 一个用于从给定范围内选择数值的输入控件。
+description: "一个用于从给定范围内选择数值的输入控件。"
 base: base
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="base-nova" name="slider-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add slider
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="slider"
@@ -44,7 +44,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { Slider } from "@/components/ui/slider"
@@ -62,31 +62,29 @@ import { Slider } from "@/components/ui/slider"
 <Slider defaultValue={[33]} max={100} step={1} />
 ```
 
-## 示例
-
-### 范围
+## 范围 [#range]
 
 使用包含两个值的数组即可创建范围滑块。
 
 <ComponentPreview styleName="base-nova" name="slider-range" />
 
-### 多个滑块点
+## 多个滑块点 [#multiple-thumbs]
 
 使用包含多个值的数组即可创建多个滑块点。
 
 <ComponentPreview styleName="base-nova" name="slider-multiple" />
 
-### 垂直
+## 垂直 [#vertical]
 
 使用 `orientation="vertical"` 可创建垂直滑块。
 
 <ComponentPreview styleName="base-nova" name="slider-vertical" />
 
-### 受控
+## 受控 [#controlled]
 
 <ComponentPreview styleName="base-nova" name="slider-controlled" />
 
-### 禁用
+## 禁用 [#disabled]
 
 使用 `disabled` 属性可以禁用滑块。
 
@@ -94,10 +92,10 @@ import { Slider } from "@/components/ui/slider"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="base-nova" name="slider-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) 文档。

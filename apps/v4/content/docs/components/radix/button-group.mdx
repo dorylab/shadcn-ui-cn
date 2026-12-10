@@ -1,13 +1,13 @@
 ---
 title: Button Group
-description: 将相关按钮以一致样式组合在一起的容器。
+description: "将相关按钮以一致样式组合在一起的容器。"
 base: radix
 component: true
 ---
 
 <ComponentPreview styleName="radix-nova" name="button-group-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -33,7 +33,7 @@ npx shadcn@latest add button-group
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="button-group"
@@ -41,7 +41,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -49,7 +49,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import {
@@ -66,7 +66,18 @@ import {
 </ButtonGroup>
 ```
 
-## 可访问性
+## 组件结构 [#composition]
+
+按以下结构组合 `ButtonGroup`：
+
+```text
+ButtonGroup
+├── Button or Input
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## 无障碍访问 [#accessibility]
 
 - `ButtonGroup` 组件的 `role` 属性设置为 `group`。
 - 使用 <Kbd>Tab</Kbd> 在组内按钮之间导航。
@@ -79,32 +90,30 @@ import {
 </ButtonGroup>
 ```
 
-## ButtonGroup 与 ToggleGroup
+## ButtonGroup 与 ToggleGroup [#buttongroup-vs-togglegroup]
 
 - 当你想分组执行操作的按钮时，使用 `ButtonGroup` 组件。
 - 当你想分组切换状态的按钮时，使用 `ToggleGroup` 组件。
 
-## 示例
-
-### 方向
+## 方向 [#orientation]
 
 使用 `orientation` 属性改变按钮组布局。
 
 <ComponentPreview styleName="radix-nova" name="button-group-orientation" />
 
-### 尺寸
+## 尺寸 [#size]
 
 通过单个按钮上的 `size` 属性控制按钮尺寸。
 
 <ComponentPreview styleName="radix-nova" name="button-group-size" />
 
-### 嵌套
+## 嵌套 [#nested]
 
 嵌套 `<ButtonGroup>` 组件可以创建带间距的按钮组。
 
 <ComponentPreview styleName="radix-nova" name="button-group-nested" />
 
-### 分隔符
+## 分隔符 [#separator]
 
 `ButtonGroupSeparator` 组件会在组内视觉上分隔按钮。
 
@@ -112,37 +121,37 @@ import {
 
 <ComponentPreview styleName="radix-nova" name="button-group-separator" />
 
-### 分裂按钮
+## 分裂按钮 [#split]
 
 通过在两个按钮之间加入 `ButtonGroupSeparator` 创建分裂按钮组。
 
 <ComponentPreview styleName="radix-nova" name="button-group-split" />
 
-### 输入框
+## 输入框 [#input]
 
 用按钮包裹一个 `Input` 组件。
 
 <ComponentPreview styleName="radix-nova" name="button-group-input" />
 
-### 输入组
+## 输入组 [#input-group]
 
 包裹一个 `InputGroup` 组件，以创建复杂的输入布局。
 
 <ComponentPreview styleName="radix-nova" name="button-group-input-group" />
 
-### 下拉菜单
+## 下拉菜单 [#dropdown-menu]
 
 使用 `DropdownMenu` 组件创建一个分裂按钮组。
 
 <ComponentPreview styleName="radix-nova" name="button-group-dropdown" />
 
-### 选择器
+## 选择器 [#select]
 
 与 `Select` 组件搭配使用。
 
 <ComponentPreview styleName="radix-nova" name="button-group-select" />
 
-### 弹出层
+## 弹出层 [#popover]
 
 与 `Popover` 组件一起使用。
 
@@ -150,7 +159,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -158,13 +167,13 @@ import {
   direction="rtl"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 ### ButtonGroup
 
 `ButtonGroup` 组件是一个将相关按钮以一致样式组合在一起的容器。
 
-| Prop          | Type                         | Default        |
+| 属性          | 类型                         | 默认           |
 | ------------- | ---------------------------- | -------------- |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
 
@@ -175,7 +184,7 @@ import {
 </ButtonGroup>
 ```
 
-嵌套多个按钮组可以创建带间距的复杂布局。更多细节请参见 [嵌套](#nested) 示例。
+选择多个按钮组来创建带有间隔的复杂布局。详情请参见 [筑巢( N)](#nested) 实例。
 
 ```tsx
 <ButtonGroup>
@@ -186,9 +195,9 @@ import {
 
 ### ButtonGroupSeparator
 
-The `ButtonGroupSeparator` component visually divides buttons within a group.
+`ButtonGroupSeparator` 组件会在组内视觉上分隔按钮。
 
-| Prop          | Type                         | Default      |
+| 属性          | 类型                         | 默认         |
 | ------------- | ---------------------------- | ------------ |
 | `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
 
@@ -202,9 +211,9 @@ The `ButtonGroupSeparator` component visually divides buttons within a group.
 
 ### ButtonGroupText
 
-Use this component to display text within a button group.
+使用此组件可以在按钮组中显示文本。
 
-| Prop      | Type      | Default |
+| 属性      | 类型      | 默认    |
 | --------- | --------- | ------- |
 | `asChild` | `boolean` | `false` |
 

@@ -1,14 +1,14 @@
 ---
-title: components.json
-description: 你的项目配置。
+title: "components.json"
+description: "你的项目配置。"
 ---
 
 `components.json` 文件保存了你项目的配置。
 
 我们用它来理解你的项目是如何设置的，以及如何生成适合你项目的组件。
 
-<Callout className="mt-6" title="注意：`components.json` 文件是可选的">
-  它**只有在你使用 CLI** 向项目中添加组件时才是必需的。如果你使用复制粘贴的方式，就不需要这个文件。
+<Callout className="mt-6" title="注意：`components.json`文件是可选的。">
+  只有在使用命令行界面时，才需要创建这样的文件来将组件添加到项目中。如果你使用的是复制粘贴的方式，那么就不必创建这个文件了。
 </Callout>
 
 你可以通过运行以下命令，在项目中创建一个 `components.json` 文件：
@@ -21,7 +21,7 @@ npx shadcn@latest init
 
 ## $schema
 
-你可以在 [这里](https://ui.shadcn.com/schema.json) 查看 `components.json` 的 JSON Schema。
+您可以查看关于 `components.json` 和 [这里](https://ui.shadcn.com/schema.json) 的 JSON 模式信息。
 
 ```json title="components.json"
 {
@@ -29,7 +29,7 @@ npx shadcn@latest init
 }
 ```
 
-## style
+## 风格 [#style]
 
 你的组件样式。**初始化后无法更改。**
 
@@ -41,7 +41,7 @@ npx shadcn@latest init
 
 `default` 样式已经弃用。请改用 `new-york` 样式。
 
-## tailwind
+## 尾风 [#tailwind]
 
 用于帮助 CLI 理解你项目中 Tailwind CSS 设置的配置。
 
@@ -137,17 +137,89 @@ Tailwind CSS 工具类使用的前缀。添加组件时会使用这个前缀。
 }
 ```
 
-## aliases
+## 别名 [#aliases]
 
-CLI 会使用这些值以及你 `tsconfig.json` 或 `jsconfig.json` 文件中的 `paths` 配置，把生成的组件放到正确位置。
+CLI会利用这些值来将生成的组件放置到正确的位置，并重新编写导入语句。
 
-路径别名必须在你的 `tsconfig.json` 或 `jsconfig.json` 文件中设置好。
+你可以用以下任何一种方式来支持这些别名：
+
+1. 在你的 `tsconfig.json` 或 `jsconfig.json` 中，使用 `compilerOptions.paths`。
+2. 启用 TypeScript 包导入解析功能的 `package.json#imports`
+
+`components.json`中的别名在使用 CLI 时仍然需要，它们告诉导入根图的 CLI 到 `components` , `ui` , `lib` , `hooks` 和 `utils`。
 
 <Callout className="mt-6">
-  **重要：** 如果你使用 `src` 目录，请确保它已包含在 `tsconfig.json` 或 `jsconfig.json` 文件的 `paths` 中。
+  **重要提示：** 如果您使用了包导入方式，请务必启用该功能。
+  使用 `resolvePackageJsonImports`，同时也可以使用 `moduleResolution: "bundler"`。
+  `tsconfig.json`。如果你使用的是 `paths`，那么请确保你的别名中包含以下内容：
+  在适用的情况下，使用 `src` 目录。
 </Callout>
 
-### aliases.utils
+### 使用 `tsconfig` 或 `jsconfig` 路径 [#using-tsconfig-or-jsconfig-paths]
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### 使用 `package.json#imports` [#using-packagejsonimports]
+
+适用于单包应用程序的推荐设置：
+
+```json title="package.json"
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "resolvePackageJsonImports": true
+  }
+}
+```
+
+```json title="components.json"
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+在 `components.json` 中，这些别名仍然用于告诉 CLI 应该将文件放置到哪里。
+`components`、`ui`、`lib`、`hooks`以及`utils`。而`package.json#imports`则负责为这些`#...`指定符提供运行时支持和TypeScript的解析功能。
+
+匹配的 `imports` 目标还决定了生成的 `#...` 导入时是否保留文件扩展名。
+
+- `"#components/*": "./src/components/*"`能够保留源代码的扩展信息。
+  生成诸如这样的进口数据：
+  `#components/button.tsx`
+- `"#components/*": "./src/components/*.tsx"`会去除源扩展字符。
+  会产生诸如这样的进口产品：
+  `#components/button`
+
+单列车，参见<Link href="/docs/monorepo">单列车docs </Link>. 本地工作空间的别名可以使用`package.json#imports`,而共享工作空间的进口如`@workspace/ui/components`则从目标包的`exports`中解决。
+
+关于特定框架的设置，请参阅 [包导入指南](/docs/package-imports) 文档。
+
+### 别名工具类 [#aliasesutils]
 
 用于工具函数的导入别名。
 
@@ -159,7 +231,7 @@ CLI 会使用这些值以及你 `tsconfig.json` 或 `jsconfig.json` 文件中的
 }
 ```
 
-### aliases.components
+### 别名/组成部分 [#aliasescomponents]
 
 用于组件的导入别名。
 
@@ -171,7 +243,7 @@ CLI 会使用这些值以及你 `tsconfig.json` 或 `jsconfig.json` 文件中的
 }
 ```
 
-### aliases.ui
+### 别名.ui [#aliasesui]
 
 用于 `ui` 组件的导入别名。
 
@@ -185,7 +257,7 @@ CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果�
 }
 ```
 
-### aliases.lib
+### 别名库 [#aliaseslib]
 
 用于 `lib` 函数的导入别名，例如 `format-date` 或 `generate-id`。
 
@@ -197,7 +269,7 @@ CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果�
 }
 ```
 
-### aliases.hooks
+### 别名钩子 [#aliaseshooks]
 
 用于 `hooks` 的导入别名，例如 `use-media-query` 或 `use-toast`。
 
@@ -209,13 +281,13 @@ CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果�
 }
 ```
 
-## registries
+## 登记簿/记录 [#registries]
 
 为你的项目配置多个资源注册库。这样你就可以从包括私有注册库在内的各种来源安装组件、库、工具函数和其他资源。
 
 有关详细信息，请参阅 <Link href="/docs/registry/namespace">命名空间注册库</Link> 文档。
 
-### 基础配置
+### 基础配置 [#basic-configuration]
 
 使用 URL 模板配置注册库：
 
@@ -231,7 +303,7 @@ CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果�
 
 安装时，`{name}` 占位符会被资源名称替换。
 
-### 带身份验证的高级配置
+### 带身份验证的高级配置 [#advanced-configuration-with-authentication]
 
 对于需要身份验证的私有注册库：
 
@@ -254,22 +326,22 @@ CLI 会使用 `aliases.ui` 的值来确定将 `ui` 组件放到哪里。如果�
 
 格式为 `${VAR_NAME}` 的环境变量会自动从你的环境中展开。
 
-### 使用命名空间注册库
+### 使用命名空间注册库 [#using-namespaced-registries]
 
 配置完成后，可以使用命名空间语法安装资源：
 
 ```bash
-# 从已配置的注册库安装
+# Install from a configured registry
 npx shadcn@latest add @v0/dashboard
 
-# 从私有注册库安装
+# Install from private registry
 npx shadcn@latest add @private/button
 
-# 安装多个资源
+# Install multiple resources
 npx shadcn@latest add @acme/header @internal/auth-utils
 ```
 
-### 示例：多注册库配置
+### 示例：多注册库配置 [#example-multiple-registry-setup]
 
 ```json title="components.json"
 {

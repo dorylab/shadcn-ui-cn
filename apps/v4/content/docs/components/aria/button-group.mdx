@@ -1,0 +1,247 @@
+---
+title: Button Group
+description: "将相关按钮以一致样式组合在一起的容器。"
+base: aria
+component: true
+---
+
+<ComponentPreview styleName="aria-nova" name="button-group-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="button-group"
+  title="components/ui/button-group.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+```
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `ButtonGroup`：
+
+```text
+ButtonGroup
+├── Button or Input
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## 无障碍访问 [#accessibility]
+
+- `ButtonGroup` 组件的 `role` 属性设置为 `group`。
+- 使用 <Kbd>Tab</Kbd> 在组内按钮之间导航。
+- 使用 `aria-label` 或 `aria-labelledby` 为按钮组命名。
+
+```tsx showLineNumbers
+<ButtonGroup aria-label="Button group">
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## ButtonGroup 与 ToggleGroup [#buttongroup-vs-togglegroup]
+
+- 当你想分组执行操作的按钮时，使用 `ButtonGroup` 组件。
+- 当你想分组切换状态的按钮时，使用 `ToggleGroup` 组件。
+
+## 方向 [#orientation]
+
+使用 `orientation` 属性改变按钮组布局。
+
+<ComponentPreview styleName="aria-nova" name="button-group-orientation" />
+
+## 尺寸 [#size]
+
+通过单个按钮上的 `size` 属性控制按钮尺寸。
+
+<ComponentPreview styleName="aria-nova" name="button-group-size" />
+
+## 嵌套 [#nested]
+
+嵌套 `<ButtonGroup>` 组件可以创建带间距的按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-nested" />
+
+## 分隔符 [#separator]
+
+`ButtonGroupSeparator` 组件会在组内视觉上分隔按钮。
+
+`outline` 变体的按钮因为自带边框，所以不需要分隔符。其他变体建议使用分隔符，以增强视觉层级。
+
+<ComponentPreview styleName="aria-nova" name="button-group-separator" />
+
+## 分裂按钮 [#split]
+
+通过在两个按钮之间加入 `ButtonGroupSeparator` 创建分裂按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-split" />
+
+## 输入框 [#input]
+
+用按钮包裹一个 `Input` 组件。
+
+<ComponentPreview styleName="aria-nova" name="button-group-input" />
+
+## 输入组 [#input-group]
+
+包裹一个 `InputGroup` 组件，以创建复杂的输入布局。
+
+<ComponentPreview styleName="aria-nova" name="button-group-input-group" />
+
+## 下拉菜单 [#dropdown-menu]
+
+使用 `DropdownMenu` 组件创建一个分裂按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-dropdown" />
+
+## 选择器 [#select]
+
+与 `Select` 组件搭配使用。
+
+<ComponentPreview styleName="aria-nova" name="button-group-select" />
+
+## 弹出层 [#popover]
+
+与 `Popover` 组件一起使用。
+
+<ComponentPreview styleName="aria-nova" name="button-group-popover" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="button-group-rtl"
+  direction="rtl"
+/>
+
+## API 参考 [#api-reference]
+
+### ButtonGroup
+
+`ButtonGroup` 组件是一个将相关按钮以一致样式组合在一起的容器。
+
+| 属性          | 类型                         | 默认           |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+选择多个按钮组来创建带有间隔的复杂布局。详情请参见 [筑巢( N)](#nested) 实例。
+
+```tsx
+<ButtonGroup>
+  <ButtonGroup />
+  <ButtonGroup />
+</ButtonGroup>
+```
+
+### ButtonGroupSeparator
+
+`ButtonGroupSeparator` 组件会在组内视觉上分隔按钮。
+
+| 属性          | 类型                         | 默认         |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <ButtonGroupSeparator />
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+### ButtonGroupText
+
+使用此组件可以在按钮组中显示文本。
+
+| 属性     | 类型      | 默认    |
+| -------- | --------- | ------- |
+| `render` | `boolean` | `false` |
+
+```tsx
+<ButtonGroup>
+  <ButtonGroupText>Text</ButtonGroupText>
+  <Button>Button</Button>
+</ButtonGroup>
+```
+
+使用 `render` 属性来将自定义组件渲染为文本，例如标签。
+
+```tsx showLineNumbers
+import { ButtonGroupText } from "@/components/ui/button-group"
+import { Label } from "@/components/ui/label"
+
+export function ButtonGroupTextDemo() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText
+        render={(props) => (
+          <Label {...props} htmlFor="name">
+            Text
+          </Label>
+        )}
+      />
+      <Input placeholder="Type something here..." id="name" />
+    </ButtonGroup>
+  )
+}
+```

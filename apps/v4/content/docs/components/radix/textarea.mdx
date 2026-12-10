@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: 显示一个表单文本域，或一个看起来像文本域的组件。
+description: "显示一个表单文本域，或一个看起来像文本域的组件。"
 base: radix
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="*:max-w-xs"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add textarea
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="textarea"
@@ -39,7 +39,7 @@ npx shadcn@latest add textarea
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add textarea
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import { Textarea } from "@/components/ui/textarea"
@@ -57,9 +57,7 @@ import { Textarea } from "@/components/ui/textarea"
 <Textarea />
 ```
 
-## 示例
-
-### 字段
+## 字段 [#field]
 
 使用 `Field`、`FieldLabel` 和 `FieldDescription` 创建一个带标签和描述的文本域。
 
@@ -69,7 +67,7 @@ import { Textarea } from "@/components/ui/textarea"
   previewClassName="*:max-w-xs"
 />
 
-### 禁用
+## 禁用 [#disabled]
 
 使用 `disabled` 属性禁用文本域。要为禁用状态添加样式，请给 `Field` 组件添加 `data-disabled` 属性。
 
@@ -79,7 +77,7 @@ import { Textarea } from "@/components/ui/textarea"
   previewClassName="*:max-w-xs"
 />
 
-### 无效
+## 无效 [#invalid]
 
 使用 `aria-invalid` 属性将文本域标记为无效。要为无效状态添加样式，请给 `Field` 组件添加 `data-invalid` 属性。
 
@@ -89,7 +87,7 @@ import { Textarea } from "@/components/ui/textarea"
   previewClassName="*:max-w-xs"
 />
 
-### 按钮
+## 按钮 [#button]
 
 与 `Button` 搭配使用，可以创建带提交按钮的文本域。
 
@@ -101,6 +99,6 @@ import { Textarea } from "@/components/ui/textarea"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="textarea-rtl" direction="rtl" />

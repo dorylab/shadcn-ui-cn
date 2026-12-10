@@ -1,0 +1,110 @@
+---
+title: "建议"
+description: "您可以一键发送简短的提示信息给客服人员。"
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="suggestion-demo"
+  previewClassName="h-auto"
+/>
+
+“建议”是指您无需输入任何内容即可发送的提示信息。每个这样的提示信息都以 “[按钮](/docs/components/base/button)” 作为标签。请将这些提示信息排列成一行，然后将其放在 “[提示词输入](/docs/ai-elements/base/prompt-input)” 的上方。
+
+## 安装 [#installation]
+
+建议是基于 [按钮](/docs/components/base/button) 这个组件来构建的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="button"
+  title="components/ui/button.tsx"
+  styleName="base-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { Button } from "@/components/ui/button"
+```
+
+```tsx showLineNumbers
+<div className="scrollbar-none flex scroll-fade-x gap-2 overflow-x-auto overscroll-x-contain">
+  {suggestions.map((suggestion) => (
+    <Button
+      key={suggestion}
+      variant="outline"
+      size="sm"
+      className="shrink-0"
+      onClick={() => send(suggestion)}
+    >
+      {suggestion}
+    </Button>
+  ))}
+</div>
+```
+
+## 滚动 [#scrolling]
+
+当这些建议无法适应当前布局时，行文字会横向滚动。[`scroll-fade-x`](/docs/utils/scroll-fade)会淡化那些需要显示更多内容的边缘部分，而`shrink-0`则确保每个标签都位于同一行上。
+
+## AI SDK
+
+标签就是信息本身。直接以原样的形式发送即可。
+
+```tsx showLineNumbers
+sendMessage({ text: suggestion })
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了 [AI SDK Elements](https://elements.ai-sdk.dev) 中的建议内容，那么您的项目就会拥有一个 `components/ai-elements/suggestion.tsx` 的包装层。请将这个提示信息粘贴到您的编码工具中，以便在 “Button” 上重新构建该包装层。每个导出文件都会保留其名称和属性，因此使用这些文件的代码仍然可以正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/suggestion.tsx from AI SDK Elements to the shadcn/ui Button component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Button: npx shadcn@latest add button
+2. Read https://ui.shadcn.com/docs/ai-elements/base/suggestion.md and build Suggestion the same way.
+3. Rebuild each part:
+   - Suggestions renders a div with className="flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain", instead of a ScrollArea. Change SuggestionsProps to ComponentProps<"div">.
+   - Suggestion renders a Button with variant="outline", size="sm" and className="shrink-0". Keep onClick, called with the suggestion.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

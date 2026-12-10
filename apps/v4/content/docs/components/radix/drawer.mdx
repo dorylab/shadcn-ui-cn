@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: 一个适用于 React 的抽屉组件。
+description: "一个适用于 React 的抽屉组件。"
 base: radix
 component: true
 links:
@@ -9,11 +9,11 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="drawer-demo" />
 
-## 关于
+## 关于 [#about]
 
 Drawer 基于 [Vaul](https://github.com/emilkowalski/vaul) 构建，作者是 [emilkowalski](https://twitter.com/emilkowalski)。
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -39,7 +39,7 @@ npx shadcn@latest add drawer
 npm install vaul
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="drawer"
@@ -47,7 +47,7 @@ npm install vaul
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -55,7 +55,7 @@ npm install vaul
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -88,21 +88,33 @@ import {
 </Drawer>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 可滚动内容
+按以下结构组合 `Drawer`：
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+```
+
+## 可滚动内容 [#scrollable-content]
 
 在内容滚动时保持操作按钮可见。
 
 <ComponentPreview styleName="radix-nova" name="drawer-scrollable-content" />
 
-### 方向
+## 方向 [#sides]
 
 使用 `direction` 属性设置抽屉所在的边。可选值有 `top`、`right`、`bottom` 和 `left`。
 
 <ComponentPreview styleName="radix-nova" name="drawer-sides" />
 
-### 响应式对话框
+## 响应式对话框 [#responsive-dialog]
 
 你可以将 `Dialog` 和 `Drawer` 组件结合起来创建响应式对话框。它会在桌面端渲染 `Dialog`，在移动端渲染 `Drawer`。
 
@@ -110,10 +122,10 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="drawer-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
-完整 API 参考请参见 [Vaul 文档](https://vaul.emilkowal.ski/getting-started)。
+有关完整的 API 参考信息，请参阅 [文档资料](https://vaul.emilkowal.ski/getting-started) 文档。

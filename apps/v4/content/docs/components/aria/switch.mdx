@@ -1,0 +1,101 @@
+---
+title: Switch
+description: "一个允许用户在选中和未选中之间切换的控件。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Switch
+  api: https://react-aria.adobe.com/Switch#api
+---
+
+<ComponentPreview styleName="aria-nova" name="switch-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add switch
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="switch"
+  title="components/ui/switch.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+```
+
+```tsx
+<Switch />
+```
+
+## 说明 [#description]
+
+<ComponentPreview styleName="aria-nova" name="switch-description" />
+
+## 选择卡片 [#choice-card]
+
+卡片式选择，其中 `FieldLabel` 包裹整个 `Field`，形成可点击的卡片模式。
+
+<ComponentPreview styleName="aria-nova" name="switch-choice-card" />
+
+## 禁用 [#disabled]
+
+在 `Switch` 组件中添加 `isDisabled` 属性，以禁用该开关功能。在 `Field` 组件中添加 `data-disabled` 属性，以实现样式设置。
+
+<ComponentPreview styleName="aria-nova" name="switch-disabled" />
+
+## 无效 [#invalid]
+
+在 `Switch` 组件中添加 `data-invalid` 属性，以表示无效状态。在 `Field` 组件中添加 `data-invalid` 属性，用于样式设置。
+
+<ComponentPreview styleName="aria-nova" name="switch-invalid" />
+
+## 尺寸 [#size]
+
+使用 `size` 属性来改变开关大小。
+
+<ComponentPreview styleName="aria-nova" name="switch-sizes" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="switch-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria 切换器](https://react-aria.adobe.com/Switch#api) 文档。

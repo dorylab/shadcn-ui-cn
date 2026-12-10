@@ -1,8 +1,139 @@
 ---
 title: Toast
-description: 一个会临时显示的简短消息。
+description: "一个会临时显示的简短消息。"
 base: base
 component: true
+links:
+  doc: https://base-ui.com/react/components/toast
+  api: https://base-ui.com/react/components/toast#api-reference
 ---
 
-toast 组件已弃用。请改用 [sonner](/docs/components/sonner) 组件。
+<ComponentPreview styleName="base-nova" name="toast-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+<Steps className="mb-0 pt-2">
+
+<Step>运行以下命令：</Step>
+
+```bash
+npx shadcn@latest add toast
+```
+
+<Step>添加 Toaster 组件。</Step>
+
+```tsx title="app/layout.tsx" {1,9} showLineNumbers
+import { Toaster } from "@/components/ui/toast"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <main>{children}</main>
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
+
+</Steps>
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>请安装以下依赖项：</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="toast"
+  title="components/ui/toast.tsx"
+  styleName="base-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+<Step>添加 Toaster 组件。</Step>
+
+```tsx title="app/layout.tsx" {1,8} showLineNumbers
+import { Toaster } from "@/components/ui/toast"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { toast } from "@/components/ui/toast"
+```
+
+```tsx
+toast.add({
+  title: "Event created",
+  description: "Sunday, December 3 at 9:00 AM",
+})
+```
+
+## 类型 [#types]
+
+请将 `type` 选项设置为以显示状态图标的方式渲染。内置的渲染器能够识别这一点。
+`success`、`info`、`warning`、`error`以及`loading`。
+
+<ComponentPreview styleName="base-nova" name="toast-types" />
+
+## 操作 [#action]
+
+使用 `actionProps` 按钮属性来触发某个动作。
+
+```tsx
+const id = toast.add({
+  title: "Event created",
+  actionProps: {
+    children: "Undo",
+    onClick() {
+      toast.close(id)
+    },
+  },
+})
+```
+
+## 承诺 [#promise]
+
+使用 `toast.promise` 可以将一个 Toast 更新任务作为异步任务来处理，该任务会经历加载、成功和错误等多种状态。
+
+<ComponentPreview styleName="base-nova" name="toast-promise" />
+
+## API 参考 [#api-reference]
+
+有关管理器选项、堆叠功能、滑动 dismissed 以及原始 API 的详细信息，请参阅 [Base UI 提示框文档说明](https://base-ui.com/react/components/toast) 文档。

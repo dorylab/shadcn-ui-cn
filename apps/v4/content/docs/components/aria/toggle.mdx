@@ -1,0 +1,93 @@
+---
+title: Toggle
+description: "一个双状态按钮，可以处于开启或关闭状态。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/ToggleButton
+  api: https://react-aria.adobe.com/ToggleButton#api
+---
+
+<ComponentPreview styleName="aria-nova" name="toggle-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add toggle
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="toggle"
+  title="components/ui/toggle.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Toggle } from "@/components/ui/toggle"
+```
+
+```tsx
+<Toggle>Toggle</Toggle>
+```
+
+## 描边 [#outline]
+
+使用 `variant="outline"` 可获得描边样式。
+
+<ComponentPreview styleName="aria-nova" name="toggle-outline" />
+
+## 带文本 [#with-text]
+
+<ComponentPreview styleName="aria-nova" name="toggle-text" />
+
+## 尺寸 [#size]
+
+使用 `size` 属性来改变切换按钮大小。
+
+<ComponentPreview styleName="aria-nova" name="toggle-sizes" />
+
+## 禁用 [#disabled]
+
+<ComponentPreview styleName="aria-nova" name="toggle-disabled" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="toggle-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria ToggleButton](https://react-aria.adobe.com/ToggleButton#api) 文档。

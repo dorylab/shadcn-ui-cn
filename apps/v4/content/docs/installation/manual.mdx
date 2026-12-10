@@ -1,27 +1,29 @@
 ---
-title: Manual Installation
-description: 手动向你的项目添加依赖。
+title: "手动安装"
+description: "手动向你的项目添加依赖。"
 ---
 
 <Steps>
 
-### 添加 Tailwind CSS
+### 添加 Tailwind CSS [#add-tailwind-css]
 
 组件使用 Tailwind CSS 进行样式设计。你需要先在项目中安装 Tailwind CSS。
 
-[按照 Tailwind CSS 安装说明开始。](https://tailwindcss.com/docs/installation)
+[请按照 Tailwind CSS 的安装说明来开始使用吧。](https://tailwindcss.com/docs/installation)
 
-### 添加依赖
+### 添加依赖 [#add-dependencies]
 
 向你的项目添加以下依赖：
 
 ```bash
-npm install shadcn class-variance-authority clsx tailwind-merge lucide-react tw-animate-css
+npm install shadcn class-variance-authority cn lucide-react tw-animate-css
 ```
 
-### 配置路径别名
+### 配置导入别名 [#configure-import-aliases]
 
-在 `tsconfig.json` 文件中配置路径别名。
+请选择以下其中一种别名设置方式。
+
+#### 选项A：`tsconfig.json`路径 [#option-a-tsconfigjson-paths]
 
 ```json {3-6} title="tsconfig.json" showLineNumbers
 {
@@ -34,11 +36,32 @@ npm install shadcn class-variance-authority clsx tailwind-merge lucide-react tw-
 }
 ```
 
-`@` 别名只是一个偏好。你也可以使用其他别名。
+#### 选项B：`package.json#imports` [#option-b-packagejsonimports]
 
-### 配置样式
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
 
-将以下内容添加到你的 styles/globals.css 文件中。你可以在 [theming 章节](/docs/theming) 中了解更多关于使用 CSS 变量进行主题设置的内容。
+```json title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "resolvePackageJsonImports": true
+  }
+}
+```
+
+你可以使用 `@`，也可以选择其他别名。若使用 `package.json#imports` 设置别名，请确保 `components.json` 中的别名与之对应。各框架的具体设置请参阅 <Link href="/docs/package-imports">包导入指南</Link>。
+
+### 配置样式 [#configure-styles]
+
+请将以下内容添加到你的 `styles/globals.css` 文件中。关于如何使用 CSS 变量来进行主题设置，你可以参考 [主题部分](/docs/theming) 文档中的相关说明。
 
 <CodeCollapsibleWrapper>
 
@@ -172,25 +195,22 @@ npm install shadcn class-variance-authority clsx tailwind-merge lucide-react tw-
 
 </CodeCollapsibleWrapper>
 
-### 添加 cn helper
+### 添加 cn helper [#add-a-cn-helper]
+
+组件 `cn` 直接从 `cn` 包中导入。而 `lib/utils.ts` 则负责将其重新导出，这样，你的代码就可以在一个地方来导入各种辅助函数了。
 
 ```ts showLineNumbers title="lib/utils.ts"
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export { cn } from "cn"
 ```
 
-### 创建 `components.json` 文件
+### 创建 `components.json` 文件 [#create-a-componentsjson-file]
 
 在项目根目录创建一个 `components.json` 文件。
 
 ```json title="components.json" showLineNumbers
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-nova",
+  "style": "base-nova",
   "rsc": false,
   "tsx": true,
   "tailwind": {
@@ -211,7 +231,21 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-### 就这样
+如果你使用的是 `package.json#imports`，那么应该使用相应的别名 `#...` 来代替。
+
+```json title="components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "utils": "#lib/utils",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks"
+  }
+}
+```
+
+### 就是这样 [#thats-it]
 
 现在你可以开始向项目中添加组件了。
 

@@ -1,0 +1,131 @@
+---
+title: "聊天"
+description: "这个线程。消息滚动功能可以在回复内容显示的同时，让您的位置保持不动。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="chat-demo"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:pt-16 sm:pb-8"
+/>
+
+聊天界面就是与客服进行对话的通道。每一轮对话都表现为 [消息](/docs/ai-elements/radix/message)，而 [消息滚动区](/docs/components/radix/message-scroller) 则代表下一轮对话的开始。用户的消息会显示在界面的顶部，而新的问题则会被放置在该消息的下方。整个界面则表现为 [提示词输入](/docs/ai-elements/radix/prompt-input)。
+
+## 安装 [#installation]
+
+该聊天工具是由 [消息滚动区](/docs/components/radix/message-scroller)、[消息](/docs/components/radix/message)、[消息气泡](/docs/components/radix/bubble) 和 [输入组](/docs/components/radix/input-group) 这些组件构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add message-scroller message bubble input-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add message-scroller message bubble input-group
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="message-scroller"
+  title="components/ui/message-scroller.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+<MessageScrollerProvider autoScroll>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        <MessageScrollerItem messageId={id} scrollAnchor>
+          <Message align="end">
+            <MessageContent>
+              <Bubble align="end" variant="muted">
+                <BubbleContent>{text}</BubbleContent>
+              </Bubble>
+            </MessageContent>
+          </Message>
+        </MessageScrollerItem>
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+`scrollAnchor` 会轮到该人来操作。而 `autoScroll` 则会在该人操作之后继续进行后续的操作，同时该人仍然保持在直播端的位置上。
+
+请参阅 [消息滚动区](/docs/components/radix/message-scroller)。
+
+## AI SDK 辅助工具 [#ai-sdk-helper]
+
+在没有模型的情况下进行构建时，需要使用 [`createChat`](/docs/helpers/ai-sdk) 来编写对话的脚本。每个代理的回合都会包含推理过程、工具的调用以及回复内容。`chat.next()` 则负责填充下一个脚本中的消息内容，而当脚本执行完毕时，`fallback` 会给出相应的回复。
+
+```ts showLineNumbers
+const chat = createChat()
+  .user("Add a dark mode toggle to the settings page.")
+  .assistant(({ writer }) => {
+    writer.reasoning("I need to know how themes are set up first.")
+    writer
+      .tool("runCommand", { input: { command: "rg -l ThemeProvider app" } })
+      .output({ stdout: "app/layout.tsx" })
+    writer.text("next-themes is already set up, so I added a ModeToggle.")
+  })
+
+const transport = chat.transport({
+  fallback:
+    "This demo only knows the scripted turns. Press reset to start over.",
+})
+
+const nextMessage = chat.next(messages)
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的“对话”功能，那么您的项目就会拥有一个名为 `components/ai-elements/conversation.tsx` 的包装层。请将此提示语粘贴到您的编码工具中，以便在 Message Scroller 上重新构建该功能。每次导出时，都会保留原有的名称和属性，因此使用该功能的代码仍然可以继续正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/conversation.tsx from AI SDK Elements to the shadcn/ui Message Scroller component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Message Scroller: npx shadcn@latest add message-scroller
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/chat.md and build Chat the same way.
+3. Rebuild each part:
+   - Conversation renders a MessageScrollerProvider with autoScroll and a MessageScroller, instead of StickToBottom.
+   - ConversationContent renders a MessageScrollerViewport and a MessageScrollerContent.
+   - ConversationScrollButton renders a MessageScrollerButton.
+   - Keep ConversationEmptyState, ConversationDownload and messagesToMarkdown as they are.
+4. In the code that renders the thread, wrap each message in a MessageScrollerItem with its messageId, and set scrollAnchor on the person's messages. This is the only change outside the file.
+5. Remove use-stick-to-bottom from the dependencies.
+6. Remove the imports the file no longer uses.
+7. Run the type checker and fix any errors.
+```

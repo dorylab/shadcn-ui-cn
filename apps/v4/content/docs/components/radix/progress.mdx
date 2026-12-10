@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: 显示任务完成进度的指示器，通常以进度条形式呈现。
+description: "显示任务完成进度的指示器，通常以进度条形式呈现。"
 base: radix
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="progress-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add progress
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="progress"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { Progress } from "@/components/ui/progress"
@@ -62,15 +62,13 @@ import { Progress } from "@/components/ui/progress"
 <Progress value={33} />
 ```
 
-## 示例
+## 标签 [#label]
 
-### 标签
-
-使用 `ProgressLabel` 和 `ProgressValue` 添加标签和数值显示。
+使用 `Field` 组件为进度条添加标签。
 
 <ComponentPreview styleName="radix-nova" name="progress-label" />
 
-### 受控
+## 受控 [#controlled]
 
 一个可以通过滑块控制的进度条。
 
@@ -78,10 +76,10 @@ import { Progress } from "@/components/ui/progress"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="progress-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI Progress](https://www.radix-ui.com/docs/primitives/components/progress#api-reference) 文档。

@@ -1,0 +1,104 @@
+---
+title: Tooltip
+description: "当元素获得键盘焦点或鼠标悬停时显示相关信息的弹出层。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Tooltip
+  api: https://react-aria.adobe.com/Tooltip#api
+---
+
+<ComponentPreview styleName="aria-nova" name="tooltip-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add tooltip
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="tooltip"
+  title="components/ui/tooltip.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip"
+```
+
+```tsx showLineNumbers
+<TooltipTrigger>
+  <Button>Hover</Button>
+  <Tooltip>
+    <p>Add to library</p>
+  </Tooltip>
+</TooltipTrigger>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Tooltip`：
+
+```text
+TooltipTrigger
+├── Button
+└── Tooltip
+```
+
+## 安置 [#placement]
+
+使用 `placement` 属性来更改工具提示的位置。
+
+<ComponentPreview styleName="aria-nova" name="tooltip-sides" />
+
+## 带键盘快捷键 [#with-keyboard-shortcut]
+
+<ComponentPreview styleName="aria-nova" name="tooltip-keyboard" />
+
+## 禁用按钮 [#disabled-button]
+
+通过用 span 包裹禁用按钮，也可以显示 tooltip。
+
+<ComponentPreview styleName="aria-nova" name="tooltip-disabled" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="tooltip-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria 工具提示](https://react-aria.adobe.com/Tooltip#api) 文档。

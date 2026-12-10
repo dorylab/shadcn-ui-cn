@@ -1,145 +1,215 @@
 # shadcn/ui
 
-> shadcn/ui is a collection of beautifully-designed, accessible components and a code distribution platform. It is built with TypeScript, Tailwind CSS, and Radix UI primitives. It supports multiple frameworks including Next.js, Vite, Remix, Astro, and more. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
+> shadcn/ui 提供可组合、支持无障碍访问的组件和代码分发工具。此处汇集中文文档、组件示例和 CLI 参考。
 
-## Overview
+## 概览
 
-- [Introduction](https://ui.shadcn.com/docs): Core principles—Open Code, Composition, Distribution, Beautiful Defaults, and AI-Ready design.
-- [CLI](https://ui.shadcn.com/docs/cli): Command-line tool for installing and managing components.
-- [components.json](https://ui.shadcn.com/docs/components-json): Configuration file for customizing the CLI and component installation.
-- [Theming](https://ui.shadcn.com/docs/theming): Guide to customizing colors, typography, and design tokens.
-- [Changelog](https://ui.shadcn.com/docs/changelog): Release notes and version history.
-- [About](https://ui.shadcn.com/docs/about): Credits and project information.
+- [简介](https://www.shadcn.com.cn/docs)：shadcn/ui 是一套设计精美、无障碍的组件和代码分发平台。可与你喜爱的框架和 AI 模型协作。开源，开放代码。
+- [沙德肯](https://www.shadcn.com.cn/docs/cli)：使用 shadcn CLI 向项目添加组件。
+- [components.json](https://www.shadcn.com.cn/docs/components-json)：你的项目配置。
+- [主题设置](https://www.shadcn.com.cn/docs/theming)：使用 CSS 变量和主题 token。
+- [Typeset](https://www.shadcn.com.cn/docs/typeset)：一种适用于 HTML 和 Markdown 的样式系统，适用于从博客文章到实时聊天等各种场景。只需使用一个 CSS 文件即可实现多种效果。
+- [更新日志](https://www.shadcn.com.cn/docs/changelog)：最新更新与公告。
+- [技能](https://www.shadcn.com.cn/docs/skills)：让你的 AI 助手深入了解 shadcn/ui 的组件、模式和最佳实践。
+- [注册表目录](https://www.shadcn.com.cn/docs/directory)：发现用于 shadcn/ui 组件和块的社区注册库。
 
-## Installation
+## 安装
 
-- [Next.js](https://ui.shadcn.com/docs/installation/next): Install shadcn/ui in a Next.js project.
-- [Vite](https://ui.shadcn.com/docs/installation/vite): Install shadcn/ui in a Vite project.
-- [Remix](https://ui.shadcn.com/docs/installation/remix): Install shadcn/ui in a Remix project.
-- [Astro](https://ui.shadcn.com/docs/installation/astro): Install shadcn/ui in an Astro project.
-- [Laravel](https://ui.shadcn.com/docs/installation/laravel): Install shadcn/ui in a Laravel project.
-- [Gatsby](https://ui.shadcn.com/docs/installation/gatsby): Install shadcn/ui in a Gatsby project.
-- [React Router](https://ui.shadcn.com/docs/installation/react-router): Install shadcn/ui in a React Router project.
-- [TanStack Router](https://ui.shadcn.com/docs/installation/tanstack-router): Install shadcn/ui in a TanStack Router project.
-- [TanStack Start](https://ui.shadcn.com/docs/installation/tanstack): Install shadcn/ui in a TanStack Start project.
-- [Manual Installation](https://ui.shadcn.com/docs/installation/manual): Manually install shadcn/ui without the CLI.
+- [Next.js](https://www.shadcn.com.cn/docs/installation/next)：为 Next.js 安装和配置 shadcn/ui。
+- [Vite](https://www.shadcn.com.cn/docs/installation/vite)：为 Vite 安装和配置 shadcn/ui。
+- [Remix](https://www.shadcn.com.cn/docs/installation/remix)：为 Remix 安装和配置 shadcn/ui。
+- [Astro](https://www.shadcn.com.cn/docs/installation/astro)：为 Astro 安装和配置 shadcn/ui。
+- [Laravel](https://www.shadcn.com.cn/docs/installation/laravel)：为 Laravel 安装和配置 shadcn/ui。
+- [Gatsby](https://www.shadcn.com.cn/docs/installation/gatsby)：为 Gatsby 安装和配置 shadcn/ui。
+- [React Router](https://www.shadcn.com.cn/docs/installation/react-router)：为 React Router 安装和配置 shadcn/ui。
+- [TanStack Router](https://www.shadcn.com.cn/docs/installation/tanstack-router)：为 TanStack Router 安装和配置 shadcn/ui。
+- [TanStack Start](https://www.shadcn.com.cn/docs/installation/tanstack)：为 TanStack Start 安装和配置 shadcn/ui。
+- [手动安装](https://www.shadcn.com.cn/docs/installation/manual)：手动向你的项目添加依赖。
 
-## Components
+## 组件
 
-### Form & Input
+### 表单与输入
 
-- [Form](https://ui.shadcn.com/docs/components/form): Building forms with React Hook Form and Zod validation.
-- [Field](https://ui.shadcn.com/docs/components/field): Field component for form inputs with labels and error messages.
-- [Button](https://ui.shadcn.com/docs/components/button): Button component with multiple variants.
-- [Button Group](https://ui.shadcn.com/docs/components/button-group): Group multiple buttons together.
-- [Input](https://ui.shadcn.com/docs/components/input): Text input component.
-- [Input Group](https://ui.shadcn.com/docs/components/input-group): Input component with prefix and suffix addons.
-- [Input OTP](https://ui.shadcn.com/docs/components/input-otp): One-time password input component.
-- [Textarea](https://ui.shadcn.com/docs/components/textarea): Multi-line text input component.
-- [Checkbox](https://ui.shadcn.com/docs/components/checkbox): Checkbox input component.
-- [Radio Group](https://ui.shadcn.com/docs/components/radio-group): Radio button group component.
-- [Select](https://ui.shadcn.com/docs/components/select): Select dropdown component.
-- [Switch](https://ui.shadcn.com/docs/components/switch): Toggle switch component.
-- [Slider](https://ui.shadcn.com/docs/components/slider): Slider input component.
-- [Calendar](https://ui.shadcn.com/docs/components/calendar): Calendar component for date selection.
-- [Date Picker](https://ui.shadcn.com/docs/components/date-picker): Date picker component combining input and calendar.
-- [Combobox](https://ui.shadcn.com/docs/components/combobox): Searchable select component with autocomplete.
-- [Label](https://ui.shadcn.com/docs/components/label): Form label component.
+- [Field](https://www.shadcn.com.cn/docs/components/field)：结合标签、控件和帮助文本，以构建可访问的表单字段和分组输入。
+- [Button](https://www.shadcn.com.cn/docs/components/button)：显示一个按钮，或一个看起来像按钮的组件。
+- [Button Group](https://www.shadcn.com.cn/docs/components/button-group)：将相关按钮以一致样式组合在一起的容器。
+- [Input](https://www.shadcn.com.cn/docs/components/input)：一个用于表单和用户数据输入的文本输入组件，内置样式和可访问性特性。
+- [Input Group](https://www.shadcn.com.cn/docs/components/input-group)：为输入框添加附加内容、按钮和辅助内容。
+- [Input OTP](https://www.shadcn.com.cn/docs/components/input-otp)：一个支持复制粘贴的一次性密码输入组件，且具有可访问性。
+- [Textarea](https://www.shadcn.com.cn/docs/components/textarea)：显示一个表单文本域，或一个看起来像文本域的组件。
+- [Checkbox](https://www.shadcn.com.cn/docs/components/checkbox)：一个允许用户在选中和未选中之间切换的控件。
+- [Radio Group](https://www.shadcn.com.cn/docs/components/radio-group)：一组可选按钮，也就是单选按钮，同一时间最多只能选中其中一个。
+- [Select](https://www.shadcn.com.cn/docs/components/select)：通过按钮触发，为用户显示一个可选择的选项列表。
+- [Native Select](https://www.shadcn.com.cn/docs/components/native-select)：一个带有统一设计系统集成的样式化原生 HTML select 元素。
+- [Switch](https://www.shadcn.com.cn/docs/components/switch)：一个允许用户在选中和未选中之间切换的控件。
+- [Slider](https://www.shadcn.com.cn/docs/components/slider)：一个用于从给定范围内选择数值的输入控件。
+- [Calendar](https://www.shadcn.com.cn/docs/components/calendar)：一个允许用户选择单个日期或日期范围的日历组件。
+- [Date Picker](https://www.shadcn.com.cn/docs/components/date-picker)：一个支持范围选择和预设的日期选择器组件。
+- [Combobox](https://www.shadcn.com.cn/docs/components/combobox)：带有建议列表的自动补全输入框。
+- [Label](https://www.shadcn.com.cn/docs/components/label)：渲染一个与控件关联的、可访问的标签。
 
-### Layout & Navigation
+### 布局与导航
 
-- [Accordion](https://ui.shadcn.com/docs/components/accordion): Collapsible accordion component.
-- [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb): Breadcrumb navigation component.
-- [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu): Accessible navigation menu with dropdowns.
-- [Sidebar](https://ui.shadcn.com/docs/components/sidebar): Collapsible sidebar component for app layouts.
-- [Tabs](https://ui.shadcn.com/docs/components/tabs): Tabbed interface component.
-- [Separator](https://ui.shadcn.com/docs/components/separator): Visual divider between content sections.
-- [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area): Custom scrollable area with styled scrollbars.
-- [Resizable](https://ui.shadcn.com/docs/components/resizable): Resizable panel layout component.
+- [Accordion](https://www.shadcn.com.cn/docs/components/accordion)：一组垂直排列的可交互标题，每个标题都会展开一段内容。
+- [Breadcrumb](https://www.shadcn.com.cn/docs/components/breadcrumb)：使用层级链接显示当前资源路径。
+- [Navigation Menu](https://www.shadcn.com.cn/docs/components/navigation-menu)：用于网站导航的一组链接。
+- [Sidebar](https://www.shadcn.com.cn/docs/components/sidebar)：一个可组合、可主题化且可定制的侧边栏组件。
+- [Tabs](https://www.shadcn.com.cn/docs/components/tabs)：一组分层内容区域，也就是标签面板，一次只显示一个。
+- [Separator](https://www.shadcn.com.cn/docs/components/separator)：在视觉或语义上分隔内容。
+- [Scroll Area](https://www.shadcn.com.cn/docs/components/scroll-area)：增强原生滚动功能，并提供自定义、跨浏览器的样式。
+- [Resizable](https://www.shadcn.com.cn/docs/components/resizable)：支持键盘操作的无障碍可调整大小面板组和布局。
 
-### Overlays & Dialogs
+### 浮层与对话框
 
-- [Dialog](https://ui.shadcn.com/docs/components/dialog): Modal dialog component.
-- [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog): Alert dialog for confirmation prompts.
-- [Sheet](https://ui.shadcn.com/docs/components/sheet): Slide-out panel component (drawer).
-- [Drawer](https://ui.shadcn.com/docs/components/drawer): Mobile-friendly drawer component using Vaul.
-- [Popover](https://ui.shadcn.com/docs/components/popover): Floating popover component.
-- [Tooltip](https://ui.shadcn.com/docs/components/tooltip): Tooltip component for additional context.
-- [Hover Card](https://ui.shadcn.com/docs/components/hover-card): Card that appears on hover.
-- [Context Menu](https://ui.shadcn.com/docs/components/context-menu): Right-click context menu.
-- [Dropdown Menu](https://ui.shadcn.com/docs/components/dropdown-menu): Dropdown menu component.
-- [Menubar](https://ui.shadcn.com/docs/components/menubar): Horizontal menubar component.
-- [Command](https://ui.shadcn.com/docs/components/command): Command palette component (cmdk).
+- [Dialog](https://www.shadcn.com.cn/docs/components/dialog)：覆盖在主窗口或另一个对话框之上的窗口，会让下方内容失效。
+- [Alert Dialog](https://www.shadcn.com.cn/docs/components/alert-dialog)：一个模态对话框，会用重要内容打断用户并要求回应。
+- [Sheet](https://www.shadcn.com.cn/docs/components/sheet)：扩展 Dialog 组件，用于显示与屏幕主内容互补的内容。
+- [Drawer](https://www.shadcn.com.cn/docs/components/drawer)：一个适用于 React 的抽屉组件。
+- [Popover](https://www.shadcn.com.cn/docs/components/popover)：通过按钮触发，在 portal 中显示丰富内容。
+- [Tooltip](https://www.shadcn.com.cn/docs/components/tooltip)：当元素获得键盘焦点或鼠标悬停时显示相关信息的弹出层。
+- [Hover Card](https://www.shadcn.com.cn/docs/components/hover-card)：让可见用户在链接后方预览内容。
+- [Context Menu](https://www.shadcn.com.cn/docs/components/context-menu)：通过右键点击触发，显示一个操作菜单。
+- [Dropdown Menu](https://www.shadcn.com.cn/docs/components/dropdown-menu)：通过按钮触发，向用户显示一个菜单，例如一组操作或功能。
+- [Menubar](https://www.shadcn.com.cn/docs/components/menubar)：桌面应用中常见的持久菜单，可快速访问一组固定命令。
+- [Command](https://www.shadcn.com.cn/docs/components/command)：用于搜索和快速操作的命令菜单。
 
-### Feedback & Status
+### 反馈与状态
 
-- [Alert](https://ui.shadcn.com/docs/components/alert): Alert component for messages and notifications.
-- [Toast](https://ui.shadcn.com/docs/components/toast): Toast notification component using Sonner.
-- [Progress](https://ui.shadcn.com/docs/components/progress): Progress bar component.
-- [Spinner](https://ui.shadcn.com/docs/components/spinner): Loading spinner component.
-- [Skeleton](https://ui.shadcn.com/docs/components/skeleton): Skeleton loading placeholder.
-- [Badge](https://ui.shadcn.com/docs/components/badge): Badge component for labels and status indicators.
-- [Empty](https://ui.shadcn.com/docs/components/empty): Empty state component for no data scenarios.
+- [Alert](https://www.shadcn.com.cn/docs/components/alert)：显示一个用于吸引用户注意的提示块。
+- [Toast](https://www.shadcn.com.cn/docs/components/toast)：一个会临时显示的简短消息。
+- [Sonner](https://www.shadcn.com.cn/docs/components/radix/sonner)：一个面向 React 的约定式 toast 组件。
+- [Progress](https://www.shadcn.com.cn/docs/components/progress)：显示任务完成进度的指示器，通常以进度条形式呈现。
+- [Spinner](https://www.shadcn.com.cn/docs/components/spinner)：可用于显示加载状态的指示器。
+- [Skeleton](https://www.shadcn.com.cn/docs/components/skeleton)：用于在内容加载时显示占位符。
+- [Badge](https://www.shadcn.com.cn/docs/components/badge)：显示一个徽标，或一个看起来像徽标的组件。
+- [Empty](https://www.shadcn.com.cn/docs/components/empty)：使用 Empty 组件显示空状态。
 
-### Display & Media
+### 展示与媒体
 
-- [Avatar](https://ui.shadcn.com/docs/components/avatar): Avatar component for user profiles.
-- [Card](https://ui.shadcn.com/docs/components/card): Card container component.
-- [Table](https://ui.shadcn.com/docs/components/table): Table component for displaying data.
-- [Data Table](https://ui.shadcn.com/docs/components/data-table): Advanced data table with sorting, filtering, and pagination.
-- [Chart](https://ui.shadcn.com/docs/components/chart): Chart components using Recharts.
-- [Carousel](https://ui.shadcn.com/docs/components/carousel): Carousel component using Embla Carousel.
-- [Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio): Container that maintains aspect ratio.
-- [Typography](https://ui.shadcn.com/docs/components/typography): Typography styles and components.
-- [Item](https://ui.shadcn.com/docs/components/item): Generic item component for lists and menus.
-- [Kbd](https://ui.shadcn.com/docs/components/kbd): Keyboard shortcut display component.
+- [Avatar](https://www.shadcn.com.cn/docs/components/avatar)：一个带有回退内容的图片元素，用于表示用户。
+- [Card](https://www.shadcn.com.cn/docs/components/card)：显示一个包含标题、内容和页脚的卡片。
+- [Table](https://www.shadcn.com.cn/docs/components/table)：一个响应式表格组件。
+- [Data Table](https://www.shadcn.com.cn/docs/components/data-table)：使用 TanStack Table 构建的强大表格和数据网格。
+- [Chart](https://www.shadcn.com.cn/docs/components/chart)：漂亮的图表。基于 Recharts 构建，可直接复制到你的应用中。
+- [Carousel](https://www.shadcn.com.cn/docs/components/carousel)：一个基于 Embla 构建、支持动效和滑动的轮播组件。
+- [Aspect Ratio](https://www.shadcn.com.cn/docs/components/aspect-ratio)：在所需比例内显示内容。
+- [Typeset](https://www.shadcn.com.cn/docs/components/typography)：一种适用于 HTML 和 Markdown 的样式系统，适用于从博客文章到实时聊天等各种场景。只需使用一个 CSS 文件即可实现多种效果。
+- [Item](https://www.shadcn.com.cn/docs/components/item)：一个用于展示媒体、标题、描述和操作的多功能组件。
+- [Kbd](https://www.shadcn.com.cn/docs/components/kbd)：用于显示键盘输入的文本样式。
 
-### Misc
+### 其他组件
 
-- [Collapsible](https://ui.shadcn.com/docs/components/collapsible): Collapsible container component.
-- [Toggle](https://ui.shadcn.com/docs/components/toggle): Toggle button component.
-- [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group): Group of toggle buttons.
-- [Pagination](https://ui.shadcn.com/docs/components/pagination): Pagination component for lists and tables.
+- [Collapsible](https://www.shadcn.com.cn/docs/components/collapsible)：一个可展开和折叠面板的交互式组件。
+- [Toggle](https://www.shadcn.com.cn/docs/components/toggle)：一个双状态按钮，可以处于开启或关闭状态。
+- [Toggle Group](https://www.shadcn.com.cn/docs/components/toggle-group)：一组可开启或关闭的双状态按钮。
+- [Pagination](https://www.shadcn.com.cn/docs/components/pagination)：带有页码导航、上一页和下一页链接的分页组件。
+- [Direction](https://www.shadcn.com.cn/docs/components/direction)：用于设置应用文本方向的 provider 组件。
 
-## Dark Mode
+## 深色模式
 
-- [Dark Mode](https://ui.shadcn.com/docs/dark-mode): Overview of dark mode implementation.
-- [Dark Mode - Next.js](https://ui.shadcn.com/docs/dark-mode/next): Dark mode setup for Next.js.
-- [Dark Mode - Vite](https://ui.shadcn.com/docs/dark-mode/vite): Dark mode setup for Vite.
-- [Dark Mode - Astro](https://ui.shadcn.com/docs/dark-mode/astro): Dark mode setup for Astro.
-- [Dark Mode - Remix](https://ui.shadcn.com/docs/dark-mode/remix): Dark mode setup for Remix.
+- [深色模式](https://www.shadcn.com.cn/docs/dark-mode)：为你的网站添加深色模式。
+- [Next.js](https://www.shadcn.com.cn/docs/dark-mode/next)：为你的 Next.js 应用添加深色模式。
+- [Vite](https://www.shadcn.com.cn/docs/dark-mode/vite)：为你的 Vite 应用添加深色模式。
+- [Astro](https://www.shadcn.com.cn/docs/dark-mode/astro)：为你的 Astro 应用添加深色模式。
+- [Remix](https://www.shadcn.com.cn/docs/dark-mode/remix)：为你的 Remix 应用添加深色模式。
 
-## Forms
+## 从右到左（RTL）
 
-- [Forms Overview](https://ui.shadcn.com/docs/forms): Guide to building forms with shadcn/ui.
-- [React Hook Form](https://ui.shadcn.com/docs/forms/react-hook-form): Using shadcn/ui with React Hook Form.
-- [TanStack Form](https://ui.shadcn.com/docs/forms/tanstack-form): Using shadcn/ui with TanStack Form.
-- [Forms - Next.js](https://ui.shadcn.com/docs/forms/next): Building forms in Next.js with Server Actions.
+- [RTL](https://www.shadcn.com.cn/docs/rtl)：对shadcn/ui组件的右向左支持。
+- [Next.js](https://www.shadcn.com.cn/docs/rtl/next)：创建一个支持 RTL 的 Next.js 项目。
+- [Vite](https://www.shadcn.com.cn/docs/rtl/vite)：创建一个支持 RTL 的 Vite 项目。
+- [TanStack Start](https://www.shadcn.com.cn/docs/rtl/start)：创建一个支持 RTL 的 TanStack Start 项目。
 
-## Advanced
+## 表单
 
-- [Monorepo](https://ui.shadcn.com/docs/monorepo): Using shadcn/ui in a monorepo setup.
-- [React 19](https://ui.shadcn.com/docs/react-19): React 19 support and migration guide.
-- [Tailwind CSS v4](https://ui.shadcn.com/docs/tailwind-v4): Tailwind CSS v4 support and setup.
-- [JavaScript](https://ui.shadcn.com/docs/javascript): Using shadcn/ui with JavaScript (no TypeScript).
-- [Figma](https://ui.shadcn.com/docs/figma): Figma design resources.
-- [v0](https://ui.shadcn.com/docs/v0): Generating UI with v0 by Vercel.
+- [表单](https://www.shadcn.com.cn/docs/forms)：使用 React 和 shadcn/ui 构建表单。
+- [React Hook Form](https://www.shadcn.com.cn/docs/forms/react-hook-form)：使用 React Hook Form 和 Zod 在 React 中构建表单。
+- [TanStack Form](https://www.shadcn.com.cn/docs/forms/tanstack-form)：使用 TanStack Form 和 Zod 在 React 中构建表单。
+- [Formisch](https://www.shadcn.com.cn/docs/forms/formisch)：使用 Formisch 和 Valibot 在 React 中构建表单。
+- [Next.js](https://www.shadcn.com.cn/docs/forms/next)：在 React 中，可以使用 `useActionState` 和 `Server Actions` 来构建表单。
 
-## MCP Server
+## 进阶指南
 
-- [MCP Server](https://ui.shadcn.com/docs/mcp): Model Context Protocol server for AI integrations. Allows AI assistants to browse, search, and install components from registries using natural language. Works with Claude Code, Cursor, VS Code (GitHub Copilot), Codex and more.
+- [单一存储库](https://www.shadcn.com.cn/docs/monorepo)：在 monorepo 中使用 shadcn/ui 组件和 CLI。
+- [Next.js 15 + React 19](https://www.shadcn.com.cn/docs/react-19)：在 Next.js 15 和 React 19 中使用 shadcn/ui。
+- [Tailwind v4](https://www.shadcn.com.cn/docs/tailwind-v4)：如何在 Tailwind v4 和 React 19 中使用 shadcn/ui。
+- [JavaScript](https://www.shadcn.com.cn/docs/javascript)：如何在 JavaScript 中使用 shadcn/ui
+- [Figma](https://www.shadcn.com.cn/docs/figma)：在 Figma 中重建每个组件，并支持可自定义的 props、排版和图标。
+- [在 v0 中打开](https://www.shadcn.com.cn/docs/v0)：在 v0 中打开组件以进行定制。
 
-## Registry
+## MCP 服务器
 
-- [Registry Overview](https://ui.shadcn.com/docs/registry): Creating and publishing your own component registry.
-- [Getting Started](https://ui.shadcn.com/docs/registry/getting-started): Set up your own registry.
-- [Examples](https://ui.shadcn.com/docs/registry/examples): Example registries.
-- [FAQ](https://ui.shadcn.com/docs/registry/faq): Common questions about registries.
-- [Authentication](https://ui.shadcn.com/docs/registry/authentication): Adding authentication to your registry.
-- [Registry MCP](https://ui.shadcn.com/docs/registry/mcp): MCP integration for registries.
+- [MCP Server](https://www.shadcn.com.cn/docs/mcp)：使用 shadcn MCP 服务器浏览、搜索并安装 registry 中的组件。
 
-### Registry Schemas
+## 注册表
 
-- [Registry Schema](https://ui.shadcn.com/schema/registry.json): JSON Schema for registry index files. Defines the structure for a collection of components, hooks, pages, etc. Requires name, homepage, and items array.
-- [Registry Item Schema](https://ui.shadcn.com/schema/registry-item.json): JSON Schema for individual registry items. Defines components, hooks, themes, and other distributable code with properties for dependencies, files, Tailwind config, CSS variables, and more.
+- [简介](https://www.shadcn.com.cn/docs/registry)：运行你自己的代码注册库。
+- [快速开始](https://www.shadcn.com.cn/docs/registry/getting-started)：学习如何搭建并运行你自己的组件注册库。
+- [示例](https://www.shadcn.com.cn/docs/registry/examples)：注册表项的示例：样式、组件、CSS变量等。
+- [FAQ](https://www.shadcn.com.cn/docs/registry/faq)：关于运行注册表的常见问题。
+- [Authentication](https://www.shadcn.com.cn/docs/registry/authentication)：使用认证保护你的注册库，以支持私有和个性化组件。
+- [MCP Server](https://www.shadcn.com.cn/docs/registry/mcp)：为注册库开发者提供 MCP 支持。
+- [命名空间](https://www.shadcn.com.cn/docs/registry/namespace)：使用命名空间支持配置和使用多个资源注册表。
+- [注册表目录](https://www.shadcn.com.cn/docs/registry/registry-index)：开源注册库索引。
+- [在 v0 中打开](https://www.shadcn.com.cn/docs/registry/open-in-v0)：将你的注册库与 Open in v0 集成。
+- [registry.json](https://www.shadcn.com.cn/docs/registry/registry-json)：用于运行你自己的组件注册库的 schema。
+- [registry-item.json](https://www.shadcn.com.cn/docs/registry/registry-item-json)：注册表 item 的规范。
 
+### 注册表 JSON Schema
+
+- [注册表索引 Schema](https://www.shadcn.com.cn/schema/registry.json)：定义注册表的名称、主页和注册项列表。
+- [注册项 Schema](https://www.shadcn.com.cn/schema/registry-item.json)：定义单个注册项的文件、依赖、CSS 变量等字段。
+
+
+## 新增组件
+
+- [Attachment](https://www.shadcn.com.cn/docs/components/base/attachment)：显示包含媒体文件或图片的附件信息，包括相关媒体内容、元数据、上传状态以及操作选项。
+- [Bubble](https://www.shadcn.com.cn/docs/components/base/bubble)：以消息气泡的形式显示对话内容。支持多种样式、对齐方式、分组处理，同时还支持反应功能以及可折叠的内容展示。
+- [Code Block](https://www.shadcn.com.cn/docs/components/base/code-block)：可以显示代码、终端输出结果以及差异信息。同时，还可以选择是否显示标题、行号，以及复制功能的按钮。
+- [Marker](https://www.shadcn.com.cn/docs/components/base/marker)：在对话中显示内联状态、系统提示信息、带边框的行或带有标签的分隔符。
+- [Message](https://www.shadcn.com.cn/docs/components/base/message)：在对话中显示一条消息，可以选择使用头像、标题、脚注以及对齐方式。
+- [Message Scroller](https://www.shadcn.com.cn/docs/components/base/message-scroller)：这是一种聊天滚动容器，它可以自动切换页面、打开已保存的聊天记录、跟随正在进行的对话进行浏览，同时还能加载历史记录，而无需进行跳转操作。用户还可以直接跳转到任何一条消息上。
+- [Questionnaire](https://www.shadcn.com.cn/docs/components/base/questionnaire)：这是一个包含多步骤的问卷，其中包含了单选题、多选题、自由题以及可以跳过的题目。
+- [Trace](https://www.shadcn.com.cn/docs/components/base/trace)：推理的基石，各种工具、来源等等。
+
+## AI Elements
+
+- [AI Elements](https://www.shadcn.com.cn/docs/ai-elements)：用 shadcn/ui 组件组合出面向 AI 智能体的界面模式。
+- [思维链](https://www.shadcn.com.cn/docs/ai-elements/base/chain-of-thought)：显示包含该代理所执行的步骤的摘要信息。
+- [聊天](https://www.shadcn.com.cn/docs/ai-elements/base/chat)：这个线程。消息滚动功能可以在回复内容显示的同时，让您的位置保持不动。
+- [检查点](https://www.shadcn.com.cn/docs/ai-elements/base/checkpoint)：在对话中标记出一个可以返回的点。
+- [确认](https://www.shadcn.com.cn/docs/ai-elements/base/confirmation)：在工具运行之前，需要先获得批准。
+- [上下文](https://www.shadcn.com.cn/docs/ai-elements/base/context)：对话中使用了多少上下文信息呢？
+- [文件树](https://www.shadcn.com.cn/docs/ai-elements/base/file-tree)：代理人所修改的文件，以文件夹树的形式呈现。
+- [行内引用](https://www.shadcn.com.cn/docs/ai-elements/base/inline-citation)：在开头那句话中，有一个消息来源。
+- [消息](https://www.shadcn.com.cn/docs/ai-elements/base/message)：一次转弯。人员的消息，以及代理人对其的回应和相应的行动。
+- [模型选择器](https://www.shadcn.com.cn/docs/ai-elements/base/model-selector)：有两个菜单。一个用于选择代理所运行的模型，另一个则决定了该模型运行时的强度。
+- [计划](https://www.shadcn.com.cn/docs/ai-elements/base/plan)：显示代理计划采取的步骤，以及其已经取得的进展程度。
+- [提示词输入](https://www.shadcn.com.cn/docs/ai-elements/base/prompt-input)：一个包含附件的消息字段，以及一个发送按钮。
+- [队列](https://www.shadcn.com.cn/docs/ai-elements/base/queue)：显示代理的待办事项列表，该列表被分为“尚未完成”和“已完成的”两部分。
+- [推理过程](https://www.shadcn.com.cn/docs/ai-elements/base/reasoning)：显示代理的思维方式，即其思考过程。
+- [来源](https://www.shadcn.com.cn/docs/ai-elements/base/sources)：显示代理用于回复的链接。
+- [堆栈跟踪](https://www.shadcn.com.cn/docs/ai-elements/base/stack-trace)：显示失败的工具调用及其相关的堆栈帧信息。
+- [子代理](https://www.shadcn.com.cn/docs/ai-elements/base/subagent)：显示某个子代理的运行情况，包括其使用的工具以及相应的执行结果。
+- [建议](https://www.shadcn.com.cn/docs/ai-elements/base/suggestion)：您可以一键发送简短的提示信息给客服人员。
+- [任务](https://www.shadcn.com.cn/docs/ai-elements/base/task)：显示代理在执行这些步骤时的具体操作过程。
+- [终端](https://www.shadcn.com.cn/docs/ai-elements/base/terminal)：显示代理程序正在执行的命令，以及其输出结果。
+- [测试结果](https://www.shadcn.com.cn/docs/ai-elements/base/test-results)：显示代理程序的测试运行情况，包括其各个阶段的执行情况以及出现的失败情况。
+- [工具](https://www.shadcn.com.cn/docs/ai-elements/base/tool)：显示工具调用过程中的从输入到输出的整个过程。
+
+## 软件包与工具
+
+- [包导入](https://www.shadcn.com.cn/docs/package-imports)：通过 package.json 中的 imports 为 shadcn/ui 配置包导入别名。
+- [消息滚动区](https://www.shadcn.com.cn/docs/react/message-scroller)：可以直接使用 @shadcn/react 包中的 MessageScroller 功能，同时结合自己的标记和样式来使用。
+- [问卷](https://www.shadcn.com.cn/docs/react/questionnaire)：构建易于使用的、包含多个步骤的问卷，其中可以包含单个选项、多个选项、自由填写的选项，以及故意省略的回答项。
+- [AI SDK](https://www.shadcn.com.cn/docs/helpers/ai-sdk)：通过 useChat 来创建 AI SDK 消息，从而实现无需模型、API 路由、网络请求或 API 密钥即可进行预定义的对话处理。
+- [TanStack AI](https://www.shadcn.com.cn/docs/helpers/tanstack-ai)：使用 Create TanStack AI 消息功能，无需模型、API 路由、网络请求或 API 密钥，即可实现预定义的对话流。
+- [卷轴淡出](https://www.shadcn.com.cn/docs/utils/scroll-fade)：用于在滚动容器边缘添加淡出效果的公用事业。
+- [闪烁](https://www.shadcn.com.cn/docs/utils/shimmer)：在文本元素中添加闪烁效果的效用。
+
+## 注册表进阶
+
+- [GitHub 注册表](https://www.shadcn.com.cn/docs/registry/github)：使用 GitHub 仓库作为注册表。
+- [API 参考](https://www.shadcn.com.cn/docs/registry/api-reference)：用于处理注册表、模式以及预设值的程序化 API。
+- [动态搜索](https://www.shadcn.com.cn/docs/registry/dynamic-search)：实现针对大型注册表的服务器端搜索功能。
+- [注册表健康状态](https://www.shadcn.com.cn/docs/registry/health)：公共注册表是如何被监督和评估的。

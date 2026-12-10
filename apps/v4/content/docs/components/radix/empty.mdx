@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: 使用 Empty 组件显示空状态。
+description: "使用 Empty 组件显示空状态。"
 base: radix
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="h-96 p-0"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add empty
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="empty"
@@ -39,7 +39,7 @@ npx shadcn@latest add empty
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add empty
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx
 import {
@@ -75,9 +75,20 @@ import {
 </Empty>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 描边
+请使用以下结构来构建 `Empty` 状态：
+
+```text
+Empty
+├── EmptyHeader
+│   ├── EmptyMedia
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent
+```
+
+## 描边 [#outline]
 
 使用 `border` 工具类可创建描边空状态。
 
@@ -87,7 +98,7 @@ import {
   previewClassName="h-96 p-6 md:p-10"
 />
 
-### 背景
+## 背景 [#background]
 
 使用 `bg-*` 和 `bg-gradient-*` 工具类可为空状态添加背景。
 
@@ -97,7 +108,7 @@ import {
   previewClassName="h-96 p-0"
 />
 
-### 头像
+## 头像 [#avatar]
 
 使用 `EmptyMedia` 组件可以在空状态中显示头像。
 
@@ -107,7 +118,7 @@ import {
   previewClassName="h-96 p-0"
 />
 
-### 头像组
+## 头像组 [#avatar-group]
 
 使用 `EmptyMedia` 组件可以在空状态中显示头像组。
 
@@ -117,7 +128,7 @@ import {
   previewClassName="h-96 p-0"
 />
 
-### 输入组
+## 输入组 [#inputgroup]
 
 你可以在 `EmptyContent` 组件中添加 `InputGroup` 组件。
 
@@ -129,19 +140,19 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="empty-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Empty
+### 空无一人 [#empty]
 
 空状态的主组件。它包裹 `EmptyHeader` 和 `EmptyContent` 组件。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <Empty>
@@ -154,9 +165,9 @@ import {
 
 `EmptyHeader` 组件包裹空状态媒体、标题和描述。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <EmptyHeader>
@@ -170,7 +181,7 @@ import {
 
 使用 `EmptyMedia` 组件可以显示空状态中的媒体内容，例如图标或图片。它也可以用于显示头像等其他组件。
 
-| Prop        | Type                  | Default   |
+| 属性        | 类型                  | 默认      |
 | ----------- | --------------------- | --------- |
 | `variant`   | `"default" \| "icon"` | `default` |
 | `className` | `string`              |           |
@@ -194,9 +205,9 @@ import {
 
 使用 `EmptyTitle` 组件显示空状态标题。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <EmptyTitle>No data</EmptyTitle>
@@ -206,9 +217,9 @@ import {
 
 使用 `EmptyDescription` 组件显示空状态描述。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <EmptyDescription>You do not have any notifications.</EmptyDescription>
@@ -218,9 +229,9 @@ import {
 
 使用 `EmptyContent` 组件显示空状态内容，例如按钮、输入框或链接。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` |      |
 
 ```tsx
 <EmptyContent>

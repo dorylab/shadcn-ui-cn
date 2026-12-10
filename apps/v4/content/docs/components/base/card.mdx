@@ -1,6 +1,6 @@
 ---
 title: Card
-description: 显示一个包含标题、内容和页脚的卡片。
+description: "显示一个包含标题、内容和页脚的卡片。"
 base: base
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="h-[30rem]"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add card
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="card"
@@ -39,7 +39,7 @@ npx shadcn@latest add card
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add card
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -77,9 +77,21 @@ import {
 </Card>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 尺寸
+按以下结构组合 `Card`：
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   ├── CardDescription
+│   └── CardAction
+├── CardContent
+└── CardFooter
+```
+
+## 尺寸 [#size]
 
 使用 `size="sm"` 属性把卡片设为小尺寸。小尺寸变体会使用更紧凑的间距。
 
@@ -89,7 +101,25 @@ import {
   previewClassName="h-96"
 />
 
-### 图片
+## 间距 [#spacing]
+
+除了 `size` 参数之外，你还可以使用 `--card-spacing` CSS 变量来控制各个部分之间的间距以及卡片各部分的内边距。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="card-spacing"
+  previewClassName="h-[34rem]"
+/>
+
+使用 `-mx-(--card-spacing)` 来设置负边距，这样内容就会从一边延伸到另一边，同时仍然保持与卡片内文的对齐。当内容从一边延伸到另一边时，如果在页脚上方有内容，那么可以使用 `-mb-(--card-spacing)` 和 `CardContent` 来消除段落之间的间隙。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="card-edge-to-edge"
+  previewClassName="h-[24rem]"
+/>
+
+## 图片 [#image]
 
 在卡片标题前添加一张图片，就可以创建带图片的卡片。
 
@@ -101,7 +131,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -110,13 +140,13 @@ import {
   previewClassName="h-[30rem]"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Card
+### 卡片 [#card]
 
 `Card` 组件是卡片内容的根容器。
 
-| Prop        | Type                | Default     |
+| 属性        | 类型                | 默认        |
 | ----------- | ------------------- | ----------- |
 | `size`      | `"default" \| "sm"` | `"default"` |
 | `className` | `string`            | -           |
@@ -125,46 +155,113 @@ import {
 
 `CardHeader` 组件用于放置标题、描述和可选操作。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### CardTitle
 
 `CardTitle` 组件用于显示卡片标题。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### CardDescription
 
 `CardDescription` 组件用于显示标题下方的辅助文本。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### CardAction
 
 `CardAction` 组件会把内容放到标题区域右上角（例如按钮或徽标）。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### CardContent
 
 `CardContent` 组件用于卡片的主体内容。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### CardFooter
 
 `CardFooter` 组件用于放置卡片底部的操作和次要内容。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
+
+## 更新日志 [#changelog]
+
+### 间距变量 [#spacing-variable]
+
+如果您是从之前的 `Card` 版本升级过来的，那么您需要应用以下更新，才能使用 `--card-spacing` 版本。
+
+<Steps>
+
+<Step>更新卡片的根距类设置。</Step>
+
+请将硬编码的间隙和垂直填充值替换为 `--card-spacing`。同时，为根节点设置默认值和较小尺寸的值。
+
+```diff
+  className={cn(
+-   "group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
++   "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+    className
+  )}
+```
+
+<Step>更新了 CardHeader 的间距设置。</Step>
+
+将水平填充和边框间距替换为共享变量。
+
+```diff
+  className={cn(
+-   "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-4 group-data-[size=sm]/card:px-3 has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3",
++   "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
+    className
+  )}
+```
+
+<Step>更新了 CardContent 和 CardFooter 的间距设置。</Step>
+
+请将 `--card-spacing` 用于内容内嵌和页脚填充的填充值。
+
+```diff
+  function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+    return (
+      <div
+        data-slot="card-content"
+-       className={cn("px-4 group-data-[size=sm]/card:px-3", className)}
++       className={cn("px-(--card-spacing)", className)}
+        {...props}
+      />
+    )
+  }
+```
+
+```diff
+  className={cn(
+-   "flex items-center rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/card:p-3",
++   "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)",
+    className
+  )}
+```
+
+</Steps>
+
+在应用这些更改后，您可以通过设置 `--card-spacing` 在 `Card` 上设置任意的属性类来自定义卡间隔 :
+
+```tsx
+function Example() {
+  return <Card className="[--card-spacing:--spacing(6)]">...</Card>
+}
+```

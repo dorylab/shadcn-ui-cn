@@ -1,0 +1,49 @@
+---
+title: "2026 年 8 月 - 问卷组件"
+description: "这是一种用于构建多步骤问题流程的新组件，它支持固定答案、自由形式答案、多个答案以及可跳过的答案。"
+date: 2026-08-05
+---
+
+今天，我们发布了 [问卷](/docs/components/base/questionnaire) 这个新的组件，它适用于多步骤的问题处理流程。可以将该组件用于提供详细的说明提示、用户引导、问卷调查、信息收集表格以及配置设置等方面。
+
+该问卷适用于 Base UI、React Aria 和 Radix 这三种框架，适用于所有八种风格的设计方案。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-demo"
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+## 功能 [#features]
+
+- 单选和多选用本土收音机和复选箱。
+- Freeform 答案与固定的选择。
+- 明确跳过可选问题。
+- 上一个、下个、提交和自定义进度控制。
+- 需要验证和自定义验证。
+- 控制导航，保存默认值，以及有条件的问题。
+- 键盘导航可选字母或数字快捷键。
+- 原生形式序列化和服务器交付的收藏状态。
+- 独立，卡，和对话框的构成。
+
+## 安装 [#installation]
+
+```bash
+npx shadcn@latest add questionnaire
+```
+
+## @shadcn/react
+
+`<Questionnaire />`组件在`@shadcn/react`中作为无型无头原生也可用。 [请仔细阅读相关文档内容。](/docs/react/questionnaire)以学习更多。
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link
+      href="/docs/components/base/questionnaire"
+      className="mt-6 no-underline!"
+    >
+      查看问卷
+    </Link>
+  </Button>
+</div>

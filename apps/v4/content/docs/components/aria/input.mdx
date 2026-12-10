@@ -1,0 +1,207 @@
+---
+title: Input
+description: "一个用于表单和用户数据输入的文本输入组件，内置样式和可访问性特性。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/TextField
+  api: https://react-aria.adobe.com/TextField#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-demo"
+  previewClassName="*:max-w-xs"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="input"
+  title="components/ui/input.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+<Input />
+```
+
+## 基础用法 [#basic]
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-basic"
+  previewClassName="*:max-w-xs"
+/>
+
+## 字段 [#field]
+
+使用 `Field`、`FieldLabel` 和 `FieldDescription` 来创建一个具有标签和描述的输入。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-field"
+  previewClassName="*:max-w-xs"
+/>
+
+## 字段组 [#field-group]
+
+使用 `FieldGroup` 来展示多个 `Field` 块并构建表单。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-fieldgroup"
+  previewClassName="*:max-w-xs"
+/>
+
+## 禁用 [#disabled]
+
+使用 `disabled` 属性禁用输入框。要为禁用状态添加样式，请给 `Field` 组件添加 `data-disabled` 属性。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-disabled"
+  previewClassName="*:max-w-xs"
+/>
+
+## 无效 [#invalid]
+
+使用 `aria-invalid` 属性标记输入框无效。要为无效状态添加样式，请给 `Field` 组件添加 `data-invalid` 属性。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-invalid"
+  previewClassName="*:max-w-xs"
+/>
+
+## 文件 [#file]
+
+使用 `type="file"` 属性创建文件输入框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-file"
+  previewClassName="*:max-w-xs"
+/>
+
+## 行内 [#inline]
+
+使用带有 `orientation="horizontal"` 的 `Field` 来创建行内输入框。
+配合 `Button` 可以创建带按钮的搜索输入框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-inline"
+  previewClassName="*:max-w-xs"
+/>
+
+## 网格 [#grid]
+
+使用网格布局将多个输入框并排放置。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-grid"
+  previewClassName="p-6"
+/>
+
+## 必填 [#required]
+
+使用 `required` 属性标记必填输入框。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-required"
+  previewClassName="*:max-w-xs"
+/>
+
+## 徽标 [#badge]
+
+在标签中使用 `Badge` 来突出显示推荐字段。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-badge"
+  previewClassName="*:max-w-xs"
+/>
+
+## 输入组 [#input-group]
+
+要在输入中添加图标、文本或按钮，请使用 `InputGroup` 组件。更多示例请参见 [输入组](/docs/components/aria/input-group) 组件。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-input-group"
+  previewClassName="*:max-w-xs"
+/>
+
+## 按钮组 [#button-group]
+
+要在输入中添加按钮，请使用 `ButtonGroup` 组件。更多示例请参见 [按钮组](/docs/components/aria/button-group) 组件。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-button-group"
+  previewClassName="*:max-w-xs"
+/>
+
+## 表单 [#form]
+
+一个完整的表单示例，包含多个输入框、一个选择器和一个按钮。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-form"
+  previewClassName="h-[32rem]"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="input-rtl"
+  direction="rtl"
+  previewClassName="*:max-w-xs"
+/>

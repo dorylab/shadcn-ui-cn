@@ -1,221 +1,70 @@
 ---
-title: Next.js
-description: 为你的 Next.js 应用添加深色模式。
+title: "Next.js"
+description: "为你的 Next.js 应用添加深色模式。"
 ---
 
-选择适合你起点的方案。
-
-<div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
-  <LinkedCard
-    href="#scaffold-with-create"
-    className="items-start gap-1 p-6 text-sm md:p-6"
-  >
-    <div className="font-medium">使用 shadcn/create</div>
-    <div className="leading-relaxed text-muted-foreground">
-      构建预设并生成 Next.js 项目命令。
-    </div>
-  </LinkedCard>
-  <LinkedCard
-    href="#scaffold-with-cli"
-    className="items-start gap-1 p-6 text-sm md:p-6"
-  >
-    <div className="font-medium">使用 CLI</div>
-    <div className="leading-relaxed text-muted-foreground">
-      直接在终端中为新的 Next.js 项目创建脚手架。
-    </div>
-  </LinkedCard>
-  <LinkedCard
-    href="#existing-next-project"
-    className="items-start gap-1 p-6 text-sm md:p-6"
-  >
-    <div className="font-medium">现有项目</div>
-    <div className="leading-relaxed text-muted-foreground">
-      在现有的 Next.js 项目中手动配置 shadcn/ui。
-    </div>
-  </LinkedCard>
-</div>
-
-<div id="scaffold-with-create" className="scroll-mt-24" />
-## 使用 shadcn/create
-
 <Steps>
 
-### 构建你的预设
+## 构建你的预设 [#install-next-themes]
 
-打开 [shadcn/create](/create?template=next) 并以可视化方式构建你的预设。选择样式、颜色、字体、图标等。
-
-<Button asChild size="sm">
-  <Link
-    href="/create?template=next"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-6 no-underline!"
-  >
-    打开 shadcn/create
-  </Link>
-</Button>
-
-### 创建项目
-
-点击 `Create Project`，选择你的包管理器，然后复制生成的命令。
-
-生成的命令看起来大致如下：
+首先，请安装 `next-themes`。
 
 ```bash
-npx shadcn@latest init --preset [CODE] --template next
+npm install next-themes
 ```
 
-最终命令会包含你选择的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
+## 创建主题提供程序 [#create-a-theme-provider]
 
-### 添加组件
+```tsx title="components/theme-provider.tsx" showLineNumbers
+"use client"
 
-向你的项目添加 `Card` 组件：
+import * as React from "react"
+import { ThemeProvider as NextThemesProvider } from "next-themes"
 
-```bash
-npx shadcn@latest add card
+export function ThemeProvider({
+  children,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider>) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+}
 ```
 
-如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
+## 包裹你的根布局 [#wrap-your-root-layout]
 
-```bash
-npx shadcn@latest add card -c apps/web
-```
+将 `ThemeProvider` 添加到你的根布局中，同时将 `suppressHydrationWarning` 属性添加到 `html` 标签上。
 
-上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
+```tsx {1,6,9-14,16} title="app/layout.tsx" showLineNumbers
+import { ThemeProvider } from "@/components/theme-provider"
 
-```tsx showLineNumbers title="app/page.tsx"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
-export default function Home() {
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <Card className="max-w-sm">
-      <CardHeader>
-        <CardTitle>项目概览</CardTitle>
-        <CardDescription>
-          跟踪你的 Next.js 应用的进展和最近活动。
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        你的设计系统已经就绪。开始构建下一个组件吧。
-      </CardContent>
-    </Card>
+    <>
+      <html lang="en" suppressHydrationWarning>
+        <head />
+        <body>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
+        </body>
+      </html>
+    </>
   )
 }
 ```
 
-如果你创建了 monorepo，请改为更新 `apps/web/app/page.tsx`，并从 `@workspace/ui/components/card` 导入。
+## 添加模式切换器 [#add-a-mode-toggle]
 
-</Steps>
+在你的网站中放置一个模式切换器，以便在浅色和深色模式之间切换。
 
-<div id="scaffold-with-cli" className="scroll-mt-24" />
-## 使用 CLI
+<ComponentPreview
+  styleName="new-york-v4"
+  name="mode-toggle"
+  className="[&_.preview]:items-start"
+/>
 
-<Steps>
-
-### 创建项目
-
-运行 `init` 命令以为新的 Next.js 项目创建脚手架。按照提示配置项目：base、preset、monorepo 等。
-
-```bash
-npx shadcn@latest init -t next
-```
-
-**对于 monorepo 项目，请使用 `--monorepo` 标志：**
-
-```bash
-npx shadcn@latest init -t next --monorepo
-```
-
-### 添加组件
-
-向你的项目添加 `Card` 组件：
-
-```bash
-npx shadcn@latest add card
-```
-
-如果你创建了 monorepo，请在 `apps/web` 目录中运行命令，或者从仓库根目录指定 workspace：
-
-```bash
-npx shadcn@latest add card -c apps/web
-```
-
-上面的命令会把 `Card` 组件添加到你的项目中。之后你可以像这样导入它：
-
-```tsx showLineNumbers title="app/page.tsx"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
-export default function Home() {
-  return (
-    <Card className="max-w-sm">
-      <CardHeader>
-        <CardTitle>项目概览</CardTitle>
-        <CardDescription>
-          跟踪你的 Next.js 应用的进展和最近活动。
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        你的设计系统已经就绪。开始构建下一个组件吧。
-      </CardContent>
-    </Card>
-  )
-}
-```
-
-如果你创建了 monorepo，请改为更新 `apps/web/app/page.tsx`，并从 `@workspace/ui/components/card` 导入。
-
-</Steps>
-
-<div id="existing-next-project" className="scroll-mt-24" />
-## 现有项目
-
-<Steps>
-
-### 创建项目
-
-如果你需要一个新的 Next.js 项目，请先用 `create-next-app` 创建一个。否则，跳过此步骤。
-
-```bash
-npx create-next-app@latest
-```
-
-请选择推荐默认项，这样 Tailwind CSS、App Router 和默认的 `@/*` 导入别名都会自动为你配置好。
-
-如果你更喜欢使用 `src/` 目录，请使用 `--src-dir`，或者在提示时选择 `Yes`：
-
-```bash
-npx create-next-app@latest --src-dir
-```
-
-使用 `--src-dir` 时，Next.js 会把应用放在 `src/app` 中，并将 `@/*` 别名配置为指向 `./src/*`。
-
-### 配置 Tailwind CSS 和导入别名
-
-如果你使用的是推荐的 `create-next-app` 默认配置，可以跳过这一步。
-
-如果你要在旧版或自定义的 Next.js 应用中添加 shadcn/ui，请先确保已安装 Tailwind CSS。你可以参考官方 [Next.js 安装指南](https://nextjs.org/docs/app/getting-started)。
-
-然后确保你的 `tsconfig.json` 包含 `@/*` 导入别名：
-
-```json title="tsconfig.json" showLineNumbers
-{
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./*"]
-    }
-  }
-}
-```
 </Steps>

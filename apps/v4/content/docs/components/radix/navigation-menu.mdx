@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: 用于网站导航的一组链接。
+description: "用于网站导航的一组链接。"
 base: radix
 component: true
 links:
@@ -15,7 +15,7 @@ links:
   className="overflow-visible"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -41,15 +41,15 @@ npx shadcn@latest add navigation-menu
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
+  styleName="radix-nova"
   name="navigation-menu"
   title="components/ui/navigation-menu.tsx"
-  styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -57,7 +57,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -83,9 +83,26 @@ import {
 </NavigationMenu>
 ```
 
-## 链接组件
+## 组件结构 [#composition]
 
-使用 `render` 属性可以组合自定义链接组件，例如 Next.js 的 `Link`。
+按以下结构组合 `NavigationMenu`：
+
+```text
+NavigationMenu
+├── NavigationMenuList
+│   ├── NavigationMenuItem
+│   │   ├── NavigationMenuTrigger
+│   │   └── NavigationMenuContent
+│   │       ├── NavigationMenuLink
+│   │       └── NavigationMenuLink
+│   └── NavigationMenuItem
+│       └── NavigationMenuLink
+└── NavigationMenuIndicator
+```
+
+## 链接组件 [#link-component]
+
+使用 `asChild` 属性来创建一个自定义链接组件，例如 Next.js `Link`。
 
 ```tsx showLineNumbers
 import Link from "next/link"
@@ -109,7 +126,7 @@ export function NavigationMenuDemo() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -119,6 +136,6 @@ export function NavigationMenuDemo() {
   className="overflow-visible"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Radix UI Navigation Menu](https://www.radix-ui.com/docs/primitives/components/navigation-menu#api-reference) 文档。

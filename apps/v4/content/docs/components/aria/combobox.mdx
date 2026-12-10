@@ -1,0 +1,314 @@
+---
+title: Combobox
+description: "带有建议列表的自动补全输入框。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/ComboBox
+  api: https://react-aria.adobe.com/ComboBox#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="combobox-demo"
+  description="一个包含框架列表的 Combobox。"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add combobox
+```
+
+</TabsContent>
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="combobox"
+  title="components/ui/combobox.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+```
+
+```tsx showLineNumbers
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+export function ExampleCombobox() {
+  return (
+    <Combobox allowsEmptyCollection>
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxList
+          renderEmptyState={() => (
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
+          )}
+        >
+          {frameworks.map((item) => (
+            <ComboboxItem key={item} id={item}>
+              {item}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## 组件结构 [#composition]
+
+### 简洁 [#simple]
+
+单行输入，以及扁平化的列表结构（参见 [基础用法](#basic)）。
+
+```text
+Combobox
+├── ComboboxInput
+└── ComboboxContent
+    └── ComboboxList
+        ├── ComboboxItem
+        └── ComboboxItem
+```
+
+### 带着芯片 [#with-chips]
+
+可以使用 `multiple`、芯片以及芯片输入来进行多选操作（参见 [多选](#multiple)）。
+
+```text
+Combobox
+├── ComboboxChips
+│   ├── ComboboxChipList
+│   │   └── ComboboxChip
+│   └── ComboboxChipsInput
+└── ComboboxContent
+    └── ComboboxList
+        ├── ComboboxItem
+        └── ComboboxItem
+```
+
+### 与团队和收藏品相关的内容 [#with-groups-and-collection]
+
+使用 `ComboboxGroup` 来分组嵌套项，并且每组之间用分隔符隔开（参见 [分组](#groups)）。
+
+```text
+Combobox
+├── ComboboxInput
+└── ComboboxContent
+    └── ComboboxList
+        ├── ComboboxGroup
+        │   ├── ComboboxLabel
+        │   ├── ComboboxItem
+        │   └── ComboboxItem
+        ├── ComboboxSeparator
+        └── ComboboxGroup
+            ├── ComboboxLabel
+            ├── ComboboxItem
+            └── ComboboxItem
+```
+
+## 自定义项 [#custom-items]
+
+当你的元素需要显示 JSX 内容时，使用 `textValue`。
+
+```tsx showLineNumbers
+import * as React from "react"
+
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+type Framework = {
+  label: string
+  value: string
+}
+
+const frameworks: Framework[] = [
+  { label: "Next.js", value: "next" },
+  { label: "SvelteKit", value: "sveltekit" },
+  { label: "Nuxt", value: "nuxt" },
+]
+
+export function ExampleComboboxCustomItems() {
+  return (
+    <Combobox allowsEmptyCollection>
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxList
+          renderEmptyState={() => (
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
+          )}
+          items={frameworks}
+        >
+          {(framework) => (
+            <ComboboxItem id={framework.value} textValue={framework.label}>
+              <span>{framework.label}</span>
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## 多选 [#multiple-selection]
+
+使用 `multiple` 搭配 chips 实现多选行为。
+
+```tsx showLineNumbers
+import * as React from "react"
+
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChipList,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+export function ExampleComboboxMultiple() {
+  const [value, setValue] = React.useState<string[]>([])
+
+  return (
+    <Combobox
+      selectionMode="multiple"
+      value={value}
+      onChange={setValue}
+      allowsEmptyCollection
+    >
+      <ComboboxChips>
+        <ComboboxChipList<{ name: string }>>
+          {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}
+        </ComboboxChipList>
+        <ComboboxChipsInput placeholder="Add framework" />
+      </ComboboxChips>
+      <ComboboxContent>
+        <ComboboxList
+          renderEmptyState={() => (
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
+          )}
+        >
+          {frameworks.map((item) => (
+            <ComboboxItem key={item} id={item}>
+              {item}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## 基础用法 [#basic]
+
+一个包含框架列表的简单 Combobox。
+
+<ComponentPreview styleName="aria-nova" name="combobox-basic" />
+
+## 多选 [#multiple]
+
+使用 `multiple` 和 `ComboboxChips` 的多选 combobox。
+
+<ComponentPreview styleName="aria-nova" name="combobox-multiple" />
+
+## 清除按钮 [#clear-button]
+
+使用 `showClear` 属性显示清除按钮。
+
+<ComponentPreview styleName="aria-nova" name="combobox-clear" />
+
+## 分组 [#groups]
+
+使用 `ComboboxGroup` 和 `ComboboxSeparator` 对项目分组。
+
+<ComponentPreview styleName="aria-nova" name="combobox-groups" />
+
+## 自定义项 [#custom-items-1]
+
+你可以在 `ComboboxItem` 内部实现自定义组件的渲染功能。
+
+<ComponentPreview styleName="aria-nova" name="combobox-custom" />
+
+## 无效 [#invalid]
+
+使用 `isInvalid` 这个属性来使组合框无效。
+
+<ComponentPreview styleName="aria-nova" name="combobox-invalid" />
+
+## 禁用 [#disabled]
+
+使用 `isDisabled` 属性来禁用该组合框。
+
+<ComponentPreview styleName="aria-nova" name="combobox-disabled" />
+
+## 输入组 [#input-group]
+
+你可以在 `ComboboxInput` 内使用 `InputGroupAddon` 组件为 combobox 添加附加内容。
+
+<ComponentPreview styleName="aria-nova" name="combobox-input-group" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="combobox-rtl"
+  direction="rtl"
+  align="start"
+/>
+
+## API 参考 [#api-reference]
+
+详情请参阅 [React Aria](https://react-aria.adobe.com/ComboBox#api) 文档。

@@ -1,0 +1,170 @@
+---
+title: "任务"
+description: "显示代理在执行这些步骤时的具体操作过程。"
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="task-demo"
+  previewClassName="h-auto"
+/>
+
+任务指的是代理所执行的某项工作，比如查找项目文件或更新某个页面。每当代理执行某个步骤时，比如搜索、阅读或编辑等操作，这些步骤就会出现在任务的列表中。
+
+该任务是由 `Trace` 构建的，每个任务都对应一个 `TraceCollapsible`。
+
+## 任务或计划 [#task-or-plan]
+
+这两者都是一系列步骤的列表，这些步骤都位于一个可折叠的线条下方。不同的是，这些步骤是已知的。
+
+当代理在开始之前就已经决定了要执行的步骤时，使用 [计划](/docs/ai-elements/radix/plan)。而当这些步骤是由工作本身产生的，且代理在完成最后一个步骤之后才知道下一个步骤时，则使用 Task。
+
+|                 | 计划                                         | 任务                                             |
+| --------------- | -------------------------------------------- | ------------------------------------------------ |
+| 步骤/措施       | 每一步，从一开始                             | 每一步，都是代理人所采取的行动。                 |
+| 待定的措施/步骤 | 是的，等待他们的轮到他们的时候吧。           | 无                                               |
+| 标题            | 目标已经取得了一定的进展：“已完成4个中的2个” | 那么，那个代理人到底在做什么呢？他究竟做了什么？ |
+| 回复            | 一个计划                                     | 一个或多个任务，每个任务在完成时都会结束。       |
+
+## 安装 [#installation]
+
+该任务是由 [轨迹](/docs/components/radix/trace) 组件构建而成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible defaultOpen>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceTitle>Found the project files</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <Trace>
+        <TraceLine>
+          <TraceIcon>
+            <SearchIcon />
+          </TraceIcon>
+          <TraceTitle>Searched for app/page.tsx</TraceTitle>
+        </TraceLine>
+        <a href="/files/app/page.tsx">
+          <TraceLine>
+            <TraceIcon>
+              <FileTextIcon />
+            </TraceIcon>
+            <TraceTitle>Read app/page.tsx</TraceTitle>
+          </TraceLine>
+        </a>
+      </Trace>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## 状态 [#status]
+
+请设置该任务的状态，根据任务的步骤来设定。在任务执行过程中，使用现在时态来描述任务的标题；而一旦任务完成之后，则使用过去时态来描述任务的标题。
+
+| 步骤/措施          | `status`    | 标题                 |
+| ------------------ | ----------- | -------------------- |
+| 还有一步需要完成。 | `"running"` | 更新页面元数据       |
+| 一步失败了。       | `"error"`   | 无法更新页面元数据。 |
+| 每一步都已完成。   | 无          | 已更新页面的元数据。 |
+
+将多个任务组合在一个 `Trace` 中。保持这些正在运行的任务处于开启状态，并在每个任务完成之后将其关闭。
+
+## AI SDK
+
+将每个任务作为数据部分流出到自己的`id`中。 AI SDK用相同的`id`替换一个数据部分，因此再次用新的步骤更新它的位置来写入一个任务。
+
+```ts showLineNumbers title="app/api/chat/route.ts"
+const stream = createUIMessageStream({
+  execute: async ({ writer }) => {
+    writer.write({ type: "data-task", id: "update", data: { title, steps } })
+  },
+})
+```
+
+```tsx showLineNumbers
+const tasks = message.parts.filter((part) => part.type === "data-task")
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果您添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的任务，那么您的项目就会有一个名为 `components/ai-elements/task.tsx` 的包装层。请将此命令粘贴到您的编码工具中，以便在 Trace 上重新构建该任务。每个导出结果都会保留其名称和属性，因此使用这些结果的代码仍然可以正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/task.tsx from AI SDK Elements to the shadcn/ui Trace component.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install Trace: npx shadcn@latest add trace
+2. Read https://ui.shadcn.com/docs/ai-elements/radix/task.md and build Task the same way.
+3. Rebuild each part:
+   - Task renders a Trace with a TraceCollapsible.
+   - TaskTrigger renders a TraceCollapsibleTrigger with a TraceLine and a TraceTitle with title.
+   - TaskContent renders a TraceCollapsibleContent with a Trace for the steps.
+   - TaskItem renders a TraceLine with a TraceTitle.
+   - Keep TaskItemFile as it is.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/radix/trace#api-reference)。

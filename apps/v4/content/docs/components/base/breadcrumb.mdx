@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: 使用层级链接显示当前资源路径。
+description: "使用层级链接显示当前资源路径。"
 base: base
 component: true
 ---
@@ -11,7 +11,7 @@ component: true
   previewClassName="p-2"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -31,7 +31,7 @@ npx shadcn@latest add breadcrumb
 
 <Steps className="mb-0 pt-2">
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="breadcrumb"
@@ -39,7 +39,7 @@ npx shadcn@latest add breadcrumb
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -47,7 +47,7 @@ npx shadcn@latest add breadcrumb
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -80,27 +80,42 @@ import {
 </Breadcrumb>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 基础
+按以下结构组合 `Breadcrumb`：
+
+```text
+Breadcrumb
+└── BreadcrumbList
+    ├── BreadcrumbItem
+    │   └── BreadcrumbLink
+    ├── BreadcrumbSeparator
+    ├── BreadcrumbItem
+    │   └── BreadcrumbLink
+    ├── BreadcrumbSeparator
+    └── BreadcrumbItem
+        └── BreadcrumbPage
+```
+
+## 基础用法 [#basic]
 
 一个包含首页链接和组件链接的基础面包屑。
 
 <ComponentPreview styleName="base-nova" name="breadcrumb-basic" />
 
-### 自定义分隔符
+## 自定义分隔符 [#custom-separator]
 
 将自定义组件作为 `<BreadcrumbSeparator />` 的 `children`，即可创建自定义分隔符。
 
 <ComponentPreview styleName="base-nova" name="breadcrumb-separator" />
 
-### 下拉菜单
+## 下拉菜单 [#dropdown]
 
 你可以将 `<BreadcrumbItem />` 与 `<DropdownMenu />` 组合，在面包屑中创建下拉菜单。
 
 <ComponentPreview styleName="base-nova" name="breadcrumb-dropdown" />
 
-### 折叠
+## 折叠 [#collapsed]
 
 我们提供了 `<BreadcrumbEllipsis />` 组件，用于在面包屑过长时显示折叠状态。
 
@@ -110,7 +125,7 @@ import {
   previewClassName="p-2"
 />
 
-### 链接组件
+## 链接组件 [#link-component]
 
 如需使用路由库中的自定义链接组件，可以在 `<BreadcrumbLink />` 上使用 `render` 属性。
 
@@ -118,7 +133,7 @@ import {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -127,61 +142,61 @@ import {
   previewClassName="p-2"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
-### Breadcrumb
+### 面包屑 [#breadcrumb]
 
 `Breadcrumb` 组件是根导航元素，用于包裹所有面包屑组件。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### BreadcrumbList
 
 `BreadcrumbList` 组件用于显示有序的面包屑项目列表。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### BreadcrumbItem
 
 `BreadcrumbItem` 组件用于包裹单个面包屑项目。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### BreadcrumbLink
 
 `BreadcrumbLink` 组件用于在面包屑中显示可点击链接。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### BreadcrumbPage
 
 `BreadcrumbPage` 组件用于显示面包屑中的当前页面（不可点击）。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
 
 ### BreadcrumbSeparator
 
 `BreadcrumbSeparator` 组件用于在面包屑项目之间显示分隔符。你可以传入自定义 children 来覆盖默认分隔符图标。
 
-| Prop        | Type              | Default |
-| ----------- | ----------------- | ------- |
-| `children`  | `React.ReactNode` | -       |
-| `className` | `string`          | -       |
+| 属性        | 类型              | 默认 |
+| ----------- | ----------------- | ---- |
+| `children`  | `React.ReactNode` | -    |
+| `className` | `string`          | -    |
 
 ### BreadcrumbEllipsis
 
 `BreadcrumbEllipsis` 组件用于在面包屑折叠时显示省略号指示器。
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |

@@ -1,0 +1,242 @@
+---
+title: "Typeset"
+description: "一种适用于 HTML 和 Markdown 的样式系统，适用于从博客文章到实时聊天等各种场景。只需使用一个 CSS 文件即可实现多种效果。"
+---
+
+你将 Markdown 格式转换为普通的无样式 HTML 格式。这样，标题、段落、列表和表格等元素就能被正确地呈现出来。因此，你需要逐一调整这些元素的样式：字体大小、行高以及间距等。
+
+你这么做是为了你的博客。然后，你又需要为文档做同样的事情。接着，还要为聊天应用程序做同样的工作。每次都是面对同一个问题：尺寸和间距的调整。
+
+为了解决这个问题，我们创建了 **shadcn/typeset** 这个文件。它实际上是一个CSS文件，用于为`typeset`容器内的所有元素提供样式设置。这个文件位于你的项目中，因此你可以在需要的时候直接对其进行修改。
+
+“类型设置”其实只是一个简单的预定义类而已。你可以在应用程序中设置多个类型设置，以适应不同的场景需求。
+
+```css
+.typeset-docs {
+  --typeset-font-body: var(--font-geist);
+  --typeset-font-heading: var(--font-geist);
+  --typeset-font-mono: var(--font-geist-mono);
+  --typeset-size: 15px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.25em;
+}
+```
+
+<Button asChild className="mt-6" size="sm">
+  <Link href="/typeset">构建你的排版方式吧。</Link>
+</Button>
+
+---
+
+## 原则 [#principles]
+
+我们阅读了很多关于字体类型、比例、跟踪、字距调整、光学尺寸、测量方法以及每个字符上下之间的间距等方面的内容。我们试图将所有这些信息都包含进去，但实际上那样做太复杂了。没有人愿意为了让排版看起来更美观而设定那么多的变量。
+
+于是，我们坐下来，将所有因素归结为三个关键要素：大小、引导性以及流畅性。其他的一切，比如标题的大小、列表的缩进、标题下方的空白空间、规则周围的间距等等，其实都可以从这三个要素中推导出来。我们将其称为“节奏”。
+
+---
+
+## 功能 [#features]
+
+- 它适合放置在其对应的容器中。如果将其放入聊天气泡中，那么它会与周围的较小字体一起显示。如果将其放入文章中，那么它的大小就会随着页面的扩展而增大。在较小的屏幕上，为了便于阅读，它会呈现出一个较小的凸起部分。
+- 它使用了你的主题设置。颜色、字体以及圆角效果都来自你的应用程序。深色模式也遵循相同的规则。
+- 调整起来非常简单。有三个参数可以控制文本的基本大小、行高以及块与块之间的间距。只需修改这些参数，整个文档就会随之发生变化。
+- 它与流式传输方式配合得很好。当新的区块到达时，Typeset不会让之前的区块的边距、边框或样式发生改变。
+
+---
+
+## 构建你的排版方式 [#building-your-typeset]
+
+请使用 [排版构建工具](/typeset) 格式来创建你的排版样式。选择你喜欢的字体和排版方式，然后可以在文档、聊天记录、文章以及其他实际内容中预览效果。
+
+该面板会为您提供 `typeset.css` 文件、用于设置您框架的字体样式、可供选择的预设类，以及用于包裹内容的容器。
+
+请将 `typeset.css` 文件复制到主 CSS 文件的旁边，然后在使用 Tailwind 之后将其导入进来。
+
+```css
+@import "tailwindcss";
+@import "./typeset.css";
+```
+
+然后，用 `typeset` 来包裹你生成的 Markdown 格式的文本，再将其归类为预设的类别。
+
+```tsx
+<div className="typeset typeset-docs">
+  <YourMarkdownRenderer>{content}</YourMarkdownRenderer>
+</div>
+```
+
+`typeset` 会启用这些样式。而 `typeset-docs` 则是你在构建工具中创建的预设值。
+
+---
+
+## 自定义格式设置 [#custom-typesets]
+
+该文件包含了一些默认设置，因此你可以直接使用 `typeset` 这个名称。大多数读取节奏都是来自这三个数值的设定。
+
+```css
+.typeset {
+  --typeset-font-body: inherit;
+  --typeset-font-heading: var(--font-heading);
+  --typeset-font-mono: var(--font-mono);
+
+  --typeset-size: 1em; /* body font-size */
+  --typeset-leading: 1.75; /* line-height */
+  --typeset-flow: 1.25em; /* space between blocks */
+}
+```
+
+- “`--typeset-size`”用于设置基础文本大小。而“`1em`”则会根据周围元素的布局来调整其大小。在较小的屏幕上，使用“Typeset”功能可以稍微调整一下文本的大小。
+- **`--typeset-leading`** 用于设定行与行之间的间距。
+- `--typeset-flow` 用于设置块之间的间距。标题和其他元素的间距都是根据这个值来确定的。
+
+字体变量决定了 Typeset 应该使用哪些样式。无需对它们进行任何操作，系统会自动处理这些设置。颜色和半径则来自你的主题设置。
+
+“Typeset”并不设定最大宽度。这个布局是由用户自己来决定的。在构建器中，使用“Measure”控件时，会为包装器添加“`max-width`”这样的样式，而不是将其隐藏在样式表中。
+
+你可以在同一个应用程序中保存多个预设设置。这里，有一个适合聊天场景的预设设置，而另一个则更适合处理文档类任务。
+
+```css
+.typeset-chat {
+  --typeset-flow: 1em;
+  --typeset-leading: 1.6;
+}
+
+.typeset-docs {
+  --typeset-size: 15px;
+  --typeset-flow: 1.5em;
+}
+```
+
+```tsx
+<div className="typeset typeset-chat">{message}</div>
+<article className="typeset typeset-docs">{page}</article>
+```
+
+对于一次性更改来说，可以跳过预设值，直接在容器上设置一个数值即可。
+
+```tsx
+<article className="typeset [--typeset-flow:1.75em]">...</article>
+```
+
+---
+
+## 自定义主题 [#custom-themes]
+
+预设可以改变内容的整体风格，而不仅仅是间距的设定。你可以为读者提供衬线字体模式、简洁的界面模式，或者任何适合你产品的样式。
+
+```css
+/* Reading: serif, larger type, roomy rhythm. */
+.typeset-reading {
+  --typeset-font-body: var(--font-lora);
+  --typeset-font-heading: var(--font-lora);
+  --typeset-size: 18px;
+  --typeset-leading: 1.9;
+  --typeset-flow: 2em;
+}
+
+/* Compact: sans, smaller type, tighter rhythm. */
+.typeset-compact {
+  --typeset-font-body: var(--font-geist);
+  --typeset-font-heading: var(--font-geist);
+  --typeset-size: 14px;
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+```
+
+---
+
+## 可访问性与深色模式 [#accessibility-and-dark-mode]
+
+对于那些喜欢较大字体和更多空间的读者来说，可以创建一种更为宽敞的排版方式，并将其作为背景来展示。
+
+```css
+.typeset-large {
+  --typeset-size: 16px;
+  --typeset-leading: 2;
+  --typeset-flow: 2em;
+}
+```
+
+暗模式已经会根据您的主题颜色来设置了。如果文本在深色背景上显得有些拥挤，您可以调整文本的缩进来使其看起来更舒适一些。
+
+```css
+.dark .typeset {
+  --typeset-leading: 1.9;
+}
+```
+
+---
+
+## 响应式表格 [#responsive-table]
+
+表格仍然保持原样，会自动换行以适应屏幕大小。如果想要水平滚动一个宽度的表格，可以将表格包裹在 `typeset-scroll` 中来实现。
+
+```tsx
+<div className="typeset-scroll">
+  <table>...</table>
+</div>
+```
+
+可以在渲染器的表格组件或小型重放插件中实现这一功能。这种方案适用于任何宽类型的块，而不仅仅是表格。
+
+---
+
+## 覆盖/重写 [#overrides]
+
+“Typeset”存在于`components`层中，而“`:where()`”则被用作选择元素的工具。在没有`!important`的情况下，Tailwind的实用功能仍然可以正常工作。
+
+```tsx
+<div className="typeset typeset-docs">
+  <p className="text-lg">...</p>
+</div>
+```
+
+简单的 CSS 也可以通过普通选择器来覆盖那些已经使用 Typeset 进行布局的样式。
+
+---
+
+## 选择退出 [#opting-out]
+
+若希望某个组件不被包含在 Typeset 中，可以添加 `not-typeset` 或 `data-not-typeset`。
+
+```tsx
+<div className="typeset">
+  <p>Styled prose.</p>
+  <Card className="not-typeset">Untouched component.</Card>
+</div>
+```
+
+这两种选项都涵盖了该组件及其内部的所有内容。而那个子树中的另一个 `typeset` 容器则仍然被排除在外，没有被包含进来。
+
+---
+
+## 流式传输 [#streaming]
+
+这种排版方式使得，添加一个新的块时，不会影响到屏幕上已经存在的块的样式。
+
+- 没有用于预测未来的选择器。`:last-child`、`:has()`和`:empty`这些选择器被排除在布局规则之外，因为它们的匹配条件可能会随着内容的添加而发生变化。
+- 间距是单向流动的，只使用 `margin-block-start` 来表示。每个新添加的块都会自己占据一定的空间。
+- 表格分隔符存在于正在添加单元格的位置上，因此，新添加的行不会重新调整其上方行的样式。
+
+仍在流式传输中的文本可以继续正常地扩展和包装。而“Typeset”则避免了重新设计之前已经存在的块结构。
+
+---
+
+## 现有技术 [#prior-art]
+
+`@tailwindcss/typography`中的`prose`类在它的设计用途上表现得非常出色：它能够为纯HTML页面添加美观的排版效果，同时还能处理从Markdown或内容管理系统中提取出来的内容。
+
+TypeSet采用了一种不同的方法来处理容器感知的布局调整、应用程序主题相关的设置，以及针对不同上下文环境的预设配置。这就是它们之间的区别所在：
+
+|           | @tailwindcss/typography                  | Typeset                                  |
+| --------- | ---------------------------------------- | ---------------------------------------- |
+| 尺寸确定  | 固定`rem`比例，`prose-sm`到`prose-2xl`   | 相对于容器来说，可以是任何尺寸。         |
+| 深色模式  | `prose-invert`，第二个调色板             | 你的代币已经翻转了，无需再添加任何内容。 |
+| 主题配置  | 处理颜色变量；比例已固定                 | 您的主题标记，以及字体和节奏的操控功能。 |
+| 覆盖/重写 | `prose-a:`, `prose-headings:` 修改器 API | 简单的实用功能和CSS就足够了。            |
+| 流式传输  | 没有关于附加稳定性的协议                 | 专为稳定添加而设计                       |
+| 分发      | npm插件生成的CSS文件                     | 你拥有的一个CSS文件                      |
+
+“Typeset”插件借鉴了该插件中的两个优秀功能：即针对零值的`:where()`保护模式，以及用于处理异常情况的escape-hatch类（`not-typeset`），这些功能都遵循了`not-prose`的设计理念。

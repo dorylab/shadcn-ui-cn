@@ -1,0 +1,39 @@
+---
+title: "2026 年 7 月 - 动态搜索"
+description: "现在，注册表可以处理服务器端搜索功能了。"
+date: 2026-07-31
+---
+
+现在，注册表可以处理在服务器端进行的搜索操作了。
+
+当您运行 `shadcn search` 时，CLI 会将搜索参数作为查询参数传递给您的注册表。
+
+```txt
+GET /r/registry.json?q=button&limit=50&offset=0
+```
+
+请返回那些包含 `pagination` 对象的匹配项。CLI 会直接使用你的结果。这样，对于大型注册表来说，搜索过程会更加快速：无需再下载整个目录来进行搜索了。
+
+```json title="registry.json?q=button&limit=1"
+{
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "description": "A button component."
+    }
+  ],
+  "pagination": {
+    "total": 12,
+    "offset": 0,
+    "limit": 1,
+    "hasMore": true
+  }
+}
+```
+
+动态搜索是用户主动选择参与的。而静态注册表则不会考虑查询参数，仍然可以正常工作，无需任何修改。
+
+有关完整的指南内容，请参阅 [动态搜索](/docs/registry/dynamic-search) 的相关文档。

@@ -11,11 +11,11 @@ import {
 } from "@/components/page-header"
 import { PageNav } from "@/components/page-nav"
 import { ThemeSelector } from "@/components/theme-selector"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "精美图表与图形"
+const title = "Beautiful Charts & Graphs"
 const description =
-  "由 Recharts 构建的一组即用型图表组件。从基础图表到丰富的数据展示，复制粘贴即可接入你的应用。"
+  "A collection of ready-to-use chart components built with Recharts. From basic charts to rich data displays, copy and paste into your apps."
 
 export const metadata: Metadata = {
   title,
@@ -53,11 +53,11 @@ export default function ChartsLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild size="sm">
-            <a href="#charts">浏览图表</a>
+          <Button asChild className="h-[35px]">
+            <a href="#charts">Browse Charts</a>
           </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/docs/components/chart">查看文档</Link>
+          <Button asChild variant="secondary">
+            <Link href="/docs/components/chart">Documentation</Link>
           </Button>
         </PageActions>
       </PageHeader>

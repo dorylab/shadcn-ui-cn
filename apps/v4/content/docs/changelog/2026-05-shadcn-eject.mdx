@@ -1,0 +1,61 @@
+---
+title: "2026 年 5 月 - shadcn eject"
+description: "移除 inline-shadcn/tailwind.css 文件，同时取消对 shadcn 的依赖。"
+date: 2026-05-31
+---
+
+当我们同时支持 Radix 和 Base 用户界面时，我们需要一个可以共享的 Tailwind 工具集，因为这两个库都需要使用这些工具集。例如，像 `data-open:` 和 `data-closed:` 这样的自定义变体，以及像 `no-scrollbar` 这样的工具类。
+
+在开发 RTL 支持功能时，我们也遇到了一些问题。这些问题如果集中在某个共享的代码中处理的话，会比让每个组件都重复编写代码更加容易解决。
+
+因此，我们创建了 `shadcn/tailwind.css`。当运行 `init` 时，它会将 `@import "shadcn/tailwind.css"` 添加到你的全局 CSS 文件中。它的运作方式与其他 CSS 导入方式类似：比如 `tw-animate-css`。这是一种小型依赖项，它在生产过程中会被解析出来，并在构建时得到处理。
+
+如果您不愿意依赖 `shadcn` 包来实现该 CSS 功能，那么我们可以提供 `shadcn eject` 命令。该命令会将 `shadcn/tailwind.css` 内联到您的全局 CSS 文件中，从而消除项目中对 `shadcn` 的依赖关系。
+
+```bash
+npx shadcn@latest eject
+```
+
+**迁移前**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+```
+
+**迁移后**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+/* ejected from shadcn@4.8.3 */
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+}
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+```
+
+在单一存储库中，从包含您的 `components.json` 和全局 CSS 文件的工作区中运行该命令。
+
+```bash
+npx shadcn@latest eject -c packages/ui
+```
+
+如需了解更多详情，请参见 [CLI文档](/docs/cli#eject)。

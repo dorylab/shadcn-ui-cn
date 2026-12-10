@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: 一个可展开和折叠面板的交互式组件。
+description: "一个可展开和折叠面板的交互式组件。"
 base: base
 component: true
 featured: true
@@ -11,7 +11,7 @@ links:
 
 <ComponentPreview styleName="base-nova" name="collapsible-demo" align="start" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -37,7 +37,7 @@ npx shadcn@latest add collapsible
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="collapsible"
@@ -45,7 +45,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -53,7 +53,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -65,14 +65,25 @@ import {
 
 ```tsx showLineNumbers
 <Collapsible>
-  <CollapsibleTrigger>我可以在项目中使用它吗？</CollapsibleTrigger>
+  <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
   <CollapsibleContent>
-    可以。可免费用于个人和商业项目，无需署名。
+    Yes. Free to use for personal and commercial projects. No attribution
+    required.
   </CollapsibleContent>
 </Collapsible>
 ```
 
-## 受控状态
+## 组件结构 [#composition]
+
+按以下结构组合 `Collapsible`：
+
+```text
+Collapsible
+├── CollapsibleTrigger
+└── CollapsibleContent
+```
+
+## 受控状态 [#controlled-state]
 
 使用 `open` 和 `onOpenChange` 属性来控制状态。
 
@@ -91,9 +102,7 @@ export function Example() {
 }
 ```
 
-## 示例
-
-### 基础
+## 基础用法 [#basic]
 
 <ComponentPreview
   styleName="base-nova"
@@ -101,15 +110,15 @@ export function Example() {
   align="start"
 />
 
-### 设置面板
+## 设置面板 [#settings-panel]
 
 使用触发按钮显示更多设置。
 
 <ComponentPreview styleName="base-nova" name="collapsible-settings" />
 
-### 文件树
+## 文件树 [#file-tree]
 
-使用嵌套的 collapsible 构建文件树。
+使用嵌套的可折叠元素来构建文件树结构。在对话中，这种结构表现为 [文件树](/docs/ai-elements/base/file-tree) 的模式。
 
 <ComponentPreview
   styleName="base-nova"
@@ -119,7 +128,7 @@ export function Example() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -128,6 +137,6 @@ export function Example() {
   align="start"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多信息请参见 [Base UI](https://base-ui.com/react/components/collapsible#api-reference) 文档。

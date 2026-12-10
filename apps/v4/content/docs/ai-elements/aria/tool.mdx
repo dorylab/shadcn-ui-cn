@@ -1,0 +1,272 @@
+---
+title: "工具"
+description: "显示工具调用过程中的从输入到输出的整个过程。"
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="tool-demo"
+  previewClassName="h-auto"
+/>
+
+工具就是用来调用代理的工具，比如运行命令或读取文件。这条指令是从输入到输出的过程，其中包含了各种错误以及需要等待批准的命令。
+
+该工具采用 `Trace` 构建而成，而每个有输出的调用则使用 `TraceCollapsible` 进行实现。
+
+## 安装 [#installation]
+
+该工具由 [轨迹](/docs/components/aria/trace) 和 [代码块](/docs/components/aria/code-block) 两个组件构成。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible code-block
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran git status --short</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <CodeBlock size="sm">
+        <CodeBlockContent wrap className="max-h-64">
+          {output}
+        </CodeBlockContent>
+      </CodeBlock>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## 状态 [#states]
+
+Trace 并不读取工具的各个部件。请将每个部件的 `state` 值分别映射到 `status` 值，并为其分配一个标题。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="tool-states"
+  previewClassName="h-auto"
+/>
+
+| 工具部件的状态                                             | `status`                          | 标题                                                 |
+| ---------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
+| `input-streaming`, `input-available`                       | `"running"`，同时还有聊天直播呢。 | 正在运行…                                            |
+| 在聊天结束后，会显示`input-streaming`和`input-available`。 | `"error"`                         | 运行失败…                                            |
+| `approval-requested`                                       | -                                 | 不是一条线。 `Trace` 外有批准和拒绝按钮的 `Item`。   |
+| `approval-responded`                                       | `"running"` 如获核准，无          | 如果获得批准，则继续运行；如果不被批准，则停止运行。 |
+| `output-available`                                         | 无                                | 已运行…                                              |
+| `output-error`                                             | `"error"`                         | 运行失败…                                            |
+| `output-denied`                                            | 无                                | 被拒绝……                                             |
+
+在运行过程中，该工具表现为普通的 `TraceLine` 状态；而当其输出完成之后，则变为 `TraceCollapsible` 状态。
+
+```tsx showLineNumbers
+function ToolLine({ part, streaming }: { part: ToolPart; streaming: boolean }) {
+  const command = part.input?.command
+
+  if (
+    part.state === "output-denied" ||
+    (part.state === "approval-responded" && !part.approval.approved)
+  ) {
+    return (
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Denied {command}</TraceTitle>
+      </TraceLine>
+    )
+  }
+
+  if (part.state === "output-available" || part.state === "output-error") {
+    const failed = part.state === "output-error"
+
+    return (
+      <TraceCollapsible>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={failed ? "error" : undefined}>
+            <TraceIcon>
+              <TerminalIcon />
+            </TraceIcon>
+            <TraceTitle>
+              {failed ? "Failed to run" : "Ran"} {command}
+            </TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <CodeBlock size="sm">
+            <CodeBlockContent wrap className="max-h-64">
+              {failed ? part.errorText : part.output.stdout}
+            </CodeBlockContent>
+          </CodeBlock>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    )
+  }
+
+  return (
+    <TraceLine status={streaming ? "running" : "error"}>
+      <TraceIcon>
+        <TerminalIcon />
+      </TraceIcon>
+      <TraceTitle>
+        {streaming ? "Running" : "Failed to run"} {command}
+      </TraceTitle>
+    </TraceLine>
+  )
+}
+```
+
+```tsx showLineNumbers
+<Trace>
+  {message.parts
+    .filter((part) => part.type === "tool-runCommand")
+    .map((part) => (
+      <ToolLine key={part.toolCallId} part={part} streaming={streaming} />
+    ))}
+</Trace>
+```
+
+在聊天结束后，运行在客户端上的工具仍然会保持 `input-available` 的状态，直到你调用 `addToolOutput` 命令为止。可以将其视为一种等待状态，而不是失败状态。
+
+## 以表格形式呈现输出结果 [#output-in-a-sheet]
+
+对于长输出，在React Aria的`Button`中将`TraceLine`包在一个`SheetTrigger`内，并在工作表中显示输出。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="tool-sheet"
+  previewClassName="h-auto"
+/>
+
+请参阅 [轨迹](/docs/components/aria/trace#dialog)。
+
+## 批准 [#approval]
+
+等待批准是个人的问题，不是代理人采取的一步，所以它坐落在`Trace`之外作为`Item`. 一旦被人回答，工具就回到了一条线上。 见[确认](/docs/ai-elements/aria/confirmation).
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="tool-approval"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+if (part.state === "approval-requested") {
+  return (
+    <Item variant="outline" size="sm">
+      <ItemMedia variant="icon">
+        <TerminalIcon />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>Run {part.input.command}?</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <Button
+          size="sm"
+          variant="outline"
+          onPress={() =>
+            addToolApprovalResponse({ id: part.approval.id, approved: false })
+          }
+        >
+          Deny
+        </Button>
+        <Button
+          size="sm"
+          onPress={() =>
+            addToolApprovalResponse({ id: part.approval.id, approved: true })
+          }
+        >
+          Approve
+        </Button>
+      </ItemActions>
+    </Item>
+  )
+}
+```
+
+将 `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses` 转换为 `useChat`，这样在每次审批完成后，聊天会话就能继续下去了。
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果你添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的工具，那么你的项目就会拥有一个名为 `components/ai-elements/tool.tsx` 的封装层。请将这个提示信息粘贴到你的编码工具中，以便在 Trace 和 Code Block 上重新构建该工具。每个导出文件都会保留其名称和相关属性，因此使用这些文件的代码仍然可以正常运行。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/tool.tsx from AI SDK Elements to the shadcn/ui Trace and Code Block components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add trace code-block
+2. Read https://ui.shadcn.com/docs/ai-elements/aria/tool.md and build Tool the same way.
+3. Rebuild each part:
+   - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
+   - Tool renders a Trace with a TraceCollapsible.
+   - ToolHeader renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle, instead of a status Badge. Map state to the status and title: "running" and "Running …" while the input streams or is available, no status and "Ran …" for output-available, "error" and "Failed to run …" for output-error, and "Denied …" for output-denied.
+   - ToolContent renders a TraceCollapsibleContent.
+   - ToolInput and ToolOutput render a CodeBlock with size="sm" and a CodeBlockContent. ToolOutput shows errorText when the tool failed.
+   - Keep getStatusBadge and ToolPart exported, even if nothing renders the badge.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## API 参考 [#api-reference]
+
+请参阅 [轨迹](/docs/components/aria/trace#api-reference)。

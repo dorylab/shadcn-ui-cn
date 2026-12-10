@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: 桌面应用中常见的持久菜单，可快速访问一组固定命令。
+description: "桌面应用中常见的持久菜单，可快速访问一组固定命令。"
 base: radix
 component: true
 links:
@@ -10,7 +10,7 @@ links:
 
 <ComponentPreview styleName="radix-nova" name="menubar-demo" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -36,7 +36,7 @@ npx shadcn@latest add menubar
 npm install radix-ui
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="menubar"
@@ -44,7 +44,7 @@ npm install radix-ui
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -52,7 +52,7 @@ npm install radix-ui
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import {
@@ -88,36 +88,74 @@ import {
 </Menubar>
 ```
 
-## 示例
+## 组件结构 [#composition]
 
-### 复选项
+按以下结构组合 `Menubar`：
+
+```text
+Menubar
+├── MenubarMenu
+│   ├── MenubarTrigger
+│   └── MenubarContent
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarItem
+│       │   └── MenubarItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarCheckboxItem
+│       │   └── MenubarCheckboxItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   └── MenubarRadioGroup
+│       │       ├── MenubarRadioItem
+│       │       └── MenubarRadioItem
+│       └── MenubarSub
+│           ├── MenubarSubTrigger
+│           └── MenubarSubContent
+│               └── MenubarGroup
+│                   ├── MenubarLabel
+│                   ├── MenubarItem
+│                   └── MenubarItem
+└── MenubarMenu
+    ├── MenubarTrigger
+    └── MenubarContent
+        └── MenubarGroup
+            ├── MenubarLabel
+            ├── MenubarItem
+            └── MenubarItem
+```
+
+## 复选框 [#checkbox]
 
 使用 `MenubarCheckboxItem` 可创建可切换的选项。
 
 <ComponentPreview styleName="radix-nova" name="menubar-checkbox" />
 
-### 单选
+## 单选 [#radio]
 
 使用 `MenubarRadioGroup` 和 `MenubarRadioItem` 可创建单选项。
 
 <ComponentPreview styleName="radix-nova" name="menubar-radio" />
 
-### 子菜单
+## 子菜单 [#submenu]
 
 使用 `MenubarSub`、`MenubarSubTrigger` 和 `MenubarSubContent` 可创建嵌套菜单。
 
 <ComponentPreview styleName="radix-nova" name="menubar-submenu" />
 
-### 带图标
+## 带图标 [#with-icons]
 
 <ComponentPreview styleName="radix-nova" name="menubar-icons" />
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview styleName="radix-nova" name="menubar-rtl" direction="rtl" />
 
-## API 参考
+## API 参考 [#api-reference]
 
 请参见 [Radix UI Menubar](https://www.radix-ui.com/docs/primitives/components/menubar#api-reference) 文档。

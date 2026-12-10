@@ -1,0 +1,165 @@
+---
+title: Alert
+description: "显示一个用于吸引用户注意的提示块。"
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-demo"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add alert
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource name="alert" title="components/ui/alert.tsx" />
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+```
+
+```tsx showLineNumbers
+<Alert>
+  <InfoIcon />
+  <AlertTitle>Heads up!</AlertTitle>
+  <AlertDescription>
+    You can add components and dependencies to your app using the cli.
+  </AlertDescription>
+  <AlertAction>
+    <Button variant="outline">Enable</Button>
+  </AlertAction>
+</Alert>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Alert`：
+
+```text
+Alert
+├── Icon
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+## 基础用法 [#basic]
+
+一个带图标、标题和描述的基础提示。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-basic"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## 危险操作 [#destructive]
+
+使用 `variant="destructive"` 创建危险提示。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-destructive"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## 操作 [#action]
+
+使用 `AlertAction` 为提示添加按钮或其他操作元素。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-action"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## 自定义颜色 [#custom-colors]
+
+你可以通过给 `Alert` 组件添加自定义类，例如 `bg-amber-50 dark:bg-amber-950`，来定制提示颜色。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-colors"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="alert-rtl"
+  direction="rtl"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+## API 参考 [#api-reference]
+
+### 提醒/警告 [#alert]
+
+`Alert` 组件用于显示吸引用户注意的提示块。
+
+| 属性      | 类型                         | 默认        |
+| --------- | ---------------------------- | ----------- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+
+### AlertTitle
+
+`AlertTitle` 组件用于显示提示的标题。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
+
+### AlertDescription
+
+`AlertDescription` 组件用于显示提示的描述或内容。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |
+
+### AlertAction
+
+`AlertAction` 组件会显示一个操作元素（例如按钮），并绝对定位在提示框右上角。
+
+| 属性        | 类型     | 默认 |
+| ----------- | -------- | ---- |
+| `className` | `string` | -    |

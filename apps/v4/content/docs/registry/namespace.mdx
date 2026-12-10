@@ -1,32 +1,30 @@
 ---
-title: 命名空间
-description: 使用命名空间支持配置和使用多个资源注册表。
+title: "命名空间"
+description: "使用命名空间支持配置和使用多个资源注册表。"
 ---
 
 命名空间注册表允许你在一个项目中配置多个资源来源。这意味着你可以从不同的注册表安装组件、库、工具、AI 提示、配置文件和其他资源，无论它们是公开的、第三方的，还是你自己定制的私有库。
 
-## 目录
+## 目录 [#table-of-contents]
 
-- [概览](#概览)
-- [去中心化命名空间系统](#去中心化命名空间系统)
-- [快速开始](#快速开始)
-- [注册表命名规范](#注册表命名规范)
-- [配置](#配置)
-- [认证与安全](#认证与安全)
-- [版本管理](#版本管理)
-- [依赖解析](#依赖解析)
-- [内置注册表](#内置注册表)
-- [CLI 命令](#cli-命令)
-- [错误处理](#错误处理)
-- [创建你自己的注册表](#创建你自己的注册表)
-- [配置示例](#配置示例)
-- [技术细节](#技术细节)
-- [最佳实践](#最佳实践)
-- [故障排查](#故障排查)
+- [概览](#overview)
+- [去中心化命名空间系统](#decentralized-namespace-system)
+- [快速开始](#getting-started)
+- [注册表命名规范](#registry-naming-convention)
+- [配置](#configuration)
+- [认证与安全](#authentication--security)
+- [版本管理](#versioning)
+- [依赖解析](#dependency-resolution)
+- [CLI 命令](#cli-commands)
+- [错误处理](#error-handling)
+- [创建你自己的注册表](#creating-your-own-registry)
+- [技术细节](#technical-details)
+- [最佳实践](#best-practices)
+- [故障排查](#troubleshooting)
 
 ---
 
-## 概览
+## 概览 [#overview]
 
 注册表命名空间以 `@` 开头，用于组织和引用来自不同来源的资源。资源可以是任何类型的内容：组件、库、工具、hooks、AI 提示、配置文件、主题等。例如：
 
@@ -39,9 +37,9 @@ description: 使用命名空间支持配置和使用多个资源注册表。
 
 ---
 
-## 去中心化命名空间系统
+## 去中心化命名空间系统 [#decentralized-namespace-system]
 
-我们刻意将命名空间系统设计为去中心化。对于开源命名空间，有一个[中心化的开源注册表索引](/docs/registry/registry-index)，但你完全可以创建并使用任何你想要的命名空间。
+命名空间采用去中心化设计。你可以在 [集中维护的开源注册表索引](/docs/registry/registry-index) 中查找开源命名空间，也可以自行创建并使用任意命名空间。
 
 这种去中心化的方式让你可以根据组织的实际需求，完全自由地组织资源。
 
@@ -72,9 +70,9 @@ description: 使用命名空间支持配置和使用多个资源注册表。
 - **按版本组织**：稳定版与实验版注册表分离
 - **避免命名冲突**：由于没有中心化权威，你不需要担心命名空间冲突
 
-### 多注册表配置示例
+### 多注册表配置示例 [#examples-of-multi-registry-setups]
 
-#### 按资源类型
+#### 按资源类型 [#by-resource-type]
 
 ```json title="components.json" showLineNumbers
 {
@@ -85,7 +83,7 @@ description: 使用命名空间支持配置和使用多个资源注册表。
 }
 ```
 
-#### 按团队或部门
+#### 按团队或部门 [#by-team-or-department]
 
 ```json title="components.json" showLineNumbers
 {
@@ -95,7 +93,7 @@ description: 使用命名空间支持配置和使用多个资源注册表。
 }
 ```
 
-#### 按稳定性
+#### 按稳定性 [#by-stability]
 
 ```json title="components.json" showLineNumbers
 {
@@ -107,9 +105,9 @@ description: 使用命名空间支持配置和使用多个资源注册表。
 
 ---
 
-## 快速开始
+## 快速开始 [#getting-started]
 
-### 安装资源
+### 安装资源 [#installing-resources]
 
 配置完成后，你可以使用命名空间语法安装资源：
 
@@ -123,7 +121,7 @@ npx shadcn@latest add @v0/dashboard
 npx shadcn@latest add @acme/header @lib/auth-utils @ai/chatbot-rules
 ```
 
-### 快速配置
+### 快速配置 [#quick-configuration]
 
 将注册表添加到你的 `components.json`：
 
@@ -144,7 +142,7 @@ npx shadcn@latest add @acme/button
 
 ---
 
-## 注册表命名规范
+## 注册表命名规范 [#registry-naming-convention]
 
 注册表名称必须遵循以下规则：
 
@@ -156,11 +154,31 @@ npx shadcn@latest add @acme/button
 
 ---
 
-## 配置
+## GitHub与命名空间 [#github-and-namespaces]
+
+GitHub上的注册地址和命名空间可以解决不同的问题。
+
+当该注册表是一个公开的 GitHub 仓库时，建议使用 GitHub 地址。这样，用户无需配置 `components.json` 即可进行安装。
+
+```bash
+npx shadcn@latest add acme/ui/button
+```
+
+当您需要稳定的别名、自定义托管环境、身份验证、请求头信息、查询参数，或者需要私有注册表支持时，请使用命名空间。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+如需了解更多详细信息，请参阅 [GitHub注册表](/docs/registry/github) 的相关文档。
+
+---
+
+## 配置 [#configuration]
 
 命名空间注册表在 `components.json` 文件的 `registries` 字段中配置。
 
-### 基础配置
+### 基础配置 [#basic-configuration]
 
 配置注册表最简单的方式是使用 URL 模板字符串：
 
@@ -175,9 +193,9 @@ npx shadcn@latest add @acme/button
 }
 ```
 
-> **注意：** 当你运行 `npx shadcn@latest add @namespace/resource-name` 时，URL 中的 `{name}` 占位符会自动解析并替换为资源名称。例如，`@acme/button` 会变成 `https://registry.acme.com/resources/button.json`。更多细节请参见 [URL 模式系统](#url-pattern-system)。
+> **注意**　运行 `npx shadcn@latest add @namespace/resource-name` 时，CLI 会将 URL 中的 `{name}` 占位符自动替换为资源名。例如，`@acme/button` 会变成 `https://registry.acme.com/resources/button.json`。详情请参阅 [URL 模式系统](#url-pattern-system)。
 
-### 高级配置
+### 高级配置 [#advanced-configuration]
 
 对于需要认证或额外参数的注册表，请使用对象格式：
 
@@ -199,15 +217,15 @@ npx shadcn@latest add @acme/button
 }
 ```
 
-> **注意：** `${VAR_NAME}` 形式的环境变量会自动从你的环境变量（`process.env`）中展开。这适用于 URL、headers 和 params。例如，`${REGISTRY_TOKEN}` 会被替换为 `process.env.REGISTRY_TOKEN` 的值。有关如何使用环境变量的更多信息，请参见 [认证与安全](#认证与安全)。
+> **注意**　CLI 会从进程环境（process.env）自动展开 `${VAR_NAME}` 格式的变量。URL、请求头和参数都支持这种写法。例如，`${REGISTRY_TOKEN}` 会替换为 `process.env.REGISTRY_TOKEN` 的值。详情请参阅 [认证与安全](#authentication--security)。
 
 ---
 
-### URL 模式系统
+### URL 模式系统 [#url-pattern-system]
 
 注册表 URL 支持以下占位符：
 
-### `{name}` 占位符（必需）
+### `{name}` 占位符（必需） [#name-placeholder-required]
 
 `{name}` 占位符会被资源名称替换：
 
@@ -220,7 +238,7 @@ npx shadcn@latest add @acme/button
 安装 `@acme/button` 时，URL 会变成：`https://registry.acme.com/button.json`
 安装 `@acme/auth-utils` 时，URL 会变成：`https://registry.acme.com/auth-utils.json`
 
-### `{style}` 占位符（可选）
+### `{style}` 占位符（可选） [#style-placeholder-optional]
 
 `{style}` 占位符会被当前样式配置替换：
 
@@ -232,13 +250,13 @@ npx shadcn@latest add @acme/button
 
 当样式设置为 `new-york` 时，安装 `@themes/card` 会解析为：`https://registry.example.com/new-york/card.json`
 
-`style` 占位符是可选的。当你希望同一个资源提供不同版本时，可以使用它。例如，你可以针对每种样式提供不同版本的组件。
+样式占位符是可选的。若需要为同一个资源提供不同版本，可以使用这个占位符，例如为每种样式提供对应的组件版本。
 
 ---
 
-## 认证与安全
+## 认证与安全 [#authentication--security]
 
-### 环境变量
+### 环境变量 [#environment-variables]
 
 使用环境变量安全地存储凭据：
 
@@ -261,9 +279,9 @@ npx shadcn@latest add @acme/button
 REGISTRY_TOKEN=your_secret_token_here
 ```
 
-### 认证方式
+### 认证方式 [#authentication-methods]
 
-#### Bearer Token（OAuth 2.0）
+#### 持票令牌（OAuth 2.0） [#bearer-token-oauth-20]
 
 ```json
 {
@@ -276,7 +294,7 @@ REGISTRY_TOKEN=your_secret_token_here
 }
 ```
 
-#### 在 Headers 中使用 API Key
+#### 在 Headers 中使用 API Key [#api-key-in-headers]
 
 ```json title="components.json" showLineNumbers
 {
@@ -289,7 +307,7 @@ REGISTRY_TOKEN=your_secret_token_here
 }
 ```
 
-#### 基本认证
+#### 基本认证 [#basic-authentication]
 
 ```json title="components.json" showLineNumbers
 {
@@ -302,7 +320,7 @@ REGISTRY_TOKEN=your_secret_token_here
 }
 ```
 
-#### 查询参数认证
+#### 查询参数认证 [#query-parameter-authentication]
 
 ```json title="components.json" showLineNumbers
 {
@@ -317,7 +335,7 @@ REGISTRY_TOKEN=your_secret_token_here
 }
 ```
 
-#### 多种认证方式
+#### 多种认证方式 [#multiple-authentication-methods]
 
 有些注册表需要同时使用多种认证方式：
 
@@ -337,11 +355,11 @@ REGISTRY_TOKEN=your_secret_token_here
 }
 ```
 
-### 安全注意事项
+### 安全注意事项 [#security-considerations]
 
 在使用命名空间注册表时，尤其是第三方或公开注册表时，安全性至关重要。我们是这样处理安全问题的：
 
-### 资源校验
+### 资源校验 [#resource-validation]
 
 从注册表获取的所有资源在安装前都会根据注册表 item schema 进行校验。这可以确保：
 
@@ -349,7 +367,7 @@ REGISTRY_TOKEN=your_secret_token_here
 - **类型安全**：资源类型会被验证（`registry:ui`、`registry:lib` 等）
 - **不会执行任意代码**：资源是数据文件，而不是可执行脚本
 
-### 环境变量安全
+### 环境变量安全 [#environment-variable-security]
 
 用于认证的环境变量：
 
@@ -378,7 +396,7 @@ REGISTRY_TOKEN=your_secret_token_here
 PRIVATE_REGISTRY_TOKEN=actual_token_here
 ```
 
-### 强制使用 HTTPS
+### 强制使用 HTTPS [#https-enforcement]
 
 我们强烈建议所有注册表 URL 都使用 HTTPS：
 
@@ -395,16 +413,16 @@ PRIVATE_REGISTRY_TOKEN=actual_token_here
 }
 ```
 
-### 内容安全
+### 内容安全 [#content-security]
 
 来自注册表的资源会被当作数据而不是代码处理：
 
-1. **JSON parsing only**: Resources must be valid JSON
-2. **Schema validation**: Must match the registry item schema
-3. **File path restrictions**: Files can only be written to configured paths
-4. **No script execution**: The CLI doesn't execute any code from registry resources
+1. 仅解析 JSON 格式的数据：资源必须是有效的 JSON 格式数据。
+2. **模式验证**：必须与注册表中的项目模式相匹配。
+3. 文件路径限制：文件只能被写入到已配置好的路径中。
+4. **不执行脚本**：命令行界面不会从注册表资源中执行任何代码。
 
-### 注册表信任模型
+### 注册表信任模型 [#registry-trust-model]
 
 命名空间系统基于信任模型运行：
 
@@ -413,7 +431,7 @@ PRIVATE_REGISTRY_TOKEN=actual_token_here
 - **不会自动发现注册表**：CLI 不会自动添加注册表
 - **依赖透明**：所有依赖都会在注册表 item 中清晰列出
 
-### 给注册表运营者的最佳实践
+### 给注册表运营者的最佳实践 [#best-practices-for-registry-operators]
 
 如果你在运行自己的注册表：
 
@@ -436,7 +454,7 @@ PRIVATE_REGISTRY_TOKEN=actual_token_here
 }
 ```
 
-### 安装前检查资源
+### 安装前检查资源 [#inspecting-resources-before-installation]
 
 CLI 会清楚展示将要安装的内容。你可以使用下面的命令查看某个注册表 item 的 payload：
 
@@ -448,9 +466,9 @@ npx shadcn@latest view @acme/button
 
 ---
 
-## 依赖解析
+## 依赖解析 [#dependency-resolution]
 
-### 基础依赖解析
+### 基础依赖解析 [#basic-dependency-resolution]
 
 资源可以依赖来自不同注册表的内容：
 
@@ -470,11 +488,11 @@ npx shadcn@latest view @acme/button
 
 CLI 会自动从各自的注册表中解析并安装所有依赖。
 
-### 高级依赖解析
+### 高级依赖解析 [#advanced-dependency-resolution]
 
 如果你正在开发注册表，或者需要定制第三方资源，了解依赖在内部是如何解析的很重要。
 
-### 解析流程
+### 解析流程 [#how-resolution-works]
 
 当你运行 `npx shadcn@latest add @namespace/resource` 时，CLI 会执行以下步骤：
 
@@ -493,11 +511,11 @@ npx shadcn@latest add @acme/auth @custom/login-form
 
 `@custom/login-form` 中的 `login-form.ts` 会覆盖 `@acme/auth` 中的 `login-form.ts`，因为它是最后解析的。
 
-### 覆盖第三方资源
+### 覆盖第三方资源 [#overriding-third-party-resources]
 
 你可以利用依赖解析流程来覆盖任何第三方资源：把它们添加到你自定义资源的 `registryDependencies` 中，然后用你自己的自定义值覆盖它们。
 
-#### 示例：定制第三方按钮
+#### 示例：定制第三方按钮 [#example-customizing-a-third-party-button]
 
 假设你想定制 vendor 注册表中的一个按钮：
 
@@ -547,9 +565,9 @@ npx shadcn@latest add @my-company/custom-button
 
 这会先安装 `@vendor/button` 中的原始按钮，然后用你自己的自定义值覆盖 `cssVars`。
 
-### 高级覆盖模式
+### 高级覆盖模式 [#advanced-override-patterns]
 
-#### 扩展而不是替换
+#### 扩展而不是替换 [#extending-without-replacing]
 
 保留原始内容并添加扩展：
 
@@ -568,7 +586,7 @@ npx shadcn@latest add @my-company/custom-button
 
 这会先安装 `@vendor/table` 中的原始表格，然后把你的扩展添加到 `components/ui/table-extended.tsx`。
 
-#### 局部覆盖（多文件资源）
+#### 局部覆盖（多文件资源） [#partial-override-multi-file-resources]
 
 只覆盖复杂组件中的某些文件：
 
@@ -588,7 +606,7 @@ npx shadcn@latest add @my-company/custom-button
 }
 ```
 
-### 解析顺序示例
+### 解析顺序示例 [#resolution-order-example]
 
 当你安装依赖多个资源的 `@custom/dashboard` 时：
 
@@ -609,7 +627,7 @@ npx shadcn@latest add @my-company/custom-button
 2. `@vendor/chart` - 安装到 `components/ui/chart.tsx`
 3. `@custom/card` - 覆盖 `components/ui/card.tsx`（如果目标路径相同）
 
-### 解析的关键特性
+### 解析的关键特性 [#key-resolution-features]
 
 1. **来源追踪**：每个资源都知道自己来自哪个注册表，从而避免命名冲突
 2. **防止循环依赖**：自动检测并阻止循环依赖
@@ -617,11 +635,11 @@ npx shadcn@latest add @my-company/custom-button
 
 ---
 
-## 版本管理
+## 版本管理 [#versioning]
 
 你可以使用查询参数为注册表资源实现版本管理。这样用户就可以固定特定版本，或者使用不同的发布通道。
 
-### 基础版本参数
+### 基础版本参数 [#basic-version-parameter]
 
 ```json title="components.json" showLineNumbers
 {
@@ -636,7 +654,7 @@ npx shadcn@latest add @my-company/custom-button
 
 这会将 `@versioned/button` 解析为：`https://registry.example.com/button?version=v2`
 
-### 动态版本选择
+### 动态版本选择 [#dynamic-version-selection]
 
 使用环境变量来控制整个项目中的版本：
 
@@ -656,7 +674,7 @@ npx shadcn@latest add @my-company/custom-button
 - 在生产环境设置 `REGISTRY_VERSION=v1.2.3`
 - 按环境覆盖（开发、预发布、生产）
 
-### 语义化版本
+### 语义化版本 [#semantic-versioning]
 
 用范围支持实现语义化版本：
 
@@ -672,7 +690,7 @@ npx shadcn@latest add @my-company/custom-button
 }
 ```
 
-### 版本解析最佳实践
+### 版本解析最佳实践 [#version-resolution-best-practices]
 
 1. **使用环境变量** 来在不同环境之间控制版本
 2. **使用 `${VAR:-default}` 语法** 提供合理默认值
@@ -683,11 +701,11 @@ npx shadcn@latest add @my-company/custom-button
 
 ---
 
-## CLI 命令
+## CLI 命令 [#cli-commands]
 
 shadcn CLI 提供了多个用于命名空间注册表的命令：
 
-### 添加资源
+### 添加资源 [#adding-resources]
 
 从任何已配置的注册表安装资源：
 
@@ -705,7 +723,7 @@ npx shadcn@latest add https://registry.example.com/button.json
 npx shadcn@latest add ./local-registry/button.json
 ```
 
-### 查看资源
+### 查看资源 [#viewing-resources]
 
 在安装前检查注册表 item：
 
@@ -722,13 +740,13 @@ npx shadcn@latest view https://registry.example.com/button.json
 
 `view` 命令会显示：
 
-- Resource metadata (name, type, description)
-- Dependencies and registry dependencies
-- File contents that will be installed
-- CSS variables and Tailwind configuration
-- Required environment variables
+- 资源元数据（名称、类型、描述）
+- 依赖项与注册表依赖项
+- 将要安装的文件内容
+- CSS变量与Tailwind配置
+- 所需的环境变量
 
-### 搜索注册表
+### 搜索注册表 [#searching-registries]
 
 在注册表中搜索可用资源：
 
@@ -751,15 +769,15 @@ npx shadcn@latest list @acme
 
 搜索结果包含：
 
-- Resource name and type
-- Description
-- Registry source
+- 资源名称和类型
+- 说明
+- 注册源
 
 ---
 
-## 错误处理
+## 错误处理 [#error-handling]
 
-### 注册表未配置
+### 注册表未配置 [#registry-not-configured]
 
 如果你引用了一个尚未配置的注册表：
 
@@ -778,7 +796,7 @@ Unknown registry "@non-existent". Make sure it is defined in components.json as 
 }
 ```
 
-### 缺少环境变量
+### 缺少环境变量 [#missing-environment-variables]
 
 如果必需的环境变量没有设置：
 
@@ -790,9 +808,9 @@ Registry "@private" requires the following environment variables:
 Set the required environment variables to your .env or .env.local file.
 ```
 
-### 找不到资源
+### 找不到资源 [#resource-not-found]
 
-404 Not Found：
+404 未找到：找不到该页面。
 
 ```txt
 The item at https://registry.company.com/button.json was not found. It may not exist at the registry.
@@ -800,20 +818,20 @@ The item at https://registry.company.com/button.json was not found. It may not e
 
 这通常意味着：
 
-- The resource name is misspelled
-- The resource doesn't exist in the registry
-- The registry URL pattern is incorrect
+- 资源名称的拼写有误。
+- 该资源在注册表中并不存在。
+- 注册表URL格式不正确。
 
-### 认证失败
+### 认证失败 [#authentication-failures]
 
-401 Unauthorized：
+401 未经授权：无法访问该资源。
 
 ```txt
 You are not authorized to access the item at https://api.company.com/button.json
 Check your authentication credentials and environment variables.
 ```
 
-403 Forbidden：
+403 禁止访问：
 
 ```txt
 Access forbidden for https://api.company.com/button.json
@@ -822,11 +840,11 @@ Verify your API key has the necessary permissions.
 
 ---
 
-## 创建你自己的注册表
+## 创建你自己的注册表 [#creating-your-own-registry]
 
 要让你的注册表兼容命名空间系统，你可以提供任何类型的资源 - 组件、库、工具、AI 提示、主题、配置，或者任何其他可共享的代码/内容：
 
-1. **实现注册表 item schema**：你的注册表必须返回符合[注册表 item schema](/docs/registry/registry-item-json) 的 JSON。
+1. **实现注册项 Schema**。注册表返回的 JSON 必须符合 [注册项 Schema](/docs/registry/registry-item-json)。
 
 2. **支持 URL 模式**：在 URL 模板中包含 `{name}`，资源名会在这里插入。
 
@@ -846,9 +864,9 @@ Verify your API key has the necessary permissions.
 
 ---
 
-## 技术细节
+## 技术细节 [#technical-details]
 
-### 解析器模式
+### 解析器模式 [#parser-pattern]
 
 命名空间解析器使用以下正则表达式模式：
 
@@ -858,7 +876,7 @@ Verify your API key has the necessary permissions.
 
 这可以确保命名空间格式有效，并正确提取组件名称。
 
-### 解析流程
+### 解析流程 [#resolution-process]
 
 1. **解析**：从 `@namespace/component` 中提取命名空间和组件名称
 2. **查找**：找到 `@namespace` 对应的注册表配置
@@ -868,7 +886,7 @@ Verify your API key has the necessary permissions.
 6. **校验**：确保响应符合注册表 item schema
 7. **解析依赖**：递归获取任何注册表依赖
 
-### 跨注册表依赖
+### 跨注册表依赖 [#cross-registry-dependencies]
 
 当组件依赖来自不同注册表的内容时，解析器会：
 
@@ -879,7 +897,7 @@ Verify your API key has the necessary permissions.
 
 ---
 
-## 最佳实践
+## 最佳实践 [#best-practices]
 
 1. **对 API key 和 token 等敏感数据使用环境变量**
 2. **为注册表使用唯一且有描述性的命名空间名称**
@@ -890,24 +908,24 @@ Verify your API key has the necessary permissions.
 
 ---
 
-## 故障排查
+## 故障排查 [#troubleshooting]
 
-### 找不到资源
+### 找不到资源 [#resources-not-found]
 
 - 确认注册表 URL 正确且可访问
 - 检查 URL 中是否包含 `{name}` 占位符
 - 确认资源确实存在于注册表中
 - 确认资源类型与注册表提供的内容一致
 
-### Authentication issues
+### 认证问题 [#authentication-issues]
 
-- Confirm environment variables are set correctly
-- Verify API keys/tokens are valid and not expired
-- Check that headers are being sent in the correct format
+- 确认环境变量设置是否正确。
+- 请确认 API 密钥/令牌是否有效，且未过期。
+- 请确保发送的头部信息都采用正确的格式。
 
-### Dependency conflicts
+### 依赖关系冲突 [#dependency-conflicts]
 
-- Review resources with the same name from different registries
-- Use fully qualified names (`@namespace/resource`) to avoid ambiguity
-- Check for circular dependencies between registries
-- Ensure resource types are compatible when mixing registries
+- 请查看来自不同登记机构、且名称相同的相关资源。
+- 请使用完全限定的名称（如 `@namespace/resource`），以避免产生歧义。
+- 检查各个注册项之间是否存在循环依赖关系。
+- 确保在混合注册表时，资源类型能够兼容。

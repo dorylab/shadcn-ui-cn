@@ -1,0 +1,24 @@
+---
+title: "2026 年 4 月 - 手型光标"
+description: "在项目设置过程中，为按钮添加光标指针行为功能。"
+date: 2026-04-25
+---
+
+现在，在初始化项目时，可以为按钮启用 `cursor: pointer` 功能了。
+
+```bash
+npx shadcn@latest init --pointer
+```
+
+这将为你的全局CSS文件添加以下CSS代码：
+
+```css title="globals.css"
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
+
+`--pointer`这个选项并不属于预设代码的一部分。它作为一种项目设置选项来使用，与`--rtl`类似。

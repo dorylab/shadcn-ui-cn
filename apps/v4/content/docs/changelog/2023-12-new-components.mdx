@@ -1,6 +1,6 @@
 ---
-title: 2023 年 12 月 - 新组件
-description: Carousel、Drawer、Pagination、Resizable、Sonner 以及 CLI 更新。
+title: "2023 年 12 月 - 新组件"
+description: "Carousel、Drawer、Pagination、Resizable、Sonner 以及 CLI 更新。"
 date: 2023-12-22
 ---
 
@@ -13,45 +13,45 @@ date: 2023-12-22
 - [**Pagination**](#pagination) - 一个带页码导航、上一页和下一页按钮的分页组件。
 - [**Resizable**](#resizable) - 一个用于构建可调整面板组和布局的可调整大小组件。
 - [**Sonner**](#sonner) - 你可能用得上的最后一个 toast 组件。
-- [**CLI 更新**](#cli-updates) - 支持自定义 **Tailwind 前缀** 和 `tailwind.config.ts`。
+- [CLI更新信息](#cli-updates) – 支持自定义的 **Tailwind 前缀**，以及 `tailwind.config.ts`。
 
-### Carousel
+### 轮播图 [#carousel]
 
 我们新增了一个功能完整的轮播组件，支持动效、滑动手势和键盘操作。它基于 [Embla Carousel](https://www.embla-carousel.com) 构建。
 
 它支持无限循环、自动播放、垂直方向等功能。
 
-<ComponentPreview name="carousel-demo" />
+<ComponentPreview styleName="new-york-v4" name="carousel-demo" />
 
-### Drawer
+### 抽屉 [#drawer]
 
 抽屉组件也是如此。它基于 [emilkowalski](https://twitter.com/emilkowalski) 的 [Vaul](https://github.com/emilkowalski/vaul) 构建。
 
 试着在移动端打开下面这个抽屉。效果很惊艳！
 
-<ComponentPreview name="drawer-demo" />
+<ComponentPreview styleName="new-york-v4" name="drawer-demo" />
 
-### Pagination
+### 分页 [#pagination]
 
 我们新增了一个分页组件，带有页码导航、上一页和下一页按钮。它简单、灵活，并且可以与你框架的 `<Link />` 组件配合使用。
 
-<ComponentPreview name="pagination-demo" />
+<ComponentPreview styleName="new-york-v4" name="pagination-demo" />
 
-### Resizable
+### 可调整大小的 [#resizable]
 
 使用这个 `<Resizable />` 组件可以构建可调整大小的面板组和布局。
 
-<ComponentPreview name="resizable-demo-with-handle" />
+<ComponentPreview styleName="new-york-v4" name="resizable-demo-with-handle" />
 
-`<Resizable />` is built using [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) by [bvaughn](https://github.com/bvaughn). It has support for mouse, touch and keyboard.
+`<Resizable />`是由[博文](https://github.com/bvaughn)使用[可调整大小的面板](https://github.com/bvaughn/react-resizable-panels)构建而成的。它支持鼠标、触摸板和键盘输入方式。
 
-### Sonner
+### 桑纳 [#sonner]
 
 这也是 [emilkowalski](https://twitter.com/emilkowalski) 的作品。它是你可能需要的最后一个 toast 组件。Sonner 现在已经可用于 shadcn/ui。
 
-<ComponentPreview name="sonner-demo" />
+<ComponentPreview styleName="new-york-v4" name="sonner-demo" />
 
-### CLI updates
+### CLI 更新 [#cli-updates]
 
 这是最受期待的功能之一。现在你可以配置自定义 Tailwind 前缀，CLI 在添加组件时会自动为工具类加上前缀。
 
@@ -61,7 +61,7 @@ date: 2023-12-22
 <AlertDialog className="tw-grid tw-gap-4 tw-border tw-bg-background tw-shadow-lg" />
 ```
 
-It works with `cn`, `cva` and CSS variables.
+它支持 `cn`、`cva` 以及 CSS 变量。
 
 CLI 现在也能识别 `tailwind.config.ts`，并为你添加 TypeScript 版本的配置。
 

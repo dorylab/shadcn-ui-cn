@@ -1,0 +1,1044 @@
+---
+title: "问卷"
+description: "构建易于使用的、包含多个步骤的问卷，其中可以包含单个选项、多个选项、自由填写的选项，以及故意省略的回答项。"
+---
+
+`Questionnaire`是一种无样式的表单元素，用于一次只呈现一个问题。它负责管理答案、进度信息以及导航功能。
+
+它非常适合用于说明代理角色的职责、新员工入职流程、问卷调查以及配置设置等方面。
+
+未加样式的包可以让您完全控制标记和样式。如需查看已加样式的版本以及相关示例，请参阅相关内容。
+[问卷](/docs/components/base/questionnaire).
+
+## 安装 [#installation]
+
+```bash
+npm install @shadcn/react
+```
+
+## 进口 [#import]
+
+```tsx
+import { Questionnaire } from "@shadcn/react/questionnaire"
+```
+
+`Questionnaire`将其部件从一个命名空间中导出。每个部件都接受其默认元素的原生属性。
+
+## 组件结构 [#anatomy]
+
+```tsx
+<Questionnaire.Root>
+  <Questionnaire.Progress />
+  <Questionnaire.Item name="question">
+    <Questionnaire.Title />
+    <Questionnaire.Description />
+    <Questionnaire.Choices>
+      <Questionnaire.Choice>
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel />
+        <Questionnaire.ChoiceShortcut />
+      </Questionnaire.Choice>
+      <Questionnaire.Input />
+    </Questionnaire.Choices>
+    <Questionnaire.Error />
+  </Questionnaire.Item>
+  <Questionnaire.Previous />
+  <Questionnaire.Skip />
+  <Questionnaire.Next />
+  <Questionnaire.Submit />
+</Questionnaire.Root>
+```
+
+`Root` 会渲染出一个表单。每个 `Item` 都是一个字段集，而 `Title` 则作为该字段集的说明文字。
+`ChoiceInput` 会渲染出原生形式的单选按钮或复选框。
+
+## 风格化版本 [#styled-version]
+
+该样式化注册组件使用的是扁平化的组件名称。
+
+| 样式组件                                                                                 | 未格式化部分                                                                                 |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Questionnaire`                                                                          | `Questionnaire.Root`                                                                         |
+| `QuestionnaireProgress`                                                                  | `Questionnaire.Progress`                                                                     |
+| `QuestionnaireItem`                                                                      | `Questionnaire.Item`                                                                         |
+| `QuestionnaireTitle`                                                                     | `Questionnaire.Title`                                                                        |
+| `QuestionnaireDescription`                                                               | `Questionnaire.Description`                                                                  |
+| `QuestionnaireChoices`                                                                   | `Questionnaire.Choices`                                                                      |
+| `QuestionnaireChoice`                                                                    | `Questionnaire.Choice`与`ChoiceInput`、`ChoiceLabel`以及`ChoiceShortcut`                     |
+| `QuestionnaireInput`                                                                     | `Questionnaire.Input`                                                                        |
+| `QuestionnaireError`                                                                     | `Questionnaire.Error`                                                                        |
+| `QuestionnaireActions`                                                                   | 不需要任何设计图。请使用您自己的容器来布局。                                                 |
+| `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit` | `Questionnaire.Previous`, `Questionnaire.Skip`, `Questionnaire.Next`, `Questionnaire.Submit` |
+
+在 `QuestionnaireChoice` 样式中，输入内容、标签、快捷方式以及视觉指示器都已经被自动设置好了。而在未使用该样式的包中，这些部分则需要用户自己手动配置。
+
+## 基本用法 [#basic-usage]
+
+每一个 `Item` 都代表一个步骤。而 `name` 则标识了该步骤，并成为对应步骤的回答字段名称。`Choice.value` 则是所提交的答案。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-demo"
+  hideCode
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+```tsx
+const items = [
+  {
+    name: "prototype",
+    required: true,
+    prompt: "What should we prototype next?",
+    description: "Choose a direction or write your own.",
+    choices: [
+      {
+        value: "delegation",
+        label: "Delegation",
+        description: "Show how work moves to a specialist.",
+      },
+      {
+        value: "questions",
+        label: "Question prompts",
+        description: "Show choices while the interface waits.",
+      },
+      { value: "both", label: "Both together" },
+    ],
+    input: { label: "Another answer", placeholder: "Type another answer…" },
+  },
+  {
+    name: "detail",
+    required: false,
+    prompt: "How much detail should it include?",
+    description: "Skip this if you are not sure yet.",
+    choices: [
+      { value: "focused", label: "Focused" },
+      { value: "complete", label: "Complete flow" },
+    ],
+  },
+] as const
+```
+
+```tsx showLineNumbers
+"use client"
+
+import * as React from "react"
+import { Questionnaire } from "@shadcn/react/questionnaire"
+
+export function ProjectQuestionnaire() {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+
+    console.log({
+      prototype: formData.get("prototype"),
+      detail: formData.get("detail"),
+    })
+  }
+
+  return (
+    <Questionnaire.Root items={items} onSubmit={handleSubmit}>
+      <Questionnaire.Progress />
+      {items.map((question) => (
+        <Questionnaire.Item
+          key={question.name}
+          name={question.name}
+          required={question.required}
+        >
+          <Questionnaire.Title>{question.prompt}</Questionnaire.Title>
+          <Questionnaire.Description>
+            {question.description}
+          </Questionnaire.Description>
+          <Questionnaire.Choices>
+            {question.choices.map((choice) => (
+              <Questionnaire.Choice key={choice.value} value={choice.value}>
+                <Questionnaire.ChoiceInput />
+                <Questionnaire.ChoiceLabel>
+                  <span>{choice.label}</span>
+                  {"description" in choice ? (
+                    <span>{choice.description}</span>
+                  ) : null}
+                </Questionnaire.ChoiceLabel>
+                <Questionnaire.ChoiceShortcut />
+              </Questionnaire.Choice>
+            ))}
+            {"input" in question ? (
+              <Questionnaire.Input
+                aria-label={question.input.label}
+                placeholder={question.input.placeholder}
+              />
+            ) : null}
+          </Questionnaire.Choices>
+          <Questionnaire.Error />
+        </Questionnaire.Item>
+      ))}
+      <Questionnaire.Previous />
+      <Questionnaire.Skip />
+      <Questionnaire.Next />
+      <Questionnaire.Submit />
+    </Questionnaire.Root>
+  )
+}
+```
+
+将相同的 `items` 收藏传递到您作为 `Item` 和 `Choice` 部件提供的 `Root`。这使得项目顺序、 进度、 动作可见度以及解答服务器所赋予的 HTML 中可用的快捷键。
+
+## 多选 [#multiple-selection]
+
+`multiple` 将一个项目的固定选择转换为本地的复选框。用 `FormData.getAll()` 读取答案。在您的应用程序数据中保留 `multiple` ,并将其传递给渲染的 `Item`。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-multiple"
+  hideCode
+  previewClassName="min-h-[420px] p-4 sm:p-8"
+/>
+
+```tsx
+const items = [
+  {
+    name: "signals",
+    required: true,
+    multiple: true,
+    prompt: "What should every update include?",
+    description: "Select all that apply.",
+    choices: [
+      { value: "progress", label: "Progress" },
+      { value: "decisions", label: "Decisions" },
+      { value: "risks", label: "Risks" },
+    ],
+  },
+] as const
+```
+
+```tsx
+items.map((question) => (
+  <Questionnaire.Item
+    key={question.name}
+    name={question.name}
+    multiple={question.multiple}
+    required={question.required}
+  >
+    <Questionnaire.Title>{question.prompt}</Questionnaire.Title>
+    <Questionnaire.Description>
+      {question.description}
+    </Questionnaire.Description>
+    <Questionnaire.Choices>
+      {question.choices.map((choice) => (
+        <Questionnaire.Choice key={choice.value} value={choice.value}>
+          <Questionnaire.ChoiceInput />
+          <Questionnaire.ChoiceLabel>{choice.label}</Questionnaire.ChoiceLabel>
+          <Questionnaire.ChoiceShortcut />
+        </Questionnaire.Choice>
+      ))}
+    </Questionnaire.Choices>
+    <Questionnaire.Error />
+  </Questionnaire.Item>
+))
+```
+
+```tsx
+const signals = new FormData(form).getAll("signals").map(String)
+```
+
+## 自由形式的答案 [#freeform-answers]
+
+`Input` 添加了freeform 答案，并让本地文本输入。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-freeform"
+  hideCode
+  previewClassName="min-h-[420px] p-4 sm:p-8"
+/>
+
+```tsx
+const items = [
+  {
+    name: "prototype",
+    required: true,
+    prompt: "What should we prototype next?",
+    choices: [
+      { value: "delegation", label: "Delegation" },
+      { value: "questions", label: "Question prompts" },
+    ],
+    input: {
+      label: "Another prototype direction",
+      placeholder: "Type another direction…",
+    },
+  },
+] as const
+```
+
+```tsx
+items.map((question) => (
+  <Questionnaire.Item
+    key={question.name}
+    name={question.name}
+    required={question.required}
+  >
+    <Questionnaire.Title>{question.prompt}</Questionnaire.Title>
+    <Questionnaire.Choices>
+      {question.choices.map((choice) => (
+        <Questionnaire.Choice key={choice.value} value={choice.value}>
+          <Questionnaire.ChoiceInput />
+          <Questionnaire.ChoiceLabel>{choice.label}</Questionnaire.ChoiceLabel>
+          <Questionnaire.ChoiceShortcut />
+        </Questionnaire.Choice>
+      ))}
+      <Questionnaire.Input
+        aria-label={question.input.label}
+        placeholder={question.input.placeholder}
+      />
+    </Questionnaire.Choices>
+    <Questionnaire.Error />
+  </Questionnaire.Item>
+))
+```
+
+## 显式跳过 [#explicit-skip]
+
+`Skip` 记录到一个可选项目被故意忽略了。当应用程序需要区分一个跳过的答复和一个缺失的答案时，请使用 `onStatusChange`。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-skip"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx showLineNumbers
+"use client"
+
+import * as React from "react"
+import {
+  Questionnaire,
+  type QuestionnaireItemStatus,
+} from "@shadcn/react/questionnaire"
+
+export function PlanningQuestionnaire() {
+  const [timingStatus, setTimingStatus] =
+    React.useState<QuestionnaireItemStatus>("unanswered")
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+
+    console.log({
+      timing:
+        timingStatus === "skipped"
+          ? { status: "skipped" }
+          : {
+              status: "answered",
+              value: formData.get("timing"),
+            },
+    })
+  }
+
+  return (
+    <Questionnaire.Root defaultItem="timing" onSubmit={handleSubmit}>
+      <Questionnaire.Item name="timing" onStatusChange={setTimingStatus}>
+        <Questionnaire.Title>
+          When should this be revisited?
+        </Questionnaire.Title>
+        <Questionnaire.Description>
+          Skip this if timing has not been decided.
+        </Questionnaire.Description>
+        <Questionnaire.Choices>
+          <Questionnaire.Choice value="week">
+            <Questionnaire.ChoiceInput />
+            <Questionnaire.ChoiceLabel>This week</Questionnaire.ChoiceLabel>
+            <Questionnaire.ChoiceShortcut />
+          </Questionnaire.Choice>
+          <Questionnaire.Choice value="cycle">
+            <Questionnaire.ChoiceInput />
+            <Questionnaire.ChoiceLabel>Next cycle</Questionnaire.ChoiceLabel>
+            <Questionnaire.ChoiceShortcut />
+          </Questionnaire.Choice>
+        </Questionnaire.Choices>
+      </Questionnaire.Item>
+      <Questionnaire.Skip />
+      <Questionnaire.Submit />
+    </Questionnaire.Root>
+  )
+}
+```
+
+## 回答快捷方式 [#answer-shortcuts]
+
+使用 `shortcuts="letters"` 或 `shortcuts="numbers"` 为每个启用的固定选择指定一个密钥，在提供时遵循 `items` 的顺序。 在其提示出现的地方，组成 `ChoiceShortcut`。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-shortcuts"
+  hideCode
+  previewClassName="min-h-[480px] p-4 sm:p-8"
+/>
+
+```tsx
+<Questionnaire.Root shortcuts="letters">
+  <Questionnaire.Item name="review" required>
+    <Questionnaire.Title>What should the agent review?</Questionnaire.Title>
+    <Questionnaire.Choices>
+      <Questionnaire.Choice value="api">
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>Public API</Questionnaire.ChoiceLabel>
+        <Questionnaire.ChoiceShortcut />
+      </Questionnaire.Choice>
+      <Questionnaire.Choice value="tests">
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>Test coverage</Questionnaire.ChoiceLabel>
+        <Questionnaire.ChoiceShortcut />
+      </Questionnaire.Choice>
+    </Questionnaire.Choices>
+  </Questionnaire.Item>
+</Questionnaire.Root>
+```
+
+`"letters"`通过 `Z` 指定 `A`; `"numbers"`通过 `9` 指定 `1` 指定。 禁用的选择被跳过。 通过快捷键选择一个答案不会推进到下一个项目。
+
+## 校验 [#validation]
+
+问卷在前进前验证活动项目，并在表格提交时验证所有已启用项目。
+
+- 要求的项目在得到答复后有效。
+- 可选项目在得到答案或被明确跳过后有效。
+- 已禁用的项目和答案被忽略。
+
+`required` 不添加可见的“ 需要的” 文本。 在 `Title` 或 `Description` 中说。
+
+当验证失败时，调查表会保留或打开无效的项目，并聚焦一个答案。 添加 `Error` 以显示信件。
+
+```tsx
+<Questionnaire.Item name="scope" required>
+  <Questionnaire.Title>
+    What should the project include? (Required)
+  </Questionnaire.Title>
+  <Questionnaire.Choices>{/* choices */}</Questionnaire.Choices>
+  <Questionnaire.Error />
+</Questionnaire.Item>
+```
+
+`Error` 仍然隐藏到项目无效。 传出孩子以替换默认信件。
+
+```tsx
+<Questionnaire.Error>Please choose a project scope.</Questionnaire.Error>
+```
+
+验证仍然没有 `Error`。 提供时，消息会被宣布为屏幕阅读器。
+
+对于Zod或另一个外部验证器，设置 `Item.invalid`,使消息在 `Error` 中生效，并将 `Root.item` 移动到第一个无效项目。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-validation"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+<Questionnaire.Root item={item} onItemChange={setItem} onSubmit={handleSubmit}>
+  <Questionnaire.Item invalid={Boolean(errors.detail)} name="detail" required>
+    <Questionnaire.Title>How much detail?</Questionnaire.Title>
+    <Questionnaire.Choices>{/* choices */}</Questionnaire.Choices>
+    <Questionnaire.Error>{errors.detail}</Questionnaire.Error>
+  </Questionnaire.Item>
+</Questionnaire.Root>
+```
+
+## 受控导航 [#controlled-navigation]
+
+通过`item`和`onItemChange`来控制活动项目。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-controlled"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+const [item, setItem] = React.useState("scope")
+
+<Questionnaire.Root item={item} onItemChange={setItem} onSubmit={handleSubmit}>
+  <Questionnaire.Item name="scope" required>
+    {/* question and answers */}
+  </Questionnaire.Item>
+  <Questionnaire.Item name="verification" required>
+    {/* question and answers */}
+  </Questionnaire.Item>
+  <Questionnaire.Previous />
+  <Questionnaire.Next>Next</Questionnaire.Next>
+  <Questionnaire.Submit>Submit</Questionnaire.Submit>
+</Questionnaire.Root>
+```
+
+## 以默认设置继续操作 [#resume-with-defaults]
+
+以 `defaultItem`, `defaultChecked`, 和 `defaultValue` 恢复保存的草稿。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-resume"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+<Questionnaire.Root defaultItem="verification">
+  <Questionnaire.Item name="scope" required>
+    <Questionnaire.Title>Which files are in scope?</Questionnaire.Title>
+    <Questionnaire.Choices>
+      <Questionnaire.Choice value="component" defaultChecked>
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>Component only</Questionnaire.ChoiceLabel>
+      </Questionnaire.Choice>
+    </Questionnaire.Choices>
+  </Questionnaire.Item>
+  <Questionnaire.Item name="verification" required>
+    <Questionnaire.Title>Any extra instructions?</Questionnaire.Title>
+    <Questionnaire.Input
+      aria-label="Extra instructions"
+      defaultValue="Run the package tests."
+    />
+  </Questionnaire.Item>
+  <button type="reset">Reset draft</button>
+</Questionnaire.Root>
+```
+
+## 条件性条款 [#conditional-items]
+
+设置 `disabled` 以删除当前流中的一个项目。 已禁用的项目不包括在进程、 导航、 验证和提交中。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-conditional"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+const [runtime, setRuntime] = React.useState("local")
+
+<Questionnaire.Root>
+  <Questionnaire.Item name="runtime" required>
+    <Questionnaire.Title>Where should the agent run?</Questionnaire.Title>
+    <Questionnaire.Choices>
+      <Questionnaire.Choice
+        value="local"
+        checked={runtime === "local"}
+        onChange={() => setRuntime("local")}
+      >
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>Locally</Questionnaire.ChoiceLabel>
+      </Questionnaire.Choice>
+      <Questionnaire.Choice
+        value="remote"
+        checked={runtime === "remote"}
+        onChange={() => setRuntime("remote")}
+      >
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>
+          Remote environment
+        </Questionnaire.ChoiceLabel>
+      </Questionnaire.Choice>
+    </Questionnaire.Choices>
+  </Questionnaire.Item>
+  <Questionnaire.Item name="region" disabled={runtime !== "remote"} required>
+    {/* remote-only question */}
+  </Questionnaire.Item>
+</Questionnaire.Root>
+```
+
+## 导航状态 [#navigation-state]
+
+导航动作默认会继续启用，从而激活下一个或提交可以显示验证错误。 如果您想要禁用动作，请使用渲染状态。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-navigation-state"
+  hideCode
+  previewClassName="min-h-[480px] p-4 sm:p-8"
+/>
+
+```tsx
+<Questionnaire.Next
+  render={(props, state) => (
+    <button {...props} disabled={state.status === "unanswered"} />
+  )}
+>
+  Next
+</Questionnaire.Next>
+```
+
+渲染状态包含`visible`,`disabled`,`shortcut`,以及活动项的`status`. 只改变外观，目标`data-status`代替：
+
+```tsx
+<Questionnaire.Next data-navigation-action>Next</Questionnaire.Next>
+```
+
+```css
+[data-navigation-action][data-status="unanswered"] {
+  opacity: 0.5;
+}
+```
+
+## 自定义进度 [#custom-progress]
+
+`Progress`默认使 `Question {current} of {total}` 变换，使用 `render`来改变其元素或格式。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-progress"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+<Questionnaire.Progress
+  aria-label="Setup progress"
+  render={(props, state) => (
+    <output {...props}>
+      Checkpoint {state.current} of {state.total}
+    </output>
+  )}
+/>
+```
+
+渲染状态包含`current`,`total`,`first`,以及`last`. 必要时通过一个本地化的`aria-label`.
+
+## 动画化的物品 [#animated-items]
+
+在保持进度和导航稳定的情况下，让当前处于活动状态的项目进行动画效果处理。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-animated"
+  hideCode
+  previewClassName="min-h-[520px] p-4 sm:p-8"
+/>
+
+```tsx
+const itemClassName =
+  "data-active:animate-in data-active:fade-in-0 data-active:slide-in-from-bottom-2 data-active:duration-300 motion-reduce:animate-none"
+
+<Questionnaire.Item
+  className={itemClassName}
+  name="task"
+  required
+>
+  {/* ... */}
+</Questionnaire.Item>
+```
+
+不活动物品立即藏起来，只让条目动起来。
+
+## 卡片组成 [#card-composition]
+
+将根置入卡片周围，并将`Title`和`Description`制成卡片头，赋予标题为`id`,并自取代默认的传奇后将其与物品的`aria-labelledby`连接。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-card"
+  hideCode
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+```tsx
+const titleId = React.useId()
+
+<Questionnaire.Root onSubmit={handleSubmit}>
+  <Card>
+    <Questionnaire.Item aria-labelledby={titleId} name="task" required>
+      <CardHeader>
+        <Questionnaire.Title id={titleId} render={<CardTitle />}>
+          What should the agent work on?
+        </Questionnaire.Title>
+        <Questionnaire.Description render={<CardDescription />}>
+          Choose the task that should be handled next.
+        </Questionnaire.Description>
+        <CardAction>
+          <Questionnaire.Progress />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <Questionnaire.Choices>{/* choices */}</Questionnaire.Choices>
+        <Questionnaire.Error />
+      </CardContent>
+    </Questionnaire.Item>
+    <CardFooter>
+      <Questionnaire.Next>Next</Questionnaire.Next>
+      <Questionnaire.Submit>Submit</Questionnaire.Submit>
+    </CardFooter>
+  </Card>
+</Questionnaire.Root>
+```
+
+## 对话构成 [#dialog-composition]
+
+将对话框解析从 `Skip` 中分离 : 关闭取消流量，同时跳过记录一个有意未回答的项目。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-dialog"
+  hideCode
+  previewClassName="min-h-[320px] p-4 sm:p-8"
+/>
+
+```tsx
+const titleId = React.useId()
+
+<Dialog>
+  <DialogTrigger>Open clarification</DialogTrigger>
+  <DialogContent>
+    <Questionnaire.Root onSubmit={handleSubmit}>
+      <Questionnaire.Item aria-labelledby={titleId} name="scope" required>
+        <DialogHeader>
+          <Questionnaire.Progress />
+          <Questionnaire.Title id={titleId} render={<DialogTitle />}>
+            Which files are in scope?
+          </Questionnaire.Title>
+          <Questionnaire.Description render={<DialogDescription />}>
+            Choose how broadly the agent can update the workspace.
+          </Questionnaire.Description>
+        </DialogHeader>
+        <Questionnaire.Choices>{/* choices */}</Questionnaire.Choices>
+        <Questionnaire.Error />
+      </Questionnaire.Item>
+      <DialogFooter>
+        <DialogClose>Cancel</DialogClose>
+        <Questionnaire.Next>Next</Questionnaire.Next>
+        <Questionnaire.Submit>Send answer</Questionnaire.Submit>
+      </DialogFooter>
+    </Questionnaire.Root>
+  </DialogContent>
+</Dialog>
+```
+
+## 自定义渲染目标 [#custom-render-targets]
+
+使用 `render` 来替换一个部件的默认元素。通过一个元素，或者在需要其状态时使用一个函数。
+
+```tsx
+<Questionnaire.Next render={<Button />}>Next</Questionnaire.Next>
+```
+
+`Root`和`Item`总是使一个`form`和`fieldset`. 如果`Title`不再制造一个`legend`,就给它一个`id`,用`aria-labelledby`将ID通过到`Item`.
+
+原始版不发`data-slot`. 样式包装器自有槽和视觉指示器。
+
+## 原生形式 [#native-forms]
+
+`Root`总是制作一种原生形式，并支持`onSubmit`,`onReset`,`action`,以及另一种形式属性。 不要在另一种形式内嵌入问卷。
+
+通过本地控件进行序列化的回答 :
+
+- `FormData.get(itemName)`读取一个单一的答案。
+- `FormData.getAll(itemName)`读取多个答案。
+- `FormData` 没有跳过的项目。
+- 使用 `Item.onStatusChange` 来区分一个跳过和一个缺失的答案。
+
+`Root`默认设置了`noValidate`,因此验证使用`Questionnaire.Error`而不是浏览器的制约验证UI.
+
+`form.reset()`恢复初始项，默认答案，跳过状态，和验证状态。
+
+## 键盘导航 [#keyboard-navigation]
+
+问卷基于本地的无线电、复选框、输入和按钮行为。
+
+| 关键词                   | 行为                                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                    | 将焦点在答案控件与可执行的动作之间切换。                                                                                           |
+| `Shift` + `Tab`          | 将焦点移动到上一个控件或操作上。                                                                                                   |
+| `ArrowUp`                | 指的是从该项目中选取上一个答案的举动，或者是一个固定的答案，又或者是一种空白的文本输入方式。原生无线电设备也会选择这种方式来操作。 |
+| `ArrowDown`              | 移动到下一个答案处，或者选择固定的答案，或者输入一些空白的文本。原生收音机也会进行这样的操作。                                     |
+| `ArrowLeft`              | 当焦点位于无线电或文本输入控件之外时，会移动到上一个项目。                                                                         |
+| `ArrowRight`             | 当当前激活的项目得到回应或被跳过时，系统会移动到下一个项目，此时用户的注意力已经不在单选按钮或文本输入控件上。                     |
+| `Space`                  | 选择某个单选按钮，切换复选框的状态，或者激活某个焦点操作。                                                                         |
+| `Enter`                  | 继续从选定的选项或已填充的输入内容开始；激活相应的操作。                                                                           |
+| `Command/Ctrl` + `Enter` | 在问卷的任何部分之后进行验证和继续操作，或者提交最终的结果。                                                                       |
+
+在文本字段中输入时，快捷键和箭头导航暂停。防止根 `onKeyDown`事件关闭问卷密钥处理。
+
+导航动作默认会保留，以便尝试一个动作可以显示验证反馈。 请参见 [导航状态](#navigation-state) 来禁用或重排一个未解答的动作。
+
+## 无障碍访问 [#accessibility]
+
+- `Item`使一个`fieldset`.
+- `Title` 默认使字段集 `legend` 成为自定义渲染目标，如果它使用自定义渲染目标，则将其`id`与项目连接到`aria-labelledby`.
+- `Description`和活跃的`Error`与`aria-describedby`连接。
+- 无效的项目和答案控件曝光 `aria-invalid`。
+- `Progress` 使一个命名进度栏具有当前，最小，最大，以及文本值。
+- 固定选择使用本土的收音机和复选箱。
+- 指定的快捷键和可用的导航用 `aria-keyshortcuts` 曝光。
+- 不活动的物品和行动是隐藏的和惰性的。
+- 导航聚焦于新活动的字段集。
+- 验证侧重于第一个可用的答案控制。
+- 在进度和导航中省略了已禁用的项目。
+
+总是给 `Input` 一个可访问的名称。 使用带有可见标签的显式 `id` :
+
+```tsx
+<Label htmlFor="other-answer">Other answer</Label>
+<Questionnaire.Input
+  id="other-answer"
+  placeholder="Type another answer…"
+/>
+```
+
+当设计没有明显的标签时，使用`aria-label`或`aria-labelledby`:
+
+```tsx
+<Questionnaire.Input
+  aria-label="Other answer"
+  placeholder="Type another answer…"
+/>
+```
+
+占位符不是标签。
+
+## 数据属性 [#data-attributes]
+
+使用这些属性来进行样式化。 真实时布尔属性存在，假时则不存在。
+
+### 根源与进步 [#root-and-progress]
+
+| 数据属性         | 值                                                  |
+| ---------------- | --------------------------------------------------- |
+| `data-current`   | 基于1的活跃项目位置。                               |
+| `data-total`     | 已启用的项目数量。                                  |
+| `data-first`     | 第一项物品已经到货了。                              |
+| `data-last`      | 最后一项物品上有所附赠。                            |
+| `data-shortcuts` | 当启用时，`"letters"` \| `"numbers"` 会处于根状态。 |
+
+### 条目 [#item]
+
+| 数据属性        | 值                                            |
+| --------------- | --------------------------------------------- |
+| `data-active`   | 在活动状态下始终处于当前状态。                |
+| `data-status`   | `"unanswered"` \| `"answered"` \| `"skipped"` |
+| `data-required` | 在需要的时候出现。                            |
+| `data-multiple` | 当存在多个时，就使用“present”。               |
+| `data-disabled` | 在禁用状态下仍然处于当前状态。                |
+| `data-invalid`  | 在验证失败之后，仍然需要继续处理这个问题。    |
+
+### 选择 [#choice]
+
+| 数据属性         | 值                                   |
+| ---------------- | ------------------------------------ |
+| `data-type`      | `"radio"` \| `"checkbox"`            |
+| `data-checked`   | 被选中的时候就出现在面前。           |
+| `data-unchecked` | 在未被选中的时候，仍然处于当前状态。 |
+| `data-disabled`  | 在禁用状态下仍然处于当前状态。       |
+| `data-invalid`   | 当其项目无效时，该操作无效。         |
+| `data-shortcut`  | 指定的字母或数字。                   |
+
+### 选择 [#choices]
+
+| 数据属性         | 值                                       |
+| ---------------- | ---------------------------------------- |
+| `data-shortcuts` | 当启用时，`"letters"` 等于 `"numbers"`。 |
+
+### 输入框 [#input]
+
+| 数据属性        | 值                                             |
+| --------------- | ---------------------------------------------- |
+| `data-filled`   | 当输入内容不为空时，才进行处理。               |
+| `data-empty`    | 当输入内容没有有效答案时，系统会处于当前状态。 |
+| `data-disabled` | 在禁用状态下仍然处于当前状态。                 |
+| `data-invalid`  | 当其项目无效时，该操作无效。                   |
+
+### 错误 [#error]
+
+| 数据属性       | 值                                 |
+| -------------- | ---------------------------------- |
+| `data-invalid` | 在错误处于活动状态的时候进行呈现。 |
+
+### 上一条、跳过、下一条，以及提交。 [#previous-skip-next-and-submit]
+
+| 数据属性        | 值                                                            |
+| --------------- | ------------------------------------------------------------- |
+| `data-visible`  | 在动作适用于当前活动项目时，该元素才会被呈现出来。            |
+| `data-hidden`   | 当该行为并不适用时，就不应存在这种情况。                      |
+| `data-disabled` | 在禁用状态下仍然处于当前状态。                                |
+| `data-shortcut` | `"Enter"`处于启用状态，且可以查看“下一步”或“提交”按钮。       |
+| `data-status`   | 当前可用的物品有：`"unanswered"`、`"answered"`和`"skipped"`。 |
+
+`Title`和`Description`没有状态属性，无头部件不发射`data-slot`.
+
+## API 参考 [#api-reference]
+
+### 问卷：根源 [#questionnaireroot]
+
+形式与协调之根。
+
+| 属性           | 类型                                     | 默认             | 说明                                                   |
+| -------------- | ---------------------------------------- | ---------------- | ------------------------------------------------------ |
+| `item`         | `string`                                 | -                | 受控的活跃物品名称。                                   |
+| `defaultItem`  | `string`                                 | 首先被激活的物品 | 最初处于活动状态的项目的名称。                         |
+| `items`        | `readonly QuestionnaireItemDefinition[]` | -                | 用于服务器渲染和物品排序的可选数据项。                 |
+| `onItemChange` | `(item: string) => void`                 | -                | 当导航系统请求不同的项目时，会触发此操作。             |
+| `shortcuts`    | `"letters" \| "numbers"`                 | -                | 在定义或渲染的DOM顺序中，为各个元素分配相应的快捷键。  |
+| `noValidate`   | `boolean`                                | `true`           | 在保留问卷验证功能的同时，禁用原生约束界面。           |
+| `onSubmit`     | `FormEventHandler<HTMLFormElement>`      | -                | 在每个项目验证完成后，都会执行本地的表单提交处理程序。 |
+| `onReset`      | `FormEventHandler<HTMLFormElement>`      | -                | 原生重置处理程序。防止默认情况下问卷被重置。           |
+
+Root通过数据属性曝光`current`,`total`,`first`,`last`,以及`shortcuts`.
+
+可选收藏类型从 `@shadcn/react/questionnaire` 导出 :
+
+```ts
+type QuestionnaireChoiceDefinition = {
+  value: string
+  disabled?: boolean
+}
+
+type QuestionnaireItemDefinition = {
+  name: string
+  required?: boolean
+  disabled?: boolean
+  choices?: readonly QuestionnaireChoiceDefinition[]
+}
+```
+
+### 问卷调查。进展情况 [#questionnaireprogress]
+
+在启用的项目收藏中的位置。
+
+| 属性         | 类型                                             | 默认                            | 说明                           |
+| ------------ | ------------------------------------------------ | ------------------------------- | ------------------------------ |
+| `children`   | `React.ReactNode`                                | `Question {current} of {total}` | 自定义进度内容。               |
+| `aria-label` | `string`                                         | `Questionnaire progress`        | 可访问的进度条名称。           |
+| `render`     | `ReactElement \| (props, state) => ReactElement` | `<div>`                         | 具有进度状态的自定义渲染目标。 |
+
+渲染状态包含`current`,`total`,`first`,以及`last`.
+
+### 问卷项目 [#questionnaireitem]
+
+问卷调查的一个步骤。
+
+| 属性             | 类型                                        | 默认    | 说明                                                            |
+| ---------------- | ------------------------------------------- | ------- | --------------------------------------------------------------- |
+| `name`           | `string`                                    | 必需的  | 独特的物品标识符以及原生形式的字段名称。                        |
+| `invalid`        | `boolean`                                   | `false` | 该标记表示该项目无效，需要由外部验证器来确认其有效性。          |
+| `required`       | `boolean`                                   | `false` | 需要给出一个答案，从而防止被跳过。                              |
+| `multiple`       | `boolean`                                   | `false` | 它将固定的选项显示为复选框形式。                                |
+| `disabled`       | `boolean`                                   | `false` | 将该项目从进度和导航列表中移除。                                |
+| `onStatusChange` | `(status: QuestionnaireItemStatus) => void` | -       | 请注意 `"unanswered"`、`"answered"` 和 `"skipped"` 的变化情况。 |
+
+物品通过数据属性曝光`active`,`disabled`,`invalid`,`multiple`,`required`,以及`status`.
+
+项目名称必须是根内唯一。该名称属于答案控件，而不是字段集。
+
+### 问卷标题 [#questionnairetitle]
+
+条目标题 默认情况下将一个语义`legend`渲染。
+
+| 属性     | 类型                              | 默认       | 说明                                                            |
+| -------- | --------------------------------- | ---------- | --------------------------------------------------------------- |
+| `render` | `ReactElement \| render function` | `<legend>` | 自定义渲染目标。将其 `id` 与物品的 `aria-labelledby` 进行配对。 |
+
+### 问卷/描述 [#questionnairedescription]
+
+与项目连接的辅助文本为 `aria-describedby`。
+
+| 属性     | 类型                              | 默认  | 说明             |
+| -------- | --------------------------------- | ----- | ---------------- |
+| `render` | `ReactElement \| render function` | `<p>` | 自定义渲染目标。 |
+
+### 问卷。选择项 [#questionnairechoices]
+
+用于固定和自由形式答案的布局容器。
+
+| 属性     | 类型                              | 默认    | 说明             |
+| -------- | --------------------------------- | ------- | ---------------- |
+| `render` | `ReactElement \| render function` | `<div>` | 自定义渲染目标。 |
+
+渲染状态包含`shortcuts`.
+
+### 问卷/选择项 [#questionnairechoice]
+
+一个固定的答题容器。 组成一个 `ChoiceInput`, 一个 `ChoiceLabel`, 以及其中的一个可选的 `ChoiceShortcut`。 默认的 `<label>` 保留了全行与其本地控制相关的内容。
+
+| 属性             | 类型                                             | 默认      | 说明                           |
+| ---------------- | ------------------------------------------------ | --------- | ------------------------------ |
+| `value`          | `string`                                         | 必需的    | 本地的回答值。                 |
+| `checked`        | `boolean`                                        | -         | 受控的校验状态。               |
+| `defaultChecked` | `boolean`                                        | `false`   | 初始检查状态。                 |
+| `disabled`       | `boolean`                                        | `false`   | 禁用原生回答功能。             |
+| `onChange`       | `ChangeEventHandler<HTMLInputElement>`           | -         | 原生输入变更处理程序。         |
+| `render`         | `ReactElement \| (props, state) => ReactElement` | `<label>` | 具有选择状态的自定义渲染目标。 |
+
+渲染状态包含`checked`,`disabled`,`invalid`,`shortcut`,以及`type`.
+
+### 问卷。选择输入项 [#questionnairechoiceinput]
+
+包含 `Choice` 的本地收音机或复选框。 调查表提供选择，格式提交，验证，键盘交互所需的属性，它也接受`className`,`id`,`ref`,`render`等非冲突本土输入属性。
+
+`ChoiceInput`必须在`Choice`内部使用。 它的渲染状态匹配`Choice`.
+
+### 问卷：选择标签 [#questionnairechoicelabel]
+
+用于固定选择的可见标签内容。 它使 `Choice` 标签内有一个 `<span>` , 并接受本地的横幅属性和 `render`。
+
+### 问卷。选择捷径 [#questionnairechoiceshortcut]
+
+固定选择的可见快捷键。 它使 `<span>` 包含指定的字母或数字，当选择没有快捷键时仍然隐藏。 它接受本地的横幅属性和 `render` ; 它的渲染状态包含 `shortcut`。
+
+### 问卷输入 [#questionnaireinput]
+
+免费答案。 它的原生 `name` 由包含的项目管理。
+
+| 属性           | 类型                                             | 默认      | 说明                                                       |
+| -------------- | ------------------------------------------------ | --------- | ---------------------------------------------------------- |
+| `value`        | `string \| number \| readonly string[]`          | -         | 受控的本地输入值。                                         |
+| `defaultValue` | `string \| number \| readonly string[]`          | -         | 初始的本地输入值。                                         |
+| `disabled`     | `boolean`                                        | `false`   | 禁用输入功能。                                             |
+| `onChange`     | `ChangeEventHandler<HTMLInputElement>`           | -         | 原生输入变更处理程序。                                     |
+| `type`         | `QuestionnaireInputType`                         | `"text"`  | 一种文本输入类型，例如 `"email"`、`"number"` 或 `"date"`。 |
+| `render`       | `ReactElement \| (props, state) => ReactElement` | `<input>` | 具有输入状态的自定义渲染目标。                             |
+
+渲染状态包含`disabled`,`filled`,和`invalid`.
+
+### 问卷有误/问卷存在错误 [#questionnaireerror]
+
+验证消息。 隐藏到其项目验证失败为止。
+
+| 属性       | 类型                                             | 默认       | 说明                           |
+| ---------- | ------------------------------------------------ | ---------- | ------------------------------ |
+| `children` | `React.ReactNode`                                | 上下文信息 | 自定义验证信息。               |
+| `render`   | `ReactElement \| (props, state) => ReactElement` | `<p>`      | 具有无效状态的自定义渲染目标。 |
+
+### 导航操作 [#navigation-actions]
+
+`Previous`,`Skip`,`Next`,和`Submit`在可见度变化时，制造本地按钮并保持挂载。
+
+| 部分       | 默认类型   | 在可见状态下                | 当…时无效/无法使用          |
+| ---------- | ---------- | --------------------------- | --------------------------- |
+| `Previous` | `"button"` | 不是第一个项目。            | 消费者设置的是 `disabled`。 |
+| `Skip`     | `"button"` | “Active item”是可选的选项。 | 消费者设置的是 `disabled`。 |
+| `Next`     | `"button"` | 最后一项除外。              | 消费者设置的是 `disabled`。 |
+| `Submit`   | `"submit"` | 关于最后一项内容。          | 消费者设置的是 `disabled`。 |
+
+每个都接受本地的按钮属性和：
+
+| 属性     | 类型                                             | 说明                           |
+| -------- | ------------------------------------------------ | ------------------------------ |
+| `render` | `ReactElement \| (props, state) => ReactElement` | 具有导航状态的自定义渲染目标。 |
+
+渲染状态包含`visible`,`disabled`,`shortcut`,以及活动项的`status`.

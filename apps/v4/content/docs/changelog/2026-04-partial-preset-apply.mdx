@@ -1,0 +1,35 @@
+---
+title: "2026 年 4 月 - 应用部分预设"
+description: "仅使用预设中的主题或字体，同时保留现有的组件。"
+date: 2026-04-22
+---
+
+现在，你可以选择性地应用某个预设值了。
+
+假设有人与你分享了一个主题，而你已经拥有了自己的组件了，但你仍然喜欢这个主题或字体风格。那么，你现在就可以直接应用那些你喜欢的组件了。
+
+保留你需要的组件。只使用你真正需要的内容。
+
+```bash
+# Apply the full preset.
+npx shadcn@latest apply --preset b2D0vQ7G4
+
+# Apply only the theme.
+npx shadcn@latest apply --preset b2D0vQ7G4 --only theme
+
+# Apply only the fonts.
+npx shadcn@latest apply --preset b2D0vQ7G4 --only font
+
+# Apply theme and fonts.
+npx shadcn@latest apply --preset b2D0vQ7G4 --only theme,font
+```
+
+默认行为保持不变。运行 `shadcn apply --preset <preset>` 时，仍然会应用完整的预设设置。
+
+目前，部分预设功能仅适用于 `theme` 和 `font`。
+
+<Button asChild size="sm">
+  <Link href="/create" className="mt-6 no-underline!">
+    试试预设吧。
+  </Link>
+</Button>

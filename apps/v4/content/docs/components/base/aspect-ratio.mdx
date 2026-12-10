@@ -1,13 +1,13 @@
 ---
 title: Aspect Ratio
-description: 在所需比例内显示内容。
+description: "在所需比例内显示内容。"
 base: base
 component: true
 ---
 
 <ComponentPreview name="aspect-ratio-demo" styleName="base-nova" />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -33,7 +33,7 @@ npx shadcn@latest add aspect-ratio
 npm install @base-ui/react
 ```
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="aspect-ratio"
@@ -41,7 +41,7 @@ npm install @base-ui/react
   styleName="base-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -49,7 +49,7 @@ npm install @base-ui/react
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -61,15 +61,13 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
 </AspectRatio>
 ```
 
-## 示例
-
-### 正方形
+## 正方形 [#square]
 
 使用 `ratio={1 / 1}` 属性的正方形比例组件。适合以正方形格式展示图片。
 
 <ComponentPreview name="aspect-ratio-square" styleName="base-nova" />
 
-### 竖版
+## 竖版 [#portrait]
 
 使用 `ratio={9 / 16}` 属性的竖版比例组件。适合以竖版格式展示图片。
 
@@ -81,7 +79,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
 <ComponentPreview
   styleName="base-nova"
@@ -90,15 +88,15 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
   previewClassName="h-96"
 />
 
-## API 参考
+## API 参考 [#api-reference]
 
 ### AspectRatio
 
 `AspectRatio` 组件用于在所需比例内显示内容。
 
-| Prop        | Type     | Default | Required |
-| ----------- | -------- | ------- | -------- |
-| `ratio`     | `number` | -       | Yes      |
-| `className` | `string` | -       | No       |
+| 属性        | 类型     | 默认 | 必填 |
+| ----------- | -------- | ---- | ---- |
+| `ratio`     | `number` | -    | 是   |
+| `className` | `string` | -    | 否   |
 
-更多信息请参见 [Base UI 文档](https://base-ui.com/react/components/aspect-ratio#api-reference)。
+更多信息见[基础用户界面文档](https://base-ui.com/react/components/aspect-ratio#api-reference).

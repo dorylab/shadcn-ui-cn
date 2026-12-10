@@ -1,35 +1,35 @@
 ---
-title: 块组件
-description: 贡献块组件库。
+title: "块组件"
+description: "贡献块组件库。"
 ---
 
-我们邀请社区为 [块组件库](/blocks) 贡献内容。与其他开发者分享你的组件和块，共同构建一个高质量、可重用的组件库。
+我们邀请社区成员为 [模块库](/blocks) 做出贡献。请与其他开发者分享你们的组件和模块，共同打造一个高质量、可重复使用的组件库。
 
 我们希望看到各种类型的块：应用程序、营销、产品等。
 
-## 设置工作区
+## 设置工作区 [#setup-your-workspace]
 
 <Steps>
 
-### 分支克隆仓库
+### 分支克隆仓库 [#fork-the-repository]
 
 ```bash
 git clone https://github.com/shadcn-ui/ui.git
 ```
 
-### 创建新分支
+### 创建新分支 [#create-a-new-branch]
 
 ```bash
 git checkout -b username/my-new-block
 ```
 
-### 安装依赖
+### 安装依赖 [#install-dependencies]
 
 ```bash
 pnpm install
 ```
 
-### 启动开发服务器
+### 启动开发服务器 [#start-the-dev-server]
 
 ```bash
 pnpm www:dev
@@ -37,13 +37,13 @@ pnpm www:dev
 
 </Steps>
 
-## 添加块组件
+## 添加块组件 [#add-a-block]
 
 一个块可以是一个单一的组件（例如，UI 组件的一个变体）或一个复杂的组件（例如，仪表盘），包含多个组件、Hooks 和实用工具。
 
 <Steps>
 
-### 创建新块组件
+### 创建新块组件 [#create-a-new-block]
 
 在 `apps/www/registry/new-york/blocks` 目录下创建一个新的文件夹。确保文件夹名使用 kebab-case 格式，并且位于 `new-york` 之下。
 
@@ -62,41 +62,113 @@ apps
 
 </Callout>
 
-### 添加块组件文件
+### 添加块组件文件 [#add-your-block-files]
 
-将你的文件添加到块组件文件夹中。如果块组件包含一个页面（可选），它应该是 `files` 数组中的第一个条目，并且需要有 `target` 属性，这有助于 CLI 将页面放置在正确的文件路由位置。
+请将您的文件添加到“block”文件夹中。以下是一个包含页面、组件、钩子和工具的示例代码。
 
 ```txt
-apps
-└── www
-    └── registry
-        └── new-york
-            └── blocks
-                └── dashboard-01
-                    ├── index.tsx  # 块组件的主要文件
-                    └── styles.ts  # 样式定义文件（可选）
+dashboard-01
+└── page.tsx
+└── components
+    └── hello-world.tsx
+    └── example-card.tsx
+└── hooks
+    └── use-hello-world.ts
+└── lib
+    └── format-date.ts
 ```
 
-### 查看块组件
+<Callout className="mt-6">
 
-构建脚本完成后，你可以在 `http://localhost:3333/blocks/[分类]` 或全屏预览页面 `http://localhost:3333/view/styles/new-york/dashboard-01` 上查看你的块组件。
+注意：你可以从一个文件开始，之后再添加更多的文件。
+
+</Callout>
+
+</Steps>
+
+## 请将您的块添加到注册表中。 [#add-your-block-to-the-registry]
+
+<Steps>
+
+### 请将您的块定义添加到 `registry-blocks.tsx` 中。 [#add-your-block-definition-to-registry-blockstsx]
+
+要将你的块添加到注册表中，你需要将你的块定义添加到 `registry-blocks.ts` 中。
+
+这一做法遵循了 [https://ui.shadcn.com/schema/registry-item.json](https://ui.shadcn.com/schema/registry-item.json) 注册表模式。
+
+```tsx title="apps/www/registry/registry-blocks.tsx" showLineNumbers
+export const blocks = [
+  // ...
+  {
+    name: "dashboard-01",
+    author: "shadcn (https://ui.shadcn.com)",
+    title: "Dashboard",
+    description: "A simple dashboard with a hello world component.",
+    type: "registry:block",
+    registryDependencies: ["input", "button", "card"],
+    dependencies: ["zod"],
+    files: [
+      {
+        path: "blocks/dashboard-01/page.tsx",
+        type: "registry:page",
+        target: "app/dashboard/page.tsx",
+      },
+      {
+        path: "blocks/dashboard-01/components/hello-world.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/dashboard-01/components/example-card.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/dashboard-01/hooks/use-hello-world.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "blocks/dashboard-01/lib/format-date.ts",
+        type: "registry:lib",
+      },
+    ],
+    categories: ["dashboard"],
+  },
+]
+```
+
+请确保您添加了一个名称、描述、类型、registryDependencies、依赖项、文件以及类别信息。我们将在架构文档中详细介绍这些内容（预计即将发布）。
+
+### 运行构建脚本 [#run-the-build-script]
+
+```bash
+pnpm registry:build
+```
+
+<Callout className="mt-6">
+
+注意：您不需要在每次进行更改时都运行这个脚本。只需在更新块定义时才需要运行它即可。
+
+</Callout>
+
+### 查看您被屏蔽的内容。 [#view-your-block]
+
+当构建脚本完成之后，你可以在 `http://localhost:3333/blocks/[CATEGORY]` 界面查看你的代码块，也可以在 `http://localhost:3333/view/styles/new-york/dashboard-01` 界面以全屏模式预览代码。
 
 <Image
   src="/images/block-preview-light.png"
   width="1432"
   height="960"
   alt="块组件预览"
-  className="mt-6 w-full overflow-hidden rounded-lg border dark:hidden"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
 />
 <Image
   src="/images/block-preview-dark.png"
   width="1432"
   height="960"
   alt="块组件预览"
-  className="mt-6 hidden w-full overflow-hidden rounded-lg border shadow-sm dark:block"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border shadow-sm dark:block"
 />
 
-### 建筑块组件
+### 建筑块组件 [#build-your-block]
 
 你可以通过编辑块组件文件夹中的文件并在浏览器中查看更改来构建块组件。
 
@@ -104,19 +176,19 @@ apps
 
 </Steps>
 
-## 发布块组件
+## 发布块组件 [#publish-your-block]
 
 当你准备发布你的块组件时，可以向主仓库提交一个 pull request。
 
 <Steps>
 
-### 运行构建脚本
+### 运行构建脚本 [#run-the-build-script-1]
 
 ```bash
 pnpm registry:build
 ```
 
-### 捕获屏幕截图
+### 捕获屏幕截图 [#capture-a-screenshot]
 
 ```bash
 pnpm registry:capture
@@ -128,7 +200,7 @@ pnpm registry:capture
 
 </Callout>
 
-### 提交 pull request
+### 提交 pull request [#submit-a-pull-request]
 
 提交你的更改并将其推送到主仓库的 pull request。
 
@@ -136,33 +208,31 @@ pnpm registry:capture
 
 </Steps>
 
-## 分类
+## 分类 [#categories]
 
 `categories` 属性用于在注册库中组织你的块组件。
 
-### 添加分类
+### 添加分类 [#add-a-category]
 
-如果你需要添加新的分类，可以在 `apps/www/registry/registry-categories.ts` 中添加它。
+如果您需要添加一个新的类别，可以将其添加到 `apps/www/registry/registry-categories.ts` 中的 `registryCategories` 数组中。
 
 ```tsx title="apps/www/registry/registry-categories.ts" showLineNumbers
 export const registryCategories = [
   // ...
   {
-    name: "输入",
+    name: "Input",
     slug: "input",
     hidden: false,
   },
 ]
 ```
 
-## 贡献指南
+## 贡献指南 [#guidelines]
 
 以下是贡献块组件库时应遵循的一些指南。
 
-- 块定义所需的属性包括：`name`、`description`、`type`、`files` 和 `categories`。
-- 确保在 `registryDependencies` 中列出所有注册依赖项。注册依赖项是注册表中的组件名称，例如 `input`、`button`、`card` 等。
-- 确保在 `dependencies` 中列出所有依赖项。依赖项是注册表中包的名称，例如 `zod`、`sonner` 等。
-- 如果你的块包含一个页面（可选），它应该是 `files` 数组中的第一个条目，并且需要有 `target` 属性，这有助于 CLI 将页面放置在正确的文件路由位置。
-- **导入应始终使用 `@/registry` 路径。** 例如：`import { Input } from "@/registry/new-york/input"`。
-
-希望这些指南对你有所帮助！如果你有任何问题或需要进一步的帮助，请随时联系我们。
+- 对于该块的定义来说，需要以下这些属性：`name`、`description`、`type`、`files`以及`categories`。
+- 请务必在 `registryDependencies` 中列出所有注册表依赖项。所谓注册表依赖项，指的是注册表中某个组件的名称，例如 `input`、`button`、`card` 等。
+- 请确保在 `dependencies` 中列出所有的依赖项。所谓“依赖项”，指的是注册表中对应包的名称，例如 `zod`、`sonner` 等。
+- 如果您的块有一个页面，那么该页面应该作为 `files` 数组中的第一个条目，并且该页面应该具有 `target` 属性。这有助于 CLI 将页面放置在基于文件的路由路径中正确的位置。
+- 所有导入的内容都应使用 `@/registry` 路径。例如：`import { Input } from "@/registry/new-york/input"`

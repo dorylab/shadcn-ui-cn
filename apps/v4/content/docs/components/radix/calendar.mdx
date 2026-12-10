@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: 一个允许用户选择单个日期或日期范围的日历组件。
+description: "一个允许用户选择单个日期或日期范围的日历组件。"
 base: radix
 component: true
 links:
@@ -13,7 +13,7 @@ links:
   previewClassName="h-96"
 />
 
-## 安装
+## 安装 [#installation]
 
 <CodeTabs>
 
@@ -43,7 +43,7 @@ npm install react-day-picker date-fns
 
 `Calendar` 组件会使用 `Button` 组件。请确保你的项目中已经安装了它。
 
-<Step>将以下代码复制并粘贴到你的项目中。</Step>
+<Step>将以下代码复制到你的项目中。</Step>
 
 <ComponentSource
   name="calendar"
@@ -51,7 +51,7 @@ npm install react-day-picker date-fns
   styleName="radix-nova"
 />
 
-<Step>更新 import 路径以匹配你的项目结构。</Step>
+<Step>根据项目结构调整导入路径。</Step>
 
 </Steps>
 
@@ -59,7 +59,7 @@ npm install react-day-picker date-fns
 
 </CodeTabs>
 
-## 用法
+## 用法 [#usage]
 
 ```tsx showLineNumbers
 import { Calendar } from "@/components/ui/calendar"
@@ -80,15 +80,15 @@ return (
 
 更多信息请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## 关于
+## 关于 [#about]
 
 `Calendar` 组件基于 [React DayPicker](https://react-day-picker.js.org) 构建。
 
-## 日期选择器
+## 日期选择器 [#date-picker]
 
 你可以使用 `<Calendar>` 组件来构建日期选择器。更多信息请参见 [Date Picker](/docs/components/radix/date-picker) 页面。
 
-## 波斯 / 伊斯兰 / Jalali 日历
+## 波斯 / 伊斯兰 / Jalali 日历 [#persian--hijri--jalali-calendar]
 
 要使用波斯日历，请编辑 `components/ui/calendar.tsx`，并将 `react-day-picker` 替换为 `react-day-picker/persian`。
 
@@ -100,12 +100,12 @@ return (
 <ComponentPreview
   styleName="radix-nova"
   name="calendar-hijri"
-  title="Persian / Hijri / Jalali Calendar"
+  title="波斯 / 伊斯兰 / Jalali 日历"
   description="一个波斯日历。"
   previewClassName="h-[400px]"
 />
 
-## 带时区的选定日期
+## 带时区的选定日期 [#selected-date-with-timezone]
 
 Calendar 组件接受一个 `timeZone` 属性，以确保日期以用户的本地时区显示和选择。
 
@@ -133,9 +133,7 @@ export function CalendarWithTimezone() {
 
 **为什么在客户端处理？** 时区通过 `useEffect` 内的 `Intl.DateTimeFormat().resolvedOptions().timeZone` 检测，以确保与服务端渲染兼容。在渲染期间检测时区会导致 hydration 不匹配，因为服务器和客户端可能处于不同的时区。
 
-## 示例
-
-### 基础
+## 基础用法 [#basic]
 
 一个基础日历组件。我们使用 `className="rounded-lg border"` 来设置日历样式。
 
@@ -145,7 +143,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-96"
 />
 
-### 范围选择日历
+## 范围选择日历 [#range-calendar]
 
 使用 `mode="range"` 属性启用范围选择。
 
@@ -155,7 +153,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-[36rem] md:h-96"
 />
 
-### 月份和年份选择器
+## 月份和年份选择器 [#month-and-year-selector]
 
 使用 `captionLayout="dropdown"` 显示月份和年份下拉框。
 
@@ -165,7 +163,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-96"
 />
 
-### 预设
+## 预设 [#presets]
 
 <ComponentPreview
   styleName="radix-nova"
@@ -173,7 +171,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-[650px]"
 />
 
-### 日期和时间选择器
+## 日期和时间选择器 [#date-and-time-picker]
 
 <ComponentPreview
   styleName="radix-nova"
@@ -181,7 +179,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-[600px]"
 />
 
-### 已预订日期
+## 已预订日期 [#booked-dates]
 
 <ComponentPreview
   styleName="radix-nova"
@@ -189,12 +187,12 @@ export function CalendarWithTimezone() {
   previewClassName="h-96"
 />
 
-### 自定义单元格大小
+## 自定义单元格大小 [#custom-cell-size]
 
 <ComponentPreview
   styleName="radix-nova"
   name="calendar-custom-days"
-  title="Custom Cell Size"
+  title="自定义单元格大小"
   description="一个支持响应式自定义单元格大小的日历。"
   className="**:[.preview]:h-[560px]"
 />
@@ -221,7 +219,7 @@ export function CalendarWithTimezone() {
 />
 ```
 
-### 周数
+## 周数 [#week-numbers]
 
 使用 `showWeekNumber` 来显示周数。
 
@@ -233,9 +231,9 @@ export function CalendarWithTimezone() {
 
 ## RTL
 
-要在 shadcn/ui 中启用 RTL 支持，请参见 [RTL 配置指南](/docs/rtl)。
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
 
-另请参见 [Hijri 指南](#波斯--伊斯兰--jalali-日历)，了解如何启用波斯 / 伊斯兰 / Jalali 日历。
+又见[Hijri 指南](#persian--hijri--jalali-calendar),用于启用波斯语 / Hijri / Jalali 日历。
 
 <ComponentPreview
   styleName="radix-nova"
@@ -244,7 +242,7 @@ export function CalendarWithTimezone() {
   previewClassName="h-96"
 />
 
-在使用 RTL 时，请从 `react-day-picker/locale` 导入 locale，并将 `locale` 和 `dir` 两个属性传给 `Calendar` 组件：
+在使用RTL时，从 `react-day-picker/locale` 导入语言，并将 `locale` 和 `dir` 属性都传递到日历组件：
 
 ```tsx showLineNumbers
 import { arSA } from "react-day-picker/locale"
@@ -258,13 +256,13 @@ import { arSA } from "react-day-picker/locale"
 />
 ```
 
-## API 参考
+## API 参考 [#api-reference]
 
 更多关于 `Calendar` 组件的信息，请参见 [React DayPicker](https://react-day-picker.js.org) 文档。
 
-## 更新日志
+## 更新日志 [#changelog]
 
-### RTL Support
+### RTL 支持 [#rtl-support]
 
 如果你正在从旧版本的 `Calendar` 组件升级，则需要应用以下更新来添加语言环境支持：
 
@@ -272,7 +270,7 @@ import { arSA } from "react-day-picker/locale"
 
 <Step>导入 `Locale` 类型。</Step>
 
-Add `Locale` to your imports from `react-day-picker`:
+将 `Locale` 添加到从 `react-day-picker` 中导入的内容中。
 
 ```diff
   import {
@@ -283,9 +281,9 @@ Add `Locale` to your imports from `react-day-picker`:
   } from "react-day-picker"
 ```
 
-<Step>Add `locale` prop to the Calendar component.</Step>
+<Step>在“Calendar”组件中添加 `locale` 属性。</Step>
 
-Add the `locale` prop to the component's props:
+将 `locale` 属性添加到组件的 props 中。
 
 ```diff
   function Calendar({
@@ -303,9 +301,9 @@ Add the `locale` prop to the component's props:
   }) {
 ```
 
-<Step>Pass `locale` to DayPicker.</Step>
+<Step>将 `locale` 传递给 DayPicker。</Step>
 
-Pass the `locale` prop to the `DayPicker` component:
+将 `locale` 这个属性传递给 `DayPicker` 这个组件吧。
 
 ```diff
     <DayPicker
@@ -321,9 +319,9 @@ Pass the `locale` prop to the `DayPicker` component:
       }}
 ```
 
-<Step>Update CalendarDayButton to accept locale.</Step>
+<Step>更新 CalendarDayButton，使其能够接受地区设置相关的信息。</Step>
 
-Update the `CalendarDayButton` component signature and pass `locale`:
+请更新 `CalendarDayButton` 组件的签名信息，并将 `locale` 也一并传递过来。
 
 ```diff
   function CalendarDayButton({
@@ -336,9 +334,9 @@ Update the `CalendarDayButton` component signature and pass `locale`:
 + }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
 ```
 
-<Step>Update date formatting in CalendarDayButton.</Step>
+<Step>CalendarDayButton中的更新日期格式设置。</Step>
 
-Use `locale?.code` in the date formatting:
+在日期格式中，请使用 `locale?.code`。
 
 ```diff
     <Button
@@ -365,9 +363,9 @@ Use `locale?.code` in the date formatting:
       }}
 ```
 
-<Step>Update RTL-aware CSS classes.</Step>
+<Step>更新了具备 RTL 感知功能的 CSS 类。</Step>
 
-Replace directional classes with logical properties for better RTL support:
+用逻辑属性来替代方向性类，以便更好地支持RTL需求。
 
 ```diff
   // In the day classNames:

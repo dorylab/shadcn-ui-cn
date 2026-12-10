@@ -1,0 +1,124 @@
+---
+title: "检查点"
+description: "在对话中标记出一个可以返回的点。"
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="checkpoint-demo"
+  previewClassName="h-auto"
+/>
+
+“检查点”是对话中用户可以返回到的一个节点。它相当于一个[标记](/docs/components/base/marker)状态，在某一回合结束后会出现，同时还有“恢复”按钮。使用“恢复”按钮可以保留该回合的内容，并撤销该回合之后的所有消息。
+
+## 安装 [#installation]
+
+Checkpoint是由[标记](/docs/components/base/marker)和[按钮](/docs/components/base/button)这两个组件构成的。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add marker button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add marker button
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="marker"
+  title="components/ui/marker.tsx"
+  styleName="base-rhea"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+在回合结束后，渲染出一个标记，同时提供一个可以恢复该标记的按钮。
+
+```tsx showLineNumbers
+<Marker variant="separator">
+  <MarkerContent className="inline-flex items-center gap-2">
+    {label}
+    <Button size="xs" variant="outline" onClick={restore}>
+      Restore
+    </Button>
+  </MarkerContent>
+</Marker>
+```
+
+请参阅 [标记](/docs/components/base/marker#separator)。
+
+## AI SDK
+
+“Restore”功能会将包含到该回合为止的所有消息的线程重新加载回来。之后出现的所有消息则会被移除。此时，需要发送新的消息以继续处理后续的内容。
+
+```tsx showLineNumbers
+const index = messages.findIndex((message) => message.id === messageId)
+setMessages(messages.slice(0, index + 1))
+```
+
+## AI SDK 辅助工具 [#ai-sdk-helper]
+
+要编写包含 [`createChat`](/docs/helpers/ai-sdk) 的 checkpoint，可以将其作为数据部分写入代理的轮次中。只有当你需要更新该 checkpoint 时，才再次发送 `id`。
+
+```ts showLineNumbers
+const chat = createChat()
+  .user("Rename the button component to action.")
+  .assistant(({ writer }) => {
+    writer.text("Renamed Button to Action in components/ui/button.tsx.")
+    writer.data({
+      type: "data-checkpoint",
+      id: "rename",
+      data: { label: "Button renamed" },
+    })
+  })
+  .user("Update the docs to match.")
+  .assistant(({ writer }) => {
+    writer.text("Updated the Button page to say Action.")
+  })
+```
+
+## 从 AI SDK Elements 迁移 [#migrating-from-ai-sdk-elements]
+
+如果你添加了来自 [AI SDK Elements](https://elements.ai-sdk.dev) 的 Checkpoint，那么你的项目就会有一个名为 `components/ai-elements/checkpoint.tsx` 的包装层。请将这个命令粘贴到你的编码工具中，以便在 Marker 和 Button 上重新构建它。每次导出时，都会保留其名称和属性，因此使用该代码的程序仍然可以正常工作。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/checkpoint.tsx from AI SDK Elements to the shadcn/ui Marker and Button components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add marker button
+2. Read https://ui.shadcn.com/docs/ai-elements/base/checkpoint.md and build Checkpoint the same way.
+3. Rebuild each part:
+   - Checkpoint renders a Marker with variant="separator" and a MarkerContent, instead of a Separator.
+   - CheckpointIcon renders a MarkerIcon.
+   - CheckpointTrigger renders a Button with size="xs" and variant="outline", like "Restore". Keep its tooltip prop on the Tooltip.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

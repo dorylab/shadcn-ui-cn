@@ -7,7 +7,7 @@ component: true
 
 <Callout className="mt-4">
 
-**更新：** `chart` 组件现已使用 Recharts v3。如果你正在升级现有图表代码，请参见 [升级到 Recharts v3](#updating-to-recharts-v3)。
+**更新：** `chart` 组件现已使用 Recharts v3。如果你正在升级现有图表代码，请参见 [升级到 Recharts v3](#更新到-recharts-v3)。
 
 </Callout>
 
@@ -215,7 +215,6 @@ import { Bar, BarChart, CartesianGrid } from "recharts"
 
 </Steps>
 
-
 ### 添加坐标轴
 
 要给图表添加 x 轴，我们会使用 `XAxis` 组件。
@@ -269,7 +268,7 @@ import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 ```
 
-<Step>Add the components to your chart.</Step>
+<Step> 在您的图表中添加组件。 </Step>
 
 ```tsx showLineNumbers {11}
 <ChartContainer config={chartConfig} className="h-50 w-full">
@@ -311,7 +310,7 @@ import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 ```
 
-<Step>Add the components to your chart.</Step>
+<Step> 在您的图表中添加组件。 </Step>
 
 ```tsx showLineNumbers {12}
 <ChartContainer config={chartConfig} className="h-50 w-full">
@@ -342,9 +341,9 @@ import { ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 
 完成了。你已经构建出第一个图表了！接下来呢？
 
-- [主题和颜色](/docs/components/chart#theming)
-- [Tooltip](/docs/components/chart#tooltip)
-- [图例](/docs/components/chart#legend)
+- [主题和颜色](/docs/components/chart#主题化)
+- [Tooltip](/docs/components/chart#提示)
+- [图例](/docs/components/chart#图例)
 
 ## 图表配置
 
@@ -489,13 +488,13 @@ import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 
 使用以下属性来自定义 tooltip。
 
-| Prop            | Type                     | Description                                  |
-| :-------------- | :----------------------- | :------------------------------------------- |
-| `labelKey`      | string                   | 用于标签的配置键或数据键。                   |
-| `nameKey`       | string                   | 用于名称的配置键或数据键。                   |
-| `indicator`     | `dot` `line` or `dashed` | tooltip 的指示器样式。                       |
-| `hideLabel`     | boolean                  | 是否隐藏标签。                               |
-| `hideIndicator` | boolean                  | 是否隐藏指示器。                             |
+| Prop            | Type                     | Description                |
+| :-------------- | :----------------------- | :------------------------- |
+| `labelKey`      | string                   | 用于标签的配置键或数据键。 |
+| `nameKey`       | string                   | 用于名称的配置键或数据键。 |
+| `indicator`     | `dot` `line` or `dashed` | tooltip 的指示器样式。     |
+| `hideLabel`     | boolean                  | 是否隐藏标签。             |
+| `hideIndicator` | boolean                  | 是否隐藏指示器。           |
 
 ### Colors
 

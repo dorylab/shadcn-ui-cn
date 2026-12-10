@@ -1,0 +1,115 @@
+---
+title: Popover
+description: "通过按钮触发，在 portal 中显示丰富内容。"
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Popover
+  api: https://react-aria.adobe.com/Popover#api
+---
+
+<ComponentPreview styleName="aria-nova" name="popover-demo" />
+
+## 安装 [#installation]
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add popover
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>将以下代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="popover"
+  title="components/ui/popover.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>根据项目结构调整导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法 [#usage]
+
+```tsx showLineNumbers
+import {
+  Popover,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+```tsx showLineNumbers
+<PopoverTrigger>
+  <Button variant="outline">Open Popover</Button>
+  <Popover>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description text here.</PopoverDescription>
+    </PopoverHeader>
+  </Popover>
+</PopoverTrigger>
+```
+
+## 组件结构 [#composition]
+
+按以下结构组合 `Popover`：
+
+```text
+PopoverTrigger
+├── Button
+└── Popover
+```
+
+## 基础用法 [#basic]
+
+一个带有头部、标题和描述的简单 popover。
+
+<ComponentPreview styleName="aria-nova" name="popover-basic" />
+
+## 对齐 [#align]
+
+使用 `placement` 属性来控制 `Popover` 的水平对齐方式。
+
+<ComponentPreview styleName="aria-nova" name="popover-alignments" />
+
+## 带表单 [#with-form]
+
+一个内部包含表单字段的 popover。
+
+<ComponentPreview styleName="aria-nova" name="popover-form" />
+
+## RTL
+
+如需在 shadcn/ui 中启用 RTL 支持，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="popover-rtl" direction="rtl" />
+
+## API 参考 [#api-reference]
+
+请参阅 [React Aria 弹出窗口](https://react-aria.adobe.com/Popover#api) 文档。
