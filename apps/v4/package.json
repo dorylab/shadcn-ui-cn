@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm registry:build && (pnpm icons:dev & next dev --turbopack --port 4000)",
-    "build": "pnpm registry:build && next build",
+    "build": "pnpm registry:build && node --max-old-space-size=4096 ./node_modules/next/dist/bin/next build --webpack",
     "start": "next start --port 4000",
-    "preview": "pnpm registry:build && next build && next start --port 4000",
+    "preview": "pnpm build && next start --port 4000",
     "lint": "eslint . --cache --cache-location .eslintcache",
     "lint:fix": "eslint --fix . --cache --cache-location .eslintcache",
     "typecheck": "pnpm registry:build --style all && tsc --noEmit",

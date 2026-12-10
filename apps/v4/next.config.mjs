@@ -41,6 +41,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    // Keep compilation and prerender workers within the deployment memory budget.
+    cpus: 2,
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
     turbopackSharedRuntime: false,
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the
     // whole package into the module graph. Next already optimizes lucide-react,
@@ -79,6 +83,13 @@ const nextConfig = {
   },
   turbopack: {
     root: path.resolve(import.meta.dirname, "../.."),
+  },
+  webpack(config, { dev }) {
+    if (!dev) {
+      // Serializing the docs and component examples raises peak build memory.
+      config.cache = false
+    }
+    return config
   },
   redirects() {
     return [
