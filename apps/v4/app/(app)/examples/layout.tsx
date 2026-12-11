@@ -1,6 +1,7 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { Announcement } from "@/components/announcement"
 import { ExamplesNav } from "@/components/examples-nav"
 import {
@@ -16,33 +17,11 @@ import { Button } from "@/styles/radix-luma/ui/button"
 export const dynamic = "force-static"
 export const revalidate = false
 
-const title = "The Foundation for your Design System"
+const title = "为你的设计系统打下基础"
 const description =
-  "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code."
+  "这套精心设计的组件支持定制和扩展。你可以在此基础上构建自己的设计系统，所有代码均开源。"
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
+export const metadata: Metadata = getPageMetadata({ title, description })
 
 export default function ExamplesLayout({
   children,
@@ -57,10 +36,10 @@ export default function ExamplesLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <Link href="/docs/installation">Get Started</Link>
+            <Link href="/docs/installation">快速开始</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">浏览组件</Link>
           </Button>
         </PageActions>
       </PageHeader>

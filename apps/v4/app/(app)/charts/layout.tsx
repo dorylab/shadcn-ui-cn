@@ -1,6 +1,7 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { Announcement } from "@/components/announcement"
 import { ChartsNav } from "@/components/charts-nav"
 import {
@@ -13,33 +14,11 @@ import { PageNav } from "@/components/page-nav"
 import { ThemeSelector } from "@/components/theme-selector"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "Beautiful Charts & Graphs"
+const title = "精美的图表组件"
 const description =
-  "A collection of ready-to-use chart components built with Recharts. From basic charts to rich data displays, copy and paste into your apps."
+  "基于 Recharts 的即用型图表组件，涵盖基础图表和丰富的数据可视化，可直接复制到你的应用中。"
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
+export const metadata: Metadata = getPageMetadata({ title, description })
 
 export default function ChartsLayout({
   children,
@@ -54,10 +33,10 @@ export default function ChartsLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#charts">Browse Charts</a>
+            <a href="#charts">浏览图表</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components/chart">Documentation</Link>
+            <Link href="/docs/components/chart">查看文档</Link>
           </Button>
         </PageActions>
       </PageHeader>

@@ -4,15 +4,18 @@ import { type Metadata } from "next"
 import Image from "next/image"
 import { z } from "zod"
 
+import { getPageMetadata } from "@/lib/metadata"
+
 import { columns } from "./components/columns"
 import { DataTable } from "./components/data-table"
 import { UserNav } from "./components/user-nav"
 import { taskSchema } from "./data/schema"
 
-export const metadata: Metadata = {
-  title: "任务",
+export const metadata: Metadata = getPageMetadata({
+  title: "任务管理示例",
   description: "使用 TanStack Table 构建的任务与问题跟踪器。",
-}
+  path: "/examples/tasks",
+})
 
 // Simulate a database read for tasks.
 async function getTasks() {
@@ -52,9 +55,7 @@ export default async function TaskPage() {
             <h2 className="text-2xl font-semibold tracking-tight">
               欢迎回来！
             </h2>
-            <p className="text-muted-foreground">
-              这是你本月任务的列表。
-            </p>
+            <p className="text-muted-foreground">这是你本月任务的列表。</p>
           </div>
           <div className="flex items-center gap-2">
             <UserNav />

@@ -7,7 +7,7 @@ export function Announcement() {
   return (
     <Badge asChild variant="secondary" className="bg-muted">
       <Link href="/docs/changelog">
-        Trace, Code Block and AI Elements <ArrowRightIcon />
+        Trace、代码块与 AI Elements <ArrowRightIcon />
       </Link>
     </Badge>
   )

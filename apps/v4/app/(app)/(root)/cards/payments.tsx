@@ -40,7 +40,7 @@ export function Payments() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              <BreadcrumbLink href="#">首页</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -50,7 +50,7 @@ export function Payments() {
                     <Button
                       size="icon-sm"
                       variant="ghost"
-                      aria-label="Account options"
+                      aria-label="账户选项"
                     />
                   }
                 >
@@ -58,20 +58,20 @@ export function Payments() {
                     icon={MoreHorizontalCircle01Icon}
                     strokeWidth={2}
                   />
-                  <span className="sr-only">Account options</span>
+                  <span className="sr-only">账户选项</span>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Statements</DropdownMenuItem>
-                    <DropdownMenuItem>Documents</DropdownMenuItem>
+                    <DropdownMenuItem>个人资料</DropdownMenuItem>
+                    <DropdownMenuItem>账单</DropdownMenuItem>
+                    <DropdownMenuItem>文档</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Payments</BreadcrumbPage>
+              <BreadcrumbPage>付款</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -84,10 +84,8 @@ export function Payments() {
                 <HugeiconsIcon icon={Settings01Icon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Change transfer limit</ItemTitle>
-                <ItemDescription>
-                  Adjust how much you can send from your balance.
-                </ItemDescription>
+                <ItemTitle>更改转账限额</ItemTitle>
+                <ItemDescription>调整余额转账的金额上限。</ItemDescription>
               </ItemContent>
               <HugeiconsIcon
                 icon={ArrowRight01Icon}
@@ -102,10 +100,8 @@ export function Payments() {
                 <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Scheduled transfers</ItemTitle>
-                <ItemDescription>
-                  Set up a transfer to send at a later date.
-                </ItemDescription>
+                <ItemTitle>预约转账</ItemTitle>
+                <ItemDescription>设置在指定日期发起的转账。</ItemDescription>
               </ItemContent>
               <HugeiconsIcon
                 icon={ArrowRight01Icon}
@@ -120,10 +116,8 @@ export function Payments() {
                 <HugeiconsIcon icon={RefreshIcon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Recurring card payments</ItemTitle>
-                <ItemDescription>
-                  Manage your repeated card transactions.
-                </ItemDescription>
+                <ItemTitle>银行卡定期付款</ItemTitle>
+                <ItemDescription>管理银行卡的周期性付款。</ItemDescription>
               </ItemContent>
               <HugeiconsIcon
                 icon={ArrowRight01Icon}

@@ -1,6 +1,7 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "shadcn/ui 中文文档",
+  "short_name": "shadcn/ui",
+  "lang": "zh-CN",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

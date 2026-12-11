@@ -21,14 +21,14 @@ export function EmptyDistributeTrack() {
             <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
           </EmptyMedia>
           <EmptyHeader>
-            <EmptyTitle>Distribute Track</EmptyTitle>
+            <EmptyTitle>发行曲目</EmptyTitle>
             <EmptyDescription>
-              Upload your first master to start reaching listeners on Spotify,
-              Apple Music, and more.
+              上传首支曲目的母带，让听众在 Spotify、Apple Music
+              等平台发现你的音乐。
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Create Release</Button>
+            <Button>创建发行</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

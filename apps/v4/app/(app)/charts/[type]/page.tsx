@@ -3,6 +3,7 @@ import { type Metadata } from "next"
 import { notFound } from "next/navigation"
 import { cn } from "cn"
 
+import { getPageMetadata } from "@/lib/metadata"
 import {
   ChartDisplay,
   getCachedRegistryItem,
@@ -55,12 +56,18 @@ export async function generateMetadata({ params }: ChartPageProps) {
     return notFound()
   }
 
-  const title = `${type.charAt(0).toUpperCase() + type.slice(1)} Charts`
+  const label = chartTypeLabels[type as ChartType]
+  const title = type === "tooltip" ? "图表提示框" : label
+  const path = `/charts/${type}`
 
   return {
-    title,
+    ...getPageMetadata({
+      title,
+      description: `浏览${title}示例，复制基于 Recharts 的组件代码到你的应用中。`,
+      path,
+    }),
     alternates: {
-      canonical: `/charts/${type}`,
+      canonical: path,
     },
   } satisfies Metadata
 }

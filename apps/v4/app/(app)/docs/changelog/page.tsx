@@ -3,7 +3,7 @@ import { mdxComponents } from "@/mdx-components"
 import { IconRss } from "@tabler/icons-react"
 
 import { getChangelogPages, type ChangelogPageData } from "@/lib/changelog"
-import { absoluteUrl } from "@/lib/utils"
+import { getPageMetadata } from "@/lib/metadata"
 import { OpenInV0Cta } from "@/components/open-in-v0-cta"
 import { Button } from "@/styles/radix-nova/ui/button"
 
@@ -12,27 +12,12 @@ export const dynamic = "force-static"
 
 const NUMBER_OF_LATEST_PAGES = 5
 
-export function generateMetadata() {
-  return {
-    title: "更新日志",
-    description: "最新更新与公告。",
-    openGraph: {
-      title: "更新日志",
-      description: "最新更新与公告。",
-      type: "article",
-      url: absoluteUrl("/docs/changelog"),
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            "更新日志"
-          )}&description=${encodeURIComponent(
-            "最新更新与公告。"
-          )}`,
-        },
-      ],
-    },
-  }
-}
+export const metadata = getPageMetadata({
+  title: "更新日志",
+  description: "shadcn/ui 的最新更新与公告。",
+  type: "article",
+  path: "/docs/changelog",
+})
 
 export default function ChangelogPage() {
   const pages = getChangelogPages()

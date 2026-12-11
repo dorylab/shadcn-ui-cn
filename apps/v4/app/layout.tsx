@@ -5,6 +5,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app"
 import { META_THEME_COLORS, siteConfig } from "@/lib/config"
 import { DOCS_SIDEBAR_SCROLL_RESTORE_SCRIPT } from "@/lib/docs-sidebar-scroll"
 import { fontVariables } from "@/lib/fonts"
+import { getPageMetadata } from "@/lib/metadata"
 import { ActiveThemeProvider } from "@/components/active-theme"
 import { Analytics } from "@/components/analytics"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
@@ -18,13 +19,17 @@ import "@/app/globals.css"
 import "@/app/(app)/(typeset)/typeset.css"
 
 export const metadata: Metadata = {
+  ...getPageMetadata({
+    title: `${siteConfig.name} 中文文档`,
+    description: siteConfig.description,
+    path: "/",
+  }),
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.name} 中文文档`,
     template: `%s - ${siteConfig.name}`,
   },
   metadataBase: new URL(siteConfig.url),
-  description: siteConfig.description,
-  keywords: ["Next.js", "React", "Tailwind CSS", "Components", "shadcn"],
+  keywords: ["Next.js", "React", "Tailwind CSS", "组件库", "shadcn"],
   authors: [
     {
       name: "shadcn",
@@ -32,29 +37,6 @@ export const metadata: Metadata = {
     },
   ],
   creator: "shadcn",
-  openGraph: {
-    type: "website",
-    locale: "zh_CN",
-    url: siteConfig.url,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `${siteConfig.url}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [`${siteConfig.url}/opengraph-image.png`],
-    creator: "@shadcn",
-  },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon-16x16.png",
@@ -75,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="zh-CN"
+      lang={siteConfig.language}
       suppressHydrationWarning
       className={cn(
         fontVariables,

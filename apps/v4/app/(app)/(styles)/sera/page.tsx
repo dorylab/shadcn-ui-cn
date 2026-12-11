@@ -1,6 +1,7 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getPageMetadata } from "@/lib/metadata"
 import {
   PageActions,
   PageHeader,
@@ -18,23 +19,15 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { ImagePreview } from "./components/image-preview"
 
-const title = "Introducing Sera"
+const title = "认识 Sera"
 const description =
-  "Minimal. Editorial. Typographic. Underline Controls and Uppercase Headings. Shaped by Print Design Principles."
+  "Sera 从印刷设计中汲取灵感，以简洁的编辑式排版、带下划线的控件和大写标题为特色。"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title,
   description,
-  openGraph: {
-    title,
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-}
+  path: "/sera",
+})
 
 export default function SeraPage() {
   return (
@@ -49,7 +42,7 @@ export default function SeraPage() {
         <PageActions className="**:[.container]:justify-start">
           <Button asChild size="sm">
             <Link href="/create?preset=b4xFeBLg4O">
-              Open in shadcn/create
+              在 shadcn/create 中打开
               <ArrowRightIcon data-icon="inline-end" />
             </Link>
           </Button>

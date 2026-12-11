@@ -1,16 +1,18 @@
 import { type Metadata } from "next"
 import { cn } from "cn"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { TypesetCustomizer } from "@/app/(app)/(typeset)/components/customizer"
 import { TypesetDocsPanel } from "@/app/(app)/(typeset)/components/docs-panel"
 import { TypesetPreview } from "@/app/(app)/(typeset)/components/preview"
 import { TypesetPreviewOverrideProvider } from "@/app/(app)/(typeset)/components/preview-override"
 import { previewFontVariables } from "@/app/(view)/preview/fonts"
 
-export const metadata: Metadata = {
-  title: "Typeset",
-  description: "Typography for markdown you don't control.",
-}
+export const metadata: Metadata = getPageMetadata({
+  title: "Typeset 排版",
+  description: "为无法修改源内容的 Markdown 设置排版样式。",
+  path: "/typeset",
+})
 
 export default function TypesetPage() {
   return (

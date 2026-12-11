@@ -2,8 +2,7 @@ import { Suspense } from "react"
 import { type Metadata } from "next"
 import dynamic from "next/dynamic"
 
-import { siteConfig } from "@/lib/config"
-import { absoluteUrl } from "@/lib/utils"
+import { getPageMetadata } from "@/lib/metadata"
 import { Skeleton } from "@/styles/base-nova/ui/skeleton"
 import { Customizer } from "@/app/(app)/(create)/components/customizer"
 import { PresetHandler } from "@/app/(app)/(create)/components/preset-handler"
@@ -18,34 +17,11 @@ const WelcomeDialog = dynamic(() =>
   )
 )
 
-export const metadata: Metadata = {
-  title: "New Project",
-  description:
-    "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
-  openGraph: {
-    title: "New Project",
-    description:
-      "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
-    type: "website",
-    url: absoluteUrl("/create"),
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "New Project",
-    description:
-      "Customize everything. Pick your component library, icons, base color, theme, fonts and create your own version of shadcn/ui.",
-    images: [siteConfig.ogImage],
-    creator: "@shadcn",
-  },
-}
+export const metadata: Metadata = getPageMetadata({
+  title: "新建项目",
+  description: "选择组件库、图标、基础色、主题和字体，打造自己的 shadcn/ui。",
+  path: "/create",
+})
 
 export default function CreatePage() {
   return (

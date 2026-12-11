@@ -58,30 +58,28 @@ import {
 
 const chat = createChat()
   .user(
-    "I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around."
+    "我正在给应用做聊天功能。每次 AI 流式输出回复时，聊天记录都会跳来跳去，有什么办法吗？"
   )
   .sleep(1000)
   .assistant(
-    "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent."
+    "用 `MessageScroller` 包裹消息列表，并开启 `autoScroll`。当回复逐步生成时，视图会保持在底部，用户就能看到最新内容。\n\n只有用户已经在底部时才会自动滚动。如果用户向上翻看旧消息，组件会保留当前位置。"
   )
   .user(
-    "Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top."
+    "明白了。不过用户发送新消息时，视图还是会突然跳动，感觉像是从头加载了一次对话。"
   )
   .sleep(1000)
   .assistant(
-    "MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container."
+    "可以用 `MessageScrollerItem` 为当前轮对话设置锚点。给这一轮开启 `scrollAnchor`，让它停在视图顶部附近。\n\n锚点上方会露出上一轮对话的一小部分，方便保留上下文。这样回复从一开始就在视图中，滚动也更平稳。"
   )
-  .user(
-    "And if they've scrolled up to re-read an older answer? I don't want to yank them back down."
-  )
+  .user("如果用户正在往上翻看以前的回答呢？我希望他们能继续读下去。")
   .sleep(1000)
   .assistant(
-    "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not."
+    "用户往上滚动后，自动滚动会暂停。即使有新内容继续生成，阅读位置也会保留。\n\n有未读内容时，视图底部会显示 `MessageScrollerButton`。点击即可跳到最新消息，并恢复自动滚动。"
   )
-  .user("Last one — does this work with assistive tech?")
+  .user("最后一个问题：它支持辅助技术吗？")
   .sleep(1000)
   .assistant(
-    '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.'
+    '`MessageScrollerContent` 默认设置 `role="log"` 和 `aria-relevant="additions"`，让屏幕阅读器朗读流式输出的新消息。\n\n滚动按钮使用带有屏幕阅读器标签的 `<button>`。当视图已经在底部时，该按钮会退出键盘焦点顺序。'
   )
 const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
@@ -99,15 +97,15 @@ export function MessageScrollerDemo() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>New Chat</CardTitle>
-            <CardDescription>How can I help you today?</CardDescription>
+            <CardTitle>新对话</CardTitle>
+            <CardDescription>今天有什么可以帮你？</CardDescription>
             <CardAction>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label="Reset conversation"
+                    aria-label="重置对话"
                     onClick={() => setMessages(initialMessages)}
                     disabled={isBusy}
                   >
@@ -115,7 +113,7 @@ export function MessageScrollerDemo() {
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>重置</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -127,10 +125,9 @@ export function MessageScrollerDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>Morning, shadcn!</EmptyTitle>
+                  <EmptyTitle>早上好，shadcn！</EmptyTitle>
                   <EmptyDescription>
-                    What are we working on today? Press send to start a new
-                    conversation
+                    今天想做些什么？点击发送开始对话。
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -150,7 +147,7 @@ export function MessageScrollerDemo() {
                     ))}
                   </MessageScrollerContent>
                 </MessageScrollerViewport>
-                <MessageScrollerButton />
+                <MessageScrollerButton aria-label="滚动到最新消息" />
               </MessageScroller>
             )}
           </CardContent>
@@ -175,7 +172,7 @@ export function MessageScrollerDemo() {
                       getMessageText(nextMessage)
                     ) : (
                       <span className="text-muted-foreground">
-                        No messages queued. Reset the conversation.
+                        示例消息已发送完毕。请重置对话。
                       </span>
                     )}
                   </span>
@@ -184,7 +181,7 @@ export function MessageScrollerDemo() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <InputGroupButton
-                        aria-label="Add files"
+                        aria-label="添加文件"
                         type="button"
                         size="icon-sm"
                         variant="outline"
@@ -199,20 +196,20 @@ export function MessageScrollerDemo() {
                     >
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        添加图片和文件
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <ImageIcon />
-                        Create Image
+                        生成图片
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        深度研究
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        网页搜索
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -224,7 +221,7 @@ export function MessageScrollerDemo() {
                     className="ml-auto"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">发送</span>
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -232,7 +229,7 @@ export function MessageScrollerDemo() {
           </CardFooter>
         </Card>
         <div className="px-0.5 text-center text-xs text-muted-foreground">
-          Demo is read only. Press send to send messages.
+          这是只读演示。点击发送可查看示例消息。
         </div>
       </div>
     </MessageScrollerProvider>

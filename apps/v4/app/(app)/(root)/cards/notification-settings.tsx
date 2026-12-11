@@ -19,26 +19,26 @@ import {
 const NOTIFICATIONS = [
   {
     id: "transactions",
-    label: "Transaction alerts",
-    description: "Deposits, withdrawals, and transfers.",
+    label: "交易提醒",
+    description: "存款、取款和转账通知。",
     defaultChecked: true,
   },
   {
     id: "security",
-    label: "Security alerts",
-    description: "Login attempts and account changes.",
+    label: "安全提醒",
+    description: "登录尝试和账户变动通知。",
     defaultChecked: true,
   },
   {
     id: "goals",
-    label: "Goal milestones",
-    description: "Updates at 25%, 50%, 75%, and 100%.",
+    label: "目标进度提醒",
+    description: "达到 25%、50%、75% 和 100% 时通知。",
     defaultChecked: false,
   },
   {
     id: "market",
-    label: "Market updates",
-    description: "Daily portfolio summary and price alerts.",
+    label: "市场动态",
+    description: "每日投资组合摘要和价格提醒。",
     defaultChecked: false,
   },
 ]
@@ -47,10 +47,8 @@ export function NotificationSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardDescription>
-          Choose which email and push alerts you want to receive.
-        </CardDescription>
+        <CardTitle>通知设置</CardTitle>
+        <CardDescription>选择你想接收的邮件和推送通知。</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
@@ -69,7 +67,7 @@ export function NotificationSettings() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Save Preferences</Button>
+        <Button className="w-full">保存偏好设置</Button>
       </CardFooter>
     </Card>
   )

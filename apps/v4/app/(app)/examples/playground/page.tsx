@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 import Image from "next/image"
 import { RotateCcw } from "lucide-react"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   HoverCard,
@@ -30,10 +31,11 @@ import { TopPSelector } from "./components/top-p-selector"
 import { models, types } from "./data/models"
 import { presets } from "./data/presets"
 
-export const metadata: Metadata = {
-  title: "游乐场",
-  description: "使用这些组件构建的 OpenAI 游乐场。",
-}
+export const metadata: Metadata = getPageMetadata({
+  title: "OpenAI 游乐场",
+  description: "使用 shadcn/ui 组件构建的 OpenAI 游乐场。",
+  path: "/examples/playground",
+})
 
 export default function PlaygroundPage() {
   return (

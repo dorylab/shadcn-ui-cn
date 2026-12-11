@@ -12,11 +12,11 @@ import {
 import { Item, ItemContent, ItemDescription } from "@/styles/base-rhea/ui/item"
 
 const chartData = [
-  { month: "Dec", amount: 800 },
-  { month: "Jan", amount: 1100 },
-  { month: "Feb", amount: 900 },
-  { month: "Mar", amount: 1300 },
-  { month: "Apr", amount: 750 },
+  { month: "12 月", amount: 800 },
+  { month: "1 月", amount: 1100 },
+  { month: "2 月", amount: 900 },
+  { month: "3 月", amount: 1300 },
+  { month: "4 月", amount: 750 },
 ]
 
 export function ContributionHistory() {
@@ -25,14 +25,14 @@ export function ContributionHistory() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Contribution History</CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
+        <CardTitle>缴存记录</CardTitle>
+        <CardDescription>近期缴存情况</CardDescription>
       </CardHeader>
       <CardContent>
         <div
           className="flex h-[200px] w-full items-end gap-3"
           role="img"
-          aria-label="Last 6 months of contribution activity"
+          aria-label="近期缴存情况"
         >
           {chartData.map((item, index) => (
             <div
@@ -56,12 +56,12 @@ export function ContributionHistory() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Upcoming
+                即将缴存
               </ItemDescription>
               <span className="cn-font-heading text-base font-semibold">
-                May 2024
+                2024 年 5 月
               </span>
-              <span className="text-sm text-muted-foreground">Scheduled</span>
+              <span className="text-sm text-muted-foreground">已安排</span>
             </ItemContent>
           </Item>
           <Item
@@ -70,18 +70,18 @@ export function ContributionHistory() {
           >
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Savings Plan
+                储蓄计划
               </ItemDescription>
               <span className="cn-font-heading text-base font-semibold">
-                Accelerated
+                加速储蓄
               </span>
-              <span className="text-sm text-muted-foreground">Recurring</span>
+              <span className="text-sm text-muted-foreground">定期存入</span>
             </ItemContent>
           </Item>
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View Full Report</Button>
+        <Button className="w-full">查看完整报告</Button>
       </CardFooter>
     </Card>
   )

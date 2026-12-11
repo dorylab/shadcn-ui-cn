@@ -24,39 +24,33 @@ export function ClaimableBalance() {
   return (
     <Card>
       <CardHeader>
-        <CardDescription>Claimable Balance</CardDescription>
+        <CardDescription>可领取余额</CardDescription>
         <CardTitle className="text-4xl tabular-nums">
           ${formatCurrency(totalClaimable)}
         </CardTitle>
         <Badge variant="outline">
           <span className="size-2 rounded-full bg-yellow-500" />
-          Pending Setup
+          等待设置
         </Badge>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-end">
         <Item variant="muted" className="flex-col items-stretch">
           <ItemContent className="gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Net Royalties
-              </span>
+              <span className="text-sm text-muted-foreground">净版税</span>
               <span className="text-sm font-medium tabular-nums">
                 ${formatCurrency(netRoyalties)}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Processing Fee
-              </span>
+              <span className="text-sm text-muted-foreground">手续费</span>
               <span className="text-sm font-medium tabular-nums">
                 -${formatCurrency(processingFee)}
               </span>
             </div>
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Total Ready to Claim
-              </span>
+              <span className="text-sm text-muted-foreground">可领取总额</span>
               <span className="text-sm font-semibold tabular-nums">
                 ${formatCurrency(totalClaimable)} USD
               </span>
@@ -66,8 +60,7 @@ export function ClaimableBalance() {
       </CardContent>
       <CardFooter>
         <CardDescription>
-          Once your bank is connected, balances over $10.00 are automatically
-          eligible for monthly distribution on the 15th of each month.
+          绑定银行账户后，超过 10 美元的余额将于每月 15 日自动发放。
         </CardDescription>
       </CardFooter>
     </Card>

@@ -15,13 +15,13 @@ export function AnalyticsCard() {
   return (
     <Card className="mx-auto w-full max-w-sm data-[size=sm]:pb-0" size="sm">
       <CardHeader>
-        <CardTitle>Analytics</CardTitle>
+        <CardTitle>数据分析</CardTitle>
         <CardDescription>
-          418.2K Visitors <Badge>+10%</Badge>
+          41.82 万名访客 <Badge>+10%</Badge>
         </CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            View Analytics
+            查看分析
           </Button>
         </CardAction>
       </CardHeader>
@@ -30,7 +30,7 @@ export function AnalyticsCard() {
         preserveAspectRatio="none"
         className="aspect-[1/0.35] w-full text-chart-1"
         role="img"
-        aria-label="Visitor trend"
+        aria-label="访客趋势"
       >
         <path d={areaPath} fill="currentColor" opacity="0.28" />
         <path

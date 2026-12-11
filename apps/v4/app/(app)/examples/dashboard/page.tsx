@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import { getPageMetadata } from "@/lib/metadata"
 import {
   SidebarInset,
   SidebarProvider,
@@ -11,6 +12,12 @@ import { SectionCards } from "@/app/(app)/examples/dashboard/components/section-
 import { SiteHeader } from "@/app/(app)/examples/dashboard/components/site-header"
 
 import data from "./data.json"
+
+export const metadata = getPageMetadata({
+  title: "仪表盘示例",
+  description: "使用 shadcn/ui 组件构建的仪表盘，包含侧边栏、图表和数据表格。",
+  path: "/examples/dashboard",
+})
 
 export default function Page() {
   return (

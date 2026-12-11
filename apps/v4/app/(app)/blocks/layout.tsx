@@ -1,6 +1,7 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { Announcement } from "@/components/announcement"
 import { BlocksNav } from "@/components/blocks-nav"
 import {
@@ -12,33 +13,15 @@ import {
 import { PageNav } from "@/components/page-nav"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "Building Blocks for the Web"
+const title = "开箱即用的网页区块"
 const description =
-  "Clean, modern building blocks. Copy and paste into your apps. Works with all React frameworks. Open Source. Free forever."
+  "简洁现代的区块，复制即可使用。兼容所有 React 框架，开源且永久免费。"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title,
   description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
+  path: "/blocks",
+})
 
 export default function BlocksLayout({
   children,
@@ -53,10 +36,10 @@ export default function BlocksLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#blocks">Browse Blocks</a>
+            <a href="#blocks">浏览区块</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">浏览组件</Link>
           </Button>
         </PageActions>
       </PageHeader>
@@ -68,7 +51,7 @@ export default function BlocksLayout({
           size="sm"
           className="mr-7 hidden shadow-none lg:flex"
         >
-          <Link href="/blocks/sidebar">Browse all blocks</Link>
+          <Link href="/blocks/sidebar">浏览全部区块</Link>
         </Button>
       </PageNav>
       <div className="container-wrapper flex-1 section-soft md:py-12">

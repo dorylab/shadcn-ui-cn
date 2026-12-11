@@ -82,6 +82,7 @@ export function MobileNav({
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
+          aria-label="切换菜单"
           className={cn(
             "extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 p-0! hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent",
             className
@@ -102,10 +103,9 @@ export function MobileNav({
                 )}
               />
             </div>
-            <span className="sr-only">切换菜单</span>
           </div>
           <span className="flex h-8 items-center text-lg leading-none font-medium">
-            Menu
+            菜单
           </span>
         </Button>
       </PopoverTrigger>
@@ -119,7 +119,7 @@ export function MobileNav({
         <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
           <div className="flex flex-col gap-4">
             <div className="text-sm font-medium text-muted-foreground">
-              Menu
+              菜单
             </div>
             <div className="flex flex-col gap-3">
               {items.map((item, index) => (

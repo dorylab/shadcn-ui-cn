@@ -1,6 +1,7 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getPageMetadata } from "@/lib/metadata"
 import { Announcement } from "@/components/announcement"
 import { ColorsNav } from "@/components/colors-nav"
 import {
@@ -11,33 +12,15 @@ import {
 } from "@/components/page-header"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "Tailwind Colors in Every Format"
+const title = "多种格式的 Tailwind 调色板"
 const description =
-  "The complete Tailwind color palette in HEX, RGB, HSL, CSS variables, and classes. Ready to copy and paste into your project."
+  "完整的 Tailwind 调色板，支持 HEX、RGB、HSL、CSS 变量和类名，可直接复制到项目中。"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title,
   description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
+  path: "/colors",
+})
 
 export default function ColorsLayout({
   children,
@@ -52,10 +35,10 @@ export default function ColorsLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#colors">Browse Colors</a>
+            <a href="#colors">浏览颜色</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/theming">Documentation</Link>
+            <Link href="/docs/theming">查看文档</Link>
           </Button>
         </PageActions>
       </PageHeader>

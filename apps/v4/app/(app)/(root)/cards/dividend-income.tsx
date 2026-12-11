@@ -21,7 +21,7 @@ import {
 const HOLDINGS = [
   {
     name: "Vanguard",
-    shares: "450 Shares",
+    shares: "450 股",
     amount: "$1,842.10",
     data: [
       { q: "Q1", value: 380 },
@@ -32,7 +32,7 @@ const HOLDINGS = [
   },
   {
     name: "S&P 500 VOO",
-    shares: "112 Shares",
+    shares: "112 股",
     amount: "$928.40",
     data: [
       { q: "Q1", value: 180 },
@@ -43,7 +43,7 @@ const HOLDINGS = [
   },
   {
     name: "Apple AAPL",
-    shares: "85 Shares",
+    shares: "85 股",
     amount: "$340.00",
     data: [
       { q: "Q1", value: 60 },
@@ -54,7 +54,7 @@ const HOLDINGS = [
   },
   {
     name: "Realty Income",
-    shares: "320 Shares",
+    shares: "320 股",
     amount: "$1,139.50",
     data: [
       { q: "Q1", value: 240 },
@@ -69,16 +69,14 @@ export function DividendIncome() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Q2 Dividend Income</CardTitle>
-        <CardDescription>
-          Quarterly dividend payouts across your portfolio holdings.
-        </CardDescription>
+        <CardTitle>第二季度股息收入</CardTitle>
+        <CardDescription>你的投资组合本季度收到的股息。</CardDescription>
         <CardAction>
           <Button
             variant="ghost"
             size="icon-sm"
             className="bg-muted"
-            aria-label="Dismiss dividend income"
+            aria-label="关闭股息收入卡片"
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </Button>
@@ -95,7 +93,7 @@ export function DividendIncome() {
               <div
                 className="hidden h-8 w-24 items-end gap-1 md:flex"
                 role="img"
-                aria-label={`${holding.name} quarterly dividends`}
+                aria-label={`${holding.name}的季度股息`}
               >
                 {holding.data.map((item) => (
                   <div

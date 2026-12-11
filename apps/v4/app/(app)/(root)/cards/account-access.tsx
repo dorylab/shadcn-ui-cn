@@ -28,15 +28,13 @@ export function AccountAccess() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Account Access</CardTitle>
-        <CardDescription>
-          Update your credentials or re-authenticate.
-        </CardDescription>
+        <CardTitle>账户访问</CardTitle>
+        <CardDescription>更新登录凭据或重新验证身份。</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="email-address">Email Address</FieldLabel>
+            <FieldLabel htmlFor="email-address">电子邮箱</FieldLabel>
             <Input
               id="email-address"
               type="email"
@@ -45,14 +43,12 @@ export function AccountAccess() {
           </Field>
           <Field>
             <div className="flex items-center justify-between">
-              <FieldLabel htmlFor="current-password">
-                Current Password
-              </FieldLabel>
+              <FieldLabel htmlFor="current-password">当前密码</FieldLabel>
               <a
                 href="#"
                 className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
-                Forgot?
+                忘记密码？
               </a>
             </div>
             <Input
@@ -66,7 +62,7 @@ export function AccountAccess() {
       <CardFooter className="flex-col gap-4">
         <Button className="w-full">
           <HugeiconsIcon icon={SquareLock02Icon} strokeWidth={2} />
-          Update Security
+          更新安全设置
         </Button>
         <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
@@ -77,9 +73,9 @@ export function AccountAccess() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Danger Zone</ItemTitle>
+            <ItemTitle>危险操作</ItemTitle>
             <ItemDescription className="line-clamp-1">
-              Archive account and remove catalog
+              归档账户并移除目录
             </ItemDescription>
           </ItemContent>
           <HugeiconsIcon

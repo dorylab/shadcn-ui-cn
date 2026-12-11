@@ -14,37 +14,33 @@ export function NewMilestone() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Set a new milestone</CardTitle>
+        <CardTitle>设立新的储蓄目标</CardTitle>
         <CardDescription>
-          Define your financial target and we&apos;ll help you pace your
-          savings.
+          设定财务目标，我们会帮你规划储蓄进度。
         </CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="goal-name">Goal Name</FieldLabel>
-            <Input
-              id="goal-name"
-              placeholder="e.g. New Car, Home Downpayment"
-            />
+            <FieldLabel htmlFor="goal-name">目标名称</FieldLabel>
+            <Input id="goal-name" placeholder="例如：买车、购房首付" />
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field>
-              <FieldLabel htmlFor="target-amount">Target Amount</FieldLabel>
+              <FieldLabel htmlFor="target-amount">目标金额</FieldLabel>
               <Input id="target-amount" defaultValue="$15,000" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="target-date">Target Date</FieldLabel>
-              <Input id="target-date" defaultValue="Dec 2025" />
+              <FieldLabel htmlFor="target-date">目标日期</FieldLabel>
+              <Input id="target-date" defaultValue="2025 年 12 月" />
             </Field>
           </div>
         </FieldGroup>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <Button className="w-full">Create Goal</Button>
+        <Button className="w-full">创建目标</Button>
         <Button variant="outline" className="w-full">
-          Cancel
+          取消
         </Button>
       </CardFooter>
     </Card>

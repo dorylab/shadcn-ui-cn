@@ -67,14 +67,11 @@ function SidebarSection({
 export function SidebarNav() {
   return (
     <div className="grid w-full grid-cols-2 gap-4 xl:gap-6">
-      <SidebarSection
-        label="Overview"
-        className="xl:col-start-1 xl:row-start-2"
-      >
+      <SidebarSection label="概览" className="xl:col-start-1 xl:row-start-2">
         <SidebarMenuItem>
           <SidebarMenuButton isActive>
             <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} />
-            Analytics
+            数据分析
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
@@ -83,133 +80,130 @@ export function SidebarNav() {
               icon={ArrowDataTransferHorizontalIcon}
               strokeWidth={2}
             />
-            Transactions
+            交易
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={AnalyticsUpIcon} strokeWidth={2} />
-            Investments
+            投资
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={BankIcon} strokeWidth={2} />
-            Accounts
+            账户列表
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={PieChartIcon} strokeWidth={2} />
-            Spending
+            支出
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
-      <SidebarSection
-        label="Planning"
-        className="xl:col-start-1 xl:row-start-1"
-      >
+      <SidebarSection label="规划" className="xl:col-start-1 xl:row-start-1">
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={File02Icon} strokeWidth={2} />
-            Documents
+            文档
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Wallet01Icon} strokeWidth={2} />
-            Budget
+            预算
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ChartBarLineIcon} strokeWidth={2} />
-            Reports
+            报表
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Target02Icon} strokeWidth={2} />
-            Goals
+            目标
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />
-            Calendar
+            日历
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
       <SidebarSection
-        label="Support"
+        label="支持"
         className="flex xl:col-start-2 xl:row-start-1"
       >
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={HelpCircleIcon} strokeWidth={2} />
-            Help Center
+            帮助中心
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={BookOpen02Icon} strokeWidth={2} />
-            Docs
+            使用指南
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Message01Icon} strokeWidth={2} />
-            Contact Us
+            联系我们
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ActivityIcon} strokeWidth={2} />
-            Status
+            服务状态
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Globe02Icon} strokeWidth={2} />
-            Community
+            社区
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
       <SidebarSection
-        label="Account"
+        label="账户"
         className="flex xl:col-start-2 xl:row-start-2"
       >
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={UserIcon} strokeWidth={2} />
-            Profile
+            个人资料
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton isActive>
             <HugeiconsIcon icon={CreditCardIcon} strokeWidth={2} />
-            Billing
+            账单
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Notification03Icon} strokeWidth={2} />
-            Notifications
+            通知
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ShieldIcon} strokeWidth={2} />
-            Security
+            安全
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={PaintBoardIcon} strokeWidth={2} />
-            Appearance
+            外观
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>

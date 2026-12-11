@@ -3,8 +3,7 @@ import { notFound } from "next/navigation"
 import { getComponent } from "@/examples/__components__"
 import { ExamplesIndex } from "@/examples/__index__"
 
-import { siteConfig } from "@/lib/config"
-import { absoluteUrl } from "@/lib/utils"
+import { getPageMetadata } from "@/lib/metadata"
 
 export const dynamicParams = true
 export const revalidate = 3600
@@ -30,30 +29,11 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = example.item.name
-
-  return {
-    title,
-    openGraph: {
-      title,
-      type: "article",
-      url: absoluteUrl(`/examples/${base}/${title}`),
-      images: [
-        {
-          url: siteConfig.ogImage,
-          width: 1200,
-          height: 630,
-          alt: siteConfig.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      images: [siteConfig.ogImage],
-      creator: "@shadcn",
-    },
-  }
+  return getPageMetadata({
+    title: `${example.item.name} 组件示例`,
+    description: `查看 ${example.item.name} 的组件示例。`,
+    path: `/examples/${base}/${name}`,
+  })
 }
 
 export default async function ExamplePage({

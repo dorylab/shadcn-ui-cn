@@ -30,29 +30,27 @@ import {
 import { Separator } from "@/styles/base-rhea/ui/separator"
 
 const FROM_ACCOUNTS = [
-  { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
-  { label: "Business (··7731) — $8,920.00", value: "business" },
+  { label: "主支票账户（··8402） — $12,450.00", value: "checking" },
+  { label: "企业账户（··7731） — $8,920.00", value: "business" },
 ]
 
 const TO_ACCOUNTS = [
-  { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
-  { label: "Investment (··3349) — $18,200.00", value: "investment" },
+  { label: "高收益储蓄账户（··1192） — $42,100.00", value: "savings" },
+  { label: "投资账户（··3349） — $18,200.00", value: "investment" },
 ]
 
 export function TransferFunds() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Transfer Funds</CardTitle>
-        <CardDescription>
-          Move money between your connected accounts.
-        </CardDescription>
+        <CardTitle>转账</CardTitle>
+        <CardDescription>在已关联的账户之间转账。</CardDescription>
         <CardAction>
           <Button
             variant="ghost"
             size="icon-sm"
             className="bg-muted"
-            aria-label="Dismiss transfer funds"
+            aria-label="关闭转账卡片"
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </Button>
@@ -61,9 +59,7 @@ export function TransferFunds() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="transfer-amount">
-              Amount to Transfer
-            </FieldLabel>
+            <FieldLabel htmlFor="transfer-amount">转账金额</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>$</InputGroupText>
@@ -72,7 +68,7 @@ export function TransferFunds() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="from-account">From Account</FieldLabel>
+            <FieldLabel htmlFor="from-account">转出账户</FieldLabel>
             <Select items={FROM_ACCOUNTS} defaultValue="checking">
               <SelectTrigger id="from-account" className="w-full">
                 <SelectValue />
@@ -89,7 +85,7 @@ export function TransferFunds() {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="to-account">To Account</FieldLabel>
+            <FieldLabel htmlFor="to-account">转入账户</FieldLabel>
             <Select items={TO_ACCOUNTS} defaultValue="savings">
               <SelectTrigger id="to-account" className="w-full">
                 <SelectValue />
@@ -108,21 +104,17 @@ export function TransferFunds() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">
-                  Estimated arrival
-                </span>
-                <span className="text-sm font-medium">Today, Apr 14</span>
+                <span className="text-sm text-muted-foreground">预计到账</span>
+                <span className="text-sm font-medium">今天，4 月 14 日</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">
-                  Transaction fee
-                </span>
+                <span className="text-sm text-muted-foreground">手续费</span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Total amount</span>
+                <span className="text-sm font-medium">合计金额</span>
                 <span className="text-sm font-semibold tabular-nums">
                   $1,200.00
                 </span>
@@ -132,7 +124,7 @@ export function TransferFunds() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Confirm Transfer</Button>
+        <Button className="w-full">确认转账</Button>
       </CardFooter>
     </Card>
   )

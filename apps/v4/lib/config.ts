@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "shadcn/ui",
   url: "https://www.shadcn.com.cn",
-  ogImage: "https://www.shadcn.com.cn/opengraph-image.png",
+  language: "zh-CN",
   description: "用一套可组合、支持无障碍访问的组件构建自己的组件库。",
   links: {
     twitter: "https://twitter.com/color_dove",
@@ -34,7 +34,7 @@ export const siteConfig = {
     },
     {
       href: "/typeset",
-      label: "Typeset",
+      label: "排版",
     },
     {
       href: "/create",

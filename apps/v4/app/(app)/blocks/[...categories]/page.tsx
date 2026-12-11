@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 
 import { getAllBlockIds } from "@/lib/blocks"
 import { registryCategories } from "@/lib/categories"
+import { getPageMetadata } from "@/lib/metadata"
 import { BlockDisplay } from "@/components/block-display"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 
@@ -22,11 +23,17 @@ export async function generateMetadata({
 }) {
   const { categories = [] } = await params
   const category = registryCategories.find(({ slug }) => slug === categories[0])
+  const path = `/blocks/${categories.join("/")}`
 
   return {
-    title: category ? `${category.name} Blocks` : undefined,
+    ...(category &&
+      getPageMetadata({
+        title: `${category.name}区块`,
+        description: `浏览并复制可直接用于 React 应用的${category.name}区块。`,
+        path,
+      })),
     alternates: {
-      canonical: `/blocks/${categories.join("/")}`,
+      canonical: path,
     },
   } satisfies Metadata
 }

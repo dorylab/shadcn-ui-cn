@@ -55,20 +55,20 @@ export function UIElements() {
       <CardContent className="flex flex-col gap-6">
         <div className="flex gap-2">
           <Button>
-            Button{" "}
+            按钮{" "}
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               strokeWidth={2}
               data-icon="inline-end"
             />
           </Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
+          <Button variant="secondary">次要</Button>
+          <Button variant="outline">描边</Button>
         </div>
         <FieldGroup>
           <Field>
             <InputGroup>
-              <InputGroupInput placeholder="Name" />
+              <InputGroupInput placeholder="姓名" />
               <InputGroupAddon align="inline-end">
                 <InputGroupText>
                   <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
@@ -77,72 +77,65 @@ export function UIElements() {
             </InputGroup>
           </Field>
           <Field className="flex-1">
-            <Textarea placeholder="Message" className="resize-none" />
+            <Textarea placeholder="留言" className="resize-none" />
           </Field>
         </FieldGroup>
         <div className="flex items-center gap-2">
           <div className="flex gap-2">
-            <Badge>Badge</Badge>
-            <Badge variant="secondary">Secondary</Badge>
+            <Badge>徽标</Badge>
+            <Badge variant="secondary">次要</Badge>
             <Badge variant="outline" className="hidden 4xl:flex">
-              Outline
+              描边
             </Badge>
           </div>
           <RadioGroup
             defaultValue="apple"
             className="ml-auto flex w-fit gap-3"
-            aria-label="Fruit preference"
+            aria-label="选择喜欢的水果"
           >
-            <RadioGroupItem value="apple" aria-label="Apple" />
-            <RadioGroupItem value="banana" aria-label="Banana" />
+            <RadioGroupItem value="apple" aria-label="苹果" />
+            <RadioGroupItem value="banana" aria-label="香蕉" />
           </RadioGroup>
           <div className="flex gap-3">
-            <Checkbox defaultChecked aria-label="Enable email alerts" />
-            <Checkbox
-              className="hidden 4xl:flex"
-              aria-label="Enable push alerts"
-            />
+            <Checkbox defaultChecked aria-label="启用邮件提醒" />
+            <Checkbox className="hidden 4xl:flex" aria-label="启用推送提醒" />
           </div>
           <Switch
             defaultChecked
             className="flex 4xl:hidden"
-            aria-label="Enable compact notifications"
+            aria-label="启用精简通知"
           />
         </div>
         <div className="flex items-center gap-4">
           <AlertDialog>
             <AlertDialogTrigger render={<Button variant="outline" />}>
               <span className="hidden md:flex style-sera:md:hidden">
-                Alert Dialog
+                确认对话框
               </span>
-              <span className="flex md:hidden style-sera:md:flex">Dialog</span>
+              <span className="flex md:hidden style-sera:md:flex">对话框</span>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm" className="theme-neutral">
               <AlertDialogHeader>
-                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+                <AlertDialogTitle>允许连接配件吗？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Do you want to allow the USB accessory to connect to this
-                  device and your data?
+                  是否允许此 USB 配件连接到设备并访问数据？
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-                <AlertDialogAction>Allow</AlertDialogAction>
+                <AlertDialogCancel>不允许</AlertDialogCancel>
+                <AlertDialogAction>允许</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup className="ml-auto">
-            <Button variant="outline">
-              <span className="style-sera:hidden">Button Group</span>
-              <span className="hidden style-sera:block">Group</span>
-            </Button>
+            <Button variant="outline">按钮组</Button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label="Open quick actions"
+                    aria-label="打开快捷操作"
                   />
                 }
               >
@@ -150,15 +143,15 @@ export function UIElements() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" side="top" className="w-40">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
-                  <DropdownMenuItem>Block User</DropdownMenuItem>
+                  <DropdownMenuLabel>快捷操作</DropdownMenuLabel>
+                  <DropdownMenuItem>将对话静音</DropdownMenuItem>
+                  <DropdownMenuItem>标记为已读</DropdownMenuItem>
+                  <DropdownMenuItem>屏蔽用户</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem variant="destructive">
-                    Delete Conversation
+                    删除对话
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
@@ -167,7 +160,7 @@ export function UIElements() {
           <Switch
             defaultChecked
             className="hidden 4xl:flex"
-            aria-label="Enable advanced setting"
+            aria-label="启用高级设置"
           />
         </div>
       </CardContent>

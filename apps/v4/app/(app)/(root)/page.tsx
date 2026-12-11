@@ -1,8 +1,8 @@
 import { type Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
 import { siteConfig } from "@/lib/config"
+import { getPageMetadata } from "@/lib/metadata"
 import { Announcement } from "@/components/announcement"
 import {
   PageActions,
@@ -14,8 +14,8 @@ import { Button } from "@/styles/radix-luma/ui/button"
 
 import { CardsDemo } from "./cards"
 
-const title = "The Foundation for your Design System"
-const metadataTitle = `${siteConfig.name} - ${title}`
+const titleParts = ["为你的设计系统", "打下基础"]
+const metadataTitle = `${siteConfig.name} - ${titleParts.join("")}`
 const description = siteConfig.description
 
 const websiteJsonLd = {
@@ -26,7 +26,7 @@ const websiteJsonLd = {
   name: siteConfig.name,
   alternateName: ["shadcn", "ui.shadcn.com"],
   description: siteConfig.description,
-  inLanguage: "en-US",
+  inLanguage: siteConfig.language,
   sameAs: [siteConfig.links.github, siteConfig.links.twitter],
 }
 
@@ -34,38 +34,15 @@ export const dynamic = "force-static"
 export const revalidate = false
 
 export const metadata: Metadata = {
+  ...getPageMetadata({ title: metadataTitle, description, path: "/" }),
   title: {
     absolute: metadataTitle,
   },
-  description,
   alternates: {
     canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: siteConfig.url,
-    title: metadataTitle,
-    description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: metadataTitle,
-    description,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
   },
 }
 
@@ -80,40 +57,26 @@ export default function IndexPage() {
       />
       <PageHeader className="md:**:[.container]:pb-8 lg:**:[.container]:pb-12">
         <Announcement />
-        <PageHeaderHeading className="max-w-4xl">{title}</PageHeaderHeading>
+        <PageHeaderHeading className="max-w-4xl">
+          {titleParts.map((part) => (
+            <span key={part} className="inline-block">
+              {part}
+            </span>
+          ))}
+        </PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <Link href="/docs/installation">Get Started</Link>
+            <Link href="/docs/installation">快速开始</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">浏览组件</Link>
           </Button>
         </PageActions>
       </PageHeader>
       <div className="container-wrapper flex-1 p-0">
-        <div className="container overflow-hidden md:px-0 lg:max-w-none">
-          <section className="-mx-4 w-[140vw] overflow-hidden md:hidden">
-            <Image
-              src="/images/full-light.png"
-              width={2560}
-              height={2764}
-              alt="Dashboard"
-              className="block h-auto w-full dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/full-dark.png"
-              width={2560}
-              height={2764}
-              alt="Dashboard"
-              className="hidden h-auto w-full dark:block"
-              priority
-            />
-          </section>
-          <section className="hidden md:block">
-            <CardsDemo />
-          </section>
+        <div className="container overflow-hidden px-0 lg:max-w-none">
+          <CardsDemo />
         </div>
       </div>
     </div>

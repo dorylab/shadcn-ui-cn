@@ -27,10 +27,10 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${siteConfig.name} Changelog</title>
+    <title>${siteConfig.name} 更新日志</title>
     <link>${siteConfig.url}</link>
     <description>${siteConfig.description}</description>
-    <language>en-us</language>
+    <language>${siteConfig.language}</language>
     <atom:link href="${siteConfig.url}/rss.xml" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>
