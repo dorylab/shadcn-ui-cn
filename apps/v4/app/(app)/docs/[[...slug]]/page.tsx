@@ -4,10 +4,12 @@ import { mdxComponents } from "@/mdx-components"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import { findNeighbour } from "fumadocs-core/page-tree"
 
+import { adsenseDocsSlotId, adsensePublisherId } from "@/lib/adsense"
 import { replaceComponentsList } from "@/lib/llm"
 import { getPageMetadata } from "@/lib/metadata"
 import { source } from "@/lib/source"
 import { absoluteUrl } from "@/lib/utils"
+import { DocsAd } from "@/components/docs-ad"
 import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
 import { DocsCopyPage } from "@/components/docs-copy-page"
 import { DocsTableOfContents } from "@/components/docs-toc"
@@ -17,6 +19,12 @@ import { Button } from "@/registry/new-york-v4/ui/button"
 export const revalidate = false
 export const dynamic = "force-static"
 export const dynamicParams = false
+
+const docsWithAds = new Set([
+  "/docs/cli",
+  "/docs/forms/react-hook-form",
+  "/docs/theming",
+])
 
 export function generateStaticParams() {
   return source.generateParams()
@@ -142,6 +150,15 @@ export default async function Page(props: {
               )}
             <MDX components={mdxComponents} />
           </div>
+          {adsensePublisherId &&
+            adsenseDocsSlotId &&
+            docsWithAds.has(page.url) && (
+              <DocsAd
+                key={page.url}
+                clientId={`ca-${adsensePublisherId}`}
+                slotId={adsenseDocsSlotId}
+              />
+            )}
           <div className="hidden h-16 w-full items-center gap-2 px-4 sm:flex sm:px-0">
             {neighbours.previous && (
               <Button

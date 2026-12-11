@@ -6,6 +6,8 @@
       "dependsOn": ["^build"],
       "env": [
         "NEXT_PUBLIC_APP_URL",
+        "ADSENSE_PUBLISHER_ID",
+        "ADSENSE_DOCS_SLOT_ID",
         "UPSTASH_REDIS_REST_URL",
         "UPSTASH_REDIS_REST_TOKEN",
         "COMPONENTS_REGISTRY_URL",
@@ -19,7 +21,11 @@
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "preview": {
-      "env": ["NEXT_PUBLIC_APP_URL"],
+      "env": [
+        "NEXT_PUBLIC_APP_URL",
+        "ADSENSE_PUBLISHER_ID",
+        "ADSENSE_DOCS_SLOT_ID"
+      ],
       "outputs": ["dist/**", ".next/**"]
     },
     "start": {
