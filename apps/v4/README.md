@@ -1,6 +1,6 @@
 # shadcn/ui 中文文档站
 
-文档位于 `content/docs`，注册表目录数据位于 `registry/directory.json`。同步基准为 [shadcn/ui 上游提交 b37b8de86](https://github.com/shadcn-ui/ui/commit/b37b8de86)。
+文档位于 `content/docs`，注册表目录数据位于 `registry/directory.json`。同步基准为 [shadcn/ui 上游提交 7d685c2bd](https://github.com/shadcn-ui/ui/commit/7d685c2bd)。
 
 在仓库根目录运行以下命令，启动文档站。
 
